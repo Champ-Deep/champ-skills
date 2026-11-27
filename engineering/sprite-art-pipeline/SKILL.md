@@ -77,9 +77,15 @@ compositions (`hyperframes-*`), or layout verification of the surrounding UI (`v
    ("is the character blank or pixel-art?", "is the label clipped?") rather than "does this
    look good". Finish through the `visual-verify` gate, including the production URL.
 
+## Original props for 2D web games
+
+For a new rigid environment prop, use Blockbench's Generic Model as an art tool, not a runtime dependency. Save the editable `.bbmodel` with its texture embedded, export a transparent orthographic PNG and reopen the model in a fresh editor tab. Use a large viewport and frame the whole silhouette before cropping: the preview crop only trims what is already in frame. Check all edges, alpha, and legibility at the actual sprite size. Use integer scaling and nearest-neighbor for pixel art; keep existing character sheets and gameplay state unchanged. Artwork illustrating a multiplayer phase must follow existing public phase state, never reveal or derive private roles or votes.
+
 ## Pitfalls
 - "Pixel art" that is anti-aliased anime art is not grid-true: check resolution first (688x1024 is not a sprite sheet size), then unique colour count with PIL (`len(set(img.convert("RGB").getdata()))`, 47k-91k means gradient shading, not a palette). Quantise to 32-64 colours and nearest-neighbour upscale only after the check, or downstream pixel snapping produces mush.
 
+- **A cut-out rig rotates its limb pieces; it never stretches them.** Lifting limbs from a drawn figure and driving them with two-bone IK tempts a `scale(len/restLen, 1)` per bone so the foot lands exactly, and the thigh and shin linework then changes length through the stride (one ranch study ran 0.89x to 1.39x), which reads as a costume morph. Keep bone scale at 1, solve the knee for the rest lengths, and let the foot target move instead; log the min and max bone scale factor in the rig test and require both within 0.97 to 1.03.
+- **Travel follows the source figure's facing.** A donor drawn from the back walks into the picture (up the path, shrinking), a profile walks across it. Moving a back view along screen x, or a profile sprite down toward the camera, reads as a crab walk however clean the foot contacts are. State the donor's facing and the path's screen angle in the handoff, and pick the donor to fit the path, not the path to fit the donor.
 - **A missing strip fails silently.** An `<img>` that 404s or a canvas with no loaded
   image renders blank with no console error, so the failure mode is a character-shaped hole
   in the game. Only the spec-driven file-existence test and a look at the gallery catch it;
