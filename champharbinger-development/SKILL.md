@@ -78,6 +78,10 @@ ChampHarbinger is Deep's cold-email sending platform: Next.js on Cloudflare Work
 8. `ci.yaml` and `codeql.yaml` trigger only on PRs into `main` or `rc/cloudflare-native`. A draft PR stacked on any other base (a `v2/consolidated-*` branch) gets no checks ever: an empty `statusCheckRollup` there means "will not run", not "pending". Say so, and rely on the local gates plus CI on the parent PR once the fix lands there. A FAILURE with zero steps and no runner is not a test result: read `gh api repos/Champ-Deep/ChampHarbinger/check-runs/<id>/annotations`; since 23 Nov it says Actions billing (failed payment or spending limit) refused to start the job (decision card t_42498dce). Poll `gh pr view <n> --json statusCheckRollup` for the conclusions (not `gh pr checks`, which reports `pending` for jobs that already finished) and require `mergeStateStatus=CLEAN` before merging.
 9. `pnpm dev` (Next 16.4) rewrites the tracked `AGENTS.md` on start (its first heading level flips), and the first start exits 1 on the security upgrade nudge, so retry once (`next-upgrade-reminder-retry`). After stopping a dev server in any worktree, run `git checkout -- AGENTS.md` before a `git status` scope claim, and never stage it. A reviewer's preview run in a lane's worktree dirtied it this way.
 
+For a local API smoke with no OpenRouter key, intercept the installed adapter's HTTP call with an untracked Node preload, not a production route mock. Check the installed SDK path first: the current OpenRouter adapter sends `/api/v1/responses`, not `/chat/completions`, and validates the response envelope. Assert the actual prompt, serve a deterministic fixture, and read back the usage row. Label the provider stub explicitly.
+
+For a local monthly house-credit smoke, seed most spend on earlier UTC days in the same month so the separate daily user cap does not mask the house gate. Match `error: house_credit_exhausted` in the chat response, not just HTTP 402. On the first UTC day, use a local-only budget override instead of backdating into the previous month.
+
 ## Shipping
 
 - Stage by explicit path (`git add <file> <file>`), never `git add -A`, `git add .` or `commit -a`: worktrees here pick up other lanes' files, and one round swept another card's untracked doc into a scoped PR. Before every handoff, compare `gh pr view <n> --json files` with the card's changed_files and SCOPE line; any extra path is a defect.
@@ -161,6 +165,10 @@ ChampHarbinger is Deep's cold-email sending platform: Next.js on Cloudflare Work
 - `redraft` is how you re-run research after fixing a contact: it clears the stuck draft and queues a fresh one with readiness recomputed.
 - Reject test drafts you do not want sent, and say in the reason why, so a leftover draft cannot be approved later.
 - After any write, read the row back from D1 (`email_drafts` with its `pilot_meta`, plus `transport` on `pilot_campaigns`) before claiming the path works; a 200 only proves the route ran.
+
+## Event Scout and Tasks (checked 27 Nov, main 21264d78)
+
+- There is no `event_scout_contacts` table: it is the `ref_table` value on private `kg_episodes` notes (migration 0016). `ingestEventScoutContact` (`src/lib/event-scout/ingest.ts:147-220`) already creates one standard campaign per user per event named `Event Scout: <event>` and adds each person with `scoreReason` "Met at ...", so "everyone from event X" is that campaign, not a new audience query. The pilot brief's required fields and provenance ranks live in `src/lib/pilot/clarify.ts` (`SELLER_FIELDS`, `unresolvedFields`); plan the Tasks intake on them, not on a new brief. Plan of record: `Celsus/Efforts/Active/Champ Harbinger/2026-11-27 - Tasks agent PRD.md`.
 
 ## Meetings, booking and capture
 

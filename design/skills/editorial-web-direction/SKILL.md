@@ -21,6 +21,8 @@ For an illustrated place, use the original artwork to calibrate figure scale and
 
 For animated people in an ink panorama, reference its incidental figures when commissioning the walk sheet. A single pose translated with a bob reads as a sliding cutout. Check contact and passing poses, cadence, scale and foreground occlusion in a short crop of the actual scene, not on a white character sheet alone.
 
+For interactive illustrated places, approve the unlabelled panorama and contact details before adding hotspots. The illustration, hit region and close-up must describe the same object in one coordinate system; a passing click test proves routing, not that feet touch a mat or ripples sit inside the rim. Storyboard the last loader frame beside the first scene frame so paper, camera and type stay continuous.
+
 ## Step 2: Pick devices
 
 One dominant device for the hero, at most two supporting devices for the rest of the page. Write one sentence per device on what it does for this audience.

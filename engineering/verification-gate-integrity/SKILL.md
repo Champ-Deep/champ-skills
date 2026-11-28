@@ -76,7 +76,10 @@ A test that relies on state an earlier test left behind (a config row an admin t
 wrote, a seeded provider) passes in the full run and fails, or worse, takes a live
 path, when run alone, filtered with `-t`, or shuffled. Before reporting new tests
 green, run each one alone (`npx vitest run <file> -t "<name>"`) and require the same
-verdict. Set offline defaults in the test bindings themselves (a `mock` provider, no
+verdict. For nested Vitest tests, match an escaped, unique final test name rather
+than anchoring the full `vitest list --json` name: the list's ` > ` separators
+can differ from the filter's matching string. Require `Tests  1 passed` for each
+invocation because a filter that skips every test can still exit 0. Set offline defaults in the test bindings themselves (a `mock` provider, no
 real upstream URL), so a stray test can never reach a paid third-party API with a fake
 key. A test named for a negative guarantee ("the refused write changed nothing") must
 create the before-state, attempt the write with a value that differs from it, and read
