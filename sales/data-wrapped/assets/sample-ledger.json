@@ -3,49 +3,138 @@
   "brand": "lakeb2b",
   "year": 2026,
   "as_of": "2026-12-01",
-  "account": {"name": "Northbeam Health", "domain": "northbeamhealth.example"},
-  "rep": {"name": "Sam Carter", "email": "sam.carter@example.com"},
+  "account": {
+    "name": "Northbeam Health",
+    "domain": "northbeamhealth.example"
+  },
+  "rep": {
+    "name": "Sam Carter",
+    "email": "sam.carter@example.com"
+  },
   "orders": [
-    {"date": "2026-01-14", "contacts": 48200, "segment": "Practice managers", "campaign_run": false},
-    {"date": "2026-03-03", "contacts": 44800, "segment": "Hospital CIOs and IT Directors", "campaign_run": true},
-    {"date": "2026-03-12", "contacts": 44080, "segment": "Clinical operations", "campaign_run": false},
-    {"date": "2026-03-24", "contacts": 29520, "segment": "Procurement", "campaign_run": false},
-    {"date": "2026-06-09", "contacts": 52000, "segment": "Hospital CIOs and IT Directors", "campaign_run": true},
-    {"date": "2026-09-02", "contacts": 60000, "segment": "Hospital CIOs and IT Directors", "campaign_run": true},
-    {"date": "2026-09-11", "contacts": 54950, "segment": "Practice managers", "campaign_run": true},
-    {"date": "2026-09-23", "contacts": 26050, "segment": "Clinical operations", "campaign_run": false},
-    {"date": "2026-11-05", "contacts": 53000, "segment": "Procurement", "campaign_run": false}
+    {
+      "date": "2026-01-14",
+      "contacts": 48200,
+      "segment": "Practice managers",
+      "campaign_run": false
+    },
+    {
+      "date": "2026-03-03",
+      "contacts": 44800,
+      "segment": "Hospital CIOs and IT Directors",
+      "campaign_run": true
+    },
+    {
+      "date": "2026-03-12",
+      "contacts": 44080,
+      "segment": "Clinical operations",
+      "campaign_run": false
+    },
+    {
+      "date": "2026-03-24",
+      "contacts": 29520,
+      "segment": "Procurement",
+      "campaign_run": false
+    },
+    {
+      "date": "2026-06-09",
+      "contacts": 52000,
+      "segment": "Hospital CIOs and IT Directors",
+      "campaign_run": true
+    },
+    {
+      "date": "2026-09-02",
+      "contacts": 60000,
+      "segment": "Hospital CIOs and IT Directors",
+      "campaign_run": true
+    },
+    {
+      "date": "2026-09-11",
+      "contacts": 54950,
+      "segment": "Practice managers",
+      "campaign_run": true
+    },
+    {
+      "date": "2026-09-23",
+      "contacts": 26050,
+      "segment": "Clinical operations",
+      "campaign_run": false
+    },
+    {
+      "date": "2026-11-05",
+      "contacts": 53000,
+      "segment": "Procurement",
+      "campaign_run": false
+    }
   ],
   "campaigns": [
-    {"name": "EHR migration checklist", "clicks_pct": 4.1, "leads": 61, "creative": true},
-    {"name": "CIO budget season brief", "clicks_pct": 3.6, "leads": 48, "creative": true},
-    {"name": "Practice operations benchmark", "clicks_pct": 2.2, "leads": 33, "creative": false},
-    {"name": "Supply chain survey invite", "clicks_pct": 1.9, "leads": 27, "creative": false},
-    {"name": "Interoperability webinar", "clicks_pct": 1.7, "leads": 24, "creative": false},
-    {"name": "Year-end data refresh note", "clicks_pct": 1.4, "leads": 19, "creative": false}
+    {
+      "name": "EHR migration checklist",
+      "clicks_pct": 4.1,
+      "leads": 61,
+      "creative": true
+    },
+    {
+      "name": "CIO budget season brief",
+      "clicks_pct": 3.6,
+      "leads": 48,
+      "creative": true
+    },
+    {
+      "name": "Practice operations benchmark",
+      "clicks_pct": 2.2,
+      "leads": 33,
+      "creative": false
+    },
+    {
+      "name": "Supply chain survey invite",
+      "clicks_pct": 1.9,
+      "leads": 27,
+      "creative": false
+    },
+    {
+      "name": "Interoperability webinar",
+      "clicks_pct": 1.7,
+      "leads": 24,
+      "creative": false
+    },
+    {
+      "name": "Year-end data refresh note",
+      "clicks_pct": 1.4,
+      "leads": 19,
+      "creative": false
+    }
   ],
-  "creative": {"assets": 23, "landing_pages": 2, "fastest_hours": 26},
-  "spend": {"data": 61400, "campaigns": 38000, "creative": 21500},
+  "creative": {
+    "assets": 23,
+    "landing_pages": 2,
+    "fastest_hours": 26
+  },
+  "spend": {
+    "data": 61400,
+    "campaigns": 38000,
+    "creative": 21500
+  },
   "copy": {
-    "headline": "You bought 412,600 contacts, and two months did the talking.",
-    "lead": "Here is who you reached, when you bought, and which campaigns earned the clicks. It takes about a minute.",
-    "audience_h": "Hospital CIOs and IT Directors were your number one, at 38% of everything you bought.",
-    "audience_note": "You kept coming back to the people who sign off on hospital technology. The other three audiences shared the rest.",
-    "rhythm_h": "September was your biggest month, with 3 orders and 141,000 contacts.",
-    "rhythm_note": "March ran it close. Between them, those two months hold 6 of your 9 orders.",
-    "shelf_note": "5 lists have not had a campaign from us yet. That is the easiest win on this page.",
-    "campaigns_h": "The EHR migration checklist topped your chart at 4.1% clicks.",
-    "campaigns_note": "Your 6 campaigns brought in 212 leads. The 2 that carried our creative finished first and second.",
-    "band_h": "The rest of your year, in four numbers.",
-    "moves_h": "Three moves for 2027, picked from what your year says.",
+    "cover": "Who you reached, when you bought, and which campaigns earned the clicks.",
+    "total": "Two months did most of the talking.",
+    "audience": "You kept coming back to the people who sign off on hospital technology.",
+    "rhythm": "March ran it close. Between them, those two months hold 6 of your 9 orders.",
+    "campaigns": "The 2 campaigns with our creative finished first and second.",
+    "shelf": "5 lists have had no campaign from us yet. That is the easy win.",
     "moves": [
-      {"title": "Put the 5 idle lists to work", "why": "You already own them. A campaign behind each one is the shortest road to more leads."},
-      {"title": "Lock March early", "why": "You buy in bursts. Booking the March lists ahead means they are ready when you are."},
-      {"title": "Refresh the January list", "why": "It is 10 months old, and people change jobs. A refresh keeps it worth mailing."}
-    ],
-    "closing": "5 of your 9 lists are still waiting for their first campaign.",
-    "closing_tail": "That is where 2027 starts.",
-    "cta_h": "Pick a move, or just reply.",
-    "cta_p": "Your picks open as a draft in your own mail app. Nothing is sent for you."
+      {
+        "title": "Put the 5 idle lists to work",
+        "why": "You already own them. A campaign is the next step."
+      },
+      {
+        "title": "Lock March early",
+        "why": "You buy in bursts. Booked early, they are ready."
+      },
+      {
+        "title": "Refresh the January list",
+        "why": "It is 10 months old, and people change jobs."
+      }
+    ]
   }
 }

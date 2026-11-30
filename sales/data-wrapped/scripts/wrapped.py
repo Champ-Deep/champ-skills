@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
-"""Data Wrapped: count a client's year from its purchase ledger, guard the copy, build the page on the showcase kit.
+"""Data Wrapped: count a client's year from its purchase ledger, guard the copy, build a square carousel.
 
-  python3 wrapped.py build ledger.json --out DIR    client page plus a rep-only signals note
-  python3 wrapped.py facts ledger.json              print the counted facts (what the copy may cite)
-  python3 wrapped.py check                          self-check on the bundled sample
+  python3 wrapped.py build ledger.json --out DIR [--export]   carousel player plus a rep-only signals note;
+                                                              --export adds 1080 x 1080 PNGs and a PDF
+  python3 wrapped.py facts ledger.json                        print the counted facts (what the copy may cite)
+  python3 wrapped.py check                                    self-check on the bundled sample
 
 Code counts every number. The copy in ledger["copy"] is written by a person or an agent, and the build fails
 if it cites a number or an order month that the count did not produce.
 """
-import argparse, calendar, datetime as dt, html, json, pathlib, re, shutil, subprocess, sys, tempfile, typing, urllib.parse
+import argparse, base64, calendar, datetime as dt, html, json, pathlib, re, sys, tempfile, typing
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
-KITS = [SKILL.parent.parent / 'design/skills/showcase-page/kit',
-        pathlib.Path.home() / 'Celsus/Other/Skills/showcase-page/kit']
 MONTHS = list(calendar.month_name)[1:]
-BRANDS = {'lakeb2b': 'LakeB2B'}  # the kit ships LakeB2B tokens and logos; another brand needs its own token block first
-BEATS = ('audience', 'rhythm', 'persona', 'campaigns', 'band', 'moves')
-GATE = {'data-reveal': 8, 'data-count': 3, 'data-waffle': 1, 'data-words': 1}  # showcase-page kit fingerprint gate
+# brand -> (display name, reversed logo for the night cover). Another brand needs its own tokens in the template first.
+BRANDS = {'lakeb2b': ('LakeB2B', 'lakeb2b-brand-guidelines/assets/LakeB2B_Logo_Reversed_720.png', 'LakeB2B, Enabling Growth')}
+LOGO_ROOTS = [SKILL.parent.parent / 'design/brand-guidelines', pathlib.Path.home() / 'Celsus/Other/Skills']
+BEATS = ('audience', 'rhythm', 'persona', 'campaigns', 'also', 'shelf', 'moves')
+SAY_MAX, TITLE_MAX, WHY_MAX = 80, 30, 52  # what one square slide can hold at a readable size
 esc = html.escape
-TOP_TAG = '<span class="tag hot">On repeat</span>'
-CREATIVE_TAG = ' <span class="tag hot">With creative</span>'
 
 
 class Thin(Exception):
@@ -31,7 +30,7 @@ def die(msg) -> typing.NoReturn:
 
 
 def derive(L):
-    """Every number the page may show, counted from the ledger."""
+    """Every number the carousel may show, counted from the ledger."""
     if L.get('brand') not in BRANDS:
         die(f"brand must be one of {sorted(BRANDS)}, got {L.get('brand')!r}")
     year = int(L['year'])
@@ -90,7 +89,7 @@ def persona(f):
     if n >= 4 and f['burst_orders'] / n >= .6:
         a, b = f['burst_months']
         return {'name': 'The Sprinter', 'trait': f"{f['burst_orders']} of your {n} orders landed in just two months, {a} and {b}.",
-                'rule': 'You get this style when 60% or more of your orders fall in two months of the year.'}
+                'rule': 'You get this style when you place 4 or more orders and 60% or more of them fall in two months.'}
     if top['share'] >= 60:
         return {'name': 'The Specialist', 'trait': f"{top['share']}% of everything you bought was one audience, {top['name']}.",
                 'rule': 'You get this style when one audience makes up 60% or more of your contacts.'}
@@ -104,34 +103,26 @@ def persona(f):
             'rule': 'This is the style for a year that fits none of the other four.'}
 
 
-def default_copy(f, L):
-    """Plain lines from the counted facts. They always pass the guard; rewrite them in a human voice."""
-    top, brand = f['segments'][0], BRANDS[L['brand']]
+def default_copy(f):
+    """One plain line per slide from the counted facts. They always pass the guard; rewrite them in a human voice."""
+    top = f['segments'][0]
     c = {
-        'headline': f"You bought {f['total_contacts']:,} contacts in {f['year']}, across {f['n_orders']} orders.",
-        'lead': 'Here is who you reached, when you bought, and what worked.',
-        'audience_h': f"{top['name']} made up {top['share']}% of everything you bought.",
-        'audience_note': f"You bought {len(f['segments'])} audiences this year.",
-        'rhythm_h': f"{f['big_month']} was your biggest month, with {f['big_month_orders']} orders and {f['big_month_contacts']:,} contacts.",
-        'rhythm_note': f"You ordered in {f['active_months']} of the 12 months.",
-        'band_h': 'The rest of your year in numbers.',
-        'moves_h': f"Moves for {f['next_year']}, picked from what your year says.",
-        'closing': f"{f['total_contacts']:,} contacts across {f['n_orders']} orders.", 'closing_tail': f"That was your {f['year']}.",
-        'cta_h': 'Pick a move, or just reply.',
-        'cta_p': 'Your picks open as a draft in your own mail app. Nothing is sent for you.',
-        'moves': [],
+        'cover': 'Who you reached, when you bought, and what worked.',
+        'total': f"That is {f['n_orders']} orders across {len(f['segments'])} audiences.",
+        'audience': f"{top['name']} made up {top['share']}% of everything you bought.",
+        'rhythm': f"You ordered in {f['active_months']} of the 12 months.",
+        'also': '', 'moves': [],
     }
     if 'lists_idle' in f:
-        c['shelf_note'] = f"{f['lists_idle']} of your {f['n_orders']} lists have not had a campaign from us yet."
+        c['shelf'] = f"{f['lists_idle']} of your {f['n_orders']} lists have not had a campaign from us yet."
         if f['lists_idle']:
-            c['moves'].append({'title': f"Put the {f['lists_idle']} idle lists to work", 'why': 'You already own them. A campaign is the next step.'})
+            c['moves'].append({'title': f"Put the {f['lists_idle']} idle lists to work", 'why': 'You already own them.'})
     if f['burst_orders'] / f['n_orders'] >= .6:
-        c['moves'].append({'title': f"Lock {f['burst_months'][0]} early", 'why': 'Most of your orders land in two months. Booking ahead keeps the lists ready.'})
+        c['moves'].append({'title': f"Lock {f['burst_months'][0]} early", 'why': 'Most of your orders land in two months.'})
     if f['oldest_age_months'] >= 9:
         c['moves'].append({'title': f"Refresh the {f['oldest_month']} list", 'why': f"It is {f['oldest_age_months']} months old."})
     if 'campaigns' in f:
-        c['campaigns_h'] = f"{f['best_campaign']} was your top campaign, at {f['best_clicks_pct']}% clicks."
-        c['campaigns_note'] = f"Your {f['n_campaigns']} campaigns brought in {f['leads_total']:,} leads."
+        c['campaigns'] = f"Your {f['n_campaigns']} campaigns brought in {f['leads_total']:,} leads."
     return c
 
 
@@ -149,12 +140,15 @@ def numbers(x, out=None):
 
 
 def guard(copy, f):
-    """Return every number or order month in the copy that the count did not produce."""
+    """Every number or order month the count did not produce, and every line too long for a square slide."""
     ok = numbers(f) | {12.0, float(len(copy.get('moves', [])))}
-    lines = [(k, v) for k, v in copy.items() if isinstance(v, str)]
-    lines += [(f'moves[{i}].{k}', m[k]) for i, m in enumerate(copy.get('moves', [])) for k in ('title', 'why')]
+    lines = [(k, v, SAY_MAX) for k, v in copy.items() if isinstance(v, str)]
+    for i, m in enumerate(copy.get('moves', [])):
+        lines += [(f'moves[{i}].title', m['title'], TITLE_MAX), (f'moves[{i}].why', m['why'], WHY_MAX)]
     bad = []
-    for where, text in lines:
+    for where, text, cap in lines:
+        if len(text) > cap:
+            bad.append(f'{where}: {len(text)} characters, the slide holds {cap}. Cut words, not type size.')
         for tok in re.findall(r'\d[\d,]*(?:\.\d+)?', text):
             if float(tok.replace(',', '')) not in ok:
                 bad.append(f'{where}: number {tok.rstrip(",")} is not in the counted facts')
@@ -167,162 +161,135 @@ def guard(copy, f):
     return bad
 
 
-def btn(label, attrs):
-    return (f'<a class="btn btn-dark mk-glow" {attrs}><span class="gl a" aria-hidden="true"></span><span class="gl b" aria-hidden="true"></span>'
-            f'<span class="swap"><span class="cur">{label}</span><span class="inc" aria-hidden="true">{label}</span></span>'
-            '<span class="arr" aria-hidden="true"><i>&#8594;</i><i>&#8594;</i></span></a>')
+def logo_uri(L, override=None):
+    rel = BRANDS[L['brand']][1]
+    for p in ([pathlib.Path(override)] if override else [r / rel for r in LOGO_ROOTS]):
+        if p.exists():
+            return 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
+    die(f'brand logo not found ({rel}); pass --logo PATH. A substitute mark is never drawn.')
 
 
-def page(f, c, L):
-    """The kit case HTML: an executive hero, then one component per scroll beat."""
+RINGS = ''.join(f'<i style="--k:{k};--d:{d};--c:{c}"></i>' for k, (d, c) in enumerate(
+    [('100%', '#6D08BE'), ('80%', '#DD1286'), ('62%', '#E8033A'), ('45%', '#FF6903'), ('30%', '#FFB703')]))
+BANDS = [('var(--purple)', '#fff'), ('var(--gold)', 'var(--night)'), ('var(--magenta)', '#fff')]
+
+
+def split_num(n):
+    """A six-digit count breaks at its last comma so each half can fill the square."""
+    s = f'{n:,}'
+    return [s] if len(s) < 7 else [s.rsplit(',', 1)[0] + ',', s.rsplit(',', 1)[1]]
+
+
+def slides(f, c, L, logo):
+    """One square poster per beat: (theme class, slide class, label, inner HTML)."""
     hide = set(L.get('hide', []))
-    unknown = hide - set(BEATS)
-    if unknown:
-        die(f'hide lists unknown beats {sorted(unknown)}; valid: {list(BEATS)}')
-    acct, brand, rep = esc(L['account']['name']), BRANDS[L['brand']], L['rep']
-    rep_first = esc(rep['name'].split()[0])
-    t = lambda k: esc(c[k])
-    cr = f.get('creative', {})
+    if hide - set(BEATS):
+        die(f'hide lists unknown beats {sorted(hide - set(BEATS))}; valid: {list(BEATS)}')
+    acct, rep, cr = esc(L['account']['name']), L['rep'], f.get('creative', {})
+    a = lambda i, how='': f'data-a{"=" + how if how else ""} style="--i:{i}"'
+    say = lambda k, i, cls='say push': f'<p class="{cls}" {a(i)}>{esc(c[k])}</p>' if c.get(k) else ''
+    out = []
 
-    # three hero cards and four band cells, picked in a fixed order from what the ledger holds
-    stats = [('Contacts delivered', f['total_contacts'], f"across <b>{f['n_orders']}</b> orders")]
-    if 'leads_total' in f:
-        stats.append(('Leads delivered', f['leads_total'], f"from <b>{f['n_campaigns']}</b> campaigns"))
-    if 'assets' in cr:
-        stats.append(('Creatives made for you', cr['assets'], f"plus <b>{cr.get('landing_pages', 0)}</b> landing pages"))
-    stats += [('Audiences reached', len(f['segments']), f"led by <b>{esc(f['segments'][0]['name'])}</b>"),
-              ('Months you ordered in', f['active_months'], 'of <b>12</b>')]
-    tilt = [('-3deg', '26px'), ('1.5deg', '0px'), ('3.2deg', '34px')]
-    cards = ''.join(
-        f'<article class="fcard" style="--tilt:{tilt[i][0]};--lift:{tilt[i][1]};--i:{i}"><div class="k">{k}</div>'
-        f'<div class="v" data-count="{v}" data-delay="{900 + i * 150}">{v:,}</div><span class="cmp">{cmp_}</span></article>'
-        for i, (k, v, cmp_) in enumerate(stats[:3]))
-    band = [(k, v) for k, v, _ in stats[3:]]
-    band += [(lab, cr[k]) for k, lab in (('landing_pages', 'landing pages built'), ('fastest_hours', 'hours, your fastest creative turnaround')) if k in cr]
-    band += [(lab, f[k]) for k, lab in (('n_campaigns', 'campaigns run'), ('n_orders', 'orders placed')) if k in f]
+    out.append(('t-night', 's-cover', 'Cover', f'''<div class="rings" aria-hidden="true" style="right:-42cqw;top:-42cqw;width:84cqw">{RINGS}</div>
+<img class="logo" src="{logo}" alt="{esc(BRANDS[L['brand']][2])}" {a(0)}>
+<p class="kick push" {a(1)}>{acct}</p>
+<h1 class="mega one gap" {a(2)} data-fit>Your {f['year']},<br>wrapped.</h1>
+{say('cover', 3, 'say gap')}
+<p class="hint" {a(5)}>Tap to start</p>'''))
 
-    out = [f'''{{{{NAV}}}}
-{{{{HOLD}}}}
-<main>
-<section class="hero">
-{{{{STARS}}}}
-{{{{CLOUDS}}}}
-<div class="wrap hero-inner">
-<p class="eyebrow fade" style="--fd:80ms">{acct}, your {f['year']} with {brand}</p>
-<h1 class="display" data-words>{t('headline')}</h1>
-<p class="lead fade" style="--fd:900ms">{t('lead')}</p>
-</div>
-</section>
-<section class="floaters" aria-label="Headline numbers"><div class="wrap"><div class="row">{cards}</div></div></section>''']
+    num = ''.join(f'<span data-fit data-a={"lr"[i % 2]} style="--i:{i + 1}">{x}</span>' for i, x in enumerate(split_num(f['total_contacts'])))
+    out.append(('t-purple', 's-total', 'Your year in contacts', f'''<div class="orb" aria-hidden="true" style="right:-14cqw;top:-14cqw;width:36cqw"></div>
+<div class="orb" aria-hidden="true" style="right:-21cqw;top:36cqw;width:44cqw;--c:var(--magenta)"></div>
+<p class="kick" {a(0)}>Your year in contacts</p>
+<p class="num push">{num}</p>
+<p class="stk gap" {a(3, 'pop')}>contacts delivered across {f['n_orders']} orders</p>
+{say('total', 4, 'say gap')}'''))
 
     if 'audience' not in hide:
-        mx = f['segments'][0]['contacts']
+        top, mx = f['segments'][0], f['segments'][0]['contacts']
         rows = ''.join(
-            f'<li><span class="rk">{i + 1}</span><div><div class="nm">{esc(s["name"])}{TOP_TAG if i == 0 else ""}</div>'
-            f'<div class="ibar"><i style="--w:{s["contacts"] / mx * 100:.2f}%;--d:{i * 120}"></i></div></div>'
-            f'<span class="sh"><b>{s["share"]}%</b><small>{s["contacts"]:,} contacts</small></span></li>'
-            for i, s in enumerate(f['segments'][:5]))
-        out.append(f'''<section class="split" aria-labelledby="aud-h"><div class="wrap">
-<div class="stick" data-reveal><p class="eyebrow">Your top audiences</p><h2 class="display" id="aud-h">{t('audience_h')}</h2><p class="note">{t('audience_note')}</p></div>
-<ol class="trk" data-reveal aria-label="Audiences ranked by contacts bought">{rows}</ol>
-</div></section>''')
+            f'<li {a(i + 4)}><span class="rk">{i + 2}</span><div><div class="nm">{esc(s["name"])}</div>'
+            f'<div class="bar"><i style="--w:{s["contacts"] / mx * 100:.2f}%"></i></div></div><span class="sh">{s["share"]}%</span></li>'
+            for i, s in enumerate(f['segments'][1:4]))
+        out.append(('t-paper', 's-aud', 'Your top audiences', f'''<div class="orb" aria-hidden="true" style="right:6cqw;top:13cqw;width:27cqw"><b>On<br>repeat</b></div>
+<p class="kick" {a(0)}>Your number one audience</p>
+<p class="num gap" {a(1, 'l')} data-count="{top['share']}" data-suf="%">{top['share']}%</p>
+<h2 class="st gap" {a(2)}>{esc(top['name'])}</h2>
+<p class="cap" {a(3)}>{top['contacts']:,} contacts</p>
+{f'<ol class="trk" start="2" aria-label="Your other audiences by contacts bought">{rows}</ol>' if rows else ''}
+{say('audience', 7)}'''))
 
     if 'rhythm' not in hide:
         mx = max(f['month_contacts'])
         cols = ''.join(
-            f'<div class="m{" hi" if MONTHS[i] == f["big_month"] else " on" if v else ""}"><div class="col"><i style="--h:{v / mx * 100:.2f}%;--d:{i * 45}"></i></div><span>{MONTHS[i][:3]}</span></div>'
+            f'<div class="m{" hi" if MONTHS[i] == f["big_month"] else " on" if v else ""}"><div class="col"><i style="--h:{v / mx * 100:.2f}%;--i:{i}"></i></div><span>{MONTHS[i][:3]}</span></div>'
             for i, v in enumerate(f['month_contacts']))
-        shelf = ''
-        if 'lists_idle' in f:
-            on, lab, title, key = f['lists_run'], 'Lists with a campaign behind them', f"{f['lists_run']} of {f['n_orders']} lists put to work", ('campaigned', 'still on the shelf')
-            note, unit = t('shelf_note'), 'list'
-            idle = f['idle_lists']
-            if idle:
-                more = f'<li class="more">and {len(idle) - 5} more</li>' if len(idle) > 5 else ''
-                note_rows = ''.join(f'<li><span>{MONTHS[int(o["date"][5:7]) - 1][:3]}</span><b>{esc(o["segment"])}</b><span class="tnum">{o["contacts"]:,}</span></li>' for o in idle[:5])
-                shelf = f'<p class="mono shelf-k">Still on the shelf</p><ul class="shelf">{note_rows}{more}</ul>'
-        else:
-            a, b = f['burst_months']
-            on, lab, title, key = f['burst_orders'], 'Orders in your two busiest months', f"{f['burst_orders']} of {f['n_orders']} orders in {a} and {b}", (f'in {a} and {b}', 'in the other months')
-            note, unit = '', 'order'
-        n = f['n_orders']
-        out.append(f'''<section class="viz" aria-labelledby="ry-h"><div class="wrap">
-<div class="viz-head" data-reveal><div><p class="eyebrow">Your year, month by month</p><h2 class="display" id="ry-h">{t('rhythm_h')}</h2></div><p class="note">{t('rhythm_note')}</p></div>
-<div class="grid-2">
-<div class="panel eqp" data-reveal><div class="panel-head"><div><span class="mono">Contacts delivered per month</span><h3>{f['big_month']}: {f['big_month_contacts']:,}</h3></div><span class="scale-note">Tallest bar = {mx:,}</span></div>
-<div class="eq" role="img" aria-label="Contacts delivered per month. {f['big_month']} was the biggest at {f['big_month_contacts']:,}.">{cols}</div></div>
-<div class="panel"><div class="panel-head"><div><span class="mono">{lab}</span><h3>{title}</h3></div><span class="scale-note">1 dot = 1 {unit}</span></div>
-<div class="waffle" data-waffle data-total="{n}" data-on="{on}" data-cols="{min(n, 12)}" data-cols-sm="{min(n, 9)}" role="img" aria-label="{title}"></div>
-<div class="legend"><span><i></i><b>{on}</b> {key[0]}</span><span><i class="o"></i><b>{n - on}</b> {key[1]}</span></div>
-{shelf}{f'<p class="fine">{note}</p>' if note else ''}</div>
-</div></div></section>''')
+        out.append(('t-navy', 's-rhythm', 'Your biggest month', f'''<p class="kick" {a(0)}>Your biggest month</p>
+<h2 class="mega one gap" {a(1, 'l')} data-fit>{f['big_month']}</h2>
+<p class="stk gap" {a(2, 'pop')}>{f['big_month_orders']} orders, {f['big_month_contacts']:,} contacts</p>
+<div class="eq push" role="img" aria-label="Contacts delivered per month. {f['big_month']} was the biggest at {f['big_month_contacts']:,}.">{cols}</div>
+{say('rhythm', 4, 'say gap')}'''))
 
     if 'persona' not in hide:
         p = f['persona']
         pulse = ''.join(
-            f'<div class="pm{" hi" if MONTHS[i] in f["burst_months"] else ""}"><div class="dots">{"<i></i>" * k}</div><span>{MONTHS[i][:3]}</span></div>'
+            f'<div class="pm{" hi" if MONTHS[i] in f["burst_months"] else ""}"><div class="dots">{"".join(f"<i style=--i:{j}></i>" for j in range(k))}</div><span>{MONTHS[i][:3]}</span></div>'
             for i, k in enumerate(f['month_orders']))
-        out.append(f'''<section class="results" aria-label="Your buying style"><div class="wrap"><div class="callout persona" data-reveal>
-<div><span class="mono">Your buying style</span><p class="q">{esc(p['name'])}</p><p class="trait">{esc(p['trait'])}</p>
-<details><summary>How we worked this out</summary><p>{esc(p['rule'])}</p></details></div>
-<div><div class="pulse" role="img" aria-label="Orders per month. Your two busiest months were {' and '.join(f['burst_months'])}.">{pulse}</div>
-<p class="pk">1 dot = 1 order. Gold marks your two busiest months.</p></div>
-</div></div></section>''')
+        out.append(('t-night', 's-persona', 'Your buying style', f'''<div class="disc grad" aria-hidden="true" style="right:-10cqw;top:-12cqw;width:46cqw"></div>
+<p class="kick" {a(0)}>Your buying style</p>
+<h2 class="mega one push" {a(1, 'l')} data-fit>{esc(p['name']).replace(' ', '<br>', 1)}</h2>
+<p class="say gap" {a(2)}>{esc(p['trait'])}</p>
+<div class="pulse" {a(3)} role="img" aria-label="Orders per month. One dot is one order. Gold marks your two busiest months.">{pulse}</div>
+<p class="rule" {a(4)}>{esc(p['rule'])}</p>'''))
 
     if 'campaigns' in f and 'campaigns' not in hide:
-        mx = f['campaigns'][0]['clicks_pct']
-        rows = ''.join(
-            f'<tr><td class="name" data-v="{esc(x["name"])}">{esc(x["name"])}{CREATIVE_TAG if x.get("creative") else ""}</td>'
-            f'<td class="r big" data-v="{x["clicks_pct"]}">{x["clicks_pct"]}%</td><td class="r" data-v="{x["leads"]}">{x["leads"]:,}</td>'
-            f'<td class="barcell"><div class="ibar"><i style="--w:{x["clicks_pct"] / mx * 100:.2f}%;--d:{i * 120}"></i></div></td></tr>'
-            for i, x in enumerate(f['campaigns']))
-        out.append(f'''<section class="results" aria-labelledby="cmp-h"><div class="wrap">
-<div class="head" data-reveal><div><p class="eyebrow">Your campaign chart</p><h2 class="display" id="cmp-h">{t('campaigns_h')}</h2></div><p class="note">{t('campaigns_note')}</p></div>
-<div class="panel" data-reveal><div class="panel-head"><div><span class="mono">Every campaign we ran for you</span><h3>{f['n_campaigns']} campaigns, {f['leads_total']:,} leads</h3></div><span class="scale-note">Click a header to sort</span></div>
-<div class="tbl-wrap"><table class="data" data-sortable>
-<thead><tr><th scope="col"><button type="button">Campaign</button></th><th scope="col" class="r" aria-sort="descending"><button type="button">Click rate</button></th><th scope="col" class="r"><button type="button">Leads</button></th><th scope="col" class="barh"><span class="sr">Click rate bar</span></th></tr></thead>
-<tbody>{rows}</tbody></table></div></div>
-</div></section>''')
+        best, rest = f['campaigns'][0], f['campaigns'][1:3]
+        ranks = ''.join(f'<li><span>{i + 2}</span><span>{esc(x["name"])}</span><b>{x["clicks_pct"]}%</b></li>' for i, x in enumerate(rest))
+        out.append(('t-gold', 's-camp', 'Your chart-topper', f'''<div class="disc vinyl" aria-hidden="true" style="right:-42cqw;top:26cqw;width:76cqw"></div>
+<p class="kick" {a(0)}>Your chart-topper</p>
+<h2 class="st gap" {a(1)}>{esc(best['name'])}</h2>
+<p class="num gap" {a(2, 'l')} data-count="{best['clicks_pct']}" data-dec="1" data-suf="%">{best['clicks_pct']}%</p>
+<p class="stk gap" {a(3, 'pop')}>Best click rate of {f['n_campaigns']} campaigns</p>
+{f'<ol class="ranks" {a(4)} start="2">{ranks}</ol>' if ranks else ''}
+{say('campaigns', 5)}'''))
 
-    if 'band' not in hide and len(band) >= 4:
-        cells = ''.join(f'<div data-reveal style="--d:{i * 120}"><div class="num" data-count="{v}">{v:,}</div><div class="lab">{esc(k.lower())}</div></div>'
-                        for i, (k, v) in enumerate(band[:4]))
-        out.append(f'''<section class="results" aria-labelledby="band-h"><div class="wrap">
-<div class="head" data-reveal><div><p class="eyebrow">Also this year</p><h2 class="display" id="band-h">{t('band_h')}</h2></div></div>
-<div class="band" data-counter-scope>{cells}</div>
-</div></section>''')
+    if cr and 'also' not in hide:
+        items = [(cr[k], lab) for k, lab in (('assets', 'creatives made for you'), ('landing_pages', 'landing pages built'),
+                                              ('fastest_hours', 'hours, your fastest creative turnaround')) if k in cr]
+        rows = ''.join(
+            f'<li data-a={"lr"[i % 2]} style="--i:{i + 1};--c:{BANDS[i][0]};--t:{BANDS[i][1]}"><b data-count="{v}">{v:,}</b><span>{lab}</span></li>'
+            for i, (v, lab) in enumerate(items))
+        out.append(('t-night', 's-also', 'Also this year', f'''<p class="kick" {a(0)}>Also this year</p>
+<ul class="bands">{rows}</ul>
+{say('also', 5)}'''))
+
+    if 'lists_idle' in f and 'shelf' not in hide:
+        n, on = f['n_orders'], f['lists_run']
+        dots = ''.join(f'<i{" class=f" if i < on else ""} style="--i:{i}"></i>' for i in range(n))
+        out.append(('t-purple', 's-shelf', 'Your lists at work', f'''<p class="kick" {a(0)}>Your lists at work</p>
+<h2 class="mega one push" {a(1, 'l')} data-fit>{on} of {n}</h2>
+<p class="cap" {a(2)}>lists had a campaign behind them</p>
+<div class="units" style="--cols:{n if n <= 9 else 10}" role="img" aria-label="{on} of {n} lists had a campaign. {n - on} are still on the shelf.">{dots}</div>
+<p class="key" {a(3)}><span><i class="f"></i>Campaigned</span><span><i></i>Still on the shelf</span></p>
+{say('shelf', 4, 'say gap')}'''))
 
     if c['moves'] and 'moves' not in hide:
-        mv = ''.join(
-            f'<article class="panel" data-reveal style="--d:{i * 120}"><span class="mono">Move {i + 1}</span><h3>{esc(m["title"])}</h3><p>{esc(m["why"])}</p>'
-            f'<button class="pick" type="button" aria-pressed="false" data-move="{esc(m["title"])}">Tell me more</button></article>'
-            for i, m in enumerate(c['moves'][:3]))
+        mv, first = c['moves'][:3], esc(rep['name'].split()[0])
+        picks = ''.join(
+            f'<button class="pick" type="button" aria-pressed="false" data-move="{esc(m["title"])}" {a(i + 2)}><b>{esc(m["title"])}</b><small>{esc(m["why"])}</small><span class="ck" aria-hidden="true">&#10003;</span></button>'
+            for i, m in enumerate(mv))
         subject = esc(f"{L['account']['name']}: our {f['next_year']} moves")
-        out.append(f'''<section class="viz" aria-labelledby="mv-h"><div class="wrap">
-<div class="viz-head" data-reveal><div><p class="eyebrow">Your {f['next_year']} shortlist</p><h2 class="display" id="mv-h">{t('moves_h')}</h2></div><p class="note">Tap the ones you want to hear more about. They go to {rep_first} only when you send the draft.</p></div>
-<div class="moves">{mv}</div>
-<div class="pickbar" data-reveal><p id="pickst" role="status"></p>{btn(f'Send my picks to {rep_first}', f'id="send" href="mailto:{esc(rep["email"])}" data-to="{esc(rep["email"])}" data-subject="{subject}"')}</div>
-</div></section>
-<script>
-(function(){{var b=[].slice.call(document.querySelectorAll('.pick')),s=document.getElementById('send'),st=document.getElementById('pickst'),tail=' Nothing is sent until you press send in your own mail app.';
-function upd(){{var p=b.filter(function(x){{return x.getAttribute('aria-pressed')==='true'}}).map(function(x){{return x.dataset.move}});
-var body=p.length?'I would like to hear more about:\\n- '+p.join('\\n- '):'I would like to talk through our plan for next year.';
-s.href='mailto:'+s.dataset.to+'?subject='+encodeURIComponent(s.dataset.subject)+'&body='+encodeURIComponent(body);
-st.textContent=(p.length?p.length+' of '+b.length+' picked.':'Pick any that interest you.')+tail;}}
-b.forEach(function(x){{x.addEventListener('click',function(){{var on=x.getAttribute('aria-pressed')!=='true';x.setAttribute('aria-pressed',on);x.textContent=on?'Picked':'Tell me more';upd();}});}});upd();}})();
-</script>''')
+        out.append(('t-night', 's-moves', f"Your {f['next_year']} shortlist", f'''<p class="kick" {a(0)}>Your {f['next_year']} shortlist</p>
+<h2 class="mega one gap" {a(1, 'l')} data-fit>{len(mv)} moves for {f['next_year']}</h2>
+<div class="picks">{picks}</div>
+<div class="sendrow live-only" {a(6)}><p class="status" id="pickst" role="status"></p><a class="send" id="send" href="mailto:{esc(rep['email'])}" data-to="{esc(rep['email'])}" data-subject="{subject}">Send my picks to {first}</a></div>
+<p class="cap static-only">Reply to {esc(rep['name'])}: {esc(rep['email'])}</p>'''))
 
-    out.append(f'''<section class="closing"><div class="wrap" data-reveal>
-<blockquote>{t('closing')} <span>{t('closing_tail')}</span></blockquote>
-</div></section>
-{{{{CTA}}}}
-</main>
-{{{{FOOT}}}}''')
-    return '\n'.join(out)
+    return out
 
 
 def signals(f, L):
-    """Rep-only note. Spend and gaps live here and never on the client page."""
+    """Rep-only note. Spend and gaps live here and never on a slide."""
     acct, rows = L['account']['name'], []
     if f.get('lists_idle'):
         rows.append((f"{f['lists_idle']} of {f['n_orders']} lists never had a campaign run through us",
@@ -341,62 +308,80 @@ def signals(f, L):
             f"| What the purchases show | Detail | Play, owner, date (you write this) |\n|---|---|---|\n{body}\n")
 
 
-def find_kit(arg):
-    for k in ([pathlib.Path(arg)] if arg else KITS):
-        if (k / 'build.py').exists():
-            return k
-    die('showcase-page kit not found; pass --kit PATH')
+def export(final, out):
+    """1080 x 1080 PNG per slide and one PDF, from the page's static mode."""
+    try:
+        from playwright.sync_api import sync_playwright
+        from PIL import Image
+    except ImportError as e:
+        die(f'--export needs Playwright and Pillow ({e})')
+    d = out / 'slides'
+    d.mkdir(exist_ok=True)
+    for old in d.glob('slide-*.png'):
+        old.unlink()
+    paths = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={'width': 1080, 'height': 1080})
+        pg.goto(final.as_uri() + '?static=1', wait_until='networkidle')
+        pg.evaluate('document.fonts.ready')
+        pg.wait_for_timeout(500)
+        for i, s in enumerate(pg.locator('.slide').all()):
+            paths.append(d / f'slide-{i + 1:02d}.png')
+            s.screenshot(path=str(paths[-1]))
+        b.close()
+    imgs = [Image.open(p).convert('RGB') for p in paths]
+    wrong = [p.name for p, im in zip(paths, imgs) if im.size != (1080, 1080)]
+    if wrong:
+        die(f'slides are not 1080 x 1080: {wrong}')
+    pdf = out / (final.stem + '.pdf')
+    imgs[0].save(pdf, save_all=True, append_images=imgs[1:], resolution=72)
+    print(f'exported {len(paths)} PNGs to {d} and {pdf}')
+    return paths, pdf
 
 
-def build(L, out, kit=None):
+def build(L, out, do_export=False, logo=None):
     try:
         f = derive(L)
     except Thin as e:
         die(f'thin year ({e}): no client Wrapped is built. Write the account plan by hand.')
     for k in ('name', 'email'):
         if not L.get('rep', {}).get(k):
-            die(f'rep.{k} is required: the page hands the reader to a named person')
-    c = {**default_copy(f, L), **L.get('copy', {})}
+            die(f'rep.{k} is required: the last slide hands the reader to a named person')
+    c = {**default_copy(f), **L.get('copy', {})}
     bad = guard(c, f)
     if bad:
-        die('copy cites things the count did not produce:\n  ' + '\n  '.join(bad))
-    if len(c['headline']) > 70:
-        die(f"headline is {len(c['headline'])} characters; over 70 it wraps past three lines in the hero. Cut words, not type size.")
-    out = pathlib.Path(out)
-    work = out / 'kit'
-    shutil.copytree(find_kit(kit), work, dirs_exist_ok=True)  # never build inside the shared kit
-    acct, brand, rep = L['account']['name'], BRANDS[L['brand']], L['rep']
-    slug = re.sub(r'[^a-z0-9]+', '-', acct.lower()).strip('-') + f"-{f['year']}-wrapped"
-    body = page(f, c, L)
+        die('copy problems:\n  ' + '\n  '.join(bad))
+    acct, brand = L['account']['name'], BRANDS[L['brand']][0]
+    deck = slides(f, c, L, logo_uri(L, logo))
+    tail = ', sample data' if L.get('sample') else ''
+    n = len(deck)
+    body = '\n'.join(
+        f'<section class="slide {theme} {cls}" aria-roledescription="slide" aria-label="{i + 1} of {n}: {esc(label)}">\n{inner}\n'
+        f'<p class="ft"><span>{esc(acct)}, {f["year"]} Wrapped{tail}</span><span>{i + 1} / {n}</span></p>\n</section>'
+        for i, (theme, cls, label, inner) in enumerate(deck))
     sp = L.get('spend') or {}
+    visible = re.sub(r'data:[^"]+', '', body)  # embedded logos are base64 and can spell anything
     for leak in ['USD', '$'] + [f'{v:,}' for v in list(sp.values()) + ([sum(sp.values())] if sp else []) if float(v) not in numbers(f)]:
-        if leak in body:
-            die(f'spend leaked into the client page: {leak!r}')
-    meta = {
-        'slug': slug, 'title': esc(f"{acct} {f['year']} Wrapped"),
-        'desc': esc(f"{acct}: your {f['year']} with {brand}, in numbers." + (' Sample data.' if L.get('sample') else '')),
-        'chip': f"{f['year']} Wrapped" + (', sample data' if L.get('sample') else ''), 'short': 'Reply', 'cta_h': esc(c['cta_h']), 'cta_p': esc(c['cta_p']),
-        'foot': esc(f"{f['year']} Wrapped. Counted from your {brand} orders and campaign reports as of {L.get('as_of', str(f['year']) + '-12-01')}."
-                    + (' Sample data, fictional account.' if L.get('sample') else '')),
-        'css': (SKILL / 'assets/wrapped.css').read_text(),
-        'brand': {'cta_url': 'mailto:' + rep['email'] + '?subject=' + urllib.parse.quote(f"{acct}: our {f['next_year']} plan"),
-                  'cta_label': f"Talk to {rep['name'].split()[0]}", 'nav_label': 'Your year in data'},
-    }
-    (work / 'cases/wrapped.html').write_text(body)
-    (work / 'cases/wrapped.json').write_text(json.dumps(meta))
-    r = subprocess.run([sys.executable, 'build.py', 'wrapped'], cwd=work, capture_output=True, text=True)
-    if r.returncode:
-        die('kit build failed:\n' + r.stdout + r.stderr)
+        if leak in visible:
+            die(f'spend leaked into a slide: {leak!r}')
+    page = (SKILL / 'assets/carousel.html').read_text()
+    for k, v in {'{{TITLE}}': esc(f"{acct} {f['year']} Wrapped"),
+                 '{{DESC}}': esc(f"{acct}: your {f['year']} with {brand}, in {n} slides." + (' Sample data.' if tail else '')),
+                 '{{SEGS}}': '<span><i></i></span>' * n, '{{SLIDES}}': body}.items():
+        page = page.replace(k, v)
+    if '{{' in page or re.search('[\u2013\u2014]', page):
+        die('unfilled placeholder or a dash in the built page')
+    out = pathlib.Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    slug = re.sub(r'[^a-z0-9]+', '-', acct.lower()).strip('-') + f"-{f['year']}-wrapped"
     final = out / f'{slug}.html'
-    shutil.copy(work / 'dist' / f'{slug}.html', final)
-    text = final.read_text()
-    marks = {a: len(re.findall(a + r'(?:="|[ >])', body)) for a in GATE}
-    short = {a: n for a, n in marks.items() if n < GATE[a]}
-    if short:
-        die(f'kit fingerprint gate failed: {short} (need {GATE})')
+    final.write_text(page)
     (out / f'{slug}.rep-signals.md').write_text(signals(f, L))
-    print(f'built {final} ({len(text):,} bytes) {marks}')
+    print(f'built {final} ({len(page):,} bytes, {n} slides)')
     print(f'rep-only: {out / (slug + ".rep-signals.md")}')
+    if do_export:
+        export(final, out)
     return f, final
 
 
@@ -407,10 +392,11 @@ def check():
     assert (f['big_month'], f['big_month_contacts'], f['burst_orders'], f['burst_months']) == ('September', 141000, 6, ['March', 'September'])
     assert (f['lists_idle'], f['leads_total'], f['oldest_age_months'], f['creative_led']) == (5, 212, 10, True)
     assert f['persona']['name'] == 'The Sprinter'
-    assert guard({**default_copy(f, L), **L['copy']}, f) == [], 'sample copy must pass the guard'
-    assert guard(default_copy(f, L), f) == [], 'default copy must pass the guard'
-    lie = guard({'headline': 'You bought 500,000 contacts and April was huge.', 'moves': []}, f)
+    assert guard({**default_copy(f), **L['copy']}, f) == [], guard({**default_copy(f), **L['copy']}, f)
+    assert guard(default_copy(f), f) == [], 'default copy must pass the guard'
+    lie = guard({'total': 'You bought 500,000 contacts and April was huge.', 'moves': []}, f)
     assert len(lie) == 2, lie  # an invented number and a month with no orders are both caught
+    assert len(guard({'total': 'x' * (SAY_MAX + 1), 'moves': []}, f)) == 1  # a line too long for the slide is caught
     try:
         derive({**L, 'orders': L['orders'][:1]})
         raise AssertionError('a one-order year must be refused')
@@ -418,9 +404,11 @@ def check():
         pass
     with tempfile.TemporaryDirectory() as d:
         _, final = build(L, d)
-        text = re.sub(r'data:[^"]+', '', final.read_text())  # embedded logos are base64 and can spell anything
-        assert not re.search('[\u2013\u2014]', text) and 'USD' not in text and '61,400' not in text
+        text = re.sub(r'data:[^"]+', '', final.read_text())
+        assert text.count('<section class="slide') == 9 and 'USD' not in text and '61,400' not in text
         assert 'USD' in (pathlib.Path(d) / (final.stem + '.rep-signals.md')).read_text()
+        _, final = build({**L, 'hide': ['also', 'campaigns'], 'copy': {}}, d)
+        assert final.read_text().count('<section class="slide') == 7
     print('check ok')
 
 
@@ -429,7 +417,8 @@ if __name__ == '__main__':
     ap.add_argument('cmd', choices=['build', 'facts', 'check'])
     ap.add_argument('ledger', nargs='?')
     ap.add_argument('--out', default='.')
-    ap.add_argument('--kit')
+    ap.add_argument('--export', action='store_true', help='also write 1080 x 1080 PNGs and a PDF')
+    ap.add_argument('--logo', help='path to the reversed brand logo, if the brand skill is not installed')
     a = ap.parse_args()
     if a.cmd == 'check':
         check()
@@ -438,7 +427,7 @@ if __name__ == '__main__':
             die('a ledger JSON path is required')
         L = json.loads(pathlib.Path(a.ledger).read_text())
         if a.cmd == 'build':
-            build(L, a.out, a.kit)
+            build(L, a.out, a.export, a.logo)
         else:
             try:
                 print(json.dumps(derive(L), indent=1))
