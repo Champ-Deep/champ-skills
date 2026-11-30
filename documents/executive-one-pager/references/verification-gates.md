@@ -87,7 +87,7 @@ footer. One failing row fails the page.
 
 ## Fold
 
-`data-fold` goes on the headline, each of the three numbers, and the first ask heading; the
+`data-fold` goes on the headline, each verdict number, and the first ask heading; the
 gate asserts each has `bottom <= innerHeight` at 390. Put the marker on the shortest copy
 that still carries the claim.
 

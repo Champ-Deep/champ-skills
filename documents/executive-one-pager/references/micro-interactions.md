@@ -2,6 +2,8 @@
 
 Small responses to a hover, focus, tap or scroll that tell the reader the page is alive and built with care. Source library: MicroKit UI (github.com/henriquegpb/microkit, MIT, 49 interactions, CSS and Tailwind variants, shadcn registry `@microkit`). Second source: 21st.dev for larger interactive components. The kit already ports the ones below to vanilla CSS and JS in `core.css` and `core.js`.
 
+**One-pager scope.** Skip pointer tilt, glow follow and edge shine on a one-pager: SKILL.md keeps tilt and ambient effects for showcase pages. Hover polish comes after the interactions that carry meaning, which are in `persuasion-and-response.md`.
+
 ## The rules
 
 1. Every interactive element gets a hover state, a `:focus-visible` state that matches it, and a touch equivalent where hover carries meaning.

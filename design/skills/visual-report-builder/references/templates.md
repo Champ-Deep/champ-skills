@@ -13,7 +13,7 @@ Reference build: `Atlas/Context Docs/Lake B2B/Case Studies/v2/` in the Celsus va
 ## 2. Executive One-Pager
 
 For: a decision-maker who gives the page ninety seconds.
-Order: verdict (headline, three numbers with comparators, the ask), at most five evidence sections, next steps.
+Order: verdict (headline, up to three numbers with comparators, the ask), at most five evidence sections, next steps.
 Components: Docket or Deal Room treatment, status board, aging bar, tick strip, stepper; `details` for depth.
 Budget: 3,000px at 1440, 6,500px at 390. Transform-only reveals.
 Owner skill: `executive-one-pager`.

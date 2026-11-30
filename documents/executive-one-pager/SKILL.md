@@ -11,17 +11,7 @@ A decision-maker opens this on a phone, between meetings, and gives it ninety se
 
 One test judges the page: **cover everything below the first screen. Can the reader still act?** If not, the page failed, however good the rest looks.
 
-## Mechanism figure: the Anatomy skill (verified 2026-10-26)
-
-When a page must explain HOW something works and the idea has a physical mechanism (rate limiter, cache, pipeline, deploy flow, verification gate), an `anatomy` isometric figure can replace a whole paragraph: a real object built from shaded parts, SVG output, optional WebGL, one HTML file the reader can poke.
-
-- Installed at `~/.hermes/skills/creative/anatomy` (wheresryan22/anatomy, MIT, 0 npm deps, Node 20.10+). Verified here: its 290 tests pass and `examples/push-button/build.mjs` builds and renders a complete framed figure with a live readout.
-- It is NOT a chart library: no axes, no series, no data plots. Numbers only appear as a live readout inside the figure. Charts stay with this skill's chart set.
-- It is slow to build on purpose (parts list, geometry, audit of every joint). Budget one long session; use it only when the figure earns its place over a flat diagram.
-- Capture scripts need Chrome. Build with `node <example>/build.mjs` (`--light` for a light card).
-- Trigger words from the user: isometric, exploded view, cutaway, "how it works" as a figure. Otherwise keep the existing flat style.
-- Fastest honest path: copy the smallest example whose mechanism maps (a gauge plus a needle reads as any meter, so `examples/dial-indicator`), re-purpose it, and recompute every engraved label, tick time and readout string from your own model; example text is example truth. The copy-and-repurpose build runs in one sitting, but the capture and look pass stay mandatory.
-- Embed the built figure into the page as an `iframe srcdoc` (the figure HTML through `html.escape(..., quote=True)` at a placeholder), so the deliverable stays one self-contained file that opens offline. Size the frame per breakpoint by loading the figure page alone and reading `document.documentElement.scrollHeight` at 390 and 1440, then set the iframe height in the base CSS plus a media query: a guessed height leaves a scroll strip inside the frame or dead space under it.
+A page that must explain HOW a physical mechanism works (rate limiter, pipeline, verification gate) can carry an `anatomy` isometric figure: read `references/mechanism-figure.md` before building one.
 
 ## What went wrong before (do not repeat)
 
@@ -43,22 +33,25 @@ The rules and the house kit below exist to stop each of those.
 
 ## Hard rules (non-negotiable)
 
-1. **Verdict on screen one.** At 390 by 844 the first viewport holds the headline (the answer, not the topic), three numbers with comparators, and the first ask. Summary and Presenter carry one ask; Readout carries at most three.
+Rules 1, 3, 5, 6, 13 and 17 protect the reader's decision. When the budget forces a trade they win, and the craft rules give way first.
+
+1. **Verdict on screen one.** At 390 by 844 the first viewport holds the headline (the answer, not the topic), up to three numbers with comparators, and the first ask. A number earns the verdict only if a different value would change what the reader does; progress that needs nothing from them belongs in its section. Summary and Presenter carry one ask; Readout carries at most three.
 2. **Length budget.** Summary and Readout: at most five sections after the verdict, at most 3,000px tall at 1440px, at most 6,500px at 390px. Presenter: the runway before the slide cards is one desktop screen; each slide card is at most 260px tall collapsed. A request for "all the details" (a forwardable brief, a checklist the recipient sends to a third party) is the one stated exception: a bilingual line list cannot fit the budget without gutting what was asked for, so ship the detail and report the measured heights with the rule you relaxed. The deviation is a decision, not a licence: the budget still governs every page nobody asked to be exhaustive, and the fold test still governs all of them.
 3. **Assertion headlines.** Every section heading is a full-sentence conclusion the reader could repeat in a meeting ("Three of nine are blocked, and each one has a known unblock."), never a topic label. Headlines end with a period.
 4. **Visual first, text second.** Every section leads with a visual derived from the content (status mix bar, aging bar, tick strip, rail, split, tree, before/after bars) and carries at most three lines of text. Removal test: if deleting the visual loses no meaning, it is decoration.
-5. **Numbers carry comparators.** Every figure sits beside a target, a deadline, a prior period, or a share of the whole ("2 of 30, 19 days left"). Simple arithmetic on stated figures is allowed (28 to go, about 1.5 a day); extrapolation is not.
-6. **Claim audit.** Every count in the headline or lead equals what the page renders: asks, blocked items, workstreams. An FYI item never sits in an asks list; it gets its own "FYI, no reply needed" line.
+5. **Numbers carry comparators.** Every figure sits beside a target, a deadline, a prior period, or a share of the whole ("2 of 30, 19 days left"). Simple arithmetic on stated figures is allowed (28 to go, about 1.5 a day); extrapolation is not. A caveat that changes how a number reads sits beside it ("2 of 30 delivered, neither has a confirmed time"), never behind a disclosure.
+6. **Claim audit.** Every count in the headline or lead equals what the page renders: asks, blocked items, workstreams. An FYI item never sits in an asks list; it gets its own "FYI, no reply needed" line. The words match the work as well as the count: a handoff ("send the deck") is not a decision, so one decision and one handoff are named as two actions, never headlined as "two decisions".
 7. **The accent means the reader.** The brand colour marks only what the reader must act on: the ask panel, the headline phrase that names their decision, the "on you" status. Progress bars, charts and decoration use ink and neutrals.
 8. **Status is shape plus colour.** Blocked is a square, on the reader is a diamond, moving is a half-filled ring, on track is a dot, done is a check. Colour confirms; shape carries.
-9. **Progressive disclosure.** Detail (quotes, per-account paragraphs, objection answers) sits behind native `<details>` toggles that default closed. The page is fully readable at rest: no content parked at `opacity:0` waiting on a scroll observer.
+9. **Progressive disclosure.** Detail (quotes, per-account paragraphs, objection answers) sits behind native `<details>` toggles that default closed. A disclosure that is not itself a data row is named for the question it answers ("How was the delay calculated?"), so each click is a choice to learn one thing. The page is fully readable at rest: no content parked at `opacity:0` waiting on a scroll observer.
 10. **Mobile-first, both themes.** Base CSS targets 390px (single column, 16 to 17px body, 44px tap targets, no horizontal overflow); `min-width:860px` adds columns. Light palette on bare `:root`, dark tokens under `@media (prefers-color-scheme: dark)` guarded by `:root:not([data-theme="light"])`, repeated under `:root[data-theme="dark"]`. `body` paints its own background.
 11. **No em dashes, no en dashes**, anywhere, including headings, labels and date ranges. Use commas, periods, colons, "to", or a slash in mono labels.
 12. **Never name a delivery vendor to a client.** Vendors are "we" or "our team" in client-facing pages. A client works with Lake B2B or SPAN, never both; strip the other. Internal readouts for Chief may name vendors.
 13. **No invented specifics.** No dates, durations, effort estimates or causes that the source does not state. "Restore this week" never becomes "by Fri 18 Sep"; "small task" never becomes "a few minutes".
 14. **Full width, never a narrow column.** The page container runs to 1440px with a fluid gutter (`clamp(16px,4vw,64px)`). Deep dislikes pages that sit in a narrow centered column with dead space either side.
-15. **Considered, not static.** Every interactive element has a hover and focus response from the shared micro-interaction set, and the evidence visuals animate to their values once (transform only, see rule 9). A flat page with boxes of numbers fails the "would Paddle ship this?" bar in Phase 6.
+15. **Interaction carries meaning first, polish second.** Before any hover work the page has the interactions that change what the reader knows or does: a reply control on every ask (rule 17), each verdict number one tap from its source line, an option choice that rewrites the consequence line from stated figures, a status mix bar that filters its rows. Then every interactive element gets a hover and focus response from the shared micro-interaction set, and the evidence visuals animate to their values once (transform only, see rule 9). All of it degrades to a readable page at rest and in `?static=1`. A flat page with boxes of numbers fails the "would Paddle ship this?" bar in Phase 6.
 16. **Spotlight cards are standard.** Every card-type block (settled, option, risk, quote and slide cards, boxed number cells) carries `.gc`: a neutral ink spotlight and lit hairline that follow the pointer, from `references/spotlight-card.md`. Neutral only, since the accent belongs to the reader (rule 7). The ask panel, hairline rows and the verdict band do not take it.
+17. **The reader can answer from the page.** Every ask carries the exact action as a verb phrase, reply controls with the answer already written (one per real option), and a default line saying what happens with no reply. Where the source states them, add the cost of waiting and the strongest objection with its answer. The default and the cost come from the source or from Deep, never from the builder (rule 13). Urgency argues for deciding, never for one answer: "42 days overdue" is a reason to decide, not a reason to say yes. No invented deadlines, scarcity or social proof. The page ends on the ask (a sticky ask bar on phones), not on a footer of caveats. Contract, snippets and the mechanism table: `references/persuasion-and-response.md`.
 
 ## Phase 1: Ingest and distill into a verdict brief
 
@@ -70,8 +63,8 @@ For long sources, delegate extraction to a subagent so raw text stays out of con
 |---|---|
 | Reader | Who opens it and who decides. Write for the decider. Presenter mode: the presenter. |
 | Answer | One sentence. Becomes the headline. |
-| Three numbers | The figures that most change the reader's mind, each with comparator and source line. |
-| Asks | Summary and Presenter: one action, owner, date. Readout: up to three, each with owner, date (or "no date set"), and what it is paired with. |
+| Numbers (up to three) | The figures that would change what the reader does, each with comparator, source line, and any caveat that changes how it reads. |
+| Asks | Summary and Presenter: one action, owner, date. Readout: up to three, each with owner, date (or "no date set"), and what it is paired with. For every ask, when the source states them: what happens with no reply, the cost of waiting, the strongest objection and its answer. |
 | FYIs | Things moving that the reader should know about but not answer. |
 | Evidence | Three to five points, each tagged with the visual that proves it. |
 | Workstreams (Readout) | Per workstream: name, entity, status (blocked, on you, moving, on track, done), one-line state, key date, the unblock. |
@@ -115,7 +108,7 @@ If brand, reader, or the ask is unknown, ask via AskUserQuestion in ONE round. O
 | Treatment | Job | Ground and structure | Type (Google Fonts) | The one bold move |
 |---|---|---|---|---|
 | **Docket** | internal readouts, chairman and board updates, internal review prep | near-white ground, 1px hairlines, 3 to 4px radii, a mono docket line over a 2px ink rule, rows instead of cards | Inter Tight 800 display, Inter body, JetBrains Mono labels | the ask panel as a solid brand-colour block with ink text |
-| **Deal Room** | client follow-ups, leave-behinds, partnership pitches | white surfaces on a faint brand-tinted ground; one full-bleed verdict band in the brand's deepest colour | Schibsted Grotesk display, Source Sans 3 body, IBM Plex Mono labels (or the brand family) | the three numbers set huge inside the verdict band |
+| **Deal Room** | client follow-ups, leave-behinds, partnership pitches | white surfaces on a faint brand-tinted ground; one full-bleed verdict band in the brand's deepest colour | Schibsted Grotesk display, Source Sans 3 body, IBM Plex Mono labels (or the brand family) | the verdict numbers set huge inside the verdict band |
 | **Cue Card** | Presenter mode | paper ground; slide cards in deck order grouped by act, sticky slide-jump index | Newsreader for spoken scripts (italic), Inter body, JetBrains Mono slide numbers | script blocks as tinted cue cards the presenter can read aloud |
 
 Spend boldness in one place and keep the rest quiet. If the source deck has a locked brand system in the workspace, match it so the brief looks like the deck it serves. Do not reuse the previous one-pager's treatment and layout for the next one unless the two are a matched series. If none fits, run `frontend-design` style selection for real and write why.
@@ -130,7 +123,7 @@ Spend boldness in one place and keep the rest quiet. If the source deck has a lo
 
 | Section | Use when | The visual that carries it |
 |---|---|---|
-| Verdict (always, first) | every page | Headline, three number cells with comparators, the ask panel with owner and date |
+| Verdict (always, first) | every page | Headline, up to three number cells with comparators, the ask panel with owner, date, reply controls and the default line |
 | Status board (Readout) | several workstreams | Segmented mix bar (one cell per workstream, coloured by status) plus a legend with counts; grouped rows: shape glyph, name, entity tag, one-line state, key date right, `<details>` for the paragraph |
 | Decision aging | a decision is overdue | Horizontal bar from opened to today, deadline tick, overrun hatched; labels at open, deadline, today |
 | Pace | a target with a deadline | Tick strip of N cells with delivered cells in ink, plus "X to go in Y days" |
@@ -155,6 +148,8 @@ Verdict layout (desktop; on a phone the same pieces stack in this order: headlin
 |                                           |    one line of context       |
 | NUM 1        | NUM 2        | NUM 3       |    [micro-visual]            |
 | comparator   | comparator   | comparator  |    OWNER x   DUE y           |
+|                                           |    [Reply A]  [Reply B]      |
+|                                           |    No reply: what happens    |
 |                                           | 02 ...                       |
 |                                           | FYI, no reply needed: ...    |
 +-------------------------------------------+------------------------------+
@@ -163,6 +158,8 @@ Verdict layout (desktop; on a phone the same pieces stack in this order: headlin
 ## Phase 4: Copy
 
 Short sentences, plain words, active voice. Headlines are assertions and end with a period. Asks start with a verb ("Give the Ranch go/no-go."). Address the reader by name in the lead for follow-ups and presenter briefs. Key dates in rows are a bold time plus a few mono words ("**Tonight** review needs a call"). Highlight at most two value phrases per section, never connective prose. Quotes go in the detail layer unless one quote is itself the evidence.
+
+**Headline chain.** Read the h1 and the section headlines alone, top to bottom. They must make the argument without the body: the answer, why, what is blocked, what happens next. The gate prints them for this read.
 
 Run `no-ai-slop` in Gate mode on every line of copy before building: no binary contrasts, throat-clearing, colon reveals, dramatic fragments, kickers, puffery, or banned words.
 
@@ -179,11 +176,12 @@ One self-contained HTML fragment for the Artifact tool (no doctype, html, head o
 
 Build order that keeps the budget honest:
 
-1. Verdict first. Put `data-fold` on the headline, each of the three numbers, and the first ask's heading. Measure it at 390 before adding anything else.
+1. Verdict first. Put `data-fold` on the headline, each verdict number, and the first ask's heading. Put `data-ask` on each ask block and `data-reply` on each of its reply controls: the gate fails an ask with no reply. Measure it at 390 before adding anything else.
 2. Add sections one at a time, visual first. Stop when the budget is reached; move the rest into `<details>` or cut it.
 3. Bars and strips are `display:block` elements with widths from stated numbers; values sit on or beside the mark. Ink for "ours" and "done", neutral line colour for "missing" or "to go", the accent only for the reader's items.
 4. Interaction stays small and deliberate (see `references/micro-interactions.md` and `references/motion.md`):
-   - Buttons and the ask panel's action: label swap on hover and focus, arrow slide-through.
+   - Meaning first: reply controls, number-to-source disclosures, option choice and the status filter, from `references/persuasion-and-response.md`.
+   - Buttons and reply controls: label swap on hover and focus, arrow slide-through.
    - Rows and status board: hover tint plus a brand accent bar on the first cell; chevron rotation on `<details>`.
    - Evidence visuals: bars grow, tick strips fill, steppers draw once when they enter view, using transform only so the content is readable at rest (rule 9). Count-ups end on the exact stated value, which is also the value in the HTML.
    - Visible `:focus-visible` outlines, `prefers-reduced-motion` honoured, a `?static=1` mode for PDF and PNG exports.
@@ -240,33 +238,13 @@ details.row>summary:hover{background:var(--sunk)}
 
 A summary row that ships a metadata cell (owner or due tag) needs a track for it at every breakpoint: a template with fewer tracks than children drops the extras into the narrow chevron track or an implicit row, and a `white-space:nowrap` chip landing in a fixed track pushes the page past 390 while `min-width:0` on the text track does nothing. Declare one track per child in the base CSS (glyph, text, metadata `auto`, chevron), not only under `min-width:860px`.
 
-A full worked example (Readout, Docket, both themes) lives at `Other/Skills/executive-one-pager/docket-readout.html` in the Celsus vault and is published as the "Deep's Work, Walked Through" artifact. Start from it when the vault is mounted; match its quality when it is not.
+A full worked example (Readout, Docket, both themes) lives at `Other/Skills/executive-one-pager/docket-readout.html` in the Celsus vault and is published as the "Deep's Work, Walked Through" artifact. Start from it when the vault is mounted; match its quality when it is not. It contains internal names, so it stays in the vault and never enters this public repo.
 
 ## Phase 6: Verify
 
-Run the gate script (also saved in the vault as `Other/Skills/executive-one-pager/measure.py`). It wraps an Artifact fragment the way the publisher does, then checks three renders:
+Run the gate: `python3 scripts/measure.py <file.html> [--shots]` from this skill's folder. It wraps an Artifact fragment the way the publisher does, checks three renders (390 light, 1440 light, 390 dark), fails any `[data-ask]` that has no `[data-reply]`, prints the headline chain, and exits 1 on a failed check. Heights are printed, not judged: compare them with the budget for the mode.
 
-```python
-# measure.py <file.html> [--shots]
-import sys, re
-from playwright.sync_api import sync_playwright
-path=sys.argv[1]; shots='--shots' in sys.argv
-html=open(path,encoding='utf-8').read()
-if '<html' not in html.lower():
-    html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'+html+'</body></html>'
-print('dashes', len(re.findall('[\u2013\u2014]', html)))
-with sync_playwright() as p:
-    b=p.chromium.launch()
-    for w,h,t in [(390,844,'light'),(1440,900,'light'),(390,844,'dark')]:
-        pg=b.new_page(viewport={'width':w,'height':h},color_scheme=t); pg.set_content(html,wait_until='networkidle')
-        r=pg.evaluate("""()=>({H:document.documentElement.scrollHeight,over:document.documentElement.scrollWidth>innerWidth,
-          miss:[...document.querySelectorAll('[data-fold]')].filter(e=>e.getBoundingClientRect().bottom>innerHeight).map(e=>e.textContent.trim().slice(0,40))})""")
-        print(f"{w} {t}: height {r['H']}, overflow {r['over']}, fold missing {r['miss']}")
-        if shots: pg.screenshot(path=f'shot-{w}-{t}.png', full_page=(w==1440))
-    b.close()
-```
-
-Pass conditions: zero dashes; no overflow; nothing missing from the fold at 390; height within budget; zero console errors. A failed Google Fonts request inside a sandbox is expected and not a page error. If Playwright's bundled browser is not installed while Chrome is, launch the gate with `channel="chrome"` and keep going: the gate is about the page, not the browser install.
+Pass conditions: zero dashes; no overflow; nothing missing from the fold at 390; height within budget; zero page errors; every ask has a reply control. A failed Google Fonts request inside a sandbox is expected and not a page error. If Playwright's bundled browser is not installed while Chrome is, launch the gate with `channel="chrome"` and keep going: the gate is about the page, not the browser install.
 
 **When a render is over budget, measure before you trim.** Evaluate every top-level block's bounding box height in the same session, cut the tallest one, re-run, and repeat. Trimming by feel wastes renders, because the section that looks wordy is often shorter than the one with a three-line assertion headline. Cheap levers first: widen an assertion headline's `max-width` from about 36ch to 44ch (three lines become two at 1440, and mobile does not move because the container is already narrower), cut a sub-line to under about 82 characters, give a three-item card list three columns instead of two, then row padding and section margins. Leave at least 100px of slack at both viewports: the reader's font metrics differ from the sandbox's, and a page that measures exactly at budget overflows for them.
 
@@ -274,14 +252,15 @@ Pass conditions: zero dashes; no overflow; nothing missing from the fold at 390;
 
 **Re-run the claim audit after every content edit, not once at the end.** Moving a question, folding a card into `<details>`, or rewriting a headline changes the rendered count behind the headline and lead.
 
-Then look once: open the 390 light, 390 dark, and 1440 full screenshots with the Read tool and check six things.
+Then look once: open the 390 light, 390 dark, and 1440 full screenshots with the Read tool and check seven things.
 
-1. **Five-second test.** From the 1440 top alone, write one sentence: what the page recommends and what it asks. If you cannot, fix the verdict.
+1. **Cold read.** Start from the 390px first screen, without clicking. Give only that screen's text to a reader who has not seen the brief (a fresh subagent when no person is free; prompt in `references/persuasion-and-response.md`) and ask four things: what is the answer, what is waiting on whom, by when, and what happens if nobody replies. For an FYI page: what changed, and is a reply needed? Compare their words with the source, not with your headline. If only the author checked the page, report a self-check, not a reader pass.
 2. **Visual ratio.** Every section's visual survives the removal test.
 3. **Claim audit.** Counts in the headline and lead match what renders (rule 6).
 4. **Crowding.** Labels on bars do not collide at 390; key-date text does not wrap awkwardly at 1440. On a date rail with tick labels, probe it rather than eyeball it: give alternating labels a class so they sit on two rows (the .up/.dn pattern), anchor the first label flush left and the last flush right so a centered label does not hang outside the container, then compare label rects pairwise across widths (including the narrowest desktop width where the two grid columns collapse) and reject any pair sharing a row whose boxes intersect. The rail is the one visual whose labels sit at arbitrary x positions, so it is the only place an overlap probe finds what the eye misses.
 5. **The Paddle bar.** Would Paddle ship this? Numbers sit on hairlines with mono labels, every section has a real visual, every button and row responds to hover and focus. If a section is a text box with a number in it, add its visual or cut it.
 6. **Width.** At 1440 the content spans the page with a gutter, not a narrow column.
+7. **Headline chain.** The h1 and h2s the gate printed read as one argument (Phase 4).
 
 Make one pass of fixes, re-run the script, and publish. In Presenter mode, count slide cards against source slides and confirm no script block is truncated. For client-facing pages, also run `visual-verify` (`audit.py` at 390 and 1440) for contrast and tap targets. If no browser is available, say so and label the page unverified.
 
@@ -299,6 +278,8 @@ Make one pass of fixes, re-run the script, and publish. In Presenter mode, count
 
 | File | Read when |
 |---|---|
+| `references/persuasion-and-response.md` | any ask, reply control, number source, option choice, or the cold-read gate: mechanisms, guards, snippets |
+| `references/mechanism-figure.md` | the page needs a how-it-works figure (isometric, exploded view, cutaway) |
 | `references/components.md` | choosing and sourcing components (21st.dev queries, kit fallbacks) |
 | `references/charts-tables.md` | any chart or table: which chart fits the data, labels on marks, two scales, computed columns |
 | `references/motion.md` | reveal timings, easing, reduced motion, static export mode |

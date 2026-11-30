@@ -4,6 +4,8 @@ The pieces a premium page is built from. Each entry says when to use it, the 21s
 
 Rules that apply to every component: brand colours come from the brand skill and override everything here; layout uses the full width (`--maxw:1600px`, gutter `clamp(16px,4.2vw,72px)`); nothing ships with an em dash or en dash; every number on a component comes from the evidence.
 
+**One-pager scope.** This catalog is shared with `showcase-page`. On a one-pager skip the showcase-only rows: sticky blurred nav, atmospheric gradient hero, floating tilt stat cards, story cards, logo marquee, and the glow and shine CTA pairings. SKILL.md bans those looks, and its width (1440px, gutter `clamp(16px,4vw,64px)`) overrides the `--maxw` above. The ask panel and its reply controls are in `persuasion-and-response.md`.
+
 ## How to source a component (run before building)
 
 1. Pick the 3 to 5 components the page depends on most (usually hero, stat cards, the main chart, the table, the CTA).

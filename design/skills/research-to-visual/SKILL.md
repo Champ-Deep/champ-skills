@@ -37,7 +37,7 @@ Before any HTML, write this brief (in your working notes, not in the page). Ever
 |---|---|
 | Reader | Who opens it and who decides. Write for the decider. |
 | Answer | One sentence. Becomes the headline. State the conclusion, not the topic. |
-| Three numbers | The figures that most change the reader's mind. Each with a comparator (target, deadline, prior period, share of whole) and a source. |
+| Numbers (up to three) | The figures that would change what the reader does. Each with a comparator (target, deadline, prior period, share of whole), a source, and any caveat that changes how it reads. |
 | Ask | One action with owner and date. Reports may carry up to three. If the source states no ask, the ask is the decision the answer implies; say it is inferred. |
 | Evidence | Three to five points, each tagged with the visual that proves it (Step 4). |
 | Gaps | What the research did not establish. These become visible "not established" items, never silent omissions. |
@@ -50,7 +50,7 @@ If the research has few numbers, do not invent any. Use structure visuals instea
 1. **Never invent a fact.** No numbers, dates, durations, names, causes or estimates that the text does not state. Arithmetic on stated figures is allowed (rates, shares, multiples, "28 to go") and is labeled as computed. No extrapolation. If the text gives "this week", the page says "this week", not a calendar date.
 2. **Keep the source trail.** Every figure and finding keeps its source (document, person, date) in a small mono line or the detail layer. Mark each claim as stated by the source, computed by you, or inferred. Sources that conflict are both shown.
 3. **Audit the source before quoting it.** Add up tables before quoting a headline total. If a total does not equal its breakdown, show both and say so. If a percentage has no stated comparison period, label it "vs an unstated prior period". A metric that moved the same week as a change is "same week", never "because". Figures you did not re-measure get a footer line: "As reported, not independently re-measured."
-4. **Verdict on screen one.** At 390 by 844 the first viewport holds the headline, three numbers with comparators, and the first ask.
+4. **Verdict on screen one.** At 390 by 844 the first viewport holds the headline, up to three numbers with comparators, and the first ask.
 5. **Assertion headlines.** Every section heading is a full-sentence conclusion the reader could repeat in a meeting, ending with a period ("Three of nine are blocked, and each has a known unblock."). Never a topic label ("Campaign results").
 6. **Visual first, text second.** Each section leads with a visual and carries at most three lines of text. Removal test: if deleting the visual loses no meaning, it is decoration; cut it or replace it.
 7. **Numbers carry comparators.** "62%" alone is nothing. "62% of 40 accounts, vs 35% target" is a finding.
@@ -156,7 +156,7 @@ Motion rules:
 **Component libraries.** Before sourcing or hand-building any component, load the `ui-library-picker` skill and follow its `references/component-adoption.md`: reuse the host's existing kit, run `scripts/pick.py "<task>" --all` from that skill's directory, search 21st.dev for the structural regions, write the chosen libraries and component ids into the brief, and prove mounted use in a browser. Read `get_usage` live: there is no fixed code-pull cap.
 
 1. Copy `assets/starter.html`. Set brand tokens and treatment.
-2. Build the verdict first. Put `data-fold` on the headline, each of the three numbers, and the first ask heading. Measure it at 390 before adding anything else.
+2. Build the verdict first. Put `data-fold` on the headline, each verdict number, and the first ask heading. Measure it at 390 before adding anything else.
 3. Add sections one at a time, visual first. Stop at the budget; move the rest into `<details>` or cut it.
 4. Write copy (Step 3, rules 5 and 14) as you go, not after.
 5. `<title>` is a short name specific to the subject and reader.
