@@ -112,7 +112,7 @@ Without `--export` you get the player and the rep note. With it you also get the
 
 A deck that builds is not a deck that reads. Check all of these on every build:
 
-1. Open every PNG in `slides/` with the vision tool and ask for concrete defects only: text over a shape, glyphs colliding between two lines, clipped text, dead space. Fix and rebuild until a round finds nothing. Expect at least two rounds.
+1. Open every PNG in `slides/` with the vision tool and ask for concrete defects only: text over a shape, glyphs colliding between two lines, clipped text, dead space. Fix and rebuild until a round finds nothing. Expect at least two rounds. The vision pass does not measure contrast: on the static page (`?static=1`) composite every text element's colour, the footer at its opacity included, against the ground behind it and require 4.5:1 (3:1 at 24px, or 18.66px bold) on every slide of every brand. A theme's build gate only checks the pairs it lists, and one new brand shipped 3.53:1 footers on its white slides past both the gate and the vision round.
 2. Open the player at `?dur=1` in a browser test and confirm it advances by itself, pauses on the pause button, moves on a tap on the right, goes back on a tap on the left third, and answers the arrow keys.
 3. On the last slide, press two picks and read the send button's `href`: the picks are in the mail body.
 4. Load the player in a 390 pixel wide viewport and measure that no text on any slide crosses the footer line or the slide edge. Type has pixel floors for phones, so a slide that fits at 1080 can overflow at 390.
