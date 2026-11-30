@@ -80,6 +80,10 @@ ChampHarbinger is Deep's cold-email sending platform: Next.js on Cloudflare Work
 
 For a local API smoke with no OpenRouter key, intercept the installed adapter's HTTP call with an untracked Node preload, not a production route mock. Check the installed SDK path first: the current OpenRouter adapter sends `/api/v1/responses`, not `/chat/completions`, and validates the response envelope. Assert the actual prompt, serve a deterministic fixture, and read back the usage row. Label the provider stub explicitly.
 
+House credit ledger (T4, PR 213): count `service = 'claude'` rows only, with `coalesce(json_extract(metadata,'$.keySource'),'server') = 'server'`. `recordAiUsage` is the only writer of `claude` and always stamps keySource. `trackUsage` callers write unstamped rows on the user's id: treg (incl. person research per contact), enrichment, neverbounce, google places, champmail. A "coalesce to server, minus typesafe" rule bills those as house AI (a 300-row enrich-and-verify user hit $6 with $0 of AI). Write `+service` so the planner keeps `api_usage_user_created_idx`. To arm the plus in a test, insert prod-shaped `sqlite_stat1` rows for both indexes and run `ANALYZE sqlite_master`; a plain `ANALYZE` on a few test rows stayed green with the plus removed.
+
+Any pause a pilot run enters (`paused`, `budget_paused`, whatever the reason) also stops sends: `decideSend` refuses any runState but running or idle. Approved cold drafts stay approved and are held. A refused reply answer is reset to pending with its `approvedHash` cleared. Before promising "approved drafts still send" under a new pause reason, run a record-transport fixture: a running control, then the pause.
+
 For a local monthly house-credit smoke, seed most spend on earlier UTC days in the same month so the separate daily user cap does not mask the house gate. Match `error: house_credit_exhausted` in the chat response, not just HTTP 402. On the first UTC day, use a local-only budget override instead of backdating into the previous month.
 
 ## Shipping
