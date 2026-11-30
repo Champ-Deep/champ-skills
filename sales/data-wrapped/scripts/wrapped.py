@@ -4,12 +4,13 @@
   python3 wrapped.py build ledger.json --out DIR [--export]   carousel player plus a rep-only signals note;
                                                               --export adds 1080 x 1080 PNGs and a PDF
   python3 wrapped.py facts ledger.json                        print the counted facts (what the copy may cite)
+  python3 wrapped.py confirm ledger.json                      print every row with its source, for the member to sign off
   python3 wrapped.py check                                    self-check on the bundled sample
 
 Code counts every number. The copy in ledger["copy"] is written by a person or an agent, and the build fails
 if it cites a number or an order month that the count did not produce.
 """
-import argparse, base64, calendar, datetime as dt, html, json, pathlib, re, sys, tempfile, typing
+import argparse, base64, calendar, datetime as dt, hashlib, html, json, pathlib, re, sys, tempfile, typing
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 MONTHS = list(calendar.month_name)[1:]
@@ -41,6 +42,13 @@ def derive(L):
             die(f"order dated {o['date']} is outside {year}")
         if not isinstance(o['contacts'], int) or o['contacts'] <= 0 or not str(o.get('segment', '')).strip():
             die(f"order {o['date']} needs a positive whole contacts count and a segment")
+    if not L.get('sample'):  # a real ledger: every row names the record it came from, so none is typed from memory
+        rows = [(f"order {o['date']}", o) for o in orders] + [(f"campaign {c.get('name')!r}", c) for c in L.get('campaigns', [])]
+        rows += [('creative', L['creative'])] if L.get('creative') else []
+        rows += [('spend', {'source': L.get('spend_source')})] if L.get('spend') else []
+        nosrc = [w for w, r in rows if not str(r.get('source') or '').strip()]
+        if nosrc:
+            die('no source on: ' + '; '.join(nosrc) + '. Every row names the system and record it came from. Ask the member, never fill it in.')
     n = len(orders)
     if n < 2:
         raise Thin(f'{n} order(s) in {year}')
@@ -68,7 +76,7 @@ def derive(L):
         'burst_months': [MONTHS[i] for i in top2], 'burst_orders': sum(m_orders[i] for i in top2),
         'oldest_month': MONTHS[first.month - 1], 'oldest_contacts': orders[0]['contacts'], 'oldest_age_months': age,
     }
-    if any('campaign_run' in o for o in orders):
+    if all('campaign_run' in o for o in orders):  # one order with no record either way and the slide is dropped, not guessed
         idle = [o for o in orders if not o.get('campaign_run')]
         f.update(lists_run=n - len(idle), lists_idle=len(idle), idle_lists=idle)
     camps = sorted(L.get('campaigns', []), key=lambda c: -c['clicks_pct'])
@@ -308,6 +316,18 @@ def signals(f, L):
             f"| What the purchases show | Detail | Play, owner, date (you write this) |\n|---|---|---|\n{body}\n")
 
 
+def confirm(f, L):
+    """Every row with its source, as one table. The member signs this off before a deck is built."""
+    rows = [(o['date'], f"{o['segment']}, {o['contacts']:,} contacts", o) for o in sorted(L['orders'], key=lambda o: o['date'])]
+    rows += [('campaign', f"{c['name']}: {c['clicks_pct']}% clicks, {c['leads']} leads", c) for c in L.get('campaigns', [])]
+    if L.get('creative'):
+        rows.append(('creative', ', '.join(f'{k} {v}' for k, v in L['creative'].items() if k != 'source'), L['creative']))
+    body = '\n'.join(f"| {a} | {b} | {str(r.get('source') or 'sample row, no source').replace('|', '/')} |" for a, b, r in rows)
+    gaps = ''.join(f'\n{k.replace("_", " ").capitalize()}: ' + '; '.join(map(str, L[k])) for k in ('missing', 'not_checked') if L.get(k))
+    return (f"{L['account']['name']}, {f['year']}: {f['n_orders']} orders, {f['total_contacts']:,} contacts\n\n"
+            f"| Row | What the record says | Source |\n|---|---|---|\n{body}\n{gaps}\n")
+
+
 def export(final, out):
     """1080 x 1080 PNG per slide and one PDF, from the page's static mode."""
     try:
@@ -340,7 +360,9 @@ def export(final, out):
     return paths, pdf
 
 
-def build(L, out, do_export=False, logo=None):
+def build(L, out, do_export=False, logo=None, sha=''):
+    if L.get('missing'):
+        die('the ledger still lists missing items: ' + '; '.join(map(str, L['missing'])) + '. The member settles each one and clears the list. Never fill a gap.')
     try:
         f = derive(L)
     except Thin as e:
@@ -370,6 +392,8 @@ def build(L, out, do_export=False, logo=None):
                  '{{DESC}}': esc(f"{acct}: your {f['year']} with {brand}, in {n} slides." + (' Sample data.' if tail else '')),
                  '{{SEGS}}': '<span><i></i></span>' * n, '{{SLIDES}}': body}.items():
         page = page.replace(k, v)
+    if sha:  # lets a caller prove which ledger bytes this deck was counted from
+        page = page.replace('</head>', f'<meta name="ledger-sha256" content="{sha}">\n</head>', 1)
     if '{{' in page or re.search('[\u2013\u2014]', page):
         die('unfilled placeholder or a dash in the built page')
     out = pathlib.Path(out)
@@ -377,7 +401,7 @@ def build(L, out, do_export=False, logo=None):
     slug = re.sub(r'[^a-z0-9]+', '-', acct.lower()).strip('-') + f"-{f['year']}-wrapped"
     final = out / f'{slug}.html'
     final.write_text(page)
-    (out / f'{slug}.rep-signals.md').write_text(signals(f, L))
+    (out / f'{slug}.rep-signals.md').write_text(signals(f, L) + '\n## Rows and sources\n\n' + confirm(f, L) + (f'\nLedger sha256: {sha}\n' if sha else ''))
     print(f'built {final} ({len(page):,} bytes, {n} slides)')
     print(f'rep-only: {out / (slug + ".rep-signals.md")}')
     if do_export:
@@ -407,29 +431,53 @@ def check():
         text = re.sub(r'data:[^"]+', '', final.read_text())
         assert text.count('<section class="slide') == 9 and 'USD' not in text and '61,400' not in text
         assert 'USD' in (pathlib.Path(d) / (final.stem + '.rep-signals.md')).read_text()
-        _, final = build({**L, 'hide': ['also', 'campaigns'], 'copy': {}}, d)
-        assert final.read_text().count('<section class="slide') == 7
+        _, final = build({**L, 'hide': ['also', 'campaigns'], 'copy': {}}, d, sha='abc123')
+        assert final.read_text().count('<section class="slide') == 7 and 'name="ledger-sha256" content="abc123"' in final.read_text()
+        assert 'Ledger sha256: abc123' in (pathlib.Path(d) / (final.stem + '.rep-signals.md')).read_text()
+    src = lambda r: {**r, 'source': 'order system, record 1'}
+    real = {**L, 'sample': False, 'orders': [src(o) for o in L['orders']], 'campaigns': [src(c) for c in L['campaigns']],
+            'creative': src(L['creative']), 'spend_source': 'invoices'}
+    assert 'order system, record 1' in confirm(derive(real), real)
+    for broken in ({**real, 'orders': L['orders']}, {**real, 'spend_source': ''}):  # a real ledger with an unsourced row is refused
+        try:
+            derive(broken)
+            raise AssertionError('an unsourced row must be refused')
+        except SystemExit as e:
+            assert 'no source on' in str(e), e
+    try:
+        build({**L, 'missing': ['June invoice not found']}, tempfile.gettempdir())
+        raise AssertionError('a ledger with open gaps must not build')
+    except SystemExit as e:
+        assert 'missing items' in str(e), e
     print('check ok')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['build', 'facts', 'check'])
+    ap.add_argument('cmd', choices=['build', 'facts', 'confirm', 'check'])
     ap.add_argument('ledger', nargs='?')
     ap.add_argument('--out', default='.')
     ap.add_argument('--export', action='store_true', help='also write 1080 x 1080 PNGs and a PDF')
     ap.add_argument('--logo', help='path to the reversed brand logo, if the brand skill is not installed')
+    ap.add_argument('--copy', help='JSON file holding only "copy" and "hide", so the ledger file itself is never edited')
     a = ap.parse_args()
     if a.cmd == 'check':
         check()
     else:
         if not a.ledger:
             die('a ledger JSON path is required')
-        L = json.loads(pathlib.Path(a.ledger).read_text())
+        raw = pathlib.Path(a.ledger).read_bytes()
+        L = json.loads(raw)
+        if a.copy:
+            extra = json.loads(pathlib.Path(a.copy).read_text())
+            if set(extra) - {'copy', 'hide'}:
+                die('--copy may only carry "copy" and "hide". Numbers live in the ledger.')
+            L.update(extra)
         if a.cmd == 'build':
-            build(L, a.out, a.export, a.logo)
+            build(L, a.out, a.export, a.logo, hashlib.sha256(raw).hexdigest())
         else:
             try:
-                print(json.dumps(derive(L), indent=1))
+                f = derive(L)
+                print(confirm(f, L) if a.cmd == 'confirm' else json.dumps(f, indent=1))
             except Thin as e:
                 die(f'thin year ({e})')

@@ -1,7 +1,7 @@
 ---
 name: data-wrapped
 description: "Use when a client needs a Wrapped year-in-review carousel."
-version: 2.0.0
+version: 2.1.0
 author: Champ
 license: MIT
 metadata:
@@ -23,7 +23,7 @@ One run gives the client deck in three forms, plus one internal file:
 | `<account>-<year>-wrapped.html` | the client | the live player: square stage, autoplay with story bars, tap, swipe or arrow keys, every slide animated |
 | `slides/slide-NN.png` | the client, anywhere | 1080 x 1080 stills, one per slide, for WhatsApp, email or a social post |
 | `<account>-<year>-wrapped.pdf` | the client | the same stills as one PDF, the format LinkedIn takes for a document carousel |
-| `<account>-<year>-wrapped.rep-signals.md` | the rep only | spend, the idle lists by name, the gaps. The rep writes the plays |
+| `<account>-<year>-wrapped.rep-signals.md` | the rep only | spend, the idle lists by name, the gaps, and every row with its source. The rep writes the plays |
 
 The client files never carry a price.
 
@@ -35,22 +35,30 @@ The guard only knows the ledger. It cannot check a claim made in words ("finishe
 
 ## Steps
 
-### 1. Build the ledger
+### 1. Get the ledger from the member
 
-One JSON file per account. Copy `assets/sample-ledger.json` and replace every value. Real rows come from the order system and the campaign reports. Never type a number from memory or from a chat message.
+One JSON file per account, in the shape of `assets/sample-ledger.json`. You never write a row yourself. A number you typed from memory, from a chat message or from "about 40,000" is the hallucination this skill exists to stop.
+
+1. Ask the member for the account, its domain, the year and the selling brand.
+2. Give them `assets/extract-prompt.md` with those four values filled in. They paste it into their own assistant (Claude with their connectors, ChatGPT, a CRM agent) and bring back the JSON. A member with a system export can hand you that instead: map its columns to the shape and keep the export's file name and row as each `source`.
+3. Run `python3 scripts/wrapped.py confirm ledger.json` and show the member the table it prints: every row, what the record says, and where it came from. They say yes to that table before you write a word.
+4. A real ledger (no `sample: true`) is refused if any row has no `source`, and will not build while `missing` lists anything. When that happens, ask the member for the record. Do not repair the ledger yourself. The member settles each gap and clears the list.
+
+The member's assistant can still be wrong about a record. The source on each row is what lets the member, or Deep, open that record and check it.
 
 | Key | Required | Notes |
 |---|---|---|
 | `brand` | yes | `lakeb2b` is the only brand built in. See Other brands |
 | `year`, `account.name` | yes | every order date must fall in `year` |
 | `rep.name`, `rep.email` | yes | the last slide hands the reader to a named person |
-| `orders[]` | yes, 2 or more | `date`, `contacts` (whole number), `segment`, optional `campaign_run` (true if we ran a campaign on that list) |
-| `campaigns[]` | no | `name`, `clicks_pct`, `leads`, optional `creative` (true if our creative team made it) |
-| `creative` | no | `assets`, `landing_pages`, `fastest_hours` |
-| `spend` | no | rep note only. The build fails if a spend figure reaches a slide |
+| `orders[]` | yes, 2 or more | `date`, `contacts` (whole number), `segment`, `source` (the system and record), optional `campaign_run` (true if we ran a campaign on that list; the Lists at work slide needs it on every order) |
+| `campaigns[]` | no | `name`, `clicks_pct`, `leads`, `source`, optional `creative` (true if our creative team made it) |
+| `creative` | no | `assets`, `landing_pages`, `fastest_hours`, `source` |
+| `spend`, `spend_source` | no | rep note only, from invoices. The build fails if a spend figure reaches a slide |
+| `missing`, `not_checked` | no | what the member's assistant could not find or open. The build refuses while `missing` has entries |
 | `as_of` | no | date the count was taken, default 1 December of `year` |
 | `hide` | no | slides to drop: `audience`, `rhythm`, `persona`, `campaigns`, `also`, `shelf`, `moves` |
-| `sample` | no | true marks every slide footer as sample data |
+| `sample` | no | true marks every slide footer as sample data and waives `source`. Never set it on a client's ledger |
 | `copy` | no | your lines. See step 3 |
 
 A year with fewer than two orders is refused: there is no story to tell, and a thin Wrapped reads as a reminder of how little they bought. Write that account's plan by hand.
@@ -96,6 +104,8 @@ Voice rules. These are what make it read as written by a person who looked at th
 python3 scripts/wrapped.py build ledger.json --out <output folder> --export
 ```
 
+Add `--copy copy.json` to keep your lines out of the ledger: the file may hold only `copy` and `hide`. Use it whenever the ledger came from the member, so the file they confirmed is never edited. The build writes the ledger file's SHA-256 into the page (`<meta name="ledger-sha256">`) and the rep note, which is how anyone can prove which rows a deck was counted from.
+
 Without `--export` you get the player and the rep note. With it you also get the PNGs and the PDF (needs Playwright and Pillow). `python3 scripts/wrapped.py check` runs the self-check on the bundled sample. The brand logo is read from the `lakeb2b-brand-guidelines` skill; pass `--logo PATH` if that skill is not installed. A substitute mark is never drawn.
 
 ### 5. Verify
@@ -107,6 +117,7 @@ A deck that builds is not a deck that reads. Check all of these on every build:
 3. On the last slide, press two picks and read the send button's `href`: the picks are in the mail body.
 4. Load the player in a 390 pixel wide viewport and measure that no text on any slide crosses the footer line or the slide edge. Type has pixel floors for phones, so a slide that fits at 1080 can overflow at 390.
 5. A long account, audience or campaign name: lines marked `data-fit` shrink to fit, but a name that wraps to three lines will push the slide over. Look at that slide twice.
+6. Every fix starts this list over. A check that ran before your last edit says nothing about the file you are about to hand over: re-run `build --export` and the whole list after the final write, and never report an earlier pass as covering the current deck. The measurement discipline behind items 2 to 4 is `interactive-data-app-verification`: assert state and geometry in the DOM first, then open every PNG, and let the measurement settle any disagreement between the eye and the audit.
 
 ### 6. Deliver
 
