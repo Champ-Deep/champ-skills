@@ -108,6 +108,38 @@ For a local monthly house-credit smoke, seed most spend on earlier UTC days in t
 - A new env var must land in three places or the app never sees it: `deploy.sh` `OPTIONAL`, `worker.ts` `APP_ENV`, and `env.env.example`; `src/lib/deploy/cloudflare-env.test.ts` checks the first two agree.
 - lakeb2b.com, engageprob2b.com and spanglobalservices.com are on SURBL abuse (`dig +short <d>.multi.surbl.org` returns 127.0.0.64). No links to them in any draft or signature.
 - Admin: re-inviting an existing member's email is the password reset (new set-password link); disable ends sessions at once. Self-serve reset is draft PR 200 (t_7d639270, stacked on 194): `POST /api/auth/forgot` mints a 1 hour member invite in `after()` and mails it over the email bridge from `AUTH_EMAIL_FROM` (sender domain is decision t_a3347d05). `acceptInvite` sets status back to `active`, so any path that disables a user must also delete their unused `auth_invites` (PR 200 does it in the admin members PATCH). A reset or link mail builds its URL from `HARBINGER_PUBLIC_URL` only: the admin invite route's `|| new URL(request.url).origin` fallback is a Host header injection if copied into a mailed link. Tests call routes that use `after()` by mocking `next/server` `after` to push the callback into an array the test awaits.
+- "Login is failing" in production is three read-only checks, in this order.
+  (1) `select id,status,failed_logins,locked_until,last_login_at from auth_users`:
+  a `locked_until` in the future is an account lock, and `failed_logins` resets to
+  0 in the same update that sets the lock (`session.ts` writes
+  `failedLogins: failed >= MAX_FAILED ? 0 : failed`), so a freshly locked account
+  reads `failed_logins` 0 with `locked_until` set. Never read "0 failures" from the
+  counter alone. (2) Compare `last_login_at` with
+  `git log --format='%h %ad' --date=short -- src/lib/session.ts src/app/api/auth`:
+  auth code unchanged since the last successful login means the password changed,
+  not that a deploy broke sign-in. (3) The endpoint's own status: a clean 401 for a
+  wrong password is the route working. The constants (MAX_FAILED 10, LOCK_MS 15
+  min, SESSION_DAYS 30, INVITE_DAYS 7) sit at the top of `src/lib/session.ts`.
+  If it is the password, self-serve forgot-password is not live (draft PR 200, see
+  the Admin bullet), so the reset that works in production is the hand-minted
+  invite below.
+- Hand-minting a password reset for Deep's own account in production D1: insert
+  one `auth_invites` row (`id` = sha256 hex of a fresh `secrets.token_urlsafe(32)`,
+  his email, `role` admin, `invited_by`, `expires_at` and `created_at` in **ms**
+  epoch), then open `https://champ-harbinger.deep-ae0.workers.dev/invite/<token>`
+  in his local Chrome. `acceptInvite` overwrites the hash, clears `failed_logins`
+  and `locked_until`, and deletes every session for that user, so an existing login
+  does not survive it. Keep the window near an hour: an unused reset link is a
+  standing password reset, while one that expires before he reaches it is a failed
+  handoff. Read `used_at` and `expires_at` back from D1 before telling him it is
+  still live, and check `failed_logins` again after he uses it to see whether the
+  old password is still being tried.
+- Never project an auth table wholesale. Run `pragma table_info(<table>)` first,
+  then select an explicit column list: `password_hash` is a live hash, and `name`
+  is free text the invite form accepts that has been observed holding a
+  password-shaped string. Both stay out of the transcript, and a `select *` on
+  `auth_users` prints the hash into it.
+
 - Draft guardrail `hasLowFrictionAsk` judges the last two sentences ending in . ! or ?; the prompt appends the profile signature, so before #136 any multi-line signature sent every draft to the generic fallback. When drafts come back as "Quick note" / GENERIC-SAFE FALLBACK, read the `Rules the AI drafts broke:` suffix in `ai_reasoning`.
 - A Quick Send to a freemail address (gmail) has no company to research, so no citation, so `approveDraft` refuses it (`research_incomplete`, no waiver). Live tests go to a company-domain address.
 - The send window is recipient-local 08:00 to 18:00; an India recipient tested in Deep's evening is approved and deferred to 08:00 IST (`outside_send_window` 409 from send-now is the gate working). A `live_test` campaign whose recipient is on the allowlist is exempt: the pilot gate marks those decisions `test: true` and `sendClaimedDraft` skips the window for them, so an owner-approved test need not wait for morning. Cold recipients keep the window; never widen it for them.
@@ -151,11 +183,14 @@ For a local monthly house-credit smoke, seed most spend on earlier UTC days in t
 ## Preview workers and agent keys
 
 - Preview ruling (Deep, 25 Nov): no per-branch preview Worker by default; he could not sign in to any of them and each one ran its own containers and poller. Preview locally first: own `pnpm install --frozen-lockfile --prefer-offline` in the worktree, `node scripts/d1-local.mjs <port> .data/<name>.db`, then `D1_PROXY_URL=http://127.0.0.1:<port> DEV_AUTH_BYPASS=1 NEXT_PUBLIC_DEV_AUTH_BYPASS=1 pnpm exec next dev -p <port>`. Set `DEV_AUTH_USER_ID` and `DEV_AUTH_USER_EMAIL` to the user that owns the seeded rows or every panel is empty (`.data/glass.db` in the glass worktree: `qa-seeded@example.test`). Open it in his Chrome with `browser_exec(local=True)` and read the DOM before saying it renders. A hosted preview needs his yes on a card; the rest of this section applies only then. Cloudflare version preview URLs are not generated for a Worker that implements a Durable Object or Containers (Workers previews docs, Limitations), so Harbinger cannot use them. Plain Workers (event-scout, ChampCast) can: use their version URLs, never a second Worker. The `champ-harbinger-staging` Worker was deleted by Deep on 25 Nov; its D1 and two container apps remain.
-- A hosted preview is only viewable if Deep can sign in. Its fresh D1 holds a password he never set, because the lane consumed the one-time owner invite. Before handing over the URL, insert a fresh `auth_invites` row (id = sha256 hex of a new token, his email, role admin, ms-epoch `expires_at` and `created_at`) and open `/invite/<token>` in his local Chrome. Never print the token.
+- A hosted preview is only viewable if Deep can sign in. Its fresh D1 holds a password he never set, because the lane consumed the one-time owner invite. Before handing over the URL, insert a fresh `auth_invites` row (id = sha256 hex of a new token, his email, role admin, ms-epoch `expires_at` and `created_at`) and open `/invite/<token>` in his local Chrome first. If he then asks for the link, paste the URL once
+instead of a clipboard copy or "it is open in Chrome": that substitution costs a
+round trip each time (delivery order: `credential-and-secret-handling`).
 - Deleting a preview Worker leaves its two container apps and its D1 behind (instances go inactive, so no compute, but they clutter and the D1 keeps its rows). Teardown is three parts: the Worker, `wrangler containers delete <id>` for both apps, `wrangler d1 delete <name> -y`. Each needs Deep's yes; re-list containers and D1 after.
 
 - A preview deploy via deploy.sh deploys PROD unless the env file sets `CF_WORKER_NAME`. Putting only the D1 and URL overrides in the wrapper (t_05473691, 22 Nov) uploaded the preview build over the live `champ-harbinger` worker, replaced its secrets (`--secrets-file`) and rolled both prod container apps to the preview image. Without PR 151/152, deploy.sh also ignores `CF_D1_NAME`/`CF_D1_ID`: edit `database_name`/`database_id` AND `name` in a throwaway detached worktree's `wrangler.jsonc`. Before the real deploy, assert `CF_WORKER_NAME` is exported and the first `Uploaded <name>` line in the log names the preview; kill at once if it says `champ-harbinger`. Repair if it happens: `wrangler rollback <last good version id> --name champ-harbinger -y` (restores bindings and secret snapshot), then deploy a config with `containers[].image` set to `registry.cloudflare.com/<acct>/champ-harbinger-{web,worker}container:<version-id-prefix>` (image tags equal the version id prefix that built them) so both container apps return to the old images; verify `/api/version` build id and prod `jobs` ticking.
 
+- Fallout of that 22 Nov incident, found 30 Nov: the rollback restored the code but kept the preview's secrets. `HARBINGER_SECRET` changed, so every encrypted row (user_api_keys, mailbox_connections.secret_encrypted) failed with `Unsupported state or unable to authenticate data` (AES-GCM wrong key), and Settings > Mail read "provider not connected". `HARBINGER_PUBLIC_URL` pointed at the deleted preview, so every `postInternal` job (aisdr-process, outreach-followups, usage-alerts) failed with `404 <title>Page not found</title>` for 8 days, while jobs that don't post internally still completed. Fix: decrypt one row locally with env.env's secret (print ok/fail only), `wrangler secret put` from that file, then the same for the URL. Containers pick up a secret-only change within a minute (FreshEnvContainer syncEnv), with no restart. After any secrets-file accident, check `last_error` in mailbox_connections and failed `jobs` grouped by name, not just `/api/version`. `WORKER_SECRET` on prod still differs from env.env.
 - A preview that must not touch prod gets its own worker AND its own D1 (`npx wrangler d1 create <name>`), not the shared staging D1: two workers ticking one `jobs` table can run each other's scheduled jobs against the wrong code. Deploy with a wrapper env file that sources the canonical `env.env` and then overrides `HARBINGER_PUBLIC_URL`, `CF_WORKER_NAME`, `CF_D1_NAME`, `CF_D1_ID`. Without the URL override the preview's jobs `postInternal` into production.
 - Check whether `env.env` holds a value with `grep -cE '^NAME="?[^"]'`, never `^NAME=.+`: the template writes `NAME=""`, which `.+` matches. That mistake reported Dial and OAuth keys as present when every one was empty.
 - Through an `hb_live_` key, a super admin's dial-anyone right must not apply: the voice test-call route requires an allowlisted number (`VOICE_TEST_CALL_NUMBERS`) when the proxy's `x-hb-api-user` header is present.
