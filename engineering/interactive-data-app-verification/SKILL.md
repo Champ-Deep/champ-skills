@@ -145,8 +145,28 @@ the lightest take dark ink, or choose each tile's ink from its own measured lumi
 a fixed threshold. Never pick ink by a rank bucket: "top half gets white" fails the moment
 the distribution skews.
 
+## Headless probe when no driver is available
+
+Copy the artefact to scratch, append a probe script, dump the DOM, regex the probe back out.
+
+- The probe collects its assertions into one object and writes `JSON.stringify(obj)` into a
+  `<pre id="probe">`; the harness matches `re.search(r'<pre id="probe">(.*?)</pre>', dump)`.
+  Append the probe to the scratch copy, never to the deliverable: a probe left in the file
+  ships to the client.
+- Wait with `--virtual-time-budget=N`, not `--timeout=N`. `--dump-dom` returns as soon as the
+  document loads when only `--timeout` is set, so the dump arrives with no probe element in it
+  and the run looks like a silent failure rather than an early return.
+- Under virtual time, CSS animations settle at their first frame: a `scaleY(0)` grow
+  animation reports a zero-height bounding box for every bar while the layout is correct.
+  Measure animated elements with `offsetHeight`/`offsetWidth`, which ignore transforms, and
+  assert `animationName` separately if you need to know the motion exists at all.
+- The dump proves state and geometry, never how the thing reads. If no screenshot was
+  opened, report the visual pass as not run instead of implied by the clean probe.
+
 ## Pitfalls
-- When the browser daemon is unreachable, fall back to a Playwright script (`chromium.launch()` + screenshot) rather than reporting the page unverified.
+- When the browser daemon is unreachable, fall back to a Playwright script (`chromium.launch()` + screenshot), or to the scratch-copy probe above when no driver is installed, rather than reporting the page unverified.
+
+- **Never assert a `requestAnimationFrame` counter against an in-flight value.** A throttled or virtual frame loop stalls mid-count, so read the exact final string after the artefact's fallback timer has fired. If the artefact has no fallback timer writing the final value, that is a defect to fix in the build, not a flake to retry.
 
 - **Do not report a render as verified on a clean audit alone.** Contrast clean means the
   maths passed, not that the picture reads.

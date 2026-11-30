@@ -1,7 +1,7 @@
 ---
 name: visual-report-builder
 description: >
-  Build magazine-quality, single-file HTML reports, briefs, dashboards, and strategy pages with editorial design language. Use whenever the user asks to create a report, brief, one-pager, dashboard page, strategy document, client overview, partnership summary, deal tracker, campaign report, performance review, or investor update. Also trigger for: "make this visual", "build a report page", "HTML report", "visual dashboard", "strategy page", "make this look editorial", "client-facing report", "this report looks basic", "make it premium", "add micro-interactions". MANDATORY TRIGGER for any single-file HTML report prioritizing visual storytelling. NOT for interactive dashboards (use data:interactive-dashboard-builder) or web apps (use frontend-design).
+  Build magazine-quality, single-file HTML reports, briefs, dashboards, and strategy pages with editorial design language. Use whenever the user asks to create a report, brief, one-pager, dashboard page, strategy document, client overview, partnership summary, deal tracker, campaign report, performance review, or investor update. Also trigger for: "make this visual", "build a report page", "HTML report", "visual dashboard", "strategy page", "make this look editorial", "client-facing report", "this report looks basic", "make it premium", "add micro-interactions", "make it visual interactive", year-in-review, Wrapped, recap story (tap-through card set: references/story-report.md). MANDATORY TRIGGER for any single-file HTML report prioritizing visual storytelling. NOT for interactive dashboards (use data:interactive-dashboard-builder) or web apps (use frontend-design).
 ---
 
 # Visual Report Builder
@@ -641,7 +641,7 @@ When a page must explain HOW something works and the idea has a physical mechani
 
 ## References
 
-`references/css-starter.md` (scoped starter), `references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/pricing-options.md` (tiered proposal pages in two formats, client-facing gates). When the shared files are not in the account copy, read them from the Celsus vault at `Other/Skills/visual-report-builder/references/`. The working kit (tokens, components, export script) is at `Other/Skills/showcase-page/kit/`.
+`references/css-starter.md` (scoped starter), `references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/pricing-options.md` (tiered proposal pages in two formats, client-facing gates), `references/story-report.md` (tap-through year-in-review, Wrapped and recap stories: card set, count-ups, the questions a card may ask the reader). When the shared files are not in the account copy, read them from the Celsus vault at `Other/Skills/visual-report-builder/references/`. The working kit (tokens, components, export script) is at `Other/Skills/showcase-page/kit/`.
 
 ## UI libraries
 
