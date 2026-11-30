@@ -86,7 +86,7 @@ House credit ledger (T4, PR 213): count `service = 'claude'` rows only, with `co
 
 Any pause a pilot run enters (`paused`, `budget_paused`, whatever the reason) also stops sends: `decideSend` refuses any runState but running or idle. Approved cold drafts stay approved and are held. A refused reply answer is reset to pending with its `approvedHash` cleared. Before promising "approved drafts still send" under a new pause reason, run a record-transport fixture: a running control, then the pause.
 
-For a local monthly house-credit smoke, seed most spend on earlier UTC days in the same month so the separate daily user cap does not mask the house gate. Match `error: house_credit_exhausted` in the chat response, not just HTTP 402. On the first UTC day, use a local-only budget override instead of backdating into the previous month.
+House credit ledger rule, plan-test stats and overshoot bound: `references/house-credit-ledger.md`. For a local monthly house-credit smoke, seed most spend on earlier UTC days in the same month so the separate daily user cap does not mask the house gate. Match `error: house_credit_exhausted` in the chat response, not just HTTP 402. On the first UTC day, use a local-only budget override instead of backdating into the previous month.
 
 ## Shipping
 
