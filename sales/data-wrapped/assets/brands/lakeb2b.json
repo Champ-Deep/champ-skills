@@ -1,0 +1,81 @@
+{
+  "name": "LakeB2B",
+  "logo": "lakeb2b-brand-guidelines/assets/LakeB2B_Logo_Reversed_720.png",
+  "alt": "LakeB2B, Enabling Growth",
+  "logo_ground": "#0C0420",
+  "fonts": [
+    "Montserrat",
+    "Montserrat"
+  ],
+  "font_query": "Montserrat:wght@500;600;700;800",
+  "grounds": {
+    "cover": {
+      "bg": "#0C0420",
+      "fg": "#FFFFFF",
+      "acc": "#FFB703",
+      "line": "rgba(255,255,255,.24)"
+    },
+    "total": {
+      "bg": "#6D08BE",
+      "fg": "#FFFFFF",
+      "acc": "#FFB703",
+      "line": "rgba(255,255,255,.32)"
+    },
+    "rhythm": {
+      "bg": "#011A6B",
+      "fg": "#FFFFFF",
+      "acc": "#FFB703",
+      "line": "rgba(255,255,255,.26)"
+    },
+    "campaign": {
+      "bg": "#FFB703",
+      "fg": "#0C0420",
+      "acc": "#0C0420",
+      "line": "rgba(12,4,32,.3)"
+    },
+    "audience": {
+      "bg": "#FDFCF8",
+      "fg": "#1A1230",
+      "acc": "#6D08BE",
+      "line": "rgba(26,18,48,.16)"
+    }
+  },
+  "palette": {
+    "dark": "#0C0420",
+    "primary": "#6D08BE",
+    "highlight": "#FFB703",
+    "secondary": "#DD1286",
+    "active": "#7A76DA",
+    "idle": "#FFFFFF",
+    "backdrop": "#07020F",
+    "discMid": "#A10FA8",
+    "groove": "#2a1650",
+    "risk": "#E8033A"
+  },
+  "shapes": [
+    "#6D08BE",
+    "#DD1286",
+    "#E8033A",
+    "#FF6903",
+    "#FFB703"
+  ],
+  "bands": [
+    [
+      "#6D08BE",
+      "#FFFFFF"
+    ],
+    [
+      "#FFB703",
+      "#0C0420"
+    ],
+    [
+      "#DD1286",
+      "#FFFFFF"
+    ]
+  ],
+  "light": [
+    "#FFB703",
+    "#FDFCF8"
+  ],
+  "css": []
+}

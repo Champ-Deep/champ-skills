@@ -48,7 +48,7 @@ The member's assistant can still be wrong about a record. The source on each row
 
 | Key | Required | Notes |
 |---|---|---|
-| `brand` | yes | `lakeb2b` is the only brand built in. See Other brands |
+| `brand` | yes | `lakeb2b`, `span`, or `metricfox`. See Other brands |
 | `year`, `account.name` | yes | every order date must fall in `year` |
 | `rep.name`, `rep.email` | yes | the last slide hands the reader to a named person |
 | `orders[]` | yes, 2 or more | `date`, `contacts` (whole number), `segment`, `source` (the system and record), optional `campaign_run` (true if we ran a campaign on that list; the Lists at work slide needs it on every order) |
@@ -106,7 +106,7 @@ python3 scripts/wrapped.py build ledger.json --out <output folder> --export
 
 Add `--copy copy.json` to keep your lines out of the ledger: the file may hold only `copy` and `hide`. Use it whenever the ledger came from the member, so the file they confirmed is never edited. The build writes the ledger file's SHA-256 into the page (`<meta name="ledger-sha256">`) and the rep note, which is how anyone can prove which rows a deck was counted from.
 
-Without `--export` you get the player and the rep note. With it you also get the PNGs and the PDF (needs Playwright and Pillow). `python3 scripts/wrapped.py check` runs the self-check on the bundled sample. The brand logo is read from the `lakeb2b-brand-guidelines` skill; pass `--logo PATH` if that skill is not installed. A substitute mark is never drawn.
+Without `--export` you get the player and the rep note. With it you also get the PNGs and the PDF (needs Playwright and Pillow). `python3 scripts/wrapped.py check` runs the self-check on the bundled sample. The theme names the official logo. If its source skill is not installed, pass the same approved PNG with `--logo PATH`. A substitute mark is never drawn.
 
 ### 5. Verify
 
@@ -121,7 +121,7 @@ A deck that builds is not a deck that reads. Check all of these on every build:
 
 ### 6. Deliver
 
-The member who owns the account watches the deck before it leaves. Nothing in this skill sends. Hand over the player by `MEDIA:` path with two or three of the PNGs so the look is visible in the reply, and the rep note separately, marked internal. Say which slides you hid and why. Montserrat from Google Fonts is the player's only external request.
+The member who owns the account watches the deck before it leaves. Nothing in this skill sends. Hand over the player by `MEDIA:` path with two or three of the PNGs so the look is visible in the reply, and the rep note separately, marked internal. Say which slides you hid and why. The player loads its brand fonts from Google Fonts.
 
 ## The slides
 
@@ -139,20 +139,23 @@ The member who owns the account watches the deck before it leaves. Nothing in th
 
 The player stops on the last slide. The pick buttons build a `mailto:` link. Nothing is posted or tracked, and the slide tells the reader that nothing is sent until they press send in their own mail app. In the PNG and PDF that slide shows the rep's name and address in place of the buttons.
 
-The player and every shape are hand-written in `assets/carousel.html`: one font family (Montserrat, the brand's primary face), sizes in container units so the square scales as one piece. 21st.dev was searched and nothing was pulled: Stories Carousel (4773) for the player, Count Up (20068) for the numbers, Rank Bars (29452) and Animated Chart (29358) for the charts. Port one if a part needs more than it does now, and credit the id in a CSS comment.
+The player and every shape are hand-written in `assets/carousel.html`: type from the selling brand's theme, sizes in container units so the square scales as one piece. 21st.dev was searched and nothing was pulled: Stories Carousel (4773) for the player, Count Up (20068) for the numbers, Rank Bars (29452) and Animated Chart (29358) for the charts. Port one if a part needs more than it does now, and credit the id in a CSS comment.
 
 ## Brand and naming rules
 
 - LakeB2B grounds are night, purple, navy, gold and paper. Gold carries dark ink only. White text never sits on an orange or gold shape. Red is the risk colour, so "not yet" is never red.
-- The logo appears once, reversed, on the night cover. It is not approved on gold.
-- A client sees one selling brand. LakeB2B or SPAN, never both.
+- The LakeB2B logo appears once, reversed, on the night cover. It is not approved on gold.
+- Show only the selling brand. MetricFox Wrapped is for its own clients.
 - Creative work is "our creative team" on a slide. Whether MetricFox is named to a data client is an open ruling of Deep's (standalone or tied to the group, raised 23 Oct 2026). Do not name it until he rules.
 - Never name an outside delivery vendor. Vendors are "we".
 - APAC accounts belong to Rupak. Do not build or plan them for Deep's team.
 
 ## Other brands
 
-Only LakeB2B is built in. For SPAN or MetricFox: load that brand skill, add the brand and its logo path to `BRANDS` in `wrapped.py`, and give the template that brand's grounds, shape colours and typeface. Do not recolour the LakeB2B deck and call it another brand.
+1. Read the selling brand’s guidelines for approved logo artwork and grounds, heading and body fonts, export fonts, colour roles, and a signature shape. If a reversed lockup is not approved, use its official full-colour lockup on a light cover.
+2. Copy one JSON in `assets/brands/` to `<brand>.json`. Its filename is the ledger key. Set the display name, logo, alt text, approved cover colour, five grounds with their inks, light grounds, risk and idle colours, band pairs, fonts and shape colours. Use the `css` list for brand-specific artwork and type treatment. Keys are discovered automatically. Do not edit Python or the player.
+3. Add the approved PNG beside the theme or point to an existing logo under the brand-guidelines directory. Run `python3 scripts/wrapped.py check`. It builds the sample for every theme and rejects unreadable ground and band pairs, risk-coloured idle marks and the wrong cover ground.
+4. Change only `brand` in a copy of the sample, build with `--export`, then run the player, phone, still and mail-draft checks in step 5. Show the cover, total and top audience first. Keep all sample marks.
 
 ## Not built
 

@@ -1,0 +1,87 @@
+{
+  "name": "SPAN Global Services",
+  "logo": "span-white.png",
+  "alt": "SPAN Global Services",
+  "logo_ground": "#0F2B3C",
+  "fonts": [
+    "Montserrat",
+    "Inter"
+  ],
+  "font_query": "Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800",
+  "grounds": {
+    "cover": {
+      "bg": "#0F2B3C",
+      "fg": "#FFFFFF",
+      "acc": "#00D4AA",
+      "line": "rgba(255,255,255,.24)"
+    },
+    "total": {
+      "bg": "#FFFFFF",
+      "fg": "#1B6B3A",
+      "acc": "#1B6B3A",
+      "line": "#B8CACF"
+    },
+    "rhythm": {
+      "bg": "#0F2B3C",
+      "fg": "#FFFFFF",
+      "acc": "#00D4AA",
+      "line": "rgba(255,255,255,.26)"
+    },
+    "campaign": {
+      "bg": "#E6FAF7",
+      "fg": "#0F2B3C",
+      "acc": "#1B6B3A",
+      "line": "rgba(12,4,32,.3)"
+    },
+    "audience": {
+      "bg": "#E8F5EE",
+      "fg": "#0F2B3C",
+      "acc": "#1B6B3A",
+      "line": "rgba(26,18,48,.16)"
+    }
+  },
+  "palette": {
+    "dark": "#0F2B3C",
+    "primary": "#1B6B3A",
+    "highlight": "#00D4AA",
+    "secondary": "#3DBE6E",
+    "active": "#3DBE6E",
+    "idle": "#0F2B3C",
+    "backdrop": "#0F2B3C",
+    "discMid": "#2D9B55",
+    "groove": "#1A3A4A",
+    "risk": "#E8415A"
+  },
+  "shapes": [
+    "#1B6B3A",
+    "#00D4AA",
+    "#3DBE6E"
+  ],
+  "bands": [
+    [
+      "#1B6B3A",
+      "#FFFFFF"
+    ],
+    [
+      "#00D4AA",
+      "#0F2B3C"
+    ],
+    [
+      "#E8F5EE",
+      "#0F2B3C"
+    ]
+  ],
+  "light": [
+    "#FFFFFF",
+    "#E6FAF7",
+    "#E8F5EE"
+  ],
+  "css": [
+    ".logo{width:min(223px,38cqw)}",
+    ".rings{display:flex;gap:2cqw;transform:rotate(25deg)}.rings i{position:static;width:8%;height:100%;border-radius:0}",
+    ".s-total .orb{width:2cqw!important;border-radius:0;right:7cqw!important;top:16cqw!important}.s-total .orb+.orb{display:none}",
+    ".stk,.trk .bar,.s-aud .orb{border-radius:0;rotate:0deg}.s-aud .orb{aspect-ratio:2}",
+    ".s-cover .kick{overflow-wrap:anywhere;max-width:85%}.s-persona .disc{width:30cqw!important;top:-10cqw!important}.s-aud .st{max-width:60cqw}.s-moves .pick{border-color:var(--line)}",
+    ".rings{right:-4cqw!important;top:-25cqw!important;width:32cqw!important;height:55cqw}.rings i{width:22%}.s-shelf .units .f,.s-shelf .key .f{background:var(--primary);border-color:var(--primary)}"
+  ]
+}
