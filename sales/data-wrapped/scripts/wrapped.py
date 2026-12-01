@@ -184,7 +184,34 @@ def theme_style(t):
     def lum(color):
         rgb = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
         return sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), rgb))
-    for bg, fg in [(g['bg'], g[k]) for g in grounds.values() for k in ('fg','acc')] + t['bands']:
+    # Theme CSS is layout only. Keep every text colour and opacity in checked roles.
+    layout = set('width height min-width max-width right top bottom inset padding-bottom position display gap align-items transform border-radius rotate aspect-ratio overflow-wrap font-family'.split())
+    for rule in t['css']:
+        if not re.fullmatch(r'(?:[.a-zA-Z0-9 +:,()-]+\{[a-zA-Z0-9 :.,%()!;-]+\})+', rule):
+            die('theme css must contain simple layout rules only')
+        for block in re.findall(r'\{([^}]+)\}', rule):
+            if any(d.split(':', 1)[0].strip() not in layout for d in block.split(';') if d.strip()):
+                die('theme css must contain layout properties only')
+    def blend(bg, fg, opacity):
+        return '#' + ''.join(f'{round(int(bg[i:i+2],16)*(1-opacity) + int(fg[i:i+2],16)*opacity):02x}' for i in (1,3,5))
+    pairs = list(t['bands'])
+    for g in grounds.values():
+        alpha = g.get('footerOpacity', .72)
+        if not 0 <= alpha <= 1:
+            die('invalid footer opacity')
+        pairs.extend((g['bg'], ink) for ink in (g['fg'], g['acc'], blend(g['bg'],g['fg'],alpha)))
+    high, dark = palette['highlight'], palette['dark']
+    badge = palette.get('badge', high)
+    if badge.lower() == grounds['total']['bg'].lower():
+        die('badge fill disappears on total ground')
+    for k in ('cover','rhythm'):
+        pairs.append((grounds[k]['bg'], grounds[k].get('monthInk', high)))
+    cover = grounds['cover']
+    pairs.extend([(high,dark), (badge,palette.get('badgeInk',dark)), (grounds['audience']['bg'],palette['primary']),
+                  (palette.get('sendFill','#FFFFFF'),palette.get('sendInk',dark)),
+                  (palette.get('pickFill',blend(cover['bg'],'#FFFFFF',.09)),cover['fg']),
+                  (cover['bg'],blend(cover['bg'],cover['fg'],.85))])
+    for bg, fg in pairs:
         lo, hi = sorted((lum(bg), lum(fg)))
         if (hi + .05) / (lo + .05) < 4.5 or (bg in t['light'] and fg.lower() == '#ffffff'):
             die(f'unapproved text pair: {fg} on {bg}')
@@ -443,6 +470,14 @@ def check():
         raise AssertionError('a one-order year must be refused')
     except Thin:
         pass
+    span = BRANDS['span']
+    for mutation in ({'palette': {**span['palette'], 'highlight': '#FFFFFF'}},
+                     {'css': span['css'] + ['.s-total .num{color:#fff}']}):
+        try:
+            theme_style({**span, **mutation})
+            raise AssertionError('unreadable theme accepted')
+        except SystemExit:
+            pass
     with tempfile.TemporaryDirectory() as d:
         for brand in BRANDS:
             _, sample = build({**L, 'brand': brand}, d)

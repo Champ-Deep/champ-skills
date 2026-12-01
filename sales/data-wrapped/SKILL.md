@@ -153,7 +153,7 @@ The player and every shape are hand-written in `assets/carousel.html`: type from
 ## Other brands
 
 1. Read the selling brand’s guidelines for approved logo artwork and grounds, heading and body fonts, export fonts, colour roles, and a signature shape. If a reversed lockup is not approved, use its official full-colour lockup on a light cover.
-2. Copy one JSON in `assets/brands/` to `<brand>.json`. Its filename is the ledger key. Set the display name, logo, alt text, approved cover colour, five grounds with their inks, light grounds, risk and idle colours, band pairs, fonts and shape colours. Use the `css` list for brand-specific artwork and type treatment. Keys are discovered automatically. Do not edit Python or the player.
+2. Copy one JSON in `assets/brands/` to `<brand>.json`. Its filename is the ledger key. Set the display name, logo, alt text, approved cover colour, five grounds with their inks, light grounds, risk and idle colours, band pairs, fonts and shape colours. Keep `css` to layout and typography. Set `footerOpacity` per ground and `monthInk` on cover or rhythm if highlighted labels need different ink. Badge, pick and send colours belong in the palette. Keys are discovered automatically. Do not edit Python or the player.
 3. Add the approved PNG beside the theme or point to an existing logo under the brand-guidelines directory. Run `python3 scripts/wrapped.py check`. It builds the sample for every theme and rejects unreadable ground and band pairs, risk-coloured idle marks and the wrong cover ground.
 4. Change only `brand` in a copy of the sample, build with `--export`, then run the player, phone, still and mail-draft checks in step 5. Show the cover, total and top audience first. Keep all sample marks.
 
