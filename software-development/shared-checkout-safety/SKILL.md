@@ -73,6 +73,12 @@ git diff --cached --stat    # confirm the staged set is what you meant
 Committing someone else's work makes it indistinguishable from yours in the
 history and quietly steals their attribution.
 
+Never batch an edit and a `git add` of the same path in one parallel call
+block: independent calls in a block run concurrently, so the index can capture
+the pre-edit bytes and your commit ships the version you meant to replace.
+Stage only in a call that returns after the write landed, then read
+`git diff --cached` on that path before committing.
+
 ## 4. Do not delete or revert what you did not create
 
 Another agent's uncommitted changes are not debris. Do not `git checkout .`, do
@@ -129,6 +135,20 @@ box. Get it green before writing code:
   lands in a directory that already exists as something else, you are editing
   the wrong tree. Verify `git rev-parse HEAD` matches the remote you intended
   before writing code.
+
+## Editing a file someone else may be editing
+
+- **Assert before you replace.** Exact-string patches on a shared file run
+  `assert text.count(old) == 1` (or fail on zero and on multiple matches)
+  before writing. A file that changed between your read and your write otherwise
+  makes a fuzzy replace land in the wrong spot or silently no-op; the assert turns
+  it into a re-read. Re-read the file and re-derive the anchor from what is on disk
+  after any failed assert, and never retry the same stale anchor.
+- **A write refused because the file changed on disk is a re-read, not an obstacle.** The refusal exists because another writer moved the content: read what is on disk now, plus its diff against HEAD, and fold your edit into what is there. Deleting the file to clear the guard and recreating it from your own copy satisfies the check while destroying every uncommitted byte that writer had.
+- **A push publishes the whole branch, not just your commits.** Run
+  `git log origin/<branch>..HEAD --oneline` first: if another session committed
+  and never pushed, their commit rides up with yours. Say in the report what else
+  the push carried, so attribution and any rollback are not a surprise.
 
 ## Shared scratch evidence
 

@@ -30,6 +30,12 @@ A description is source text that Google and AI answer engines read, next to the
 6. `python3 scripts/lint.py desc.txt` (add `--short` for Shorts). Fix every FAIL.
 7. Stage, do not publish. Hand Deep the text and the video ID. Description edits are made in YouTube Studio by a person.
 
+## Retrofit an existing channel
+
+1. Get the list with view counts and description length in one pass: `yt-dlp --flat-playlist --playlist-end 30 --print '%(id)s|%(view_count)s|%(title)s' <channel-or-playlist-url>`.
+2. Read each description separately with `yt-dlp --skip-download --playlist-end 30 --print '%(id)s|%(description)s' <url>`. Step 1 must stay `--flat-playlist`: only the flat extractor carries description text, and it comes back as plain output, so write it to a file rather than passing it through a line-splitting pipe, which truncates multi-line descriptions.
+3. Rewrite the shortest descriptions on the highest-view videos first, then record the pre-edit view count from search for the measurement table.
+
 ## Shorts
 
 One screen of text: 2 sentences, 3 bullets, the link, 3 hashtags. No chapters. Add a pinned comment only if the link matters.

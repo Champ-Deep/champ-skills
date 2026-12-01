@@ -53,6 +53,7 @@ before anything is wired to it.
 
 ## Pitfalls
 
+- If the standalone llama.cpp build can load a GGUF but Hermes cannot, compare the actual server build and `general.architecture` failure before changing the weights. Hermes's managed runtime uses its own PM pin, not the shell's `llama-server`; an unsupported architecture will not be fixed by re-downloading. Use a supported engine update or a verified custom endpoint. Inspect listener PID and executable without dumping argv, which can contain the managed server's loopback API key.
 - Current llama.cpp builds dropped `-no-cnv` from `llama-cli` (it exits 1 with `invalid argument`). For a one-shot smoke use `-st` (single turn) with `< /dev/null`, or `llama-completion`.
 - A 17 GB mmap'd GGUF on a 32 GB Mac beside Chrome and OrbStack pushed swap from 7.7 to 18.6 GB and free disk from 25 to 13 GiB during `llama-bench`. Gate the run on free disk of at least 25 GiB after the download, and expect swap to stay high for a while after the model unloads.
 

@@ -105,6 +105,31 @@ See `references/supplied-and-demo-data.md` for the ingest contract: preview then
 commit, normalisation of supplied headers and codes, and the real-file test that
 guards the field mapping.
 
+## Gate the prose, not just the figure
+
+A figure can pass the predicate and still ship wrong, because the sentence
+around it is written by a person or an agent who is not re-running the count.
+Put the same gate on the copy: extract every numeric token from every rendered
+string, compare it against the set of computed facts, and fail the build
+listing the offending line. A regex over the copy against a set of derived
+values costs nothing, and it blocks the failure this class of deliverable is
+most likely to have: a confident sentence citing a number nothing produced.
+A build-time failure beats a checklist item, which gets skipped under a
+short fuse.
+
+Two limits, and both belong in the artifact, not in your head:
+
+- **The guard reads numbers, not claims.** "Finished first and second" cites
+  no digit and passes. Any claim made in words gets read against the counted
+  facts before it ships.
+- **Period names are numbers too.** Flag a month or period the data does not
+  contain: "April was huge" is the same lie as an invented total. Skip the one
+  period word that is also a common verb, or every sentence containing it
+  reports a false positive and the guard gets switched off.
+
+Where the deliverable is a page or a deck, make the copy part of the same
+build step so the gate cannot be run without it.
+
 ## Both halves of a headline pass the identical gate
 
 A market claim almost always has two halves: an entity count and a people

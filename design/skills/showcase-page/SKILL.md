@@ -37,6 +37,7 @@ The kit is what makes these pages beautiful, and it is not optional. In a same-b
    - open each screenshot in three bands (hero, middle, bottom) with the vision tool;
    - list the defects, fix them, and reshoot.
    Stop only when a round finds nothing worth fixing. One write followed by one look is not a design pass.
+   **Tell the vision pass what is deliberate before you ask it for defects**, and ask for concrete breakage (clipping, collision, contrast, dead space, unequal panels). A critique given no intent reports the page's signature as the defect, so a night-into-sunset hero comes back as "generic B2B sunset" and tilted stat cards as "haphazard". Discount style objections unless the brief named them as wrong: fixing them away is how a page loses its identity and ends up reading as the plain one.
 
 ## What went wrong before (do not repeat)
 

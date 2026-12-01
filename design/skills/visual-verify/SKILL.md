@@ -370,6 +370,8 @@ cheap answer to a yes/no), so the geometry probe is what makes the claim checkab
 pass is what catches what the probe cannot, such as a tag parked over an illustration it
 should not be sitting on.
 
+**A vision pass invents positional defects as readily as it misses them.** It calls radial seats unevenly spaced when the CSS put every one on the same radius at equal angles, or a centred label off-centre, because a screenshot gives no way to measure symmetry. Measure before editing CSS for any claim about position, spacing, alignment or centring: bounding rects, then radii and angles from the page (`atan2` of each child's offset from the centre returns the seat angles directly), and keep the fix only if the number confirms it. Same rule as the reflex above, from the other side: geometry is evidence, the eye's reading of it is testimony.
+
 **ASCII and monospace drawings are gated by measurement, not by eye.** A vision pass reads a
 rule that stops 7 characters short of the text, or a table cell one column right of its header,
 as "aligned", because a one-character offset is a few pixels in the screenshot. For every fenced

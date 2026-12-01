@@ -1,7 +1,7 @@
 ---
 name: visual-report-builder
 description: >
-  Build magazine-quality, single-file HTML reports, briefs, dashboards, and strategy pages with editorial design language. Use whenever the user asks to create a report, brief, one-pager, dashboard page, strategy document, client overview, partnership summary, deal tracker, campaign report, performance review, or investor update. Also trigger for: "make this visual", "build a report page", "HTML report", "visual dashboard", "strategy page", "make this look editorial", "client-facing report", "this report looks basic", "make it premium", "add micro-interactions", "make it visual interactive", year-in-review, Wrapped, recap story (tap-through card set: references/story-report.md). MANDATORY TRIGGER for any single-file HTML report prioritizing visual storytelling. NOT for interactive dashboards (use data:interactive-dashboard-builder) or web apps (use frontend-design).
+  Build magazine-quality, single-file HTML reports, briefs, dashboards, and strategy pages with editorial design language. Use whenever the user asks to create a report, brief, one-pager, dashboard page, strategy document, client overview, partnership summary, deal tracker, campaign report, performance review, or investor update. Also trigger for: "make this visual", "build a report page", "HTML report", "visual dashboard", "strategy page", "make this look editorial", "client-facing report", "this report looks basic", "make it premium", "add micro-interactions", "make it visual interactive", year-in-review, Wrapped, recap story (tap-through card set: references/story-report.md), concept board, mock-up board, "show me what it would look like". MANDATORY TRIGGER for any single-file HTML report prioritizing visual storytelling. NOT for interactive dashboards (use data:interactive-dashboard-builder) or web apps (use frontend-design).
 ---
 
 # Visual Report Builder
@@ -289,6 +289,18 @@ call-to-action in large serif italic.
 - Bold one key phrase in the question (color it with the warning/gold accent).
 - Attribution below: mono, tiny, who this question is for.
 
+### Pattern 6: The Concept Board
+
+A set of proposed artefacts (offers, invitations, messages, collateral) rendered as objects rather than described as ideas. A reader cannot judge an offer from a paragraph, and "here are ten ideas" gets a nod; the same ten drawn as cards, phone screens and tickets get a decision.
+
+**Structure:**
+
+- One `.stage` per artefact: a tinted ground with the object centred on it, a numbered header (`04` plus title plus who it is for), then a caption grid in fixed roles: what the recipient feels / what in this is real / what is sample or still to do / effort. The fourth role is what keeps an honest board honest: every mock-up contains work that does not exist yet, and the caption is where that is admitted.
+- Sticky tier filter buttons across the top that show and hide stages by audience (everyone, top 30, top 10, after the event), so the reader can see what each tier receives without scrolling for it. Drive them in the verification run and assert the visible stage numbers, since a dead filter looks perfect in a screenshot.
+- Objects are drawn as the physical thing, card, phone, sheet, ticket, with a shadow sitting on the ground. A wireframe box floating on white reads as an unfinished spec, which is the opposite of what a concept board is for.
+
+**Rules:** real names, real companies and rights-cleared photos only, never a stock face standing in for an attendee; illustrative figures carry the SAMPLE stamp (Hard Rule 11); every claim in a caption says where it came from.
+
 ---
 
 ## Chart.js Integration
@@ -571,7 +583,7 @@ reports the app generates.
    identifier (stall code, hall, URL, row id) by looking it up inside the build
    script against the fetched dataset instead of typing it, and fail the build when a
    lookup returns nothing: a hand-transcribed identifier is an error that reads as
-   fact on the page, and the count of records the build resolved is a footer line.
+   fact on the page, and the count of records the build resolved is a footer line. Keep the page markup in a separate template file and let the build script fill its `[[TOKEN]]` placeholders into it, so the script can assert that none survive in the output: a page-sized f-string breaks on escaping long before it breaks on logic.
 9. **Never invent a rule either.** A label or explanation that describes system logic
    (what a gate means, what would flip it, which statuses a stat counts) is a claim
    about code. Read the code that defines it and match the words to it: a "held for a
@@ -590,6 +602,8 @@ reports the app generates.
    stat strip off the 390 first screen. Measure the stat numbers' tops against the
    phone viewport height when the brief names a first-screen contract.
 
+11. **A mock-up's placeholder number carries its own stamp.** A concept board shows artefacts that do not exist yet, so some figures are placeholders by design. Put a visible SAMPLE chip on the object beside every one of them, and a two-key legend in the hero saying which mark means real data and which means a figure still to be pulled: a placeholder with no stamp at its point of use is read as a result, then copied into something that prints.
+
 ---
 
 ## Verify before delivery (mandatory)
@@ -603,6 +617,8 @@ python3 visual-verify/scripts/shoot.py <output.html> --widths 390,1440 --themes 
 ```
 
 Then **open every screenshot with the Read tool** and critique it. Not the file listing, the images. A screenshot you did not look at has verified nothing.
+
+Two capture gaps that reading the page shots will not close. First, when the page is a grid of mock-ups, each artefact in its own stage, a page shot cuts objects at the seams and shrinks them to thumbnails, so a cropped face and a title colliding with a photo both vanish at that scale: screenshot each stage element (`page.query_selector_all('.stage')` then `el.screenshot()` at device scale 2), montage two or four into a contact sheet with PIL, and put one vision question per object. The page shots stay, because elements carry no context. Second, probe containment against each stage's own box (`child.right > parent.right + 1`, plus `container.scrollWidth > container.clientWidth`): a fixed-width object inside a padded stage overruns the stage's content box while every pixel still sits inside the page, so horizontal overflow stays green and the card sits flush against its own frame. Run that at both widths, because the padding absorbing the overrun is breakpoint-dependent.
 
 The four things this catches that nothing else does:
 

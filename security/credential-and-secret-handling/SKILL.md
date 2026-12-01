@@ -123,9 +123,18 @@ code only), never by printing the file back.
 A one-time setup link, invite or reset token you just minted is a credential: the
 secret is the URL, so it travels exactly like a password.
 
-- Deliver it as a file, never inline in chat text, and never into a vault note or
-  a repo. One line in the message: what it is, where the file is, when it expires,
-  what to do when it does.
+- Deliver it where he will act on it: open the URL in his own browser (the tab is
+  the destination) or write the file to disk. One line in the message: what it is,
+  when it expires, what to do when it does.
+- **If he asks for the link, paste the URL in chat, once.** A clipboard copy, an
+  already-open tab, or "it is in a file" is not the link, and answering with any
+  of those costs a round trip every time he repeats the request. He asked twice
+  for a reason: he wants the text.
+- Short-lived single-use links are the one class that may travel inline, because
+  the exposure closes when he redeems it. Say it is single-use, say the expiry,
+  tell him to use it now, and offer to reissue. Passwords, API keys and anything
+  reusable still never go inline: one line declining the print plus the copy
+  command or file path, no lecture.
 - Mint it single-use with a short expiry, and name the endpoint that reissues it.
   A link redeemable twice, or one that outlives its window, is a standing password
   reset in whoever's inbox holds it.
