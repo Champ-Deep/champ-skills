@@ -38,6 +38,19 @@ Wider published range across vendor guides: USD 50 to 5,000 per meeting; a typic
 
 Users, VAs and clients are free on HeyReach; a sender is one LinkedIn account. Automation tools are not endorsed by LinkedIn, so the client contract should not promise a tool by name.
 
+## Cold email infrastructure (per mailbox)
+
+| Item | Rate | Basis |
+|---|---|---|
+| InboxKit mailbox, Google or Microsoft 365 | USD 3.00 a month monthly, 2.70 quarterly, 2.50 annual, same at any volume | inboxkit.com/pricing.md, read 1 Dec 2026 |
+| InboxKit pre-warmed mailbox | USD 6 (2 to 4 weeks warmed), 7 (4 to 8), 9 (8 plus) a month, plus a one-time domain fee from USD 12.50 | same page. Domain names come from inventory, not the client's brand |
+| InboxKit warm-up and InfraGuard add-ons | not printed on the page; InfraGuard first month free | read the dashboard before costing. Internal working figure: about USD 6 a month per mailbox with warm-up |
+| Domain | USD 12.50 a year | InboxKit live check, 2 Nov 2026 |
+| Instantly Growth (sequencer) | USD 47 a month monthly, unlimited accounts and warm-up | instantly.ai/pricing, read 1 Dec 2026 (plain curl works when the extractor is out of credits) |
+| Contact data through Treg | about USD 0.037 per usable contact as run, USD 0.015 when staged | Virtusa build, Sep 2026 (`treg-contact-pipeline`) |
+
+Worked example of a 100-contact done-for-you email test: `Efforts/Active/Kyle Fisher F500 CEO Test/Kyle Fisher F500 CEO Test.md` (cost about USD 324, anchor USD 1,500, lean USD 1,100, floor USD 900).
+
 ## Cost model shape
 
 1. Tools per seat x seats, plus data and enrichment, plus labour (title and cost centre only).

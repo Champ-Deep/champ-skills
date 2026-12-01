@@ -83,6 +83,15 @@ Deep rejects flat price lists: every price on the page must read as computed. Wo
 - **Leak sweep uses word boundaries.** A plain substring match flags `APAC` inside "capacity".
 - **Frontend cards for this lane can log `skipped_nonspawnable`.** Check `hermes kanban show <id>` about a minute after creating the card. If it says that, build the page in the main lane with the showcase kit and still send it to the reviewer.
 
+### 9. Small paid test asked for by email ("send N emails and quote it")
+
+- **Read the thread both ways before building.** Pull the inbound and Sent Items for the address. A first reply from Deep may have asked something the prospect already answered ("I would like you to send them"), and the quote then goes out on the stated basis instead of waiting on a redundant question.
+- **Fetch the prospect's own domain.** A parked or coming-soon page changes the bid: a live page becomes a prerequisite in the reply, and an unknown buyer means money up front (50% to start, 50% before the first send), never work on credit.
+- **Promise gates, not outcomes.** Read the newest Harbinger usage review for real production sends before writing any expectation. With no benchmark of ours at that seniority, the quote commits to delivered count, verification, approval before send, reply handover and a report, and says in words that no reply or meeting count is promised.
+- **Quote every element as quantity times unit rate** (setup, data, enrichment and verification, mailbox setup, warm-up, signals, messaging and sending) so the total reads as computed, and keep the plain data line at or under the internal per-record ceiling: the value sits in the work lines.
+- **Timing is part of the quote.** Warm-up is 14 to 21 days, so state the first send date; when that lands in late December, warm through the month and send the first full week of January.
+- **Work first, one decision.** Stage the reply through an `inbox` card created running (body text verbatim from the note, banned-term list for cost, floor and tool names), then one send-decision card: A send as staged, B change the total, C hold. A price card followed by a draft card costs Deep two round trips for one mail.
+
 ## Always-on rules
 
 - No em dashes anywhere in the note, the reply or the card.
