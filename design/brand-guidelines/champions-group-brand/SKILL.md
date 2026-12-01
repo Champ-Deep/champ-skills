@@ -313,6 +313,16 @@ Deep's rulings on Champions Group backdrops, from a full reject round:
 - No public example was found of a group putting every company in one backdrop; groups publish one scene per brand. Offer a per-ecosystem set when a single image keeps reading as twelve stickers.
 - The logo PNGs are cropped flush to the ink with no padding. That is not clipping, but leave real margin around them.
 
+### Per-brand backdrops (the 12 companies)
+
+The system Deep approved, one set per brand: a dusk or night photo (SPAN Aurora), a 16-bit pixel scene (LakeB2B Pixel Lake) and a minimal textured wall with brand-colour lines (SPAN Contour). Scripts, prompts and every subsidiary logo file are in the vault at `Atlas/Context Docs/Design/Zoom Backdrops/_source/round2-brands/`; reuse them before hunting again.
+
+- **Check the live site, not only the vault note, for what a brand does.** Vault notes were stale: Champions Club is yacht charters and luxury stays (champions.club), IP Momentum sells enterprise VoIP devices, the cloud company is spelled Cirrologix (cirrologix.com, a Salesforce partner), InfraTech trades as Champion Infratech (beach lagoons), Health.fit runs the Longevity Club.
+- **Fetch brand sites with `curl -4`.** Several brand hosts fail over IPv6 from Deep's Mac and return nothing, which looks like a block.
+- **Pick the plate ground from the logo files that exist.** Club, recruitChamp and Cirrologix have only a white-ground logo, so their scenes must be dark top-left; Infometrics and Champ.fit have only a dark logo, so theirs must be light (dawn or daylight). Never recolour a logo to fit a scene.
+- **The IP Momentum logo file carries a Govt of India authorisation block** to the right of the mark. Crop at the first transparent gap before using it.
+- **Small logos set the canvas.** Club, recruitChamp, Infometrics (121px), Champ.fit and Health.fit only exist below 380px wide, so they ship at 1280x720 like SPAN; ask for larger files before a public download.
+
 ## Key Stats (for content)
 
 | Metric | Value | Source |
