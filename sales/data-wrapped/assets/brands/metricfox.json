@@ -57,7 +57,7 @@
     "discMid": "#F68C1F",
     "groove": "#666666",
     "risk": "#B00020",
-    "pickBorder": "var(--line)",
+    "pickBorder": "#666666",
     "badge": "#EAF1F8",
     "badgeInk": "#00529C",
     "pickFill": "#EAF1F8",

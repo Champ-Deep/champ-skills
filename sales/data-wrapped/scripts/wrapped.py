@@ -179,6 +179,9 @@ def logo_uri(L, override=None):
 
 def theme_style(t):
     palette, grounds = t['palette'], t['grounds']
+    for key, value in palette.items():
+        if not isinstance(value, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', value):
+            die(f'palette.{key} must be a literal #RRGGBB colour')
     if grounds['cover']['bg'] != t['logo_ground'] or palette['idle'].lower() == palette['risk'].lower():
         die('unapproved logo ground or risk colour on idle lists')
     def lum(color):
@@ -207,6 +210,10 @@ def theme_style(t):
     for k in ('cover','rhythm'):
         pairs.append((grounds[k]['bg'], grounds[k].get('monthInk', high)))
     cover = grounds['cover']
+    if 'pickBorder' in palette:
+        lo, hi = sorted((lum(palette['pickBorder']), lum(cover['bg'])))
+        if (hi + .05) / (lo + .05) < 3:
+            die('pick border needs 3:1 contrast against the cover ground')
     pairs.extend([(high,dark), (badge,palette.get('badgeInk',dark)), (grounds['audience']['bg'],palette['primary']),
                   (palette.get('sendFill','#FFFFFF'),palette.get('sendInk',dark)),
                   (palette.get('pickFill',blend(cover['bg'],'#FFFFFF',.09)),cover['fg']),
@@ -472,6 +479,8 @@ def check():
         pass
     span = BRANDS['span']
     for mutation in ({'palette': {**span['palette'], 'highlight': '#FFFFFF'}},
+                     {'palette': {**span['palette'], 'pickBorder': 'var(--line)'}},
+                     {'palette': {**span['palette'], 'pickBorder': span['logo_ground']}},
                      {'css': span['css'] + ['.s-total .num{color:#fff}']}):
         try:
             theme_style({**span, **mutation})

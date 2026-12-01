@@ -54,7 +54,7 @@
     "discMid": "#2D9B55",
     "groove": "#1A3A4A",
     "risk": "#E8415A",
-    "pickBorder": "var(--line)",
+    "pickBorder": "#8FA0AC",
     "filled": "#1B6B3A"
   },
   "shapes": [
