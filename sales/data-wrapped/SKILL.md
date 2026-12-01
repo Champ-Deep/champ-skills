@@ -118,6 +118,7 @@ A deck that builds is not a deck that reads. Check all of these on every build:
 4. Load the player in a 390 pixel wide viewport and measure that no text on any slide crosses the footer line or the slide edge. Type has pixel floors for phones, so a slide that fits at 1080 can overflow at 390.
 5. A long account, audience or campaign name: lines marked `data-fit` shrink to fit, but a name that wraps to three lines will push the slide over. Look at that slide twice.
 6. Every fix starts this list over. A check that ran before your last edit says nothing about the file you are about to hand over: re-run `build --export` and the whole list after the final write, and never report an earlier pass as covering the current deck. The measurement discipline behind items 2 to 4 is `interactive-data-app-verification`: assert state and geometry in the DOM first, then open every PNG, and let the measurement settle any disagreement between the eye and the audit.
+7. A pixel compare between two builds (a theme change against main, a brand against its last approved stills) is only valid when both exports are warm: the first `--export` in a fresh session has rendered every slide with 12,000 to 22,000 changed pixels against the same code exported again, while repeat exports matched at 0. Export each side twice and compare the second runs, and rerun before calling any nonzero count a regression.
 
 ### 6. Deliver
 
