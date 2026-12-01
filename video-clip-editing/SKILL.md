@@ -174,3 +174,4 @@ Curriculum and drills: `/Users/deep/Celsus/Atlas/Research/Editing Curriculum - S
 - If something is blocked, name the blocker plainly instead of substituting
   plausible output.
 - Deliver finished files as `MEDIA:` cards, never bare paths.
+- Every upload gets a description written with the `video-description` skill from the final transcript, staged for Deep, never published by us.

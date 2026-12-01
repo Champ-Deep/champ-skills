@@ -45,6 +45,8 @@ Length: 120 to 220 words on LinkedIn. Lists use a line break per item, no bullet
 
 ## Platform cuts
 
+YouTube and Shorts descriptions follow the `video-description` skill, not this table.
+
 | Platform | Cut | Limit |
 |---|---|---|
 | LinkedIn | Full post | 220 words, no links in body, link in first comment |
