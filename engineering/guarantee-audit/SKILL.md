@@ -235,6 +235,11 @@ the author. Run the visual verification gate and open the screenshots.
 - **A healthcheck that discards its return value always passes.** Assert on the
   exit code and prove it red with the dependency absent.
 - **A gate that reuses a fetch helper inherits its content filters.** When a compliance read (robots.txt, a manifest, a policy file) goes through a page fetcher, read that fetcher's reject rules (content-type allowlist, block-page or captcha regex, size cap) and feed the gate a body that trips each one. A robots gate that caught every fetch error as "allowed" silently ignored any robots.txt containing `Disallow: /captcha/`, because the page fetcher's challenge regex rejected the file.
+- **A path match in front of a catch-all router is a denylist.** When the handler
+  sends every unmatched POST path to the same action function, a guard that refuses
+  `path == "/api/act"` lets `/api/act/`, `//api/act` and `/x` through to it. Read
+  the router's fallthrough, allowlist the exact paths the untrusted channel may
+  use, and probe a trailing slash and an unknown path with the refused action.
 - **A guard in the route is not a guard in the service.** Any non-HTTP caller
   bypasses it. Check where the refusal actually lives.
 - **Local green is not the deployed system.** A container that boots healthy
