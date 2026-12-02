@@ -78,6 +78,7 @@ doc that asserts "the gate has no parameter X" is worth nothing unless checked.
   download note read 2 of 5 file routes on a stale head and called downloads
   unlogged, while `api/payroll/export` already logged every download.
 
+- "Shipped today" is read at the newest head of every local clone of the repo, not the one checkout you opened. A worktree's `origin/main` is its last fetch: list sibling clones (`find ~/Celsus/Projects -maxdepth 3 -name .git` then `git -C <d> remote -v` for the same URL), run `git for-each-ref --sort=-committerdate refs/remotes` in each, and read at the newest, naming the head and its date in the note. An ESS mobile-flow note read plane-value's `origin/main` (1bb8dc6, 26 Oct) as current, while another worktree held developer00777/ESS main at bc18628 (16 Nov, 11 commits that changed balances, login delivery and added a Today tour overlay). Also grep the effort's sibling notes and same-meeting cards for facts the note marks unverified (live auth provider, implementation owner) before writing "not read".
 - A protection the design leans on (Postgres RLS, auth middleware, a route
   disable list, a "denial never falls back" rule) is traced to the code that
   runs under the default config, not taken from a docstring or migration
