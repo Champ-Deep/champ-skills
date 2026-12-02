@@ -216,6 +216,14 @@ switch the pin.
   only cheap "is my code the running code" probe. If the string you are chasing
   appears in neither the repo nor the served bundle, say so and label the cause
   an inference rather than presenting it as verified.
+- A Worker name is not a product identity: several repos can carry the same
+  `name` in wrangler config, and the last upload wins. Before calling a Worker
+  "the deployed build of X", fetch its root and read the `<title>`, then list
+  every repo whose config names it (`gh repo list <org> --limit 300` for each
+  owner in the team's remotes, grep the config) and match the upload time to a
+  push within minutes. One December plan called the live `queryable-chatbot`
+  Worker the HR chatbot of "unproven commit" while it served an unrelated
+  Agent-to-Agent demo pushed from another org repo two minutes before upload.
 - An auth provider's **publishable/frontend key is origin-bound** while its
   secret key is not: a live key refuses to initialize on a host outside the
   provider's allowed origins (an `*.workers.dev` URL), and a test key usually
