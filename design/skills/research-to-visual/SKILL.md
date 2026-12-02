@@ -45,6 +45,8 @@ Before any HTML, write this brief (in your working notes, not in the page). Ever
 
 If the research has few numbers, do not invent any. Use structure visuals instead: comparison matrix, ranked list with status glyphs, timeline, 2x2, option cards, a source-agreement strip ("3 of 8 sources agree").
 
+**When the ask is recurring history** (pull up what to raise with a team or vendor across past conversations), the page is not a request list: frame it as dated problem statements, each proved from the record, with the concrete asks demoted to the fix plan. Follow `references/problem-statements.md` before writing the brief.
+
 ## Step 3: Hard rules
 
 1. **Never invent a fact.** No numbers, dates, durations, names, causes or estimates that the text does not state. Arithmetic on stated figures is allowed (rates, shares, multiples, "28 to go") and is labeled as computed. No extrapolation. If the text gives "this week", the page says "this week", not a calendar date.
@@ -170,6 +172,8 @@ Motion rules:
 5. If the page is over budget, measure the height of each top-level block, cut the tallest, re-run. Cheap levers first: widen assertion headline `max-width` to about 44ch, shorten sub-lines under 82 characters, match grid column count to item count, then padding. Leave at least 100px of slack at both viewports.
 6. The bar: would a design-led SaaS company ship this? If a section is a text box with a number in it, add its visual or cut it.
 7. If no browser is available, say so and label the page UNVERIFIED, listing what was not checked.
+
+`references/problem-statements.md` (the ask is "what should we raise with this team" across past conversations: framing, dated proof, provenance gates)
 
 ## Mechanism figure: the Anatomy skill (verified 2026-10-26)
 

@@ -96,7 +96,7 @@ The Champions Group logo is a red serif "Champions" wordmark (logo red about #E9
 | `ChampionsGroup_Logo_Transparent_720.png` (720 x 452) | web pages, Artifacts and single-file HTML on white or light grounds, embedded as a base64 data URI |
 | `ChampionsGroup_Logo_Reversed.png` and `_720.png` | dark grounds (dusk heroes, ink panels, dark mode): wordmark and "@" in white, figure and "Group" stay orange |
 
-Files live in the Celsus vault at `Other/Skills/champions-group-brand/assets/`. When they are not in the account copy of this skill, read them from there. For a web page, resize to about 2x the display width before embedding (300px wide for a 60px-tall nav logo) to keep the page light.
+Files live in the Celsus vault at `Other/Skills/champions-group-brand/assets/`. When they are not in the account copy of this skill, read them from there. For a web page, resize to about 2x the display width before embedding (300px wide for a 60px-tall nav logo) to keep the page light. Do the whole thing from the shell and never paste encoded bytes through a tool call: `sips -Z 300 <asset> --out <scratch>/logo.png && base64 -i <scratch>/logo.png | tr -d '\n' > <scratch>/logo.b64`, write the page with a `__LOGO__` token in the `src`, then substitute the file contents in a script so the payload never enters context. Read the resized pixel size with `sips -g pixelWidth -g pixelHeight` and set those values as the img's `width`/`height` attributes: CSS sizing alone still trips the audit's intrinsic-dimensions warn.
 
 ### Placement rules
 

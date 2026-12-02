@@ -19,7 +19,7 @@ Actions: `decide` = open_pr, push_feature_branch, create_branch, create_card, un
 
 - **Probing the gate with a spend-carrying action proves nothing.** `spend` sits in FACTORY_ASK, so any test card that mentions a cap, a price or a purchase returns `ask_deep` however healthy the gate is, and it reads as a broken gate. Probe with a spend-free action (`open_pr`, `run_tests`), and treat `ask_deep` on anything priced as the designed answer to work around by staging, never by loosening the set.
 
-For a business or people decision (not a code action) use `decider.py ask "<situation>"`; it matches Deep's precedents in the Celsus Decision Desk and abstains when none covers it.
+For a business or people decision (not a code action) use `decider.py ask "<situation>"`; it matches Deep's precedents in the Celsus Decision Desk and abstains when none covers it. State the action being considered, not an inventory of excluded actions: the hard-hold matcher can read a negated spend term as a spend proposal. For record-only work, use the matching `act` verb, such as `create_card` or `write_report`, and keep the no-execution guardrails on the card. Never use a prep verdict to release a held action.
 
 ## A new proactive automation ships record-only first
 

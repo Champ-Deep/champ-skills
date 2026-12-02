@@ -292,7 +292,9 @@ head. Run the normal classification (interviews are always DEEP), then apply thi
    message back to the talent owner. Both candidates get a decision, never one waiting on
    the other's.
 
-Question design principles and the hiring signals AI companies publish about themselves live
+When the meeting is a partnership or exploratory call with an entity that has never told us what it wants, the structure flips from SPIN: their product first, our past work second, the ideas third, because a founder opens up about their own thing and his words become our campaign copy. Question ids in call order, a must-ask priority, and proof only from ready case studies. The full order, the ideas block and the build gates live in `celsus-client-call-prep`'s `references/partnership-call-structure.md`.
+
+Question design principles and the hiring signals AI companies publish about themselves live in
 in `references/interview-question-design.md`. If Deep asks for a page he can hold on his
 phone rather than a markdown brief, build the deliverable with `executive-one-pager` and
 supply its content from this section; the one-pager's budget, claim-audit and contrast gates
