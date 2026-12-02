@@ -49,6 +49,8 @@ Remote D1 and secrets ordering (learned on Deepbot v2):
 - `wrangler whoami` may not list a d1 scope yet `d1 migrations apply --remote` works; read the CLI result, not the scope list.
 - Syncing the vault copy: `rsync -a -c` (checksum). Without `-c`, git-archive mtimes make every file look changed (883 vs 87 real).
 - Signed-in live checks need Deep's Clerk session; the browser vault holds no toolkit login. List them as the one open item instead of claiming them.
+- A shipped Toolkit feature can still be dark: read `select key from toolkit_settings` on remote D1 after the deploy (keys only) and report each flag the release depends on (`playground_enabled`, `topups_enabled`, `api_keys_open`) as on or off. An unset row reads 0. V2 shipped "the playground" with `playground_enabled` absent, so it was live code behind a closed switch; turning it on spends operator money, so it is a decision for Deep, never a silent post-ship step.
+- Probe every host the pages load, not only the hosts in `routes`: the shells load `assistant.deependhq.com/static/widget.js`, and when that name does not resolve every page logs one console error and Ask Deep is gone. A pre-existing failure still needs a card that holds it.
 
 Pre-merge checklist (release branch):
 
