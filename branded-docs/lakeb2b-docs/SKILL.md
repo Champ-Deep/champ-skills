@@ -72,6 +72,8 @@ casual.
 
 Hard rules:
 - No em-dashes anywhere. Use periods, commas, colons, or restructure.
+- Logo: the cover uses the real file, `LakeB2B_Logo_Reversed_720.png` from lakeb2b-brand-guidelines, already embedded in the template as base64 (44mm wide, print minimum 30mm). Never redraw it as an SVG mark plus typed "Lake B2B" text; a v0.1 guidelines PDF shipped that way.
+- A section eyebrow and its headline stay on the same page as the first lines below them (`break-after:avoid` on the heading, `break-inside:avoid` on the heading group). Check the last block of every page with PyMuPDF: a headline that ends a page, or wraps across two, is a defect.
 - Category lowercase: "the B2B growth stack". Promise uppercase: ENABLING GROWTH.
 - White text on every purple or navy panel. Gold never carries body text on white.
 - Verticals are small-caps no space: SalesTech, MarTech, RecruitTech, GrowthTech.

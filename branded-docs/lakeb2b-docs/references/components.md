@@ -41,8 +41,7 @@ Add client name, contact, and date only when known. Never ship a visible
   <!-- keep <svg class="cover-bg"> ... </svg> from the template -->
   <div class="cover-inner">
     <div class="brandrow">
-      <!-- keep <svg class="brandmark"> ... </svg> -->
-      <span class="brandname">Lake<b>B2B</b></span>
+      <!-- keep the <img class="brandlogo"> from the template: the real reversed logo file, never a redrawn mark or typed wordmark -->
     </div>
     <div class="cover-eyebrow">{{EYEBROW}}</div>
     <h1 class="cover-h1">{{HEAD}} <span class="grad">{{HEAD_ACCENT}}</span></h1>
@@ -173,21 +172,6 @@ shown on their own line, the total equals sub-total plus those lines.
 ```
 
 ## Motif SVGs
-
-Logo mark (data-dot network, drop into `.brandmark`):
-
-```html
-<svg class="brandmark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-  <g stroke="#FFFFFF" stroke-width="1.2" opacity="0.5">
-    <line x1="9" y1="14" x2="22" y2="9"/><line x1="22" y1="9" x2="31" y2="18"/>
-    <line x1="9" y1="14" x2="14" y2="27"/><line x1="14" y1="27" x2="27" y2="31"/>
-    <line x1="22" y1="9" x2="14" y2="27"/><line x1="27" y1="31" x2="31" y2="18"/>
-  </g>
-  <circle cx="9" cy="14" r="3.2" fill="#FFB703"/><circle cx="22" cy="9" r="3.6" fill="#DD1286"/>
-  <circle cx="31" cy="18" r="3" fill="#FF6903"/><circle cx="14" cy="27" r="3" fill="#7A76DA"/>
-  <circle cx="27" cy="31" r="3.4" fill="#FFFFFF"/>
-</svg>
-```
 
 For the cover background gradient and curved-line / network motif, copy the
 `<svg class="cover-bg">` block from `assets/document_template.html`.
