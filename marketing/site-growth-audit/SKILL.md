@@ -53,6 +53,8 @@ git log --oneline 2>&1 | head -3
 
 **The duplicate-content check is the one that finds the big defect.** Sibling entity URLs on a site built with one prerendered file per page type will all hash identically, and a nonexistent slug will hash identically too. That single test finds more ranking damage than any amount of tag auditing, and it is four lines of shell. Run the full SSR and vibe-coded SEO pitfall floor in `seo-toolkit/references/ssr-seo-hygiene.md` alongside it (empty CSR shells, soft-404 SPA fallbacks, client-mutated meta/canonicals, `<div onClick>` navigation, split-text H1s, `opacity: 0` or canvas-trapped copy, accidental `noindex`).
 
+**Read a URL's status without `-L` before calling it a served page.** `curl -sL` follows the whole redirect chain and returns the destination's body, so a legacy template that 307s and then 301s to a real page reads as "200, wrong title, no canonical". Print `%{http_code} %{redirect_url}` hop by hop first; a finding about a page's head tags only stands on a URL that itself answers 200.
+
 **Always check the git history before recommending edits.** A worktree with zero commits has no `git revert`, which changes the risk calculus of every change in the plan. Say so in the plan and make a backup step phase zero.
 
 ### Auditing a site we do not own (a prospect's or partner's storefront)
