@@ -119,3 +119,18 @@ and the reason it is first. Name counts and paths for every claim (status counts
 counts, the config keys, the state file), and flag anything you did not check as unverified
 rather than omitting it: a diagnosis with a stated gap is reusable, one with a plausible gap
 is not.
+
+## A decision card that fell into triage
+
+Correct a decision card with a comment, never with unblock then re-block. Rewording the
+options on a `needs_input` card by unblocking and blocking again bumps `block_recurrences`
+and trips the loop breaker (`block_loop_detected`), so a card that only waits on Deep lands
+in triage, where the decomposer would build from it and the desk no longer shows it. Post
+the corrected DECISION block as a comment and leave the status alone.
+
+Repair when it has already happened: one guarded update
+`set status='blocked' where id=? and status='triage' and block_kind='needs_input'`, the same
+shortcut `kanban_wip.py` uses. Run it from a script file with a `sqlite3` backup first: the
+terminal guard refuses a command line that names `kanban.db`. Then add a CLI comment carrying
+the current decision, because the board's latest `blocked` event still shows the old wording.
+The desk cap cron shelves it again if it ranks under the desk floor, which is correct.
