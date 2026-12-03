@@ -217,6 +217,8 @@ round trip each time (delivery order: `credential-and-secret-handling`).
 
 Claude and ChatGPT connector login, redirect allowlist, `allowConnector` rule and test recipe: `references/connector-oauth.md`. Read it before touching `src/lib/oauth` or `validateApiKey`.
 
+Connector tools (`src/lib/mcp`): a guard on one tool holds only if no other tool writes the same field. `saveBrief` copies `answers.budgetCapUsd` into `pilot_campaigns.budget_cap_usd`, which `reservePaidCall` reads on every paid call of a running run, so a brief-answer tool that accepts `budgetCapUsd` raises a live run's ceiling past `start_drafting`'s credit check (0.5 to 1e9 in one T12 probe). Keep the ceiling on the one gated tool, and prove it with a DB test that starts a run and then tries every other write tool on the cap. A static "never imports X" test must match relative specifiers (`../pilot/review`) as well as `@/lib/...`, or it passes on a bypass.
+
 ## Meetings, booking and capture
 
 Plan of record: `Celsus/Efforts/Active/Champ Harbinger/2026-11-21 - End-to-end product map and meeting agent plan.md`. Check it before building any of this.
