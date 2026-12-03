@@ -20,6 +20,7 @@ The inbox agent is one fixed Python workflow at `~/.hermes/profiles/inbox/inbox-
 - A rendering or formatting complaint about a bot-drafted reply ("format them like this, not like that").
 - Adding or changing a draft action, guard, or formatting rule in `inbox_bot.py`.
 - Running or extending the inbox bot's test suite, or debugging a draft the bot produced.
+- Reconciling what the bot drafted against what Deep actually sent or threw away (outcome counts, discarded-draft patterns, sent bodies carrying `[CONFIRM]` tags): `references/draft-outcome-audit.md`.
 
 Don't use for: routing which lane runs the bot or firing it ad hoc (`model-routing`), triage and reply policy (`email-inbox-triage`), what the reply says (`deep-email-voice`), provider commands for hand-made drafts (`ms365-email`). Which lane it runs in and how to fire it ad hoc: `model-routing`. What a reply should say: `deep-email-voice`. Provider commands for hand-made drafts: `ms365-email`.
 
@@ -29,6 +30,8 @@ Don't use for: routing which lane runs the bot or firing it ad hoc (`model-routi
 - Formatting is judged by how the draft renders in Outlook, not by a tool call returning success: paragraphs separated, divider present, quoted history styled.
 - `build_clean_reply_html` inside `inbox_bot.py` is the one canonical reply formatter. Copies in scratch probe scripts are throwaway and never become the place a fix lands.
 - The test suite gates every change, but it runs against fakes: green proves behavior, not delivery. A formatting change additionally needs a read-back of a real draft.
+- A class of mail that must not be drafted gets a `no_draft_rules` entry, even when `playbook.md` already says so: prose reaches the classifier as advice, a rule is deterministic, and an owner named in the playbook (APAC mail belonging to Rupak) does not mute a single sender.
+- `[CONFIRM: ...]` markers are body text by construction, so they can ship: whenever drafts are being reviewed or audited, grep SENT bodies for `[CONFIRM` as well as the Drafts folder, and never report the lane healthy without that pass.
 
 ## The reply draft pipeline
 
