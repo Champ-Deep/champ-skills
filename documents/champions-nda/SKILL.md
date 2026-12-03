@@ -35,6 +35,7 @@ Always read the playbook, the corpus assessment, and the relevant master before 
 
 ### Step 0: Intake (one AskUserQuestion round max; skip what context answers)
 Determine: counterparty legal entity + jurisdiction, purpose (pull the client note in `Atlas/Clients/` first), whether records/data move and in which direction, which Champions companies and properties are involved, whether physical site access happens, dates/terms already agreed.
+When only a recording of the NDA exists (no file), run the full Step 5 list against the heard text, clause by clause. Before writing that no other meeting places an NDA, grep that week's `Calendar/Meetings/` and `Atlas/Clients/*/` notes for `NDA`, then list each hit as an unconfirmed candidate with its path. Naming a candidate is not naming the counterparty. One assessment said "nothing places any NDA" in that day's meetings, while a meeting two hours earlier recorded "Rahul will send his signed NDA".
 Identify the counterparty by searching first (`Atlas/Clients/`, Outlook, Wispr, Notion), not by asking: if no source names the entity, draft anyway on `[CONFIRM: ...]` placeholders and hand the user a numbered confirm list. An unknown counterparty stalls nothing, and is never guessed.
 
 ### Step 1: Pick the document(s)
@@ -114,7 +115,7 @@ Office teams (support, sales, data, IT, HR) take the same base as a general staf
 2. **Agency leak:** anything stopping internal circulation beyond a deal team, or handing material to their agency/contractors? ("Employees and advisors with a need to know" alone is NOT enough.) Require deal-team ring-fence, agency consent gate, disclosure log.
 3. **Data as a subclause:** if records move either direction, require the Database NDA (prohibited uses, seeding with prima facie breach presumption, security schedule, liquidated damages).
 4. **Non-circumvention missing** where purpose involves introductions, brokers, members, landowners, or investors = deal-killer gap.
-5. **Residuals clause** present? Strike it.
+5. **Residuals clause** present? Strike it. The same class covers a free-to-develop clause ("Recipient may currently or in the future be developing information internally ... nothing in this Agreement is a representation that Recipient will not develop ..."): flag it for counsel whenever it lacks the master 7(d) qualifier "without use of or reference to" the Confidential Information. One transcript-only review called the form standard and missed this clause, read aloud on the recording.
 6. **AI ingestion** unaddressed? Add the bar.
 7. **NC/NS expressly disclaimed?** Reverse it.
 8. **Venue ceded?** Push for Bengaluru.
