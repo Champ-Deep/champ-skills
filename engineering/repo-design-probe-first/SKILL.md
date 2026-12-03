@@ -50,6 +50,7 @@ doc that asserts "the gate has no parameter X" is worth nothing unless checked.
 - The terminal tool's hardline blocklist can reject a long multi-grep probe as "system shutdown/reboot" when a pattern word matches its rules (seen with an `-E` pattern list holding `halt`). Write the probe to a script in scratch and run `bash <script>`; the script body is not matched the same way.
 - For a planner readback of many created cards, one read-only query (`sqlite3 -readonly ~/.hermes/kanban.db`, tables `tasks` and `task_links(parent_id, child_id)`) checks assignee, status, workspace, parents and a dash count for all of them at once; spot check one with `kanban_show`.
 
+- A tool that is not on disk has usually already produced output somewhere. Before you call its builder, brand or signatory "unknown", search the mailbox (Outlook search, plus stored ms365 results in every `~/.hermes/profiles/*/state.db`) by the output's subject matter, using the transcript's topic words, not the tool's name. One MP outreach brief marked the entity, the builder and "Chief" unknown after a repo and vault sweep. Meanwhile a 26 Nov Sent Items reply on the same campaign ("Champion Infratech seeks to invest in a world-class beach lagoon project in <constituency>") named all three. Record what you find as candidates marked unverified, never as facts.
 - A naive substring search (`'voice' in source`) matches unrelated identifiers.
   Match the import, not the word.
 - Print the real result, then write the conclusion from it. Do not write the
