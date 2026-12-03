@@ -128,9 +128,14 @@ and trips the loop breaker (`block_loop_detected`), so a card that only waits on
 in triage, where the decomposer would build from it and the desk no longer shows it. Post
 the corrected DECISION block as a comment and leave the status alone.
 
-Repair when it has already happened: one guarded update
-`set status='blocked' where id=? and status='triage' and block_kind='needs_input'`, the same
-shortcut `kanban_wip.py` uses. Run it from a script file with a `sqlite3` backup first: the
-terminal guard refuses a command line that names `kanban.db`. Then add a CLI comment carrying
-the current decision, because the board's latest `blocked` event still shows the old wording.
-The desk cap cron shelves it again if it ranks under the desk floor, which is correct.
+Repair when it has already happened: park it with the CLI,
+`hermes kanban schedule <id> 'SHELF: waiting for a desk slot (kanban_wip.py). ...'` (the exact
+SHELF text from `kanban_wip.py`, so the desk cap counts it as waiting on Deep), then add a
+comment carrying the current decision, because the board's latest `blocked` event still shows
+the old wording. Do NOT set `status='blocked'` by hand: `recompute_ready` only keeps a block
+whose newest `blocked`/`unblocked` event is `blocked` (`_has_sticky_block` in
+`hermes_cli/kanban_db.py`), so after an unblock a hand-set block is promoted to `ready` within
+a minute and a worker spawns on a decision. The official block is no use either: at
+`block_recurrences` 2 it routes straight back to triage. Same trap, later: if the desk cap
+promotes this card from the shelf by raw update, it will also go `ready`; answer it from chat
+before then, or raise it in the report.
