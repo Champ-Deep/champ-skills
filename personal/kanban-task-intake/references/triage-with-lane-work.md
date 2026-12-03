@@ -1,0 +1,17 @@
+# A card in triage that already holds lane work
+
+The auto-decomposer reads the card body only, never the comments. A triage card whose base, branch or scope was corrected in comments is split into children that restate the stale body, and the first child spawns within minutes and starts rebuilding work that already exists.
+
+On a "routed to triage" notification, in this order:
+
+1. Read `git status` and `git log -1` in the card's worktree. Uncommitted lane work is the thing to protect.
+2. Run the lane's own gates (tsc, the touched test files) so the commit message can say what is red.
+3. Commit by explicit path as a WIP commit that names what is not done, and push. An SSH remote that times out pushes fine over the URL: `git push https://github.com/<org>/<repo>.git <branch>`. Do not rewrite the lane's remote.
+4. A `capability` block that says the lane could not attach files is a request to you: `hermes kanban attach <id> <path> --content-type <mime> --author default` from a normal shell, then `hermes kanban attachments <id>`.
+5. Look at the attached files yourself and comment a numbered fix list on the card, written as instructions, before Deep sees the checkpoint.
+6. Comment a pointer on each decomposer child, then archive them. They are parents of the root, so the root promotes to ready the moment the last one is archived.
+7. Before that last archive: back up `kanban.db`, reset `block_recurrences` to 0 with the guarded update, and `hermes kanban assign <id> <lane>` (decomposition hands the root to `default`).
+8. Write a `CURRENT STATE` section at the top of the body with `hermes kanban edit --body`: base, commit, worktree, next work, allowed stops. The body is what the next decomposer or worker reads.
+9. Block the root once with the real question in the section 3 shape (`hermes kanban block <id> --kind needs_input "DECISION: ..."`), and check its priority clears the live desk floor so it is not shelved.
+
+Why it matters: one Harbinger screens card looped block, shelf, triage for eight days with 847 uncommitted lines in its worktree while a decomposer child was already blocked on "the branch is checked out elsewhere".
