@@ -32,6 +32,8 @@ Pitfall: quoting a rendered preview as fact. The preview flattens merged cells, 
 
 Pitfall: quoting a slot or category count that only the rendered text gave you. A `rowspan` that stacks several people under one time reads correctly in the preview while the grouping is easy to mis-tally, so every count you state (`N people in M slots`) comes from a parse of the raw cells, counted in code rather than by eye, and the same count is what the artifact and the draft assert.
 
+Pitfall: a source line that a re-checker cannot land on, or an "as of" that is older than the store. Three rules for any dated evidence note: (1) cite the mailbox the connector is signed in as (`get-current-user`, usually deep@lakeb2b.com) plus the To address, never the To address alone as "mailbox"; (2) a recurring notice is cited by its full received range up to the moment you write, so re-run the sender search on the day you date the note, even when the brief hands you an upstream sweep, because a 3 Dec note built on a 30 Nov sweep said "last record 29 Nov" while two more notices had landed; (3) a regenerated artifact (Inbox Pulse `index.html`, dashboards) is cited by the snapshot file whose line numbers you quote (`index.html.bak-YYYYMMDD-HHMM`), because the live file is rewritten every run and the old line numbers then point at another sender.
+
 ### 2. Cross-check the same fact across surfaces
 
 The email is one witness. Check the other places the same fact is recorded before you trust it:
