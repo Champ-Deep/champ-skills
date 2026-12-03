@@ -182,7 +182,7 @@ House credit ledger rule, plan-test stats and overshoot bound: `references/house
 - The staging worker (`champ-harbinger-staging`) is shared: any lane's deploy replaces it, so a `PREVIEW:` comment stops being true the moment another branch ships there. For a preview that must survive until review, deploy under its own name (`CF_WORKER_NAME=champ-harbinger-preview-<branch>` plus the staging `CF_D1_NAME`/`CF_D1_ID`), put the `/api/version` build id in the PREVIEW comment, and re-read `/api/version` right before `kanban_request_review`. Reviewers: compare that build id with the PR head before judging anything on the preview.
 - Screenshots and other evidence go on the card with `kanban_attach`, then `kanban_attachments` to confirm they landed. A full screenshot set (MBs) is too big for inline base64, and `kanban_attach_url` refuses localhost (SSRF guard). Host the set on a Cloudflare Pages branch and attach it from the pages.dev URL. That also needs wrangler auth, so check `npx wrangler whoami` before shooting. `kanban_request_review(artifacts=[...])` also copies files from the card workspace into attachments. Never commit screenshots to the repo (origin/main tracks no images under `docs/`): PR 179 committed 2.7 MB of PNGs to `docs/screenshots/` that already sat on the card byte for byte, and a squash merge keeps them in history for good.
 - Copy shots out of the profile cache dir into the card workspace the moment they exist: it is pruned after 24 hours and `kanban_request_review(artifacts=...)` does not copy from it.
-- Fixed shell controls (agent bubble) over pages: `references/shell-ui-review.md`.
+- Shell controls, decision rows, polling pages: `references/shell-ui-review.md`.
 
 ## Preview workers and agent keys
 
