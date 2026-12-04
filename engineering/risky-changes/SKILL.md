@@ -53,4 +53,44 @@ building against. Steps 1 to 5 above still apply; these are the ones a removal a
    a secret is Deep's action, not a cleanup step; report it as set, unread, delete with this
    command, so it is one decision away without being made for him.
 
+## Routing a paid call through a broker
+
+A broker (treg, or anything shaped like it) picks which vendor answers, on every call. That
+makes the price a per-call property of the route rather than a property of the layer.
+
+1. **Cap every call, not just the run.** A per-run or per-month spend cap bounds the bill and
+   says nothing about what one call costs: the broker climbs to a pricier vendor when the
+   cheap ones miss, so one layer can quietly run at ten times its catalog floor. Set a
+   ceiling per layer per call, and keep the run cap as the backstop behind it.
+2. **Make a tier a named set of ceilings, and refuse on price.** Vendors billed per success
+   charge nothing when they are refused, so tightening a ceiling is free and is always the
+   right default. Name the tiers, publish each tier's measured cost per record, and put the
+   choice in front of Deep rather than picking one in code: a ceiling raised silently is a
+   price change nobody approved.
+3. **Record cost and hit as separate fields.** A miss can bill, because an identity match
+   that found nobody still pays its call fee, so a cost column without a hit column reads as
+   money spent for a result. Every layer reports endpoint, serving vendor, status, hit and
+   cost on one row, so a report can say which vendor answered and what it charged even when
+   it answered nothing.
+4. **Never choose the cheapest vendor on price alone.** The same input can come back
+   contradictory from two vendors at different prices, and the cheaper one can be the wrong
+   one. Who is allowed to answer is a quality floor, and a floor is a default customers live
+   with, so it goes to Deep as a decision card carrying both verdicts and both prices. Do not
+   encode a quality preference as a routing rule nobody saw.
+5. **Take price claims from the broker's live catalog, with its sample count.** Prices for
+   the same job spread by three orders of magnitude across vendors, so a remembered number is
+   wrong within a quarter. Carry the sample count with every rate you quote: an ok_rate over
+   millions of calls and a hit_rate over a hundred samples are not comparable evidence, and
+   ok_rate (the answer was well formed) is never hit_rate (the answer found someone).
+   Presenting one as the other is the error `defensible-data-counts` exists to catch.
+6. **Prove every access path separately.** Single record, bulk file and API are three
+   implementations of one contract and they drift: a field seeded in one returns empty in
+   another, a layer switch that exists on the query string is missing from the body, and a
+   run flag read by the deployed bundle disappears when the flag is renamed. Exercise each
+   path against the live host, diff the field sets, and keep serving the old field name
+   beside the richer object until the deployed client has moved.
+
+See `references/routed-provider-pricing.md` for the layer-by-layer decision table and how to
+read the catalog fields.
+
 Pairs with `verification-gate-integrity` (never report a pass you did not execute) and `cross-model-review` (second reader for the code).

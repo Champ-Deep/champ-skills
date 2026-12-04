@@ -170,6 +170,48 @@ chain. Push the release without switching: `git push origin <your-branch>:main` 
 fast-forward, or cut a temp release branch off `origin/main`, merge, verify
 `git diff <branch> HEAD` is empty, and `git push origin HEAD:main`.
 
+## Snapshot a dirty tree before a decision waits
+
+When a shared checkout holds reviewed work nobody may commit yet (a commit decision is
+waiting on the human), preserve the whole tree as a reversible snapshot under durable
+state, not scratch:
+
+```bash
+mkdir -p ~/.hermes/state/<repo>-snapshots/<date>
+git diff HEAD --binary > $SNAP/tracked.patch
+git ls-files --others --exclude-standard -z | tar --null -czf $SNAP/untracked.tgz -T -
+git rev-parse HEAD > $SNAP/base.txt
+git apply --check -R $SNAP/tracked.patch   # must reverse cleanly against the live tree
+```
+
+A `git diff` patch omits untracked files, so the untracked tar is not optional; build its
+list with the same exclusion rules `git status` uses. The base sha is what the patch
+applies against, so record it. Put the snapshot path on the decision card: scratch is
+pruned and the reviewing session ends, and a path only you know is not a recoverable
+copy. Say on the card that gitignored files (`.dev.vars`, local env, node state) are in
+neither half, in case the tree needs them to run again.
+
+## An approval can land over your edit
+
+On card-tracked work, another session may be reviewing, approving or completing
+the same card while you edit the same checkout. Git will not show you that: the
+only local trace is the file mtimes you can compare against the approval
+timestamp.
+
+- Re-read the card's status and its newest run **before your first edit** and
+  again **immediately before you report**. A card can go done on you mid-task,
+  and everything you changed after that moment sits outside the approval.
+- A change that postdates the approval is not approved. Comment on the
+  completed card as a **post-approval change**: the files and what changed,
+  why it exists, the evidence you ran for it, and one line stating that the
+  recorded approval does not cover it. Never let a completion summary imply
+  coverage it did not have.
+- Tell the card that will **commit or ship** this work. Whoever stages the tree
+  cannot see your unreviewed hunks, and their commit will carry them silently.
+- Quote your evidence from a path a reader can reach (a dated snapshot outside
+  shared scratch), because the reader of that approval has no access to your
+  session or your scratch directory.
+
 ## Reporting
 
 When you find a concurrent writer, report it as a finding in its own right:

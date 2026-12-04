@@ -17,6 +17,8 @@ Work through these phases in order. Do not skip the intake even when the idea se
 
 Read `references/intake-questions.md`. Extract every answer you can from the conversation, the vault, connected data, or research, and only ask the user the gaps that genuinely block the build. Aim to ask once, in a single batched question, not in a drip.
 
+If the idea arrived as an event, a news item, a regulator's announcement or a video rather than a plain concept, read `references/signal-sourced-campaigns.md` before writing a line: the facts get rebuilt from primary sources, the signal's real (non-exclusive) value gets stated, and the targets get tiered by who sells into it.
+
 The intake exists to lock four things: WHO you are chasing (personas), WHAT you are offering (the value and proof), WHY NOW (the trigger that earns a reply), and the CONSTRAINTS (timeline, channels available, compliance, pricing discipline, who has to approve what).
 
 Run the timing gate as part of intake, before any date is promised. Map every candidate seasonal window against the true lead times stacked in front of it: data counts from the partner (days), creative build plus client approval (about a week), compliance setup per channel (DLT template and consent registration, RCS agent verification through an aggregator, up to weeks), and the fact that first leads arrive weeks after launch. Label each window missed, borderline, or on time, and say which channel can realistically make which one. A window that has already passed, and a seasonal hook that the market data contradicts (trading value falling while user counts grow), both go in the brief as honest notes up front rather than being smoothed into an optimistic calendar.
@@ -105,6 +107,7 @@ Save the playbook as a single markdown file. If the user works in Obsidian, use 
 ## Reference files
 
 - `references/intake-questions.md`, the question battery that turns a one-line idea into a fully specified campaign. Read in Phase 1.
+- `references/signal-sourced-campaigns.md`, the extra steps when the idea came from an event, announcement or video: primary-source claim table, honest signal value, target tiering with provenance, bounded pilot, staged approval. Read in Phase 1.
 - `references/channel-playbooks.md`, per-channel voice, structure, cadence patterns, and pitch templates for email, LinkedIn, WhatsApp, phone, social DM, and newsletter. Read in Phases 3 and 4.
 - `references/decision-flowcharts.md`, Mermaid patterns for reply-handling decision flows per channel. Read in Phase 5.
 - `references/output-template.md`, the exact section structure of the finished playbook. Read in Phase 7.

@@ -123,8 +123,14 @@ Run the package's own test suite **from the extracted tree**, not from the repo 
 ## Prove the gate by breaking what it guards
 
 Reintroduce the exact defect, confirm the test fails and names real numbers, revert,
-confirm green. Run this on converted and inherited gates, not only the ones just written. A
-gate never seen failing is a gate nobody knows is armed.
+confirm green. Run this on converted and inherited gates, not only the ones just written.
+A gate never seen failing is a gate nobody knows is armed.
+
+Do it as a batch harness over the isolated copy of the tree (mutate one guard, run the
+focused suite, restore, record the delta), and push one unmutated control through the
+same harness first: the control proves your harness reproduces green, so a red under
+mutation is the mutation and not a broken copy. One mutation per guard, never a combined
+patch, because a suite red on a combined mutation does not say which guard is unarmed.
 
 A `disabled` assertion is vacuous when the fixture trips a second disabling condition. A
 Send button asserted disabled "while unpublished" on an event with an empty team, with
@@ -144,6 +150,12 @@ and Chromium draws a focus ring anyway, so `outlineStyle != 'none'` stayed green
 new outline rule deleted from every copy. Give the fixture the hostile host state the rule
 exists for (`*:focus{outline:none}`), assert the exact value, and assert a control without the
 attribute stays unstyled so the rule's scope is proved too.
+
+## A response header is proved by what the browser enforces
+
+Asserting that a served `content-security-policy` matches a regex proves the string. Load the page **under the served header** and assert the consequence instead: a `sandbox` without `allow-same-origin` makes `self.origin` read `null` in the page, which is the isolation itself, so assert it directly, together with zero console or page errors and the behavior the header must not break still working (autoplay, a `mailto:` link). Read the header constant out of the shipped source with a regex so the probe tests what ships; a copy you re-typed into the probe proves your typing.
+
+Then mutate each directive and require red: drop `sandbox`, drop `frame-ancestors`, and add `allow-same-origin`. The third is the one a presence assertion passes on: `sandbox allow-scripts allow-same-origin` puts the document back on its own origin, which is the state the sandbox exists to prevent, so a test grepping for the word `sandbox` stays green while the control is gone. Run the probe several times before quoting it, and report a miss in one load of several, with code and header unchanged, as an unexplained flake rather than folding it into the pass.
 
 ## A removal is proved by absence
 
@@ -306,9 +318,14 @@ redeploy the process that must pick it up (loaded), then prove use from the
 *provider's* side with an identity only the new credential can produce: the call
 appearing in the owning account's own audit, a response header naming the serving
 vendor or route, a per-key usage counter that increments. Config read-backs and CLI
-success messages prove storage; only the upstream's own record proves use. When they
-disagree, report the storage change as made and use as unverified instead of calling
-the swap live.
+success messages prove storage; only the upstream's own record proves use. When they disagree, report the storage change as made and use as unverified instead of calling the swap live.
+
+The reverse direction costs as much: a 401 from a service that answered fine an hour ago is
+read as an outage first. Check the auth or configuration flags the service itself publishes
+(whether a credential is configured, which auth mode is live) before reporting a break,
+because a rotated key whose stale value still sits in the local environment, and an auth
+model that changed underneath the client, are indistinguishable from a dead API on the
+caller's side and are fixed by a credential rather than by a code change.
 
 ## Some endpoints cannot be probed with the HTTP client you reach for
 
@@ -474,6 +491,14 @@ also fails a 44px minimum.
   product bug when it is only an unexamined pre-image. Query the fixture for the
   pre-existing rows, or scope the assertion to your own keys, before fixing the code
   the failure appears to indict.
+
+Derive the expected number from the fixture instead of typing it: a total hardcoded when the
+suite was written drifts the moment a column is added or a row dropped, the assertion then
+fails as committed, and a suite that cannot pass in its own repository is read as a product
+bug by whoever runs it next. And never commit a redacted token as an input value: a phone
+number masked into a fixture is an invalid input, so the path under test never runs and the
+failure lands on a case no real value reproduces. Redact what you print, never what the
+fixture feeds.
 
 ## Prepared widgets need warm-failure and reopen probes
 
