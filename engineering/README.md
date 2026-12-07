@@ -33,6 +33,7 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `next-upgrade-reminder-retry` | Use when Next exits after an upgrade reminder. |
 | `optional-input-degradation` | Use when an optional or external input can be absent. |
 | `permissioned-send-lane` | Use when adding an outbound send path to a read-only system. |
+| `proof-first` | Use when building, changing or reviewing code in any of Champ's repos, before calling work done, or when Champ corrects something that went wrong before. |
 | `rea-web-teardown` | Use when tearing down a web product with the REA CLI. |
 | `repo-design-probe-first` | Use when designing a repo feature from real file:line proof. |
 | `retro` | Conduct a retrospective on a coding session. |

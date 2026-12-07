@@ -1,0 +1,4 @@
+{
+  "rules": {},
+  "exclude": ["engineering/proof-first/kit/**"]
+}
