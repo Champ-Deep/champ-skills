@@ -58,6 +58,36 @@ Append only, newest last. One entry per talk.
 - Flaws: ends on "I believe that is the end of my slides" with no recap and no ask. Jokes lean on politics and generation stereotypes. Examples are consumer brands. Several vendor tools named.
 - Used in: `Celsus/Efforts/Active/Year End Strategy 2027/2026-11-30 Brand Worlds 2027 for Sales Script (private).html`.
 
+### John Mauriello: How Brands Use Design & Marketing to Control Your Mind
+
+- Source: YouTube `p6aF5ma7BiM`, channel Design Theory. Uploaded 2023-07-12. 3,457,101 views when fetched on 2026-12-07. 40 min 26 s.
+- Field: marketing (brand and design).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 203 words a minute (8,196 caption words).
+- Moves, with timestamps:
+  - 0:02 to 0:18 opens on a matched pair, branded and generic medicine. Gives the answer viewers expect from identical ingredients, then immediately breaks that expectation.
+  - 0:52 to 1:25 turns an objection into the organizing device: is branding manipulation? A hurricane scale gives the audience a way to place each example by the gap between claim and reality.
+  - 5:38 to 6:53 makes the ethical line concrete with two apparent fakes. A decorative car vent signals style; a fake speaker driver misrepresents the feature the buyer is paying for.
+  - 9:35 to 10:28 asks viewers to pick which of four donation mailers raised the most, makes the obvious case for the tax rebate, then reveals that it came last before offering an explanation.
+  - 27:13 to 27:49 returns to the Selena Gomez example from 14:01 and reads it through a second lens: belonging, not just social proof. The audience learns a new distinction without learning a new case.
+  - 36:03 to 36:21 lands a practical test in two parallel sentences: whose benefit is this for, and is there consent? The repeatable line is "you want to educate, not manipulate."
+- Flaws: a wallet sponsorship interrupts the argument, and the final minutes turn into a satirical merch pitch. Several causal claims and figures are assertions in the captions, not facts to reuse. The consumer and political examples need replacing for Deep's room.
+
+### Gustaf Alströmer: How to Get Your First Customers
+
+- Source: YouTube `hyYCn_kAngI`, channel Y Combinator (Startup School). Uploaded 2022-12-29. 688,164 views when fetched on 2026-12-07. 22 min 54 s.
+- Field: data and go to market (founder-led B2B sales).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 205 words a minute (4,702 caption words).
+- Moves, with timestamps:
+  - 0:10 to 0:43 names the journey from user conversations to first customers and gives the route before teaching it. At 1:05 to 1:37 states the founder's old belief that a good product sells itself, then replaces it with manual recruiting.
+  - 2:17 to 3:26 walks through the startup curve in time order and names the decisions founders control, instead of leaving them with a picture of the problem.
+  - 5:07 to 6:48 reads the Brex beta email from the recipient's point of view, then calls it too long even though it worked. The example teaches judgment, not copying.
+  - 8:37 to 9:45 translates a jargon-heavy funnel by putting "founder speak" next to "sales speak". He also names the missed last step: onboarding after close.
+  - 15:24 to 17:38 works backwards from a signed-customer goal, then runs the funnel again at lower outreach volume with the same conversion assumptions. The contrast shows why zero closes are not enough to conclude that the channel failed.
+  - 19:51 to 20:07 recaps mistakes as actions founders can correct, then at 20:43 to 22:42 returns to the opening distinction between what works at scale and what helps founders learn from their first users.
+- Flaws: the illustrative funnel counts and stated response percentage do not reconcile cleanly as spoken. Rebuild the example from verified rates and show the denominator. The resource list dilutes the closing recap, and there is no live exercise or dated ask.
+
 ## Watchlist
 
 Candidates seen but not logged as entries. Views as listed on 2026-11-30.
