@@ -12,7 +12,7 @@ Rule 3 of `proof-first`: whatever built the thing does not grade it. Agents skew
 
 | Work | Reviewer |
 |---|---|
-| A code change in a repo with the proof-first kit | the `fresh-review` workflow (Claude `/code-review` in a new context), or `/code-review` run in a session that never saw the build |
+| A code change in a repo with the proof-first kit | the `fresh-review` workflow (Claude `/code-review` in a new context; off until the repo variable `FRESH_REVIEW` is `on` and the `CLAUDE_CODE_OAUTH_TOKEN` secret is set), or `/code-review` run in a session that never saw the build |
 | A medium or large risky code change (auth, billing, sends, migrations) | the above, plus `cross-model-review` for a second lab's read |
 | A page, one-pager, deck, report, proposal, plan or email | one fresh subagent, briefed below |
 | A visual design | the two isolated assessors in `visual-verify` |
@@ -47,4 +47,4 @@ Run the deterministic half yourself before or beside it: `python3 <visual-verify
 
 `Fresh review: <who>, <n> findings, <n> fixed, <n> rejected (<reason>).`
 
-On 7 Dec 2026 a fresh reviewer read the proof-first checker cold and found five holes its builder had passed, including that a pull request could edit its own checks. All five became permanent test cases.
+On 7 Dec 2026 a fresh reviewer read the proof-first checker cold and found five holes its builder had passed, including that a pull request could edit its own checks. All five were fixed before the pull requests went up. A second fresh review of these skills found that the page kits failed the very gate the skills now require; the kits were fixed and a test now builds a showcase page and checks it.

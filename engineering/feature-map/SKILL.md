@@ -14,7 +14,7 @@ Rule 2 of `proof-first`: tests and type checks passing do not prove a change doe
 - A table, one row per feature: **Area**, **Feature** (the words on the screen), **Where** (route or screen), **How a person checks it** (open X, do Y, see Z), **One-way door** (send, delete, pay, publish, with its guard today or "none"), **Proof for a PR** (what a PR touching it must show).
 - A closing list, **Proof of done for this app**: the screenshots, requests and runs any PR in this repo owes.
 
-Each of Champ's eight busiest repos has one (ChampOracle, ChampHarbinger, deependhq-site, Event Scout, ChampBeam, Intent Bot, ChamPDF, champ-skills by its CLAUDE.md rules). They were drafted from code on 7 Dec 2026 and say so at the top until each check has been run once.
+Seven repos have one on their proof-first branch: ChampOracle, ChampHarbinger, deependhq-site, Event Scout, ChampBeam, Intent Bot and ChamPDF. champ-skills has none; its CLAUDE.md says what proof a skill change owes. The seven were drafted from code on 7 Dec 2026 and say so at the top until each check has been run once.
 
 ## Drafting a map
 

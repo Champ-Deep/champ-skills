@@ -46,7 +46,7 @@ main { max-width: none; padding: 0 clamp(16px,4vw,72px); }
 </style></head><body><main>
 <p class="eyebrow">Results</p>
 <h1>Fast and cheap, from 2026 to 2027</h1>
-<p>Your Apollo or Seamless subscription has contacts you cannot use yet.</p>
+<p>Your Apollo or Seamless.AI subscription has contacts you cannot use yet.</p>
 <a class="btn" data-mk="magnetic">Book</a>
 <a class="btn" data-mk="swap">Pricing</a>
 <button data-mk="shine">Send</button>
@@ -101,13 +101,13 @@ class CheckModeTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("0 findings", out)
 
-    def test_folder_is_walked_and_build_output_skipped(self):
+    def test_folder_is_walked_and_dependencies_skipped(self):
         self.write("site/index.html", BAD_PAGE)
         self.write("site/node_modules/pkg/readme.md", "Fast %s and cheap" % EM)
         self.write("site/notes.md", "Plain words only.")
         code, out = run(["check", os.path.join(self.tmp.name, "site"), "--config", os.devnull])
         self.assertEqual(code, 1, out)
-        self.assertIn("2 files checked whole", out)
+        self.assertIn("2 files read whole", out)
         self.assertNotIn("node_modules", out)
 
     def test_markdown_dash_and_range(self):
@@ -120,11 +120,66 @@ class CheckModeTest(unittest.TestCase):
         code, _ = run(["check", "--config", os.devnull])
         self.assertEqual(code, 2)
 
+    def test_office_files_are_read(self):
+        import zipfile
+        path = os.path.join(self.tmp.name, "memo.docx")
+        body = ('<w:document><w:body><w:p><w:r><w:t>Fast %s and cheap</w:t></w:r></w:p>'
+                '<w:p><w:r><w:t>We leverage data.</w:t></w:r></w:p></w:body></w:document>') % EM
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("word/document.xml", body)
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+        self.assertIn("no-dashes", out)
+        self.assertIn("no-slop-words", out)
+        self.assertIn("1 file read whole", out)
+
+    def test_unread_file_types_are_not_a_pass(self):
+        path = self.write("deck.pdf", "%PDF-1.7 Fast " + EM + " and cheap")
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+        self.assertIn("NOT CHECKED", out)
+        self.assertIn("0 files read whole", out)
+
+    def test_a_stray_byte_does_not_skip_the_file(self):
+        path = os.path.join(self.tmp.name, "page.html")
+        with open(path, "wb") as fh:
+            fh.write(b"<p>caf\xe9</p>\n<p>Fast " + EM.encode("utf-8") + b" and cheap</p>\n")
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+        self.assertIn("no-dashes", out)
+
+    def test_build_output_folders_are_checked(self):
+        self.write("site/dist/index.html", "<p>Fast %s and cheap</p>" % EM)
+        code, out = run(["check", os.path.join(self.tmp.name, "site"), "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+        self.assertIn("dist", out)
+
+    def test_quoted_source_is_the_sources_voice(self):
+        path = self.write("page.html", '<blockquote>"The onboarding was seamless," said the ops lead.</blockquote>\n')
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 0, out)
+
+    def test_other_commands_refuse_file_names(self):
+        path = self.write("page.html", CLEAN_PAGE)
+        code, out = run(["rules", path, "--range", "HEAD..HEAD", "--config", os.devnull])
+        self.assertEqual(code, 2, out)
+
     def test_runs_as_a_script(self):
         path = self.write("page.html", CLEAN_PAGE)
         res = subprocess.run([sys.executable, "-I", os.path.join(KIT, "proof.py"), "check", path,
                               "--config", os.devnull], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+
+class GuardTest(unittest.TestCase):
+    def test_editing_the_checks_needs_a_person(self):
+        cfg = proof.load_config(None)
+        for path in (".proof/proof.py", "engineering/proof-first/kit/proof.py",
+                     "engineering/proof-first/kit/tests/test_proof.py",
+                     "design/skills/visual-verify/scripts/proof.py", ".github/workflows/skill-tests.yml"):
+            got = proof.guard_changes({path: "M"}, cfg)
+            self.assertEqual([f.rule for f in got], ["one-way-door:checks"], path)
+        self.assertEqual(proof.guard_changes({"engineering/proof-first/kit/proof.py": "A"}, cfg), [])
 
 
 class ConfigTest(unittest.TestCase):
@@ -163,6 +218,29 @@ def repo_root(start):
 class CopiesInSyncTest(unittest.TestCase):
     """Every copy of the checker in this repo must be byte for byte the kit's."""
     COPIES = [".proof/proof.py", "design/skills/visual-verify/scripts/proof.py"]
+
+    def test_no_ai_slop_lint_copies_match(self):
+        root = repo_root(KIT)
+        a = os.path.join(root or "", "documents/no-ai-slop/slop_lint.py")
+        b = os.path.join(root or "", "documents/no-ai-slop/evals/slop_lint.py")
+        if not root or not (os.path.exists(a) and os.path.exists(b)):
+            self.skipTest("no-ai-slop lint not in this checkout")
+        with open(a, "rb") as fa, open(b, "rb") as fb:
+            self.assertEqual(fa.read(), fb.read(), "documents/no-ai-slop/evals/slop_lint.py must match slop_lint.py; the tests import the evals copy.")
+
+    def test_showcase_kit_build_passes_the_gate(self):
+        root = repo_root(KIT)
+        kit = os.path.join(root or "", "design/skills/showcase-page/kit")
+        if not root or not os.path.exists(os.path.join(kit, "build.py")):
+            self.skipTest("showcase kit not in this checkout")
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = os.path.join(tmp, "kit")
+            shutil.copytree(kit, dst, ignore=shutil.ignore_patterns("dist"))
+            res = subprocess.run([sys.executable, "build.py", "02"], cwd=dst, capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            code, out = run(["check", os.path.join(dst, "dist"), "--config", os.devnull])
+            self.assertEqual(code, 0, "Pages built with the showcase kit must pass the gate the skills require:\n" + out)
 
     def test_copies_match_the_kit(self):
         root = repo_root(KIT)

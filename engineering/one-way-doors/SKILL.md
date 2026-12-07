@@ -20,7 +20,7 @@ Rule 4 of `proof-first`. A bad paragraph can be fixed; a sent email, a deleted r
 ## How the repos enforce it
 
 - `proof.py doors` flags new send, delete, pay or publish lines in a pull request. The check stays red until a person, not a bot or an app, adds the `one-way-door-ok` label. A new push takes the label off, so the yes always covers the code as it stands.
-- Edits to the checks themselves (`.proof/`, the proof-first and fresh-review workflows) are a door too.
+- Edits to the checks themselves are a door too: `.proof/`, the proof-first, fresh-review and skill-tests workflows, and in champ-skills the kit, its tests and visual-verify's copy of the checker.
 - Agents never add `one-way-door-ok` or `no-proof-needed`, and never edit `.proof/` to make a check pass.
 - `python3 .proof/proof.py doors --all --audit` lists every door line already in a repo.
 
@@ -32,6 +32,9 @@ Rule 4 of `proof-first`. A bad paragraph can be fixed; a sent email, a deleted r
 4. The PR's Proof section carries both runs.
 
 ## Open doors with no guard (drafted from code, 7 Dec 2026)
+
+A snapshot. The current list is the door column of each repo's `FEATURE_MAP.md`.
+
 
 - **Event Scout:** every successful card scan fires the "accepted" email webhook, with no approval step.
 - **ChampHarbinger:** the warm-intro handoff email sends with no approval.

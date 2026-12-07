@@ -19,4 +19,4 @@ python3 .proof/proof.py doors --base origin/main --audit
 python3 -m unittest discover -s engineering/proof-first/kit/tests
 ```
 
-A skill that builds a page, deck or document runs `python3 design/skills/visual-verify/scripts/proof.py check <file>` on what it made before it says done. The rules have one skill each: `feature-map`, `fresh-review`, `one-way-doors` and `correction-to-check`.
+A skill that builds a page, deck or document runs `python3 design/skills/visual-verify/scripts/proof.py check <file>` on what it made before it says done. It reads HTML, Markdown, Word, PowerPoint and Excel files; anything else prints NOT CHECKED and fails, so check the source instead. The rules have one skill each: `feature-map`, `fresh-review`, `one-way-doors` and `correction-to-check`.
