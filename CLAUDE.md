@@ -16,4 +16,7 @@ Run the checks locally before you push:
 python3 .proof/proof.py selftest
 python3 .proof/proof.py rules --base origin/main
 python3 .proof/proof.py doors --base origin/main --audit
+python3 -m unittest discover -s engineering/proof-first/kit/tests
 ```
+
+A skill that builds a page, deck or document runs `python3 design/skills/visual-verify/scripts/proof.py check <file>` on what it made before it says done. The rules have one skill each: `feature-map`, `fresh-review`, `one-way-doors` and `correction-to-check`.

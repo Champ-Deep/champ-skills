@@ -15,6 +15,8 @@ Commands
   proof.py doors     new send, delete, pay or publish code needs a human label
   proof.py body      the pull request description must carry real proof
   proof.py ci        all three, for GitHub Actions
+  proof.py check F   Champ's rules on whole files or folders, no git needed,
+                     for pages, docs and decks a skill builds before it says done
   proof.py selftest  every rule must catch its planted bad sample and pass
                      its good one, so a check that stops catching fails too
 
@@ -59,6 +61,7 @@ DEFAULTS = {
         "logo_white_box": True,
         "narrow_page": True,
         "slop_words": True,
+        "vary_button_motion": True,
         "deploy_only": None,
     },
     "vendored_markers": ["UPSTREAM.md"],
@@ -139,7 +142,13 @@ def load_config(path):
     cfg = json.loads(json.dumps(DEFAULTS))
     if path and os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            user = json.load(fh)
+            raw = fh.read()
+        try:
+            user = json.loads(raw) if raw.strip() else {}
+        except ValueError as err:
+            raise SystemExit("proof.py: %s is not valid JSON (%s). Fix it rather than run without the checks." % (path, err))
+        if not isinstance(user, dict):
+            raise SystemExit("proof.py: %s must hold a JSON object." % path)
         for key, val in user.items():
             if isinstance(val, dict) and isinstance(cfg.get(key), dict):
                 cfg[key].update(val)
@@ -275,6 +284,9 @@ def in_scope(lineno, wanted):
     return wanted is None or lineno in wanted
 
 
+STYLE_OPEN = re.compile(r"<style\b[^>]*>", re.I)
+
+
 def css_blocks(text):
     """Yield (selector, body, first_line, last_line, parent) for innermost CSS blocks.
 
@@ -294,6 +306,12 @@ def css_blocks(text):
         raw = text[prev_end:pos]
         cut = max(raw.rfind(";"), raw.rfind("}"), raw.rfind("{"))
         off = cut + 1 if cut >= 0 else 0
+        tag = None
+        for tag in STYLE_OPEN.finditer(raw, off):
+            pass
+        if tag:
+            # The first rule inside an inline <style> block: drop the markup before it.
+            off = tag.end()
         seg = raw[off:]
         sel = seg.strip()
         if ch == "{":
@@ -407,6 +425,9 @@ def check_rules(path, text, wanted, cfg, new_file):
     if ext in STYLE_EXT and not is_test:
         out += style_rules(path, text, lines, wanted, cfg)
 
+    if on.get("vary_button_motion") and ext in PAGE_EXT | {".js", ".ts", ".mjs"} and not is_test:
+        out += motion_rules(path, lines, wanted)
+
     if on.get("slop_words") and ext in COPY_EXT and not is_test and not agent_doc:
         words = cfg.get("slop_words") or []
         pat = re.compile(r"(?<![\w-])(%s)(?![\w-])" % "|".join(re.escape(w) for w in words), re.I)
@@ -419,6 +440,8 @@ def check_rules(path, text, wanted, cfg, new_file):
             if ext in (".html", ".htm"):
                 seg = re.sub(r"<[^>]*>", " ", line)
             m = pat.search(seg) if not is_comment(line, ext) else None
+            if m and proper_noun(seg, m):
+                m = None
             if m:
                 out.append(Finding("no-slop-words", path, i,
                     "'%s' is on Champ's no-AI-slop list for human-facing copy. Say the plain thing instead." % m.group(1)))
@@ -426,6 +449,34 @@ def check_rules(path, text, wanted, cfg, new_file):
     target = on.get("deploy_only")
     if target:
         out += deploy_rules(path, lines, wanted, target, new_file)
+    return out
+
+
+def proper_noun(seg, m):
+    """A capitalised word mid-sentence is a name (Seamless.ai, a Streamline product), not copy."""
+    word = m.group(1)
+    if not word[:1].isupper():
+        return False
+    before = seg[:m.start()].rstrip()
+    return bool(before) and before[-1] not in ".!?:;#>\"'([*-|"
+
+
+MAGNETIC = re.compile(r"""data-mk\s*=\s*\{?\s*["']magnetic["']""", re.I)
+MAGNETIC_ALL = re.compile(r"""querySelectorAll\([^)]*(button|btn|cta)[^)]*\)[^;]*magnetic""", re.I)
+
+
+def motion_rules(path, lines, wanted):
+    """Champ: don't put the same moving (magnetic) effect on every button; vary it by role."""
+    out = []
+    for i, line in enumerate(lines, 1):
+        if MAGNETIC_ALL.search(line) and in_scope(i, wanted):
+            out.append(Finding("vary-button-motion", path, i,
+                "This puts the magnetic effect on every button. Champ's rule: vary button motion by role. Keep magnetic for the one primary CTA and give the rest a different effect (label swap, edge shine, glow)."))
+    hits = [i for i, line in enumerate(lines, 1) if MAGNETIC.search(line)]
+    shown = [i for i in hits if in_scope(i, wanted)]
+    if len(hits) >= 3 and shown:
+        out.append(Finding("vary-button-motion", path, shown[0],
+            "%d elements carry the magnetic effect. Champ's rule: vary button motion by role. Keep magnetic for the one primary CTA and give the rest a different effect (label swap, edge shine, glow)." % len(hits)))
     return out
 
 
@@ -853,6 +904,37 @@ def run_rules(args, cfg, root):
     return findings
 
 
+SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", ".next"}
+
+
+def run_check(args, cfg):
+    """Whole files or folders, no git: for what a skill builds before it says done."""
+    paths = []
+    for target in args.files:
+        if os.path.isdir(target):
+            for dirpath, dirnames, filenames in os.walk(target):
+                dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+                for fn in sorted(filenames):
+                    full = os.path.join(dirpath, fn)
+                    if not excluded(os.path.relpath(full, target), cfg["exclude"]):
+                        paths.append(full)
+        elif os.path.isfile(target):
+            paths.append(target)
+        else:
+            print("proof.py check: %s does not exist" % target)
+            return [Finding("missing-file", target, 1, "Nothing to check at this path.")]
+    findings = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+        except (UnicodeDecodeError, OSError):
+            continue
+        findings += check_rules(path, text, None, cfg, True)
+    report(findings, "Champ's rules", "%d file%s checked whole" % (len(paths), "" if len(paths) == 1 else "s"), args.gh)
+    return findings
+
+
 GUARD_FILES = (".proof/", ".github/workflows/proof-first.yml", ".github/workflows/fresh-review.yml")
 
 
@@ -957,6 +1039,9 @@ SAMPLES = [
     ("full-width-page", "m.html", '<main class="max-w-3xl mx-auto">', '<main class="w-full px-8">'),
     ("no-slop-words", "n.md", "We leverage data to delve deeper.", "We use data to look closer."),
     ("deploy-only-cloudflare", "deploy.sh", "railway up --service api", "npx wrangler deploy"),
+    ("vary-button-motion", "ad.html",
+     '<a class="btn" data-mk="magnetic">Book</a>\n<a class="btn" data-mk="magnetic">Pricing</a>\n<button data-mk="magnetic">Send</button>',
+     '<a class="btn" data-mk="magnetic">Book</a>\n<a class="btn" data-mk="swap">Pricing</a>\n<button data-mk="shine">Send</button>'),
 ]
 DOOR_SAMPLES = [
     ("send", "mailer.py", "server = smtplib.SMTP(host)", "server = make_client(host)"),
@@ -977,13 +1062,19 @@ CLEAN_SAMPLES = [
     ("v.html", '<hr class="w-full border-gray-200"><p class="uppercase tracking-wide">Pricing</p>'),
     ("ab.css", ".qc-settings__tabs button { font-weight: 600; border-radius: 999px; }"),
     ("ac.html", '<button id="back"\n  class="flex items-center gap-2 text-orange-400 font-semibold">Back to tools</button>'),
+    ("ah.html", "<p>Your Apollo or Seamless subscription has contacts you cannot use yet.</p>"),
+    ("ae.html", '<a class="btn" data-mk="magnetic">Book a call</a>\n<a class="btn" data-mk="magnetic">Book a call</a>\n<a class="btn" data-mk="swap">Pricing</a>'),
 ]
 MISSED_SAMPLES = [
     ("rectangular-cta", "w.css", ".btn-checkout { border-radius: 999px; }"),
     ("rectangular-cta", "x.tsx", "<button\n  className=\"rounded-full px-6 py-3\">Book</button>"),
     ("cta-not-bold", "y.tsx", '<Link className={cn("btn font-bold px-4")} href="/a">Go</Link>'),
     ("no-slop-words", "z.md", "# Leverage your data"),
+    ("no-slop-words", "ai.md", "Results so far. Leverage what you have."),
     ("no-section-sign", "aa.mdx", "# " + SECTION + " 02 Results"),
+    ("full-width-page", "ak.html", "<!DOCTYPE html><html><head><style>main { max-width: 760px; margin: 0 auto; }</style>"),
+    ("vary-button-motion", "af.js", "document.querySelectorAll('.btn').forEach(b => b.dataset.mk = 'magnetic');"),
+    ("vary-button-motion", "ag.tsx", '<Button data-mk={"magnetic"}>A</Button>\n<Button data-mk={"magnetic"}>B</Button>\n<Button data-mk={"magnetic"}>C</Button>'),
 ]
 DOOR_EXTRA = [
     ("delete", "cart.ts", 'await supabase\n  .from("leads")\n  .delete()\n  .eq("id", id)', True),
@@ -1055,7 +1146,8 @@ def selftest():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Proof-first checks")
-    ap.add_argument("command", choices=["rules", "doors", "body", "ci", "selftest"])
+    ap.add_argument("command", choices=["rules", "doors", "body", "ci", "selftest", "check"])
+    ap.add_argument("files", nargs="*", help="check: files or folders to check whole")
     ap.add_argument("--range")
     ap.add_argument("--base")
     ap.add_argument("--all", action="store_true")
@@ -1078,6 +1170,13 @@ def main(argv=None):
 
     if args.command == "selftest":
         return 0 if selftest() else 1
+    if args.command == "check":
+        if not args.files:
+            print("proof.py check: name one or more files or folders")
+            return 2
+        bad = run_check(args, cfg)
+        dump()
+        return 1 if bad else 0
     if args.command == "rules":
         bad = run_rules(args, cfg, root)
         dump()

@@ -107,6 +107,7 @@ Propose one template from `references/templates.md` in a single AskUserQuestion,
 - Section headings are assertions. Step titles are verbs. Captions say what a mark means.
 - The closing line is the most concrete fact on the page, not an aphorism; its final clause is greyed.
 - Run `no-ai-slop` in Gate mode on every line (and `slop_lint.py` from the vault when mounted). No binary contrasts, colon reveals, fragments, kickers, puffery or banned words.
+- Run `visual-verify`'s `scripts/proof.py check <file>` on the built page before the browser pass. It must print 0 findings: it checks Deep's design corrections (rectangular CTAs with regular-weight text, logos without white boxes, full width, no short line before an eyebrow, button motion varied by role, no section signs or dashes).
 
 ## Step 5: Build with the kit
 

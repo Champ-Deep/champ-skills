@@ -27,10 +27,11 @@ bash engineering/proof-first/kit/install.sh /path/to/repo [--deploy-only cloudfl
 It adds:
 
 - `.proof/proof.py`: one Python file, standard library only. Commands:
-  - `rules`: Champ's corrections as checks, on the lines a PR adds: no em or en dashes; no section sign tags on pages; no short line before an eyebrow or label; CTA buttons rectangular, not pills; CTA text not bold; logos never on a white box; pages full width, not a narrow centered column; no slop words (leverage, delve, streamline and friends) in human-facing copy; and, where set, `deploy_only` (Event Scout: Cloudflare only, never Railway).
+  - `rules`: Champ's corrections as checks, on the lines a PR adds: no em or en dashes; no section sign tags on pages; no short line before an eyebrow or label; CTA buttons rectangular, not pills; CTA text not bold; logos never on a white box; pages full width, not a narrow centered column; no slop words (leverage, delve, streamline and friends) in human-facing copy; button motion varied by role, not the magnetic effect on every button; and, where set, `deploy_only` (Event Scout: Cloudflare only, never Railway).
   - `doors`: new send, delete, pay or publish code fails until a person adds the `one-way-door-ok` label. The check reads who added the label and refuses bots. Edits to the checks themselves are a door too, so an agent cannot loosen its own checks.
   - `body`: the PR description needs a Proof section with a screenshot or video, a fenced block of real output, or a link to the run.
   - `selftest`: every rule must still catch its planted bad sample and pass its good one. CI runs this first, so a check that quietly stops catching fails the build.
+  - `check FILE_OR_FOLDER...`: the same rules on whole files, no git needed. Page, deck and document skills run it on what they build before they say done (`visual-verify` ships a copy as `scripts/proof.py`).
   - `--all` and `--audit` give a baseline for a whole repo; `--json FILE` saves findings.
 - `.proof/config.json`: per repo switches (`deploy_only`, thresholds, extra excludes, extra door patterns).
 - `.github/workflows/proof-first.yml`: runs the four commands on every PR. It takes the checker and config from the default branch, so a PR cannot loosen the checks that judge it, and PR code is only read, never run. It uses `pull_request`, because GitHub blocks `pull_request_target` by default in public repos since 2 December 2026. When new code is pushed after a person added `one-way-door-ok` or `no-proof-needed`, the workflow takes the label off again, so approval always covers the code as it stands.
@@ -40,16 +41,24 @@ It adds:
 
 The checks read only lines a PR adds, so years of existing code do not turn every PR red. Old violations get fixed as lines are touched.
 
+## One skill per rule
+
+| Rule | Skill | What it adds |
+|---|---|---|
+| 1 and 2 | `feature-map` | the `FEATURE_MAP.md` format, how to draft one from code and how to run the user's check |
+| 3 | `fresh-review` | who reviews what, and the brief for a reviewer that never saw the build |
+| 4 | `one-way-doors` | the guard each door needs, how to add one test first, and the doors open today |
+| 5 | `correction-to-check` | where a correction's check lives and the red then green steps |
+
+Page and document skills (`visual-verify`, `executive-one-pager`, `showcase-page`, `frontend-design-pro`) run `proof.py check` on what they build as part of their closing gate.
+
 ## Turning a correction into a check
 
-1. Write the bad case as Champ would see it, and the fixed case.
-2. Add both to `SAMPLES` in `kit/proof.py` (or `DOOR_SAMPLES`), then the rule.
-3. `python3 kit/proof.py selftest` must pass. Break the rule on purpose once and see it fail.
-4. Run `python3 kit/proof.py rules --all --root <repo> --json /tmp/x.json` on two real repos and read a sample of findings. Cut false alarms before shipping: a check that cries wolf gets ignored.
-5. Add the case to `CLEAN_SAMPLES` or `MISSED_SAMPLES` too when a real false alarm or miss started it, so it can never come back.
-6. Copy `kit/proof.py` into each repo's `.proof/` in the same PR series. Edits to `.proof/` need Champ's `one-way-door-ok` label, by design.
+Follow `correction-to-check`. In short: plant the bad sample, watch `selftest` fail, write the rule, watch it pass, run it on real pages and repos, then copy the kit file everywhere it lives. Edits to `.proof/` need Champ's `one-way-door-ok` label, by design.
 
-Rendered pages get the same rules in the browser: `visual-verify` `scripts/audit.py` fails on em and en dashes, section signs, pill or bold CTAs, logos on white boxes, short rules before eyebrows and narrow page columns.
+## Tests
+
+`kit/tests/test_proof.py` covers what the selftest cannot: the command line and exit codes, the whole-file `check` mode, config handling, and that every copy of `proof.py` in champ-skills matches the kit byte for byte. Run `python3 -m unittest discover -s engineering/proof-first/kit/tests -v`. The `skill-tests` workflow runs it, and the no-ai-slop lint tests, on every PR that touches them.
 
 ## Limits worth saying out loud
 

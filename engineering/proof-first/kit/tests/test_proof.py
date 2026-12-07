@@ -1,0 +1,185 @@
+"""Tests for proof.py, the proof-first checker.
+
+Run from anywhere:
+  python3 -m unittest discover -s engineering/proof-first/kit/tests -v
+
+The selftest inside proof.py plants a bad and a good sample for every rule.
+These tests cover what the selftest cannot: the command line, exit codes,
+the whole-file check that skills run on what they build, config handling,
+and that every copy of proof.py in this repo matches the kit's.
+"""
+import io
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+
+KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, KIT)
+import proof  # noqa: E402
+
+EM, EN, SECTION = chr(0x2014), chr(0x2013), chr(0xA7)
+
+BAD_PAGE = """<!DOCTYPE html><html><head><style>
+main { max-width: 760px; margin: 0 auto; }
+.btn-primary { border-radius: 999px; font-weight: 700; }
+.client-logo { background: #fff; padding: 12px; }
+.eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: currentColor; }
+</style></head><body><main>
+<p class="eyebrow">Results</p>
+<h1>Fast %s and cheap</h1>
+<span>%s 01</span>
+<p>We leverage data to move faster.</p>
+<a class="btn" data-mk="magnetic">Book</a>
+<a class="btn" data-mk="magnetic">Pricing</a>
+<button data-mk="magnetic">Send</button>
+</main></body></html>
+""" % (EM, SECTION)
+
+CLEAN_PAGE = """<!DOCTYPE html><html><head><style>
+main { max-width: none; padding: 0 clamp(16px,4vw,72px); }
+.btn-primary { border-radius: 4px; font-weight: 500; }
+.client-logo { background: transparent; }
+.eyebrow { letter-spacing: .12em; text-transform: uppercase; }
+</style></head><body><main>
+<p class="eyebrow">Results</p>
+<h1>Fast and cheap, from 2026 to 2027</h1>
+<p>Your Apollo or Seamless subscription has contacts you cannot use yet.</p>
+<a class="btn" data-mk="magnetic">Book</a>
+<a class="btn" data-mk="swap">Pricing</a>
+<button data-mk="shine">Send</button>
+</main></body></html>
+"""
+
+EXPECTED = {"full-width-page", "rectangular-cta", "cta-not-bold", "logo-no-white-box",
+            "no-rule-before-eyebrow", "no-dashes", "no-section-sign", "no-slop-words",
+            "vary-button-motion"}
+
+
+def run(argv):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        code = proof.main(argv)
+    return code, buf.getvalue()
+
+
+class SelftestTest(unittest.TestCase):
+    def test_every_planted_case_behaves(self):
+        code, out = run(["selftest", "--config", os.devnull])
+        self.assertEqual(code, 0, out)
+        self.assertIn("selftest passed", out)
+
+
+class CheckModeTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def write(self, name, text):
+        path = os.path.join(self.tmp.name, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        return path
+
+    def rules_in(self, path):
+        cfg = proof.load_config(None)
+        with open(path, encoding="utf-8") as fh:
+            return {f.rule for f in proof.check_rules(path, fh.read(), None, cfg, True)}
+
+    def test_bad_page_trips_every_page_rule(self):
+        path = self.write("page.html", BAD_PAGE)
+        self.assertEqual(EXPECTED - self.rules_in(path), set())
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+
+    def test_clean_page_passes(self):
+        path = self.write("page.html", CLEAN_PAGE)
+        code, out = run(["check", path, "--config", os.devnull])
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 findings", out)
+
+    def test_folder_is_walked_and_build_output_skipped(self):
+        self.write("site/index.html", BAD_PAGE)
+        self.write("site/node_modules/pkg/readme.md", "Fast %s and cheap" % EM)
+        self.write("site/notes.md", "Plain words only.")
+        code, out = run(["check", os.path.join(self.tmp.name, "site"), "--config", os.devnull])
+        self.assertEqual(code, 1, out)
+        self.assertIn("2 files checked whole", out)
+        self.assertNotIn("node_modules", out)
+
+    def test_markdown_dash_and_range(self):
+        path = self.write("memo.md", "The plan runs 2026%s2027.\n" % EN)
+        self.assertIn("no-dashes", self.rules_in(path))
+
+    def test_missing_path_fails_and_no_path_is_a_usage_error(self):
+        code, _ = run(["check", os.path.join(self.tmp.name, "nope.html"), "--config", os.devnull])
+        self.assertEqual(code, 1)
+        code, _ = run(["check", "--config", os.devnull])
+        self.assertEqual(code, 2)
+
+    def test_runs_as_a_script(self):
+        path = self.write("page.html", CLEAN_PAGE)
+        res = subprocess.run([sys.executable, "-I", os.path.join(KIT, "proof.py"), "check", path,
+                              "--config", os.devnull], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+
+class ConfigTest(unittest.TestCase):
+    def test_empty_config_means_defaults(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            fh.write("")
+        self.addCleanup(os.unlink, fh.name)
+        cfg = proof.load_config(fh.name)
+        self.assertTrue(cfg["rules"]["dashes"])
+
+    def test_broken_config_stops_instead_of_running_without_checks(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            fh.write("{not json")
+        self.addCleanup(os.unlink, fh.name)
+        with self.assertRaises(SystemExit):
+            proof.load_config(fh.name)
+
+    def test_user_config_can_turn_a_rule_off(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            fh.write('{"rules": {"slop_words": false}}')
+        self.addCleanup(os.unlink, fh.name)
+        cfg = proof.load_config(fh.name)
+        self.assertFalse(cfg["rules"]["slop_words"])
+        self.assertTrue(cfg["rules"]["dashes"])
+
+
+def repo_root(start):
+    here = start
+    while here != os.path.dirname(here):
+        if os.path.isdir(os.path.join(here, ".git")):
+            return here
+        here = os.path.dirname(here)
+    return None
+
+
+class CopiesInSyncTest(unittest.TestCase):
+    """Every copy of the checker in this repo must be byte for byte the kit's."""
+    COPIES = [".proof/proof.py", "design/skills/visual-verify/scripts/proof.py"]
+
+    def test_copies_match_the_kit(self):
+        root = repo_root(KIT)
+        if not root:
+            self.skipTest("not inside a git checkout")
+        with open(os.path.join(KIT, "proof.py"), "rb") as fh:
+            kit = fh.read()
+        checked = 0
+        for rel in self.COPIES:
+            path = os.path.join(root, rel)
+            if os.path.exists(path):
+                with open(path, "rb") as fh:
+                    self.assertEqual(fh.read(), kit, "%s differs from the kit's proof.py. Copy the kit's file over it." % rel)
+                checked += 1
+        if not checked:
+            self.skipTest("no copies of the checker in this checkout")
+
+
+if __name__ == "__main__":
+    unittest.main()
