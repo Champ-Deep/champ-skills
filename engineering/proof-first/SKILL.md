@@ -33,7 +33,7 @@ It adds:
   - `selftest`: every rule must still catch its planted bad sample and pass its good one. CI runs this first, so a check that quietly stops catching fails the build.
   - `--all` and `--audit` give a baseline for a whole repo; `--json FILE` saves findings.
 - `.proof/config.json`: per repo switches (`deploy_only`, thresholds, extra excludes, extra door patterns).
-- `.github/workflows/proof-first.yml`: runs the four commands on every PR. It runs as `pull_request_target` and takes the checker and config from the base branch, so a PR cannot edit or delete the checks that judge it. PR code is only read, never run. When new code is pushed after a person added `one-way-door-ok` or `no-proof-needed`, the workflow takes the label off again, so approval always covers the code as it stands.
+- `.github/workflows/proof-first.yml`: runs the four commands on every PR. It takes the checker and config from the default branch, so a PR cannot loosen the checks that judge it, and PR code is only read, never run. It uses `pull_request`, because GitHub blocks `pull_request_target` by default in public repos since 2 December 2026. When new code is pushed after a person added `one-way-door-ok` or `no-proof-needed`, the workflow takes the label off again, so approval always covers the code as it stands.
 - `.github/workflows/fresh-review.yml`: Claude `/code-review` on every PR, off until the repo variable `FRESH_REVIEW` is `on` and the `CLAUDE_CODE_OAUTH_TOKEN` secret is set, so it spends nothing by default.
 - PR template sections: Proof, Fresh review, One-way doors.
 - `FEATURE_MAP.md` and the proof-first rules block in `AGENTS.md` or `CLAUDE.md`.
@@ -53,7 +53,8 @@ Rendered pages get the same rules in the browser: `visual-verify` `scripts/audit
 
 ## Limits worth saying out loud
 
-- Because the workflow comes from the base branch, the pull request that first adds the kit gets no run. Checks start on the next PR after it merges.
+- The pull request that first adds the kit checks itself with its own copy, because the default branch has none yet. From the next PR on, the checker comes from the default branch.
+- A PR can still edit the workflow file itself. The trusted checker flags that edit for a person as long as the workflow still calls it; a PR that deletes the call shows up in the diff. Branch protection that requires the `proof` check, plus CODEOWNERS on `.github/workflows/` and `.proof/`, closes the rest. Both are settings only Champ changes.
 
 - Agents that act with Champ's own GitHub token look like Champ. The label check stops bot accounts; for his own token it relies on the agent rules. The hard block for real sends belongs in the app (approval steps, allowlisted test recipients), and the feature maps say where those exist today.
 - Branch protection decides whether a red check blocks a merge. Turning on "require status checks" for `proof-first` is a repo setting only Champ changes.
