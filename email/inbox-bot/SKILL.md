@@ -31,7 +31,9 @@ Don't use for: routing which lane runs the bot or firing it ad hoc (`model-routi
 - `build_clean_reply_html` inside `inbox_bot.py` is the one canonical reply formatter. Copies in scratch probe scripts are throwaway and never become the place a fix lands.
 - The test suite gates every change, but it runs against fakes: green proves behavior, not delivery. A formatting change additionally needs a read-back of a real draft.
 - A class of mail that must not be drafted gets a `no_draft_rules` entry, even when `playbook.md` already says so: prose reaches the classifier as advice, a rule is deterministic, and an owner named in the playbook (APAC mail belonging to Rupak) does not mute a single sender.
-- `[CONFIRM: ...]` markers are body text by construction, so they can ship: whenever drafts are being reviewed or audited, grep SENT bodies for `[CONFIRM` as well as the Drafts folder, and never report the lane healthy without that pass.
+- A draft with any `confirm_items` or ungrounded fact is never staged: the run turns it into a BRIEF ("unconfirmed facts, resolve before drafting") so an agent resolves the facts first. Deep only receives drafts he can send as-is; he rejected drafts that asked him to confirm the legal entity, an IT contact or a meeting slot. Do not reintroduce the old `[BOT: verify before sending]` banner path.
+- No-reply senders (`NOREPLY_RE` on the address) are labelled, never drafted. matchmaker.fm mail is a `brief` rule routed to Kethan (kethank@championsmail.com), and AWS (ijallen@amazon.com) is a hold rule until Deep says otherwise.
+- `[CONFIRM: ...]` markers in older drafts are body text and can ship: whenever drafts are being reviewed or audited, grep SENT bodies for `[CONFIRM` as well as the Drafts folder, and never report the lane healthy without that pass.
 
 ## The reply draft pipeline
 
