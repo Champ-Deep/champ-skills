@@ -43,6 +43,8 @@ Before building anything, establish four facts:
 4. **What the allowance counter does under load.** If a documented per-day counter
    does not move across a burst, that counter is not the gate for this workload.
 
+For a window billed to a coding subscription, read that platform's own counter directly instead of estimating: `hermes usage --provider anthropic --json` returns `used_percent` and `resets_at`, and every other provider exposes its counter the same way. Re-read it after each wave, because lanes land in between, and schedule the heaviest wave to finish before `resets_at`.
+
 Then state the finding **before** the plan, in a short table of measured values.
 If the named scarce resource turns out not to be scarce, say so plainly and
 re-optimise for whatever is actually binding. Review bandwidth is usually the real
@@ -198,6 +200,64 @@ the user's decision. Silence reads as completion.
 
 **Wire the integration before any lane starts.** When lanes run in sequence and then combine, create the downstream integration task at dispatch time as a kanban card with `parents: [<last lane id>]`, chaining intermediate lanes the same way. It promotes and dispatches the moment its parents complete, so finishing does not depend on the human typing "continue" while the session idles, and each lane can be told in a card comment what the next card expects. A plan whose final integration step lives only in chat is a step that stalls.
 
+### Headless lanes billed to a subscription
+
+When the window to burn is a coding subscription rather than per-token API credit,
+run the lane as a headless process instead of `delegate_task` or a card:
+`delegate_task` children take whatever `delegation:` names, and a card sits behind
+the dispatcher's per-profile cap and the quota guard's admission before it ever
+runs, so neither spends the named window. A headless `claude -p --model <m>` lane
+per repo bills the subscription directly, runs N repos at once, and needs no API key.
+
+A `delegate_task` child running a cheap model moves a subscription counter by almost nothing, so a request to *use* a subscription allowance is served by these headless lanes, never by delegates; say which lane spends which budget in your plan.
+
+**A budget handed over with "keep going" authorises successive waves, not one launch.** The user names a ceiling (a percentage, a time window) and expects the factory to keep dispatching until it is spent or the counter resets, deciding from prior context instead of asking between waves. What still reaches him every time: drafts only, no merge, no deploy, no closure of a source PR, and one decision card for anything irreversible.
+
+1. One worktree per lane off the base: `git worktree add <scratch>/<lane> -b <branch> origin/<base>`.
+2. Write the always-on rules once, as `<scratch>/guard.md`: no en or em dashes in
+   any output, never merge, never push the default branch, no force-push, no branch
+   deletes, no deploy, no secret or DNS command, never print a credential, evidence
+   only (every claim backed by a command whose output you paste), write your report
+   to a named file. The launcher cats it into every prompt. Rules copied into N
+   prompt files get edited in N places and drift apart.
+3. One prompt file per lane (`<lane>.prompt.md`) and one runner (`run.sh <lane>`)
+   that `cd`s into that worktree, concatenates guard + prompt, runs
+   `claude -p "$PROMPT" --model <m> --permission-mode bypassPermissions --disallowedTools 'Bash(gh pr merge:*)' 'Bash(git push origin main:*)' ... --output-format json > <lane>.out.json`,
+   and is launched with `terminal(background=True, notify=True)` so completion reports itself. Multi-line prompts go through the script, never through a shell argument: quoting a 2 KB markdown brief on one line is how it gets mangled. Give the runner an optional second argument for the worktree directory (`run.sh <prompt-name> <worktree-dir>`) so a follow-up prompt can reuse an existing lane's worktree without renaming either file, and keep the launcher's own stdout in `<lane>.run.log` beside the JSON, so an exec failure is distinguishable from a lane still writing.
+4. Liveness: print mode writes its JSON only at exit, so a zero-byte
+   `<lane>.out.json` beside `pgrep -f 'claude -p' | wc -l` equal to the lane count
+   is a healthy run, not a hang. Judge progress by commits and files in the worktree.
+5. Each lane writes `<lane>-REPORT.md` with the exact commands and their pass
+   counts, plus what it deliberately did not do. Re-verify every external handle
+   (`gh pr view --json state`) yourself before relaying it.
+6. When the lane is fixing a live file that a cron is currently running, it works
+on a copy: copy into the scratch dir, patch the copy, emit a `diff -u` patch and
+the one command that applies it. Nothing the lane touches is live until you apply
+the patch.
+7. **A lane blocked on money or an auth path it was not granted ships a design,
+   not a build.** A feature aimed at anonymous visitors on a backend that only
+   answers signed-in, credited users cannot be built without a budget ruling, and
+   inventing a spend path is the one thing it must not do. Instruct the lane to
+   write `docs/<topic>.md` naming each missing piece (budget, per-visitor cap,
+   account the spend books to, bot blocking, what replaces the human step), open it
+   as a draft PR **titled for what the diff actually contains, not for what the
+   brief asked it to build**, and stop. Then dispatch a zero-spend interim on a
+   branch stacked on the current one (retarget the dead integration at something
+   already running, or reduce it to an affordance that routes there), so the user
+   gets a reversible improvement while the spend decision waits. A PR titled for a
+   widget that was never built is a false claim the next reader inherits.
+8. **Close the loop on every lane before reporting anything.** Parse the lane's `.out.json` (`is_error`, `num_turns`, the tail of `result`), then confirm the handles it claims yourself (`gh pr list -R <repo> --search head:<branch> --json number,url,baseRefName,mergeable`), then comment on every card that lane touched: the PR URL, the test counts with the command behind each, and what it deliberately left out. Cards left uncommented keep firing as independent work.
+9. **Waves, not one giant lane.** When a repo's open PRs cannot be carried green by one lane, split the work: wave 1 consolidates onto the base branch, wave 2 runs from a worktree cut off wave 1's branch with its PR base set to that branch, so the second diff shows only wave 2 and the user reviews two small PRs instead of forty. Ordering, stack detection, dependency-bump gating and the two-base case are in `references/consolidation-waves.md`.
+
+- **A deny list stops the commands you named, not the ones you did not.** Keep the
+  same rules in the prompt guard as prose: a novel command form passes a pattern
+  list that never imagined it, and prose is what shapes the intent.
+- **Probe the deny list before trusting it.** Permission mode and tool filtering
+  interact differently across CLI versions, so block a harmless command you expect
+  to be blocked and confirm it fails, then let the lanes run.
+- A lane's completion claim is a self-report. Open the PRs, count the test output
+  and read the report files before telling the user anything landed.
+
 ## Pitfalls
 
 - **Do not plan against an unmeasured ceiling.** If the free tier is not the
@@ -236,4 +296,7 @@ the user's decision. Silence reads as completion.
 
 - `references/lane-prompt-anatomy.md` - the lane prompt template, field by field,
   with why each part exists and the failure it prevents; the report contract; and how to chain lanes so integration fires without a human prompt.
+- `references/consolidation-waves.md` - splitting a repo's open PR fleet into
+  wave 1 and a stacked wave 2: the fleet read, merge ordering, dependency-bump
+  gating, platform-shaped config, and the post-run verification loop.
 

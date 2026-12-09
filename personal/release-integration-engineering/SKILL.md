@@ -218,7 +218,33 @@ The PR body should map the release history, removals, schema and environment add
 Two more things the reviewer needs in that body:
 
 - **The environment surface, names only.** List every variable the release adds relative to the base so deployment can be planned before merge: `git diff origin/main HEAD -- <source-dirs> | grep -oE "os\.(environ\.get|getenv)\(['\"][A-Z_]+|import\.meta\.env\.[A-Z_]+"`. Never print values.
-- **The superseded set.** A table of each PR/branch this release replaces, with its conflict summary and the close-with-reason text you intend to use, so closing them is a reviewable act rather than a cleanup you perform unasked.
+- **The superseded set.** A table of each PR/branch this release replaces, with
+  its conflict summary and the close-with-reason text you intend to use, so
+  closing them is a reviewable act rather than a cleanup you perform unasked.
+
+### Make the consolidation visible where the decisions are made
+
+Deep decides on the board, so a roll-up that exists only on GitHub still reads as
+N open cards, and he is asked N times for one merge.
+
+- **Comment the consolidated PR on every card it supersedes**, one line: the PR
+  URL, that the full suite passed locally, and that one merge decision now replaces
+  this card. Cards not commented keep firing as independent work.
+- **Prove each carried input by mutation, not by a green suite.** A green suite on
+  the roll-up says nothing about whether each input still contributes: a security
+  fix whose regression test no longer fails without the fix has been silently
+  rolled up as dead weight. For each behavior or security input, revert its hunk in
+  the worktree, run its own test, expect red, restore, expect green, and report the
+  red-on-off / green-on pair per input.
+- **Sweep the copy the behavior change falsified.** A permission, auth or pricing
+  change makes existing UI hints, server error strings, docs and privacy promises
+  false, and none of them live in the module you changed. Grep for the sentence a
+  user actually reads, not for the code symbol, and fix it in the same branch: a
+  narrow second lane on the same branch is fine, a separate branch is not.
+- **Flag the open PR that reintroduces what this release removes.** After dropping
+  a dependency, integration or host, list open PRs and check their file lists for
+  the removed reference. A ready-to-merge PR that re-adds it gets a hold comment,
+  because merging it after your release quietly restores the path you just killed.
 
 A check that can never conclude is not a gate: a job wired to a deploy platform, secret, or environment this repo has never configured will sit pending forever and makes "all checks green" unreachable. Resolve it explicitly before merge (remove the job, make it non-blocking, or create the missing platform resource) and state which you chose; never report the check set as satisfiable while one job cannot run.
 
