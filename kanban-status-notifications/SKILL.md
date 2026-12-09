@@ -21,16 +21,24 @@ An automatic task-status notification (completed, blocked, review feedback) is a
 
 ## Procedure
 
-1. `kanban_show` the card first. Read `status`, `current_run_id`, the `runs` list with each run's `outcome`, and the newest comments. The live card is the source of truth; the notification body is not.
+1. `kanban_show` the card first. Read `status`, `current_run_id`, the `runs` list with each run's `outcome`, and the newest comments. The live card is the source of truth; the notification body is not. Then check each factual claim against the artifact it names:
+   - PR: `gh pr view`. Shipped change: `curl` the live URL. Suite claim: the test log.
+   - Patch claim: re-derive `git format-patch --stdout <base>..<sha>` from the repo and compare it byte for byte with the proof file, then count em/en dashes in the diff. A mismatch means the proof file is stale, not that the commit is missing.
+   - Screenshot claim: open the image itself, never the file listing.
+   - Evidence location: run metadata `artifacts` are workspace filesystem paths, not card attachments, so an empty `kanban_attachments` means look under `<workspace>/proof/`, not that the proof is absent.
+
+   A current card does not make its quoted summary true. If a handoff reports a red suite, require the verdict that follows it to say which assertions the run never reached.
 2. Compare the notified verdict with the newest run. An older `changes_requested` next to a newer `completed` run with `review_outcome: approved` means the work was fixed and approved; a `done` card with `current_run_id: null` is already routed.
-3. Check what home the work already has: children, comment threads, successor cards. Create nothing until you can name a gap no existing card covers.
+3. Check what home the work already has: children, parents, comment threads, successor cards. Create nothing until you can name a gap no existing card covers. Search the board by the defect's own words (hostname, selector, page title) before reporting a new problem: live defects are frequently already carded and merely paused in `scheduled`, so name the existing card id instead of creating a twin.
 4. Reconcile on the card in one comment: what the notification claimed, what the live runs show, and what you deliberately did or did not do. Read the comment back before reporting it as written.
 5. Report one line: routed already, or the single decision that needs Deep.
 
 ## Routing a card the notification got wrong
 
+- **A handoff brief can name a base that no longer exists.** A brief written against a branch that has since merged sends the work into a dead end, and local `origin/main` can be stale when the fetch fails. Confirm the named branch still exists on the remote (`gh pr view`, `git ls-remote`) before the work is judged or committed. When the worker is already running, write the corrected route so the reviewer can act on it without reading your comment: an in-flight run may never see it.
 - **A block or review notification naming an `archived` card is a stale escalation, not live work.** Read the archival comment: it names the successor cards that absorbed the work. Check those instead, then report the disposition in one line. Never unarchive, reopen, or re-dispatch a superseded card.
 - **`kanban_request_review` only accepts a card in `running` or `ready`; it errors on `done` or `archived`.** Do not force a retro review onto a completed card. First check its `children`: if an integration or release child already ran the reviewer and approved the same artifact, the review exists downstream and the gap is closed. Only if no child covered it is there a real gap to report.
+- **A parent that sat unclaimed can be decomposed after its work already exists.** The notified card may be perfectly routed while the drift sits on its parent: the decomposer rebuilds children from the card body, never from the parent's `runs[]`, so it emits ready children that rebuild surfaces an earlier reviewer round already approved. Diff each ready child's title against the parent's run history and approved commits before treating the children as the route, and surface the fold-in-or-rerun choice as a decision with a recommendation instead of letting a silent rebuild start.
 - **A card sitting in `scheduled` with a `needs_input` run is a decision that never reached Deep** (the shelf paused it before dispatch). Surface the decision verbatim as a decision card in the report; do not re-block it, the block loop already fired.
 
 ## A repeat notification for the same card
@@ -42,4 +50,6 @@ Two notifications for one card in quick succession are usually one event deliver
 - **Acting on the stale half of a mixed notification returns approved work to the implementer.** The status line and the quoted review feedback can come from different runs. Diff them against `runs[]` before requesting changes or spawning a fix.
 - **Never edit an artifact after approval to fix a stale fact.** Reviewer retros recompute the file's sha against the approval record, so a post-approval edit turns a clean hash match into an apparent mismatch or a tampering flag. Correct the fact on the current working copy, record the delta in a card comment, and send a changed file through a fresh review round. A dated snapshot label on an approved file is the honest state; leave it.
 - **Approval of a document is not approval of what it describes.** An approved brief, page or handoff never implies a send, a payment, an acceptance or a booking happened. Say which one is still open.
+- **A card body is mutable, and the notification may quote a body that has already changed.** An auto-decomposer can rewrite a body while the card sits in review, leaving items that read as specified in the parent card and point back at themselves. Recover the original contract from the creating session's records and the reviewer's evidence, write the lost wording onto the card, and never judge downstream work against the current body.
 - **Review-verdict routing and evidence checks live in `sdlc-review`.** Load it when you are the reviewer rather than the notification recipient.
+- **A fixed bottom nav or floating toast drawn over content in a screenshot is not proof of an unreachable control.** Fixed overlays render at their viewport position in every capture regardless of scroll, so scroll the control into view and read its bounding box against the overlay's top before reporting an overlap as a defect.

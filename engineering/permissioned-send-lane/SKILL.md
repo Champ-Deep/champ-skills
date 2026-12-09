@@ -12,6 +12,8 @@ but has no way to emit, and something downstream needs it to: replies, follow-up
 pass-backs, notifications to a third party. The read side usually exists long
 before anyone needs the write side, so the gap is discovered late and rushed.
 
+The concrete rollout on Deep's Outlook mail lane, admin consent, config patch, lane-rule change, and the tags that gate a card from draft to send, is spelled out in `references/ms365-auto-send-rollout.md`.
+
 ## First: prove the gap is a gap
 
 Grep the tree for transport primitives before planning. For mail:

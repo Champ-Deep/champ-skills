@@ -19,6 +19,11 @@ old host (Railway and similar) can be cancelled, or wants a migrate/retire
 readiness verdict before a cutover. Code-layer removal inside one deploy is
 `risky-changes`; repo-level assessment is `champ-portfolio-triage`.
 
+When the thing leaving the host is the Hermes home itself (a VPS, cloud VM or
+replacement laptop for Deep's agent setup), the coupling to audit is different:
+config paths, local-only endpoints, one-owner bot tokens, voice portability and
+the cutover order. Use `references/hermes-home-migration.md` for that checklist;
+
 Read-only. Prove, per project, that a working counterpart exists on the target host and that the data has a verified backup, before anything is deleted. Source platform to target platform: Railway to Cloudflare and similar retire or migrate asks. Also covers the wiring a moved service needs on its new host: variables, shared secrets, and the counterpart route they point at. The deliverable is an evidence table plus a `needs_input` decision card with A/B/C options and a recommendation first. Never delete, deploy or change DNS during the audit.
 
 ## Always-on rules

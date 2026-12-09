@@ -58,7 +58,9 @@ Following up on a discussion means, in priority order:
   and attachments. A ledger built from the transcript alone misses commitments that were sent rather than said.
 - Scheduled sweep: recover the latest state-bearing response from the same watcher before pulling. A `[SILENT]` response has no state; look past quiet runs in the cron outputs and then the watcher's recorded assistant turns. In the session store, match `source='cron'` and the watcher title as well as any legacy job ID in `sessions.id`: newer cron runs use opaque session IDs. First-run fallback applies only when neither source has a watermark. Calculate the 48-hour overlap from that watermark, page through Wispr, and compare exact meeting IDs in code before fetching transcripts. Require a successful outer cron header and its actual response section before parsing state. A failed wrapper can contain an embedded `## Response` from the previous-output prompt, so a last-heading split alone is not a valid recovery check. If the newest non-silent response has a clipped or malformed processed line, carry forward the latest intact response line and add any missing intervening meeting IDs only after corroborating each exact ID against the source-linked task rows and board cards. Never infer a UUID from a clipped token. A malformed ID can coincide with valid-looking changes elsewhere in the same line. Keep the earlier intact ordering and validate genuinely new IDs against the current result or a source-linked recap; do not union all syntactically valid differences. For an intentional skip with no task or recap by design, corroborate the exact live ID, title and end time against the successful response that recorded the skip. Keep the prior watermark on quiet runs and honor the exact suppression token.
 - A calendar-linked recording can have the full invite duration in `start` and `end` even when the transcript is only a few seconds and the guest declined. Open the transcript when the duration is suspect, treat a declined invite with no substantive discussion as processed without follow-up, and check for a separate rescheduled invite before acting. Do not attach the old capture or its action items to the new invite just because the titles match.
+- **A thin external transcript is not proof of a no-show.** When a finalized external meeting comes back with a handful of fragment lines, or its external attendees are marked as never speaking, do not file it as skipped: a dead recording looks exactly like an empty room. Report one `MISSING TRANSCRIPT` line carrying the meeting title and the external attendees' addresses, so Deep can give the two-line outcome only he has; card it `needs_input` in the DECISION / A recommended / B / C shape (supply outcome and owner, light check-in, or hold); and build whatever pack the invite and related mail support meanwhile. Only an invite that actually shows a decline is a skip.
 - get_meeting_assets returns a huge payload; save to file and extract with jq (transcript_items, content_markdown), never read raw into context.
+- For the scheduled meeting watcher, missing attribution or a missing team input is not a decision for Deep. Put the speaker assumption on the work card. If a promised update lacks its substance, give the inbox lane an explicit fallback: check existing mail, then draft a narrow internal ask to the verified functional owner for the existing input or who holds it. Do not stage a blank forward, invent the unnamed listener, or block on Deep to confirm ownership. Keep the original update open until the input arrives.
 - Speaker resolution: "my notes" transcripts label people Speaker 1/2/etc. Identify Deep by voice: he is the
   one coaching, setting strategy, and saying "I'll send you the plan from my end." Verbal tics: "things like
   that", "you know", "incredibly important". If identity is genuinely ambiguous, ask once via AskUserQuestion.
@@ -100,8 +102,8 @@ team can adopt on the spot. Pick one, build it well.
 
 ### Step 5: Run the logistics guard
 
-Check the calendar for every future touchpoint mentioned in the meeting. Missing: flag it at the top of the
-report (or draft the invite if calendar write access exists). Existing: confirm Deep is an attendee.
+Check the calendar for every future touchpoint mentioned in the meeting. Missing: flag it at the top of the report (or draft the invite if calendar write access exists). Existing: confirm Deep is an attendee.
+- Read `get_calendar_view` as UTC: Graph returns `start`/`end` with `timeZone: "UTC"` whatever zone the event was created in, so shift +5:30 for IST before calling a slot free or proposing a time (a meeting stored at 09:30 UTC is 15:00 IST). The view also still returns canceled occurrences (`isCancelled: true`) and invites Deep never answered; filter both, or a cancelled series reads as a booked slot.
 
 Before creating an ideation booking card, check for an unbooked card for the same working session.
 When a later recording adds scope or verifies an invitee, update that card and its prep note instead of
@@ -145,3 +147,13 @@ vault note.
 - Superseding your own earlier artifact: in the same run, comment the new path and sha256 on every card
   that still points at the old one (grep open cards for the old filename). Otherwise the downstream lane
   attaches the superseded file.
+- **One external meeting, one package.** An external intro, discovery, kickoff, demo or partnership call
+  gets a single staged follow-up addressed to its attendees, not one mail per promise: the recap and next
+  steps, every deck showcased or promised on the call, and the standard Mutual NDA when one was discussed.
+  Resolve assets against `Atlas/Context Docs/` and `Atlas/Clients/<Company>/`, accept only `.pdf` / `.pptx`
+  / `.docx` / `.html`, and put the verified absolute paths on the staging card so the attach step reads
+  them; a `.md` note is a link, never an attachment, so it never substitutes for the deliverable. Chain the NDA as the parent of the package so the pack promotes when the
+  sign-ready file lands, and report an asset that cannot be found as `MISSING DECK: <name>` while the rest
+  of the pack still ships (the send-kit mode holds the pack mechanics). Whether such a pack may be tagged
+  for auto-send instead of drafting is decided in `permissioned-send-lane`, see its
+  `references/ms365-auto-send-rollout.md`; while any rollout gate is open, stage the draft.
