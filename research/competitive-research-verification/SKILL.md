@@ -346,3 +346,13 @@ with `MEDIA:` plus an absolute path, never a bare path.
 - **Do not treat a competitor's shutdown as trivia.** A dead incumbent plus a free
   regulatory substitute is the pricing story; report it as a market signal, not a
   footnote in the candidate table.
+- **"Vendor states" carries only the vendor's own words.** A brief's paraphrase of a
+  competitor page is not the source: before writing "Apollo states ... [S1]", check each
+  descriptive word against the register quote or the live page. One comparison brief said
+  "its own cross-industry database"; the Apollo page and register never used
+  "cross-industry", and the draft attributed it to Apollo in two files.
+- **A do-not-say list cannot sit under the same banned-string gate.** When a brief asks for
+  a battlecard "do not say" list and also a clean banned-string grep on that file, the lane
+  paraphrases the list into categories. Brief writers: exempt the list's own section from
+  the grep, or ask for categories a rep can act on without the task card (never "the
+  protected names on the task card").
