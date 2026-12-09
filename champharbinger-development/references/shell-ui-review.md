@@ -12,4 +12,10 @@
 - Room for a fixed shell control (the agent bubble, `fixed bottom-6 right-6`) goes in the page scroll container's padding (`pb-24` on the inner content block), never a margin on the scroll container. `mb-24` on `.settings-v2` (PR 227 round 1) shrank the scroll box, so every Settings tab clipped at a hard edge over a 96 px blank band at every width.
 - Settings on main 21264d78 has no sticky Save bar. A brief that names one is wrong; do not build for it.
 - Prove it with geometry, not a screenshot skim: on an unscrolled long tab (`/settings?tab=voice`), the scroll container's `getBoundingClientRect().bottom` must equal `main`'s bottom, and at scroll end no visible element may sit under the bubble (`elementFromPoint` at the bubble corners with the bubble hidden). A rect-intersection test over-reports, because clipped children keep their rects.
+## Settings previews and shared panel data
+
+- A `browser_exec` tab that is not in front never hydrates Settings: it sits on `Loading…` for minutes and the dev log shows no API calls. Call `cdp('Page.bringToFront')` after every navigation before reading the DOM.
+- A kanban dir workspace that holds nested lane worktrees (`primitives-wt/`, `.verify/*-wt`) fails `pnpm build` and project `tsc` on the nested copies (`primitives-wt/src/lib/jobs/boss.ts`). Build and preview from a clean `git worktree add --detach <scratch> HEAD` with its own install; never report the nested failure as the branch's.
+- Data that two sibling Settings panels both render (the `/api/overview/today` budgets on Mail) is fetched by their common owner (`SettingsSections`), never by a child that mounts conditionally. A fetch inside `InfraTables`, mounted only with a saved personal key, left every personal mailbox on "Usage unavailable" while the API had the numbers. Check such a surface with no personal provider key saved, the normal state when the server env key is in use.
+
 - Members and admins see different Settings tabs. `superAdminIds()` lowercases the list, so `SUPER_ADMIN_USER_IDS=<mixed-case id>` never matches the dev user; use `ADMIN_FOR_ALL_USERS=true` for an admin preview.
