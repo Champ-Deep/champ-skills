@@ -456,6 +456,10 @@ appears in all of them, and drive each shape once; if some shapes stay undriven,
 list them as untested rather than folding them into the pass. The branch a test
 reaches is often not the branch production reaches most.
 
+## A literal date in a suite over published content is a time bomb
+
+A browser suite that pins the clock and asserts on one calendar cell (`.wx-cell[data-date="2026-12-03"]` must read "today, not written yet") passes only until the next publish writes an entry for that day. One deependhq behave repair went 263 green on its own base and 6 red the moment it was merged onto main, which had published 3 Dec in the meantime. Derive the probe date from the served snapshot (the first weekday cell after the newest entry), set the clock relative to it, and before reporting green run the suite on the head merged onto current main, not only on the base you branched from.
+
 ## Measure what the browser hands the user, not what the CSS declares
 
 A stylesheet value is an intention. `getBoundingClientRect()` is the box a thumb
