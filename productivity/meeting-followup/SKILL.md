@@ -53,6 +53,11 @@ Following up on a discussion means, in priority order:
   the transcript body (grep its `Speaker` lines for the topic's words) before writing that a role, duty or
   figure "was not said". One role-evidence readout said nothing past "for data selling" was said, while the
   stored result held the business line, the KRA basis and the multi-channel condition verbatim.
+  Grep the claim's plain words (month, place, "booth"), not the proper noun: speech-to-text garbles event
+  and product names (GITEX came back as "JITEX", "Arjatex" and "Architex" in one tape), so a search on the
+  official name reads 0 hits. One readiness brief called a summary's "end of March booth in India" summary-only
+  while Speaker 1 said "end of March is when we're looking to showcase in Arjatex India. It'll be a small booth".
+  Quote garbled names as transcribed and put the reading in brackets.
 - Sweep the mailbox for the same evening (Outlook `$search="keyword AND received>=YYYY-MM-DD"`): follow-ups
   get emailed after the call, and final pricing, attached decks, and internal decisions live in mail bodies
   and attachments. A ledger built from the transcript alone misses commitments that were sent rather than said.
