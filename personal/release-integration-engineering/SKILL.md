@@ -44,6 +44,8 @@ for b in <input-heads>; do git merge-base --is-ancestor origin/$b origin/<leaf> 
 
 Harvest each PR body into the plan before merging. A chained PR documents its own deviations, the migrations its layer applies, and the remote state it assumes; those become plan inputs and stop conditions at inventory time instead of discoveries at deploy time. A migration whose rows have not been applied remotely is a named ops prerequisite for the release decision, never a footnote after the go.
 
+   Read each optional input's status from its card at start (`kanban_show` status plus its last run outcome), never from an older comment about it, and write the exclusion reason from that read. One RC excluded an intake polish branch as "local branch, no review" from a 19 Nov lane comment while the card had been reviewer-approved that same night, so an approved fix sat in no PR and no consolidation for three weeks.
+
 6. Compare the observed heads with the plan. If the base moved, repeat the planned dry-run merge checks before touching the release branch.
 
    **Measure each input's real contribution by patch-equivalence, never by its ahead-count.** When the base was rebuilt by squashing an entire lineage, every branch forked inside that lineage carries that lineage as shared history and reports itself hundreds of commits ahead while holding only a handful of new commits. `git rev-list main..branch` counts content already in the base as work, so it is useless for deciding what a branch still contributes:
