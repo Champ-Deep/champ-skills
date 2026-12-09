@@ -157,6 +157,10 @@ Asserting that a served `content-security-policy` matches a regex proves the str
 
 Then mutate each directive and require red: drop `sandbox`, drop `frame-ancestors`, and add `allow-same-origin`. The third is the one a presence assertion passes on: `sandbox allow-scripts allow-same-origin` puts the document back on its own origin, which is the state the sandbox exists to prevent, so a test grepping for the word `sandbox` stays green while the control is gone. Run the probe several times before quoting it, and report a miss in one load of several, with code and header unchanged, as an unexplained flake rather than folding it into the pass.
 
+## A file:line is a claim about one commit
+
+When a finding spans several refs (main, open PRs, an integration head), read the cited lines on each head with `git show <sha>:<path> | nl -ba` and cite them per head. A row reading "open on PR #5" also needs the guard expression read again on that head, because a branch can keep the defect while changing who it reaches. In one privacy check, a docs promise cited as "lines 14 to 15 on main and both PR heads" sat at lines 10 to 11 on main. On the RBAC PR the admin check had become a permission that any user could be granted by override, and the promise had been deleted, yet the row still read "Open" as if nothing differed. Re-read each PR head on the day you report, because heads move.
+
 ## A removal is proved by absence
 
 Checking that the new shape exists proves nothing about what was taken out: an old field can
