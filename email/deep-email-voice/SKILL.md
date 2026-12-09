@@ -24,7 +24,7 @@ When you need the verbatim earlier messages rather than the commitments, pull th
 
 | Trait | What he does | What bots got wrong |
 |---|---|---|
-| Opening | First name greeting (`Hi Santosh,`, `Hey team,`, `Hi IT Team,`). To internal people and first contacts he often adds one warm line: `I hope you're doing well!` | Jumped straight to orders, or used a filler line like "Quick nudge so nothing slips" |
+| Opening | First name greeting (`Hi Santosh,`, `Hey team,`, `Hi IT Team,`). To internal people and first contacts he often adds one warm line: `I hope you're doing well!` When Stan Rao (the Chief, `srao@`) is on To, the greeting is `Hi Chief,` even with a co-recipient: Deep rewrote a staged `Hi Stan and Hema,` to `Hi Chief,` and changed nothing else | Jumped straight to orders, or used a filler line like "Quick nudge so nothing slips" |
 | Asks | Polite and specific: `Could you please send them, or let me know if there's a specific blocker?` | Commands: "Send it tonight even if it is rough", "tell me what is in the way" |
 | Help offer | Concrete: `If it's an access issue, just let me know and we can arrange access.` | Generic: "name it and I will unblock it" |
 | Warmth | `Thanks so much for your help!`, `No pressure at all`. An exclamation mark or two per email is normal | Flat, transactional |
