@@ -71,6 +71,9 @@ Five call questions: What made you sign up today? What have you tried so far? Wh
 - Judge on cost per sales-accepted lead and per closed deal, not cost per lead. A cheap lead nobody can reach is a loss.
 - Write a budget-aware evidence threshold and review window before launch, including expected qualified-lead cost and conversion lag. No universal 30 to 50 leads or seven-day rule. If the cap cannot support the sample, report directional or inconclusive results; never exceed it to manufacture certainty.
 - Write the stop rule first: total test cap, the cost per accepted lead that ends a test, the review date.
+- An early stop must fire before the test ends on its own. "Zero qualified when spend reaches the ad set's full share" is the last day, not a stop rule: set a mid-window trigger (for example zero qualified at day 7 or half the share) that does not wait for owner-supplied margin values.
+- Before marking account state or spend UNKNOWN, read `Atlas/Context Docs/<brand>/` (Meta budget inventories, fact packs) and the owner's monthly media-budget mails: they carry the standing Meta lines per brand and the reported spend, which decide whether a test cap is new money or inside an existing line.
+- Decisions the plan raises go on a blocked needs_input card at the live desk floor+1, not as a comment on a shelved (`scheduled`) decision card, which Deep never sees.
 - Keep one variable per round. If both angle and look changed, the readout says "combined", not "angle".
 - Record every call's top two phrases in the register; the next round's angles must cite at least one of them.
 
