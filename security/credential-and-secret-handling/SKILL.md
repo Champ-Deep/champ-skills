@@ -77,6 +77,10 @@ proven by one live call the service itself answers (a `models`/`status` command
 the provider runs, one real read against the API). Report the pair: what is
 stored, and what the live call returned.
 
+## Mapping who already holds access
+
+An access-options note must name every existing holder before proposing a new one. An "unknown person" GitHub login is an absence claim. Grep the vault for the login first: `developer00777` is Hemang K in three effort notes. Identify a pending email invite with a boolean match against addresses already in the vault: `gh api orgs/<org>/invitations --jq '[.[]|select(.email!=null)|(.email|ascii_downcase)=="<address>"]'`. Never print the address. List every company org the vault names (`grep -rn "GitHub.*org\|@cg-" Atlas Calendar`, for example `cg-cipl`) beside the org you found, because "prefer existing company-managed roles" means weighing those too. One CirroLogix options note called both invitees unknown and left out the existing company org.
+
 ## Procedure
 
 1. **Do not use the pasted value.** Not with `browser_type`, not with curl, not
