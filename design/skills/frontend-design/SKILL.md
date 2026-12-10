@@ -424,6 +424,7 @@ The DON'T guidelines above are the fingerprints of AI-generated work. The classi
 | **Svelte / SvelteKit** | Scoped CSS, transitions API, stores for theme. |
 | **Tailwind / shadcn/ui** | Customize aggressively. Override default tokens: radius, grey and font are the AI calling card. Specialists (Sonner, Vaul, cmdk, NumberFlow) come from `ui-library-picker`. |
 | **HTML/CSS** | Vanilla with custom properties. Progressive enhancement. |
+| **Plugin inside a host app (Hermes dashboard tab, widget)** | Use only CSS variables the host actually serves: grep the host's built CSS for each `--color-*` you reference and require a definition. A harness that defines its own copies of host variables hides the gap (the Hermes dashboard's `@theme inline` serves no `--color-foreground` or `--color-background`). Make the harness set exactly the host's variable names, and shoot one set under the host's live theme values. |
 | **React Native** | StyleSheet, Animated API, platform-specific files. |
 | **Flutter** | ThemeData, Material 3, custom painters. |
 | **SwiftUI** | Environment values, ViewModifiers, custom shapes. |
