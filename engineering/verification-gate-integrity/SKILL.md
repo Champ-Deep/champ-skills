@@ -142,6 +142,8 @@ clicks on a disabled button, so a UI test cannot reach the handler guard, and re
 it alone stays green. Report that guard as unarmed (defence in depth), or call the
 handler directly if it must be proved.
 
+An order, cap or filter assertion is vacuous when the fixture cannot disagree with it. Rows seeded already in the expected order pass with the sort deleted, because SQLite returns insertion order and a stable sort keeps it. A top-N cap is unproven with fewer than N+1 candidates, and an exclusion filter is unproven with no row it must drop. Seed the rows in the wrong order with a tie on the first key, seed N+1 candidates, add one row per filter that must be excluded, then delete the sort key, the slice and the filter one at a time and require red. One dashboard backend's 14 tests stayed green with the priority sort, the cap slice and the shelf filter each removed, because the brief listed its 3 desk rows in rank order and the lane seeded them as listed; only a live-board comparison had proved the ranking. Brief writers: the rows you list are part of the gate, so list them out of order and name the row each filter must reject.
+
 An HTTP assertion is vacuous when the app picked its auth mode at import time. A `/mcp` mount chosen by `if auth.enabled()` when the module loaded stays API-key-only for the whole test process, so a JWT test that sets the issuer in a fixture gets 401 from the old wrapper, never from the new gate. Assert through the object the live mount calls (`asyncio.run(Verifier().verify_token(t))`), then delete the fix line and require red: one card's suite stayed 10 passed with its only MCP bypass fix removed.
 
 A style assertion is vacuous the same way when the fixture's own CSS, or the browser default,
