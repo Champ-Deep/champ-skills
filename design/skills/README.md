@@ -18,6 +18,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `frontend-design-pro` | Pro layer on frontend-design for marketing pages; load both: landing pages that convert, outcome-first page refreshes keeping every word of the copy, AI-default UI polish |
 | `frontend-handoff` | Turns a backend into a frontend. Ingests routes, endpoints, schemas, auth, roles, and error codes from OpenAPI, Postman, a route file, source code, or live Supabase intro |
 | `genjutsu` | Use when a UI must avoid the generic AI look: one part, a page, or a site. Checklist layer on top of frontend-design; load both. |
+| `hibit-pixel-scenes` | Use when Champ wants images in his hi-bit pixel art style (navy night, marigold light, cream): company or product scenes, card art, comic panels, heroes, or his pixel hos |
 | `identity-kit` | Build a full visual identity at studio depth: brandmark, wordmark, mascot, icon set, tagline and ornaments, drawn as SVG on a labelled brand sheet. Use for any logo, pers |
 | `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a |
 | `notebooklm-slide-deck` | Create a Google NotebookLM notebook from a set of prepared documents (client context files, meeting prep, research briefs, or any other document set for any client) and g |

@@ -1,0 +1,25 @@
+# Scene lines that worked (10 Dec 2026, GPT Image 2.6, 1k, 1:1)
+
+Paste each after "Scene: " in the style block from SKILL.md.
+
+## Champions companies
+
+- **Champions Accelerator:** a venture studio that builds twelve companies at once. A big open workshop floor at dusk: founders at whiteboards sketching products, a wall board with twelve glowing venture cards connected by lines, a builder at a bench with a prototype, two mentors talking to a young team, laptops and coffee, a city skyline through tall windows.
+- **Champions Infometrics:** a data intelligence firm helping leaders decide. A calm analytics room at night: two analysts at a big curved wall of dashboards with bar charts, maps and trend lines; a leader at the end of a long table pointing at the one chart that matters, others listening; stacks of reports, a glowing data cube on the table.
+- **Champions Club:** a private founders club in Goa. A beach club terrace at dusk with string lights, founders standing in small groups talking business, one giving a short talk by a fire pit, handshakes, a yacht moored in the bay, palm trees and the sea glowing marigold.
+- **Lake B2B:** a B2B data company at work. Inside a two storey glass office beside a lake at dusk, a team of marketers at desks with big screens showing contact lists, company profile cards and a campaign funnel chart; on the back wall a giant world map dotted with glowing marigold points for verified business contacts; through the windows a calm lake.
+- **SPAN Global Services:** an enterprise demand generation team running global campaigns. A large operations floor at night with rows of people on headsets, a big wall screen showing a campaign funnel and leads flowing into it from a world map, an account manager briefing a client on a video call, glass meeting rooms with whiteboards.
+- **Ampliz:** a healthcare data company. A sales team at desks with screens showing hospital profile cards and doctor contact cards with small medical cross icons, a wall display mapping hospitals across a country with glowing points, a modern hospital building visible through the window.
+- **IP Momentum:** a VoIP and business phone company. A small office front desk with a modern desk phone glowing, a receptionist on a headset, a wall of call routing lights on a phone system cabinet, sound wave lines glowing through the room, a busy office street outside the window.
+- **Cirralogix:** a cloud and DevOps team at night. Two engineers at a standing desk watching a deploy pipeline go green on big monitors, behind a glass wall rows of server racks with marigold status lights, cables in neat trays, a cloud shape glowing on a wall dashboard.
+- **Recruit Champ:** an AI recruitment company. A recruiter at a wide monitor where a stack of candidate profile cards is being sorted, with the best matches glowing marigold; in a glass interview room beside her a candidate shakes hands with a hiring manager; a small friendly robot assistant sorting resumes on the desk.
+- **InfraTech:** a property developer building resorts. On a hilltop at sunset, an architect and a client stand over a large table model of a resort with villas and a lagoon; behind them, the real resort under construction with a crane, finished villas with warm windows, and a horse ranch and beach in the distance.
+- **Champ.fit:** a fitness app in use. A modern gym at early morning, a woman doing kettlebell swings while a phone on a stand shows her workout plan and heart rate, a man checking his smartwatch after a run on a treadmill, a coach with a tablet giving a thumbs up, big windows with the sunrise.
+- **Health.fit:** telemedicine for a family. In a cosy home at evening, a grandmother sits with her grandson in front of a tablet on a video call with a smiling doctor; a blood pressure cuff and a small health tracker on the table; through the window, homes of a small town with warm lights.
+
+## deependhq tools
+
+- **ChampBeam:** a link and file sharing tool. A founder at a desk at night sends a glowing document; a beam of marigold light carries it out the window across the city to three other office windows, where small figures open it and a tiny eye icon lights up above each window to show it was opened.
+- **Ask Deep:** a friendly AI guide for a website. A visitor at a laptop in a cosy study at night chats with a small glowing pixel assistant floating beside the screen; speech bubbles shown only as shapes with no letters; bookshelves of a build log behind them.
+- **ChamPDF:** free PDF tools in a browser. A tidy desk at night where floating paper pages fly out of a laptop screen, get stapled together into one stack, shrink into a small neat file and drop into a folder; a lamp lights the desk, a cup of chai beside it. (The model added a four step strip under the desk with a PDF style logo; crop to the desk.)
+- **Toolkit:** a workshop toolbox of software tools. A builder's pegboard wall at night where each hanging tool is a small glowing app window shape (a list, a chart, a magnifier, an envelope, a funnel); a person reaches for one and plugs it into a laptop on the workbench; tidy shelves and a warm desk lamp.
