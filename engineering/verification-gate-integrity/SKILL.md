@@ -373,6 +373,14 @@ report each item on the record but absent from the output with a one-line reason
 excluded. A brief that names N items is a starting list, not the denominator, when the
 record has kept growing since the brief was written.
 
+Key the denominator on the entity, not on one failure phrase. For a meeting-series set,
+group every calendar stub by title and organizer (organizer is not Deep), whatever the
+stub says went wrong: "permission denied", "no Zoom record", "no matching Zoom record"
+(link on another host's account), Meet. A read.ai checklist went five review rounds on
+phrase sweeps and still missed two weekly Zoom series organized by Pallab Mahanta
+(Performance Marketing - Weekly Connect, Deep & Pallab weekly 1:1), on record since
+September, because their stubs said "no matching Zoom record".
+
 ## A quote matched against your own transcription is not a citation check
 
 A strict citation pass that compares a ledger quote with a vision transcription you wrote
