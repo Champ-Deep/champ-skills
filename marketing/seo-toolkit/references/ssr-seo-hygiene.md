@@ -30,7 +30,10 @@ Run against the built/deployed URL before claiming a public page is done (no Jav
 
 ```bash
 # 1. Raw HTML has HTTP 200, real H1, hero copy, title, description, canonical, and no accidental noindex
-curl -sSL -A 'Mozilla/5.0' <url> | grep -iE '<title>|<meta[^>]+description|rel="canonical"|<h1|noindex'
+# First the status WITHOUT -L: a 301/302 here means everything -L shows below belongs to the target page, not <url>.
+curl -s -o /dev/null -A 'Mozilla/5.0' -w '%{http_code} %{redirect_url}\n' <url>
+# Quote-agnostic: WordPress/Yoast writes name='robots' with single quotes, so a rel="canonical" or name="robots" grep misses it.
+curl -sSL -A 'Mozilla/5.0' <url> | grep -iE "<title>|<meta[^>]+description|rel=[\"']canonical|name=[\"']robots|<h1|noindex"
 curl -sSL -A 'Mozilla/5.0' <url> | grep -c '<distinct hero phrase>'   # must be >= 1
 
 # 2. Bogus URL returns a real 404/410 (never a 200 SPA shell)
@@ -39,7 +42,8 @@ curl -s -o /dev/null -w '%{http_code}\n' <url>/__nonexistent-seo-check__
 # 3. Sibling routes serve distinct raw HTML (not identical shell hashes)
 for u in <route-a> <route-b>; do echo "$u $(curl -sSL <origin>$u | md5 -q)"; done
 
-# 4. Robots and sitemap resolve cleanly and carry canonical URLs
+# 4. Robots and sitemap resolve cleanly and carry canonical URLs.
+#    A sitemap entry that 301s is reported as "sitemap lists a redirecting URL", never as "200, canonical points to <target>" (that reading came from -L landing on the target).
 curl -sSL <origin>/robots.txt
 curl -sSL <origin>/sitemap.xml | head -30
 
