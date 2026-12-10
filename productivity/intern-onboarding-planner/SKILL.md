@@ -81,7 +81,7 @@ Safety rules to embed where relevant: never scan targets without written sponsor
 
 ## Step 5: Orientation content
 
-1. **Glossary**: 10 to 15 terms they will hear in week one (entities, product names, project jargon), one plain line each. Source from the vault glossary (`_config/glossary.md`) when working in Celsus.
+1. **Glossary**: 10 to 15 terms they will hear in week one (entities, product names, project jargon), one plain line each. Source from the vault glossary (`_config/glossary.md`) when working in Celsus. A term missing there is defined in the sense the sponsor used it on the source call (read the transcript lines around it) or from its `Atlas/` note, never from general knowledge, and a product the call did not name stays off the list. One plan defined "decision model" as a hand-written scoring rule while Deep meant a small, cheap model that returns a yes/no at a fraction of an LLM call's cost (`Atlas/Decisions/Local Decision Model Evaluation.md`), and gave Champ IQ an architecture no source states.
 2. **Who to ask**: at most six people, each with role, "go to them for", and channel.
 
 ## Step 6: Fallback backlog (mandatory)
