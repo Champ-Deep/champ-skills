@@ -97,4 +97,8 @@ Hard rules:
 `pip install weasyprint --break-system-packages`. The CSS includes font
 fallbacks, so it renders even without Montserrat and JetBrains Mono installed.
 
+Logo version on the cover: the template embeds the reversed file. lakeb2b-brand-guidelines specifies the all-white file (`LakeB2B_Logo_White_720.png`) for purple or brand-gradient grounds, and the reversed file's gradient "B2B" has low contrast on this cover. Swap in the white file's base64 when the cover keeps the purple gradient.
+
+In Chromium, stop forcing every `.sheet` onto a new page. Each one spills and leaves a nearly empty page. Keep the forced break on the first sheet, then let the rest flow with a top margin, and force a break only where a short table would otherwise strand one row. Wrap each table's header row in `<thead>` so it repeats. Add `.hgroup + *{break-before:avoid}` to keep each heading with its first block.
+
 If WeasyPrint fails on macOS ("cannot load library libpango" under anaconda, or exit 139 once DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib gets it to import), do not keep retrying; on Deep's Mac both happen, so go straight to Chromium. Render the same HTML with Playwright Chromium: add the Google Fonts link for Montserrat and JetBrains Mono, then `page.pdf(prefer_css_page_size=True, print_background=True)`. Chromium reflows wider than WeasyPrint, so a section that fit one page may spill. Check each page's content bottom with PyMuPDF, force `break-before:page` on sections, and use `tr{break-inside:avoid}` so a table row never strands alone on a new page.
