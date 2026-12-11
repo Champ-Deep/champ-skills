@@ -554,6 +554,15 @@ snapshot times out later in the same flow.
   mounted. An imperative handle on a React root (`open()` dispatching an event that a
   `useEffect` listens for) is dropped when called in the same tick as the mount, because the
   effect has not attached yet: test "mount then call immediately" as its own case.
+- **A scripted `fill()` skips the state a person lands in.** After every click that mounts
+  new UI (an inline editor, a popover, a dialog), read `document.activeElement` and take a
+  screenshot BEFORE the next scripted action, then drive the keyboard path with
+  `page.keyboard` only (Enter on the trigger, type, Enter, Escape) and read the active
+  element after each key. `fill()` and a locator click focus the input themselves, so an
+  editor that mounts closed with focus dropped to `<body>` passes every step. One tags walk
+  passed 13 steps, and an earlier review had approved the same component, while pressing
+  its plus button left focus on BODY 3 of 3 times and painted the placeholder twice
+  ("Search or create a tag Search or cre") until the input was focused.
 - **Write probe scripts to a file.** Inlining JavaScript into a shell or f-string
   collides on `{}` braces and produces an error in the harness, not in the app.
 - Return structured objects from `page.evaluate` and print them; a `"".join is not a
