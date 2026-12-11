@@ -460,6 +460,8 @@ DATABASE_URL=postgresql+psycopg://probe@127.0.0.1:54417/probe .venv/bin/pytest -
 LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D stop -m fast && rm -rf $D
 ```
 
+Pass `DATABASE_URL` inline on each command, never `export` it: the agent shell persists between calls, so an exported URL makes the next `./check.sh` run on Postgres and report the base's Postgres-only failures as a red SQLite gate (or lets a Postgres run pass as the SQLite one). Before quoting either summary line, confirm `env | grep -c ^DATABASE_URL` is 0 for the SQLite run. Run the base commit three times, not once: a base test can fail only on the first run against an empty database, and one base run then reads as a failure your head fixed.
+
 Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
 
 ## Green lanes are not an integrated pass
