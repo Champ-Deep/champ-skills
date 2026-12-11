@@ -1,0 +1,99 @@
+<!--{"title":"Team showcase deck, visual","brand":"cg","desc":"Template preview of a highly visual slide deck for a team showcase. Each slide is carried by one large drawn picture: an orbit of teams, a radial chart of usage, a full width release curve with pinned notes, a treemap of hours, a before and after flow, a rising staircase plan, a large quote and two ask tiles. Moves sideways with a slide index on G.","idea":"an exhibition wall, one large picture per panel","picture":"a large drawn visual filling most of each slide","voice":"a team showing its year with pictures first and words second"}-->
+<style>
+.ds .orbit{display:block;width:min(560px,86vw)}
+.cover2 h1{font-size:clamp(42px,6.4vw,108px);max-width:11ch}
+.radial{width:min(520px,84vw);aspect-ratio:1;position:relative}
+.radial svg{width:100%;height:100%}
+.radial .seg{transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+.radial .mid{position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center}
+.radial .mid b{display:block;font:800 clamp(34px,3.6vw,54px)/1 var(--f-d);letter-spacing:-.04em}
+.radial .mid span{display:block;font-size:13px;line-height:1.3;margin-top:6px;max-width:13ch;margin-inline:auto}
+.rleg{display:grid;gap:10px;font-size:15px}
+.rleg div{display:flex;align-items:center;gap:10px}
+.rleg i{width:12px;height:12px;border-radius:3px}
+.rleg b{margin-left:auto;font-family:var(--f-m);font-weight:600}
+.wide{position:relative;height:min(52vh,460px)}
+.wide svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wide .area{transition:clip-path 1.8s cubic-bezier(.22,1,.36,1)}
+.wpin{position:absolute;transform:translate(-50%,calc(-100% - 18px)) scale(.85);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s;padding:12px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;max-width:240px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.wpin b{display:block;font-family:var(--f-d)}
+.wpin::after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-6px;width:12px;height:12px;margin-left:-6px;background:var(--ink);transform:rotate(45deg)}
+.ds.cur .wpin{opacity:1;transform:translate(-50%,calc(-100% - 18px))}
+.tm{position:relative;height:min(52vh,460px)}
+.tm div{position:absolute;border-radius:12px;padding:16px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:space-between;transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+.ds.cur .tm div,.static .tm div{transform:none;opacity:1}
+.tm b{font:800 clamp(20px,2.4vw,40px)/1 var(--f-d);letter-spacing:-.03em}
+.tm span{font-size:14px;opacity:.85}
+.flow{width:100%;height:min(50vh,440px)}
+.flow .fp{stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+.ds.cur .flow .fp,.static .flow .fp{stroke-dashoffset:0}
+.flow .nd{opacity:0;transition:opacity .5s}
+.ds.cur .flow .nd,.static .flow .nd{opacity:1}
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:min(50vh,430px)}
+.stairs div{position:relative;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--a),color-mix(in oklab,var(--a) 40%,var(--night)));padding:18px;height:0;transition:height 1.1s cubic-bezier(.34,1.3,.64,1);display:flex;flex-direction:column;justify-content:flex-start;color:var(--a-on)}
+.ds.cur .stairs div,.static .stairs div{height:var(--h)}
+.stairs b{font:600 13px var(--f-m)}
+.stairs h3{margin-top:8px;font-size:clamp(16px,1.5vw,22px)}
+.stairs p{font-size:14px;opacity:.85;margin-top:6px}
+@media(max-width:700px){.stairs p{display:none}}
+.bigq{font:800 clamp(34px,4.6vw,76px)/1.1 var(--f-d);letter-spacing:-.03em;max-width:20ch}
+.bigq .hl2{color:var(--a-hi)}
+.tiles{display:grid;gap:18px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{position:relative;padding:clamp(26px,3vw,44px);border-radius:20px;min-height:300px;overflow:hidden;background:color-mix(in oklab,var(--a) 85%,#000);color:var(--a-on);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.tile:hover{transform:translateY(-6px) rotate(-.4deg)}
+.tile.b{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+.tile svg{position:absolute;right:-30px;bottom:-30px;width:220px;height:220px;opacity:.22}
+.tile h3{font-size:clamp(24px,2.4vw,36px);max-width:16ch}
+.tile p{margin-top:10px;opacity:.85}
+.tile .d{display:inline-block;margin-top:22px;font:700 clamp(36px,4vw,60px)/1 var(--f-d);letter-spacing:-.03em}
+.const{position:absolute;inset:0;opacity:.6}
+</style>
+<div class="dk-top">{{LOGO}}<button class="btn btn-ghost sm" type="button" data-open-idx style="color:#fff">All slides</button></div>
+<main class="dk" tabindex="0" aria-label="Slides, use the arrow keys to move">
+ <section class="ds cover2"><div class="dsi two-col"><div><span class="kick rv">Accelerator, December 2026</span><h1 class="rv">A year in pictures.</h1><p class="sub rv" style="margin-top:16px">Nine teams now run on what we built. Press a team on the orbit.</p></div>
+  <div class="rv"><div class="orbit" data-center="9|teams on our tools" data-orbit='[{"t": "Sales", "d": "Lead scoring every morning.", "i": "trend"}, {"t": "Marketing", "d": "Link tracking on every campaign.", "i": "zap"}, {"t": "Finance", "d": "Weekly report pages.", "i": "coin"}, {"t": "Delivery", "d": "Link tracking and screens.", "i": "net"}, {"t": "Data", "d": "Lead scoring and list checks.", "i": "db"}, {"t": "HR", "d": "Onboarding plans.", "i": "userplus"}, {"t": "Support", "d": "Meeting notes to tasks.", "i": "help"}, {"t": "Video", "d": "Office screens.", "i": "screen"}, {"t": "Ranch", "d": "Report pages.", "i": "leaf"}]'></div></div></div></section>
+
+ <section class="ds light"><div class="dsi two-col"><div><span class="kick rv">How much each team uses</span><h2 class="rv">Sales and data use our tools most, every working day.</h2><div class="rleg rv" id="rleg" style="margin-top:24px"></div>{{SAMPLE}}</div><div class="radial rv" id="radial"></div></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">Releases by month</span><h2 class="rv">The curve turned when we went weekly.</h2><div class="wide rv" id="wide"></div></div></section>
+
+ <section class="ds alt"><div class="dsi"><span class="kick rv">Where the hours went</span><h2 class="rv">Four tools took most of our year.</h2><div class="tm rv" id="tm"></div></div></section>
+
+ <section class="ds light"><div class="dsi"><span class="kick rv">Before and after</span><h2 class="rv">Requests used to arrive in five places. From January they arrive in one.</h2><svg class="flow rv" id="flow" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five request sources flowing into one intake form, then an owner, then a shipped release"></svg></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">2027</span><h2 class="rv">Each quarter builds on the last.</h2>
+  <div class="stairs rv"><div style="--h:34%;transition-delay:.1s"><b>Q1</b><h3>One sign in</h3><p>Every tool, one login.</p></div><div style="--h:54%;transition-delay:.25s"><b>Q2</b><h3>Agent ready data</h3><p>Pipelines our agents can read.</p></div><div style="--h:74%;transition-delay:.4s"><b>Q3</b><h3>Self serve reports</h3><p>Leads build their own pages.</p></div><div style="--h:96%;transition-delay:.55s"><b>Q4</b><h3>Outside users</h3><p>Two tools open to partners.</p></div></div></div></section>
+
+ <section class="ds alt"><div class="dsi"><span class="kick rv">From the feedback round</span><p class="bigq rv">“We stopped asking for reports. <span class="hl2">The page is just there every Monday.</span>”</p><p class="sub rv">A team lead, paraphrased from November</p></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">Two asks</span><h2 class="rv">Two things from the room make the plan work.</h2>
+  <div class="tiles rv"><div class="tile"><h3>Send every request through the intake form</h3><p>Team leads, starting</p><span class="d">5 Jan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+   <div class="tile b"><h3>Name one tester per team</h3><p>One name per team, by</p><span class="d">20 Dec</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div></div></div></section>
+
+ <section class="ds cover2"><svg class="const" id="const" aria-hidden="true"></svg><div class="dsi"><span class="kick rv">Thank you</span><h1 class="rv" style="font-size:clamp(40px,6vw,100px);max-width:14ch">What should we build for your team next?</h1></div></section>
+</main>
+<script>
+const NS='http://www.w3.org/2000/svg',cs=getComputedStyle(document.documentElement);
+/* radial usage chart (21st.dev #28963 Radial Chart) */
+const use=[{t:'Sales',v:92},{t:'Data',v:88},{t:'Marketing',v:71},{t:'Delivery',v:58},{t:'Finance',v:44}],cols=['var(--a)','var(--g2)','var(--g1)','var(--a-hi)','var(--ink2)'];
+let rs='';use.forEach((u,i)=>{const r=228-i*26,c=2*Math.PI*r,len=c*.75*u.v/100;rs+=`<circle cx="250" cy="250" r="${r}" fill="none" stroke="rgba(0,0,0,.06)" stroke-width="16" stroke-dasharray="${c*.75} ${c}" transform="rotate(135 250 250)" stroke-linecap="round"/><circle class="seg" cx="250" cy="250" r="${r}" fill="none" style="stroke:${cols[i]}" stroke-width="16" stroke-dasharray="${len} ${c}" stroke-dashoffset="${len}" data-len="${len}" transform="rotate(135 250 250)" stroke-linecap="round"/>`});
+K.$('#radial').innerHTML=`<svg viewBox="0 0 500 500">${rs}</svg><div class="mid"><div><b>92%</b><span class="mute">of working days, Sales</span></div></div>`;
+K.$('#rleg').innerHTML=use.map((u,i)=>`<div><i style="background:${cols[i]}"></i>${u.t}<b>${u.v}% of days</b></div>`).join('');
+/* wide release curve with pins */
+const rel=[1,0,1,1,2,1,4,4,5,5,6,5],ml=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const drawWide=()=>{const el=K.$('#wide'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const PX=i=>Math.max(130,Math.min(W-130,X(i)));const X=i=>20+i*(W-40)/11,Y=v=>H-30-(v/7)*(H-60);let d='';rel.forEach((v,i)=>{const x=X(i),y=Y(v);if(!i)d=`M${x},${y}`;else{const px=X(i-1),py=Y(rel[i-1]),cx=(px+x)/2;d+=`C${cx},${py} ${cx},${y} ${x},${y}`}});
+ el.innerHTML=`<svg aria-label="Releases per month"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient></defs><path class="area" d="${d}L${X(11)},${H-30}L${X(0)},${H-30}Z" fill="url(#wg)"/><path d="${d}" fill="none" style="stroke:var(--g1)" stroke-width="3"/>${rel.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" style="fill:var(--night);stroke:var(--g1)" stroke-width="2"/><text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax" style="fill:rgba(255,255,255,.55)">${ml[i]}</text>`).join('')}</svg>
+ <div class="wpin" style="left:${PX(6)}px;--ax:${X(6)-PX(6)}px;top:${Y(4)}px;transition-delay:.6s"><b>July</b>Weekly releases start.</div><div class="wpin" style="left:${PX(10)}px;--ax:${X(10)-PX(10)}px;top:${Y(6)}px;transition-delay:1s"><b>November</b>Six releases, the year's high.</div><div class="wpin" style="left:${PX(1)}px;--ax:${X(1)-PX(1)}px;top:${Y(0)}px;transition-delay:.3s"><b>February</b>No release while we rebuilt the base.</div>`};
+drawWide();new ResizeObserver(drawWide).observe(K.$('#wide'));
+/* treemap of hours */
+const tm=[{t:'Lead scoring',v:31,c:'var(--a)'},{t:'Link tracking',v:24,c:'color-mix(in oklab,var(--a) 70%,#000)'},{t:'Office screens',v:17,c:'var(--g2)'},{t:'Onboarding',v:14,c:'color-mix(in oklab,var(--g1) 80%,#000)'},{t:'Everything else',v:14,c:'rgba(255,255,255,.12)'}];
+K.$('#tm').innerHTML=[['0%','0%','45%','100%'],['45.5%','0%','54.5%','55%'],['45.5%','56%','27%','44%'],['73%','56%','27%','22%'],['73%','78.5%','27%','21.5%']].map((p,i)=>`<div style="left:${p[0]};top:${p[1]};width:calc(${p[2]} - 6px);height:calc(${p[3]} - 6px);background:${tm[i].c};transition-delay:${i*.1}s"><span>${tm[i].t}</span><b>${tm[i].v}%</b></div>`).join('');
+/* before and after flow */
+const src=['Chat','Mail','Calls','Meetings','Hallway'];let f='';src.forEach((s,i)=>{const y=40+i*80;f+=`<g class="nd" style="transition-delay:${i*.08}s"><rect x="10" y="${y-22}" width="150" height="44" rx="8" style="fill:var(--sand);stroke:var(--line)"/><text x="85" y="${y+5}" text-anchor="middle" style="font:500 16px var(--f-b);fill:var(--ink)">${s}</text></g><path class="fp" style="--L:600;stroke:var(--a);transition-delay:${.3+i*.1}s" d="M160,${y} C330,${y} 330,200 470,200" fill="none" stroke-width="3"/>`});
+f+=`<g class="nd" style="transition-delay:.9s"><rect x="470" y="160" width="190" height="80" rx="12" style="fill:var(--a)"/><text x="565" y="207" text-anchor="middle" style="font:700 19px var(--f-d);fill:var(--a-on)">Intake form</text></g><path class="fp" style="--L:200;stroke:var(--ink);transition-delay:1.2s" d="M660,200 L760,200" fill="none" stroke-width="3"/><g class="nd" style="transition-delay:1.3s"><rect x="760" y="170" width="100" height="60" rx="10" style="fill:var(--ink)"/><text x="810" y="206" text-anchor="middle" style="font:600 16px var(--f-b);fill:#fff">Owner</text></g><path class="fp" style="--L:120;stroke:var(--ink);transition-delay:1.5s" d="M860,200 L930,200" fill="none" stroke-width="3"/><g class="nd" style="transition-delay:1.6s"><circle cx="960" cy="200" r="30" style="fill:#15803D"/><path d="M948 200l8 8 16-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+K.$('#flow').innerHTML=f;
+/* closing constellation */
+const cst=K.$('#const');let pts=[];for(let i=0;i<26;i++)pts.push([(i*37.3)%100,(i*53.9)%100]);cst.innerHTML=pts.map((p,i)=>`<circle cx="${p[0]}%" cy="${p[1]}%" r="${i%4?1.6:3}" fill="#fff" opacity=".7"/>`).join('')+pts.slice(1).map((p,i)=>i%3?'':`<line x1="${pts[i][0]}%" y1="${pts[i][1]}%" x2="${p[0]}%" y2="${p[1]}%" stroke="rgba(255,255,255,.18)"/>`).join('');
+const S=K.$$('.ds');const grow=()=>K.$$('#radial .seg').forEach(c=>c.style.strokeDashoffset=0);S[1].addEventListener('enter',()=>setTimeout(grow,250));if(K.isStatic)grow();
+</script>

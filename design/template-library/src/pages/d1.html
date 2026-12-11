@@ -1,0 +1,117 @@
+<!--{"title":"Team showcase deck, rich","brand":"cg","desc":"Template preview of an interactive slide deck for a team showcase. A clean opening slide, then slides that each carry one live visual: flip cards with numbers, a team adoption grid with a gauge, a release chart with pinned notes, a bento of tools that open, problem cards that flip to their fix, a quarter plan rail and closing asks. Moves sideways with a slide index on G.","idea":"a stage with one idea lit at a time, every slide holding one working object","picture":"one large visual per slide on a dark stage","voice":"a team talking about its year, specific, no self-scoring"}-->
+<style>
+.cover h1{font-size:clamp(46px,7.6vw,128px);max-width:12ch}
+.cover .sub{margin-top:8px}
+.n3{display:grid;gap:18px}
+@media(min-width:900px){.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.n3 .flip .fin>*{border-radius:16px;padding:26px;min-height:250px;position:relative}
+.n3 b.big{display:block;font:800 clamp(56px,6vw,96px)/1 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.n3 .spark{height:56px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:6px}
+.months div{position:relative;height:38px;border-radius:6px;background:rgba(255,255,255,.06)}
+.months div i{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);border-radius:50%;background:var(--a);transform:translate(-50%,-50%) scale(0);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.ds.cur .months div i,.static .months div i{transform:translate(-50%,-50%) scale(1)}
+.months span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font:500 11px var(--f-m);color:rgba(255,255,255,.5)}
+.waffle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:520px}
+.waffle div{aspect-ratio:1.3;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:flex-end;padding:10px 12px;font-size:13px;color:rgba(255,255,255,.55);transition:background .5s,color .5s,border-color .5s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.waffle div.on{background:color-mix(in oklab,var(--a) 82%,transparent);border-color:transparent;color:var(--a-on);transform:translateY(-3px)}
+.gauge{position:relative;width:min(380px,80vw);aspect-ratio:1}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .arc{transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1) .3s}
+.gauge .lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .lbl b{display:block;font:800 clamp(56px,6vw,90px)/1 var(--f-d);letter-spacing:-.04em}
+.gauge .lbl span{color:rgba(255,255,255,.7)}
+.relfig{height:min(44vh,400px);position:relative}
+.relfig .ax{fill:rgba(255,255,255,.55)}
+.relfig text[style]{fill:#fff!important}
+.pin{position:absolute;max-width:260px;padding:12px 14px;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);transform:translateY(10px) scale(.9);opacity:0;transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.pin b{display:block;font-family:var(--f-d)}
+.pin::after{content:"";position:absolute;left:22px;bottom:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}
+.ds.cur .pin{opacity:1;transform:none}
+.ds.cur .pin.p2{transition-delay:.9s}.ds.cur .pin.p1{transition-delay:.5s}
+.tools{display:grid;gap:14px}
+@media(min-width:900px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tools .spot{min-height:170px}
+.tools .meter{display:flex;gap:3px;margin-top:14px}
+.tools .meter i{flex:1;height:22px;border-radius:3px;background:rgba(255,255,255,.1)}
+.tools .meter i.f{background:var(--a)}
+.tools .u{font:700 30px/1 var(--f-d);margin-top:12px;display:block}
+.fix3{display:grid;gap:16px}
+@media(min-width:900px){.fix3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fix3 .flip .fin>*{border-radius:16px;padding:26px;min-height:260px;position:relative}
+.fix3 .ff{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.fix3 .fb{background:color-mix(in oklab,var(--a) 85%,#000);color:var(--a-on)}
+.fix3 .fb p,.fix3 .fb .fhint{color:inherit;opacity:.85}
+.fix3 .st{margin-bottom:18px;color:rgba(255,255,255,.75)}
+.qrail{position:relative;display:grid;gap:18px}
+@media(min-width:900px){.qrail{grid-template-columns:repeat(4,minmax(0,1fr))}.qrail::before,.qrail::after{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.14)}.qrail::after{background:linear-gradient(90deg,var(--a),var(--g1));transform-origin:0;transform:scaleX(0);transition:transform 1.8s cubic-bezier(.22,1,.36,1) .3s}.ds.cur .qrail::after,.static .qrail::after{transform:scaleX(1)}}
+.qn{position:relative;padding-top:66px}
+.qn .ring{position:absolute;left:0;top:0;width:56px;height:56px}
+.qn .ring svg{width:56px;height:56px;transform:rotate(-90deg)}
+.qn .ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 14px var(--f-m)}
+.qn .card{padding:18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .3s}
+.qn .card:hover{transform:translateY(-5px);border-color:var(--a)}
+.qn p{color:rgba(255,255,255,.7);margin-top:6px}
+.asks{display:grid;gap:16px;max-width:1100px}
+@media(min-width:900px){.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ask{position:relative;padding:26px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.ask::before{content:"";position:absolute;left:0;top:0;height:3px;width:30%;background:var(--a);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.ask:hover::before{width:100%}
+.ask .dia{display:block;width:14px;height:14px;background:var(--a);transform:rotate(45deg);margin-bottom:18px}
+.ask p{color:rgba(255,255,255,.7);margin-top:8px}
+.ask .cd{display:inline-flex;margin-top:16px;font:600 13px var(--f-m);padding:6px 10px;border-radius:6px;background:rgba(255,255,255,.08);color:var(--a-hi)}
+</style>
+<div class="dk-top">{{LOGO}}<button class="btn btn-ghost sm" type="button" data-open-idx style="color:#fff">All slides</button></div>
+<main class="dk" tabindex="0" aria-label="Slides, use the arrow keys to move">
+ <section class="ds cover"><div class="dsi"><span class="kick rv">Accelerator, team showcase, December 2026</span><h1 class="rv">One year of building tools the group uses.</h1><p class="sub rv">What we shipped, what we learned, what comes next.</p></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">The year in three numbers</span><h2 class="rv">We shipped more this year than in the two before it.</h2>
+  <div class="n3 rv">
+   <div class="flip"><div class="fin"><div class="glass ff"><span class="label">Tools in daily use</span><b class="big cu" data-to="14"></b><div class="spark" data-v="5,6,6,8,9,11,12,14" data-labels="Q1,,Q2,,Q3,,Q4,"></div><span class="fhint">Flip</span></div><div class="glass fb"><span class="label">What drove it</span><p style="margin-top:12px">Six tools replaced spreadsheets teams already kept. People adopt what saves them a step they already take.</p><span class="fhint">Flip back</span></div></div></div>
+   <div class="flip"><div class="fin"><div class="glass ff"><span class="label">Releases this year</span><b class="big cu" data-to="38"></b><div class="spark" data-v="1,2,2,4,6,9,12,16" data-labels="Q1,,Q2,,Q3,,Q4,"></div><span class="fhint">Flip</span></div><div class="glass fb"><span class="label">What drove it</span><p style="margin-top:12px">Small weekly releases from July. Each one shipped with a two minute video.</p><span class="fhint">Flip back</span></div></div></div>
+   <div class="flip"><div class="fin"><div class="glass ff"><span class="label">Teams using a tool</span><b class="big cu" data-to="9"></b><div class="spark" data-v="3,3,4,5,6,7,8,9" data-labels="Q1,,Q2,,Q3,,Q4,"></div><span class="fhint">Flip</span></div><div class="glass fb"><span class="label">What drove it</span><p style="margin-top:12px">One tester in each team who asked for the next tool before we built it.</p><span class="fhint">Flip back</span></div></div></div>
+  </div>
+  <div class="months rv" aria-label="Releases by month"></div>{{SAMPLE}}</div></section>
+
+ <section class="ds alt"><div class="dsi two-col"><div><span class="kick rv">Adoption</span><h2 class="rv">Nine of twelve teams run part of their week on our tools.</h2><p class="sub rv" style="margin-top:18px">The three still out are on the Q1 list.</p></div>
+  <div class="rv" style="display:flex;flex-wrap:wrap;gap:30px;align-items:center"><div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/><circle class="arc" cx="50" cy="50" r="42" fill="none" style="stroke:var(--a)" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" id="garc"/></svg><div class="lbl"><div><b class="cu" data-to="75" data-suf="%"></b><span>of teams</span></div></div></div>
+   <div class="waffle" id="waffle"></div></div></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">What worked</span><h2 class="rv">Weekly releases beat big launches.</h2>
+  <div class="relfig rv"><div class="fig" id="relfig" style="position:absolute;inset:0"></div>
+   <div class="pin p1" style="left:46%;top:8%"><b>July: weekly rhythm</b>One small release every Friday.</div>
+   <div class="pin p2" style="left:72%;top:-6%"><b>Q4: 16 releases</b>Four times the Q1 pace.</div></div></div></section>
+
+ <section class="ds alt"><div class="dsi"><span class="kick rv">Tools in use</span><h2 class="rv">Six tools carry most of the work. Open one for the detail.</h2>
+  <div class="tools rv"></div></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">What slowed us</span><h2 class="rv">Three things slowed us down. Flip each for the fix.</h2>
+  <div class="fix3 rv">
+   <div class="flip"><div class="fin"><div class="ff"><span class="st blocked">Slowed us</span><h3>Requests arrived in five places</h3><p style="color:rgba(255,255,255,.7);margin-top:8px">Chat, mail, calls, meetings and hallway asks.</p><span class="fhint">Flip</span></div><div class="fb"><span class="label" style="color:inherit">The fix</span><h3 style="margin-top:10px">One intake form, one owner per request</h3><p style="margin-top:8px">Live from 5 January.</p><span class="fhint">Flip back</span></div></div></div>
+   <div class="flip"><div class="fin"><div class="ff"><span class="st blocked">Slowed us</span><h3>Tools shipped without a guide</h3><p style="color:rgba(255,255,255,.7);margin-top:8px">People asked us the same questions each week.</p><span class="fhint">Flip</span></div><div class="fb"><span class="label" style="color:inherit">The fix</span><h3 style="margin-top:10px">A video and a one page guide with every release</h3><p style="margin-top:8px">Already true since October.</p><span class="fhint">Flip back</span></div></div></div>
+   <div class="flip"><div class="fin"><div class="ff"><span class="st blocked">Slowed us</span><h3>Logins were different everywhere</h3><p style="color:rgba(255,255,255,.7);margin-top:8px">Five tools, five passwords.</p><span class="fhint">Flip</span></div><div class="fb"><span class="label" style="color:inherit">The fix</span><h3 style="margin-top:10px">One sign in across every internal tool</h3><p style="margin-top:8px">Planned for March.</p><span class="fhint">Flip back</span></div></div></div>
+  </div></div></section>
+
+ <section class="ds alt"><div class="dsi"><span class="kick rv">2027 plan</span><h2 class="rv">Four quarters, one theme each.</h2>
+  <div class="qrail rv"></div></div></section>
+
+ <section class="ds"><div class="dsi"><span class="kick rv">What we need from the room</span><h2 class="rv">Two asks so the plan holds.</h2>
+  <div class="asks rv"><div class="ask"><span class="dia"></span><h3>Send every request through the intake form</h3><p>Every team lead, from 5 January.</p><span class="cd" data-until="2027-01-05"></span></div><div class="ask"><span class="dia"></span><h3>Name one tester per team</h3><p>One name per team, by 20 December.</p><span class="cd" data-until="2026-12-20"></span></div></div></div></section>
+
+ <section class="ds cover"><div class="dsi"><span class="kick rv">Thank you</span><h1 class="rv" style="font-size:clamp(40px,6vw,100px);max-width:15ch">Questions, and the tool you wish we had built.</h1></div></section>
+</main>
+<script>
+const months=[1,0,1,1,2,1,4,4,5,5,6,5],ml=['J','F','M','A','M','J','J','A','S','O','N','D'];
+document.querySelector('.months').innerHTML=months.map((v,i)=>`<div><i style="--s:${v?8+v*4:0}px;transition-delay:${i*60}ms"></i><span>${ml[i]}</span></div>`).join('');
+const teams=['Sales','Marketing','Finance','Delivery','Data','HR','Support','Video','Ranch','Legal','Yachts','Admin'];
+K.$('#waffle').innerHTML=teams.map(t=>`<div>${t}</div>`).join('');
+const tools=[{t:'Lead scoring',u:'31%',m:9,d:'Ranks uploaded lead lists on buying signals. Used by sales and data every day.'},{t:'Link tracking',u:'24%',m:7,d:'Short links with UTM tags and click maps. Used by marketing and delivery.'},{t:'Office screens',u:'17%',m:5,d:'Content for the office displays, scheduled from one place.'},{t:'Onboarding',u:'14%',m:4,d:'First week plans for new joiners, built from one form.'},{t:'Meeting notes',u:'8%',m:3,d:'Turns call notes into tasks with owners.'},{t:'Report pages',u:'6%',m:2,d:'Weekly pages for team leads, built from live data.'}];
+K.$('.tools').innerHTML=tools.map(x=>`<div class="spot glass" data-x="${x.t}"><span class="label">Share of team hours</span><h3>${x.t}</h3><b class="u">${x.u}</b><div class="meter">${Array.from({length:10},(_,i)=>`<i class="${i<x.m?'f':''}"></i>`).join('')}</div><div class="xmore"><p class="lead" style="color:var(--ink2)">${x.d}</p><div class="hbars in"><div class="hb"><span>Share of hours</span><span class="t"><i style="--w:${parseInt(x.u)*3}%"></i></span><span class="v">${x.u}</span></div></div></div></div>`).join('');
+const q=[{q:'Q1',t:'One sign in',d:'Every tool behind the same login.'},{q:'Q2',t:'Agent ready data',d:"Each team's pipeline readable by our agents."},{q:'Q3',t:'Self serve reports',d:'Leads build their own weekly pages.'},{q:'Q4',t:'Outside users',d:'Two tools opened to partners.'}];
+K.$('.qrail').innerHTML=q.map((x,i)=>`<div class="qn"><span class="ring"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle cx="28" cy="28" r="24" style="fill:var(--night);stroke:var(--a)" stroke-width="4" stroke-dasharray="${i===0?40:0} 151" stroke-linecap="round"/></svg><b>${x.q}</b></span><div class="card"><h3>${x.t}</h3><p>${x.d}</p></div></div>`).join('');
+K.wire(document);
+const today=new Date(2026,11,10);K.$$('.cd').forEach(c=>{const d=new Date(c.dataset.until+'T00:00:00'),n=Math.round((d-today)/864e5);c.textContent=n+' days from 10 December'});
+const rel=K.$('#relfig');K.cols(rel,{labels:['Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26','Q4 26'],v:[2,3,3,4,4,6,12,16],aria:'Releases per quarter'});
+const slides=K.$$('.ds');slides[2].addEventListener('enter',()=>{K.$('#garc').style.strokeDashoffset=(263.9*(1-.75)).toFixed(1);K.$$('#waffle div').forEach((d,i)=>setTimeout(()=>{if(i<9)d.classList.add('on')},300+i*90))});
+if(K.isStatic){K.$('#garc').style.strokeDashoffset=66;K.$$('#waffle div').forEach((d,i)=>{if(i<9)d.classList.add('on')})}
+</script>
