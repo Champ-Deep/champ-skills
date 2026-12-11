@@ -46,7 +46,9 @@ Two results that both mean "not verified", and are not the same thing:
   be merged by accident. Wait a minute first, then read
   `gh pr checks <n>`; image and frontend jobs finish minutes after the PR exists.
 - **A run that exists and is red.** Triage per job. One job red usually means
-  one environmental cause, not one code bug.
+  one environmental cause, not one code bug. Check it is the latest run first:
+  `commits/<sha>/check-runs` and `gh run list` keep a failed run after its
+  re-run passed, so read the current state from `gh pr checks <n>`.
 - **A green run is not a completed gate when a required check was never
   configured.** If the default branch has no required status checks, the PR page
   shows every job green while `gh pr checks` reports nothing for a gate that
