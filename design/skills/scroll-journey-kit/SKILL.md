@@ -70,6 +70,15 @@ Always keep a plain-HTML twin of the data (table or list) for crawlers and scree
 - When a pinned scene scales its image up to full size, scale from center (`transform-origin: 50% 50%`), not the bottom edge. A bottom origin pushes the settled scene down and the frame reads bottom-heavy at p=1.
 - **Anything riding a scrubbed stroke must share the curve's subpath.** `stroke-dasharray` restarts at every SVG subpath, so an arrowhead placed after a `moveto`, or drawn as its own `<path>`, finishes drawing on the first frame and floats detached while the line is still arriving. Build the whole graphic as one continuous path of `lineto` commands, then screenshot a mid-draw frame next to the complete frame: the finished state looks perfect and hides this, so the settled shot alone cannot clear it.
 
+## Motion signature and restraint
+
+Learned from pikvita.com (Dec 2026), which feels more expensive than most of our pages with far fewer effects:
+- One easing curve and two durations for the whole page, set as tokens: `--ease: cubic-bezier(0.25, 1, 0.5, 1)`, `--t-ui: .45s` for hovers and state changes, `--t-reveal: 1.2s` for scroll reveals. Effects vary by element role (the micro-interaction table above still applies), timing does not.
+- Richness goes into one or two signature moments: the scene 1 to 2 journey, or a signature diagram such as a route map that draws in on scroll. Every other section uses only `.rv` reveals and the quiet card effects. If more than three sections perform, cut back.
+- Highlighter marks: a pale brand-tinted highlight behind key nouns in body copy and testimonials can sweep in left to right once when revealed (background-size from 0 to 100%, `--t-reveal`, `--ease`). Static under reduced motion.
+- Handwritten note: at most two per page, a handwritten font plus an SVG arrow whose path draws in once (stroke-dashoffset). Never on body copy.
+- A slow ambient loop (marquee of real logos or store names, a slowly turning badge) is fine once per page. It pauses under reduced motion.
+
 ## Rules
 
 - Pointer effects run only on `(hover:hover) and (pointer:fine)` and never under reduced motion. Touch gets the plain element, and the glow lights are hidden on touch.
