@@ -1,0 +1,251 @@
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="clips"></defs>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zM22 9l-6 6M16 9l6 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="14.5" opacity=".55"/><path d="M6.5 21.5c3-1.6 6.2-1.6 9.5 0s6.5 1.6 9.5 0M9 25c2.3-1 4.6-1 7 0s4.7 1 7 0"/><path d="M16 19.5V9.2M16 9.2c-1.6-2.4-4.4-3-6.6-2M16 9.2c1.6-2.4 4.4-3 6.6-2M16 9.2c-2.6-.6-5 .4-6.2 2.4M16 9.2c2.6-.6 5 .4 6.2 2.4"/></g></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <a class="mark" href="#top" aria-label="Champions Island, back to top"><svg aria-hidden="true"><use href="#i-mark"/></svg><b>Champions Island</b><i>Goa</i></a>
+  <nav class="nav" aria-label="Main">
+    <a class="l" href="#postcard">The island</a>
+    <a class="l" href="#island">On the island</a>
+    <a class="l" href="#getting-there">Getting there</a>
+    <button class="snd" id="snd" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-off"/></svg><span>Sound</span></button>
+    <a class="btn draw" href="#enquire">Plan a visit</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="run" id="run" aria-label="Champions Island, from the machan out onto the river and back to the island">
+    <div class="outro" id="outro" aria-hidden="true"></div>
+    <div class="stage" id="stage">
+      <canvas id="film" aria-hidden="true"></canvas>
+      <div class="grain" id="grain" aria-hidden="true"></div>
+      <div class="copy">
+        <div class="beat b-cold" data-beat="cold">
+          <p class="lbl" data-l data-label="Champions Island"></p>
+          <h1 class="hd hd--cold"><span data-l data-split="The quiet side"></span><span data-l data-split="of *Goa.*"></span></h1>
+        </div>
+        <div class="beat b-in" data-beat="inside"><p class="lbl" data-l data-label="On the machan"></p></div>
+        <div class="beat b-dist" data-beat="distance">
+          <p class="lbl" data-l data-label="Divar, on the Mandovi"></p>
+          <h2 class="hd hd--rise"><span data-l data-rise>Arrive</span><span data-l data-rise>by water.</span></h2>
+        </div>
+        <div class="beat b-final" data-beat="final">
+          <p class="lbl" data-l data-label="Champions Island, Goa"></p>
+          <h2 class="hd hd--big"><span data-l data-delay="1" data-split="Stay until the river"></span><span data-l data-delay="2" data-split="turns *gold.*"></span></h2>
+          <p class="note" data-l data-delay="5" data-split="Days and evenings on Divar, with Champions Club."></p>
+        </div>
+        <p class="cue" id="cue" aria-hidden="true"><svg><use href="#i-down"/></svg>Scroll</p>
+      </div>
+      <div class="load" id="load"></div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true"></div>
+  <section class="pc" id="postcard" data-card="sunset" aria-label="A postcard from Champions Island">
+    <div class="pc-zoom" aria-hidden="true"><img id="pcimg" src="assets/painting.jpg" alt="" decoding="async"></div>
+    <div class="pc-shade" aria-hidden="true"></div>
+    <div class="pc-in">
+      <div class="cardcol">
+        <div class="cw">
+          <div class="sheet2" style="clip-path:url(#cp-card)" aria-hidden="true"></div>
+          <div class="flip" id="flip" role="img" aria-label="Postcard. Front: Divar, mangroves, palms and a river at your door. Back: an invitation to the island.">
+            <div class="face front" style="clip-path:url(#cp-card)">
+              <div class="paper">
+                <svg style="width:10cqw;height:10cqw" aria-hidden="true"><use href="#i-mark"/></svg>
+                <div class="win" style="clip-path:url(#cp-win)"><img src="assets/painting.jpg" alt="A painting of a thatched machan among palms and mangroves on a Goa river island at sunset"></div>
+                <h3>Divar</h3>
+                <p class="scr">a river at your door</p>
+                <p class="pl">Champions Island</p>
+              </div>
+            </div>
+            <div class="face back" style="clip-path:url(#cp-card)">
+              <div class="paper">
+                <div class="bk-top">
+                  <div><p class="t1">Post card</p><p class="t2">From the machan, Goa</p></div>
+                  <div class="stamp">
+                    <div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/treeline.jpg" alt=""></div></div>
+                    <svg class="pm" viewBox="0 0 120 120" fill="none" aria-hidden="true"><defs><path id="ring" d="M60 60 m-39 0 a39 39 0 1 1 78 0 a39 39 0 1 1 -78 0"/></defs><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text fill="currentColor" font-size="10.5" letter-spacing="2.4" style="font-family:var(--serif)"><textPath href="#ring">CHAMPIONS ISLAND · DIVAR · GOA ·</textPath></text><text x="60" y="57" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">6 PM</text><text x="60" y="72" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.5" style="font-family:var(--serif)">SUNSET</text></svg>
+                    <svg class="cx" viewBox="0 0 160 40" fill="none" aria-hidden="true"><path d="M0 8 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0M0 20 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0M0 32 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="currentColor" stroke-width="1.3"/></svg>
+                  </div>
+                </div>
+                <p class="msg">Came over on the boat after lunch. Paddled the creek, ate at the boat bar, and stayed up on the machan until the sky went pink. Come with us next time.<span>The Club</span></p>
+                <div class="addr"><div><span>You, and your people</span></div><div><span>Any day this season</span></div><div><span>Divar, Goa</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="turn" id="turn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-turn"/></svg><span class="tl" id="tl"></span></button>
+        <div class="swatch" role="group" aria-label="Preview: pick the card colour"><span>Card</span>
+          <button class="chip" type="button" data-c="sunset" aria-pressed="true" aria-label="Sunset card" style="background:#f2cfbd"></button>
+          <button class="chip" type="button" data-c="mangrove" aria-pressed="false" aria-label="Mangrove card" style="background:#e4e6d4"></button>
+        </div>
+      </div>
+      <div class="pc-side rv">
+        <p class="k">Champions Island, Goa</p>
+        <h2>Spend a day on the island.</h2>
+        <p>Cross the Mandovi by boat and step off at the jetty. Paddle the mangrove creek, eat by the water, and watch the sun go down from the machan. Come for the afternoon, stay for the evening, or bring the whole family.</p>
+        <a class="btn sweep" href="#enquire">Ask about island dates <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true"></div>
+  <section class="col" id="island" aria-labelledby="h-island">
+    <div class="col-bg" aria-hidden="true"><img src="assets/board-wash.jpg" alt="" loading="lazy"></div>
+    <div class="col-head">
+      <div class="rv"><p class="k">On the island</p><h2 class="h2" id="h-island">Five postcards from the island</h2></div>
+      <p class="lede rv d1">The machan, the creek, the boat bar, the lawn and the ride across. Tap any postcard to turn it over.</p>
+    </div>
+    <div class="board">
+      <article class="pcard pt c-rose" style="--l:.5%;--t:14%;--w:18%;--r:-4deg">
+        <div class="sheet2" style="clip-path:url(#cp-card)" aria-hidden="true"></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="The machan postcard. Turn it over for what it is like up there.">
+          <div class="face front" style="clip-path:url(#cp-card)"><div class="paper"><svg style="width:9cqw;height:9cqw" aria-hidden="true"><use href="#i-mark"/></svg>
+            <div class="win" style="clip-path:url(#cp-win)"><img src="assets/film/poster.jpg" alt="The view from the thatched machan over mangroves to the river at golden hour" loading="lazy" style="object-position:62% 50%"></div>
+            <h3>The machan</h3><p class="scr">sunset from the top deck</p><p class="pl">Champions Island</p></div></div>
+          <div class="face back" style="clip-path:url(#cp-card)"><div class="paper">
+            <div class="bk-top"><div><p class="t1">Post card</p><p class="t2">Up on the machan</p></div><div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/film/poster.jpg" alt="" style="object-position:75% 40%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">DIVAR</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">6 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">TOP DECK</text></svg></div></div>
+            <ul class="hand"><li>Shade and a breeze all afternoon</li><li>Two levels under a thatched roof</li><li>The best seat on the island at sunset</li></ul>
+            <p class="fine">Ask the team about keeping the machan for your group.</p></div></div>
+        </div>
+      </article>
+      <article class="pcard ls c-glass" style="--l:19.5%;--t:1%;--w:25%;--r:3deg;--tape:3deg">
+        <div class="sheet2" style="clip-path:url(#cp-land)" aria-hidden="true"></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Paddle the creek. Turn it over for what is on the dock.">
+          <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
+            <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/sup.jpg" alt="Someone on a paddle board in a calm mangrove creek at golden hour" style="object-position:50% 55%" loading="lazy"></div>
+            <div class="txt"><span class="n">i.</span><h3>Paddle the creek</h3><p class="scr">boards, kayaks, still water</p><p class="pl">On the water</p></div></div></div>
+          <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
+            <div><h4>On the dock</h4><ul class="hand"><li>Stand-up paddle boards</li><li>Kayaks and pedal water bikes</li><li>A quiet creek lined with mangroves</li></ul></div>
+            <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/jetty.jpg" alt="" style="object-position:72% 50%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">CREEK</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">4 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">HIGH TIDE</text></svg></div>
+            <p class="fine">Time on the water depends on tide, weather and permits. Check with the Goa team.</p></div></div>
+        </div>
+      </article>
+      <article class="pcard ls c-blue" style="--l:22%;--t:52%;--w:25%;--r:-2.5deg">
+        <div class="sheet2" style="clip-path:url(#cp-land)" aria-hidden="true"></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="The boat bar. Turn it over for who it suits.">
+          <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
+            <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/bar.jpg" alt="A bar made from an old blue boat hull under a thatched roof, lamps glowing at dusk" style="object-position:40% 50%" loading="lazy"></div>
+            <div class="txt"><span class="n">ii.</span><h3>The boat bar</h3><p class="scr">a drink under the thatch</p><p class="pl">Food and drink</p></div></div></div>
+          <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
+            <div><h4>Good for</h4><ul class="hand"><li>A drink as the light goes</li><li>Birthdays and small celebrations</li><li>Dinner by the river</li></ul></div>
+            <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/bar.jpg" alt="" style="object-position:30% 30%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">BAR</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">7 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">DUSK</text></svg></div>
+            <p class="fine">Menu and timings to be confirmed with the team.</p></div></div>
+        </div>
+      </article>
+      <article class="pcard pt c-cream" style="--l:46%;--t:20%;--w:18%;--r:3deg;--tape:5deg">
+        <div class="sheet2" style="clip-path:url(#cp-card)" aria-hidden="true"></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="The lawn postcard. Turn it over for who it suits.">
+          <div class="face front" style="clip-path:url(#cp-card)"><div class="paper"><svg style="width:9cqw;height:9cqw" aria-hidden="true"><use href="#i-mark"/></svg>
+            <div class="win" style="clip-path:url(#cp-win)"><img src="assets/lounge.jpg" alt="Blue and white canopy tents, wicker chairs and hanging egg chairs on a lawn by the river" loading="lazy" style="object-position:35% 50%"></div>
+            <h3>The lawn</h3><p class="scr">tents, egg chairs, long afternoons</p><p class="pl">Champions Island</p></div></div>
+          <div class="face back" style="clip-path:url(#cp-card)"><div class="paper">
+            <div class="bk-top"><div><p class="t1">Post card</p><p class="t2">Days on the lawn</p></div><div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/lounge.jpg" alt="" style="object-position:40% 40%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">LAWN</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">1 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">LUNCH</text></svg></div></div>
+            <ul class="hand"><li>Family days and get-togethers</li><li>Team days away from the office</li><li>Private parties under the tents</li></ul>
+            <p class="fine">Group sizes and prices on request.</p></div></div>
+        </div>
+      </article>
+      <article class="pcard ls c-rose" id="getting-there" style="--l:64.5%;--t:2%;--w:25%;--r:-3deg;--tape:-6deg">
+        <div class="sheet2" style="clip-path:url(#cp-land)" aria-hidden="true"></div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Getting there. Turn it over for how the day works.">
+          <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
+            <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/jetty.jpg" alt="A floating jetty with paddle boards and a blue railed gangway at the mouth of a mangrove creek" style="object-position:68% 50%" loading="lazy"></div>
+            <div class="txt"><span class="n">iii.</span><h3>Getting there</h3><p class="scr">by boat, across the Mandovi</p><p class="pl">Divar, Goa</p></div></div></div>
+          <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
+            <div><h4>How the day works</h4><ul class="hand"><li>You come across by boat</li><li>Step off at the floating jetty</li><li>Stay for the day, the evening, or both</li></ul></div>
+            <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/film/final.jpg" alt="" style="object-position:52% 78%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">MANDOVI</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">BY BOAT</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">ARRIVE</text></svg></div>
+            <p class="fine">Boarding point and timings shared when you book.</p></div></div>
+        </div>
+      </article>
+      <div class="pin" style="--l:69%;--t:56%;--w:24%;--r:2deg">
+        <p>Tell us a date and how many of you are coming. The Goa team plans the boat and the day.</p>
+        <a class="btn tide" href="#enquire">Plan a visit <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true"></div>
+  <section class="band eq" id="enquire" aria-labelledby="h-enq">
+    <div class="eq-bg" aria-hidden="true"><img id="eqimg" src="assets/eq-wash.jpg" alt="" loading="lazy"></div>
+    <div class="enq">
+      <div>
+        <h2 class="h2 rv" id="h-enq">Tell us when you want to come over.</h2>
+        <p class="lede rv d1">Fill in the boat ticket. The Goa team comes back with the boat, the times and a price.</p>
+        <div class="ticket rv d2">
+          <div><b>1</b><span>You send a date and the size of your group.</span></div>
+          <div><b>2</b><span>The Goa team suggests a plan for the day or the evening.</span></div>
+          <div><b>3</b><span>You confirm, and we meet you at the boat.</span></div>
+        </div>
+      </div>
+      <div class="pass-wrap">
+        <div class="pass-stage"><div class="pn-set" aria-hidden="true"><svg class="pn-svg"></svg>
+          <div class="pn" data-t=".bp-h" data-side="top" style="--r:-4deg"><span>Pick your kind of visit</span></div>
+          <div class="pn" data-t="[name=n]" data-side="left" style="--r:-3deg"><span>Who's coming,<br>when, and how many</span></div>
+          <div class="pn" data-t="[name=c]" data-side="left" style="--r:-2deg"><span>A phone or email,<br>so the team can reply</span></div>
+          <div class="pn" data-t=".bp-go" data-side="bottom" style="--r:3deg"><span>Then send it off</span></div>
+        </div>
+        <div class="pass-tilt"><div class="pass-in">
+          <form id="form" class="pass bp bp-form" novalidate aria-label="Boat ticket: ask for dates">
+            <div class="bp-main">
+              <div class="bp-top"><span class="bp-brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Champions Island</span><span class="bp-kind">Boat ticket</span></div>
+              <div class="bp-route">
+                <fieldset class="bp-h"><legend><small>Your visit</small></legend>
+                  <label><input type="radio" name="h" value="A day" checked><span>A day</span></label><label><input type="radio" name="h" value="An evening"><span>An evening</span></label><label><input type="radio" name="h" value="An event"><span>An event</span></label>
+                  <i data-p="sub">Arrive after lunch, stay for sunset</i></fieldset>
+                <svg class="bp-wv" viewBox="0 0 60 16" aria-hidden="true"><path d="M2 9c5-6 9-6 14 0s9 6 14 0 9-6 14 0 9 6 14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <div class="bp-to"><small>To</small><b>Champions Island</b><i>Divar, Goa</i></div>
+              </div>
+              <div class="bp-row">
+                <label class="bp-f"><small>Guest</small><input name="n" autocomplete="name" placeholder="Your name" required></label>
+                <label class="bp-f"><small>Date</small><input name="d" type="date"></label>
+                <label class="bp-f"><small>Party</small><select name="g"><option>2 to 4</option><option>5 to 10</option><option>11 to 25</option><option>More than 25</option></select></label>
+              </div>
+              <div class="bp-row bp-row2">
+                <label class="bp-f"><small>Reach me at</small><input name="c" autocomplete="email" placeholder="Phone or email" required></label>
+                <label class="bp-f bp-occ"><small>The occasion</small><input name="m" placeholder="A birthday, a long lunch, a team day"></label>
+              </div>
+              <p class="bp-fine">Preview build: this ticket is not connected to an inbox yet.</p>
+            </div>
+            <div class="bp-stub"><small>Boarding at</small><b>The boat</b><small>Party</small><b data-p="guests">2 to 4</b><svg class="bp-code" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <button class="bp-go" type="submit"><span>Ask for dates</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+            <div class="pass-stamp" aria-hidden="true"><span>Island<br>bound</span></div>
+          </form>
+          <div class="pass bp bp-back" aria-hidden="true">
+            <div class="bp-main">
+              <div class="bp-top"><span class="bp-brand"><svg aria-hidden="true"><use href="#i-mark"/></svg>Champions Island</span><span class="bp-kind">On the day</span></div>
+              <ul class="bp-list"><li>Sunscreen, a hat and sunglasses</li><li>Shoes that can get wet</li><li>A towel if you plan to paddle</li></ul>
+              <p class="bp-foot">The Goa team confirms the boat, the time and the price before you come over.</p>
+            </div>
+            <div class="bp-stub"><small>Ticket for</small><b data-p="name" data-ph="You">You</b><small>Crossing</small><b data-p="date" data-ph="Soon">Soon</b><svg class="bp-code" viewBox="0 0 40 120" preserveAspectRatio="none"></svg></div>
+          </div>
+        </div><span class="pass-glare" aria-hidden="true"></span></div></div>
+        <div class="pass-act"><button class="pass-turn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-turn"/></svg><span>Turn it over</span></button><a class="btn nudge" href="#island">See the island <svg class="ar" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sf" id="ft">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="diecut" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fffdf6"/><feComposite in2="d" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+  <div class="sf-panel">
+    <div class="sf-cols">
+      <div class="sf-col"><span class="sf-tag" style="--tr:-3deg">the island</span><p class="sf-big">Divar<br>Goa</p><p class="sf-sm">Champions Island sits on Divar in the Mandovi, a short boat ride across the river. Part of Champions Club.</p></div>
+      <div class="sf-col"><span class="sf-tag" style="--tr:2deg">come over</span><p class="sf-big"><a href="#enquire">Plan a day<br>on the island</a></p><svg class="sf-wavy" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 4c5-4 10-4 15 0s10 4 15 0 10-4 15 0 10 4 15 0 10-4 15 0 10 4 15 0 10-4 15 0 10 4 15 0 10-4 15 0 10 4 15 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><p class="sf-sm"><a class="sf-a" href="#island">On the island</a> <a class="sf-a" href="#getting-there">Getting there</a></p></div>
+      <div class="sf-col"><span class="sf-tag" style="--tr:-1.5deg">say hello</span><p class="sf-big">Contact details<br>coming soon</p><p class="sf-sm">Phone, email and WhatsApp go here once the Club confirms them.</p>
+        <button class="btn nudge paddle" type="button" id="totop"><svg class="pdl" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v13"/><path d="M12 2c2.2 0 3.2 2 3.2 4.2S14 9.6 12 9.6 8.8 8.4 8.8 6.2 9.8 2 12 2z"/></g></svg><span>Back to the top</span></button></div>
+    </div>
+    <div class="sf-mark" aria-hidden="true">
+      <p class="sf-word">Champions Island</p>
+<div class="sf-st st-sun" style="--x:4%;--y:60%;--r:-8deg;--at:0.55s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><polygon points="60.0,4.0 69.8,17.1 84.3,9.5 87.4,25.6 103.8,25.1 99.6,40.9 114.6,47.5 104.0,60.0 114.6,72.5 99.6,79.1 103.8,94.9 87.4,94.4 84.3,110.5 69.8,102.9 60.0,116.0 50.2,102.9 35.7,110.5 32.6,94.4 16.2,94.9 20.4,79.1 5.4,72.5 16.0,60.0 5.4,47.5 20.4,40.9 16.2,25.1 32.6,25.6 35.7,9.5 50.2,17.1" fill="#f2b43a" stroke="#e0662f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="60" cy="60" r="36" fill="#f7cf5a"/><text x="60" y="69" text-anchor="middle" font-size="27" fill="#7a2a1a" style="font-family:var(--serif);font-style:italic">suryo</text></g></svg></div></div></div><div class="sf-st st-palm" style="--x:17%;--y:30%;--r:10deg;--at:0.71s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><path d="M58 112 C60 86 64 62 60 40" fill="none" stroke="#7a4a22" stroke-width="7" stroke-linecap="round"/><g fill="#3d8a4f"><path d="M60 40 C46 26 26 26 10 36 C28 32 44 36 60 44z"/><path d="M60 40 C74 26 94 26 110 36 C92 32 76 36 60 44z"/><path d="M60 40 C52 22 40 12 26 10 C40 18 50 28 58 44z"/><path d="M60 40 C68 22 80 12 94 10 C80 18 70 28 62 44z"/><path d="M60 40 C44 44 30 58 26 74 C36 60 48 50 62 44z"/><path d="M60 40 C76 44 90 58 94 74 C84 60 72 50 58 44z"/></g><circle cx="56" cy="46" r="4.5" fill="#6b4423"/><circle cx="64" cy="47" r="4.5" fill="#6b4423"/></g></svg></div></div></div><div class="sf-st st-machan" style="--x:31%;--y:58%;--r:-12deg;--at:0.87s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><path d="M10 50 L60 12 L110 50 Z" fill="#d7a24c" stroke="#8a5a22" stroke-width="3" stroke-linejoin="round"/><path d="M22 50 L60 22 M98 50 L60 22 M40 50 L60 22 M80 50 L60 22" stroke="#a8742e" stroke-width="2"/><g stroke="#6b4423" stroke-width="5" stroke-linecap="round"><path d="M28 50v58M92 50v58M60 50v58"/></g><path d="M20 76h80" stroke="#6b4423" stroke-width="6" stroke-linecap="round"/><path d="M24 64h72" stroke="#2c6fa0" stroke-width="3" stroke-linecap="round"/></g></svg></div></div></div><div class="sf-st st-board" style="--x:47%;--y:26%;--r:24deg;--at:1.03s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><rect x="44" y="6" width="32" height="108" rx="16" fill="#2f9b8f"/><rect x="44" y="6" width="32" height="108" rx="16" fill="none" stroke="#f6ecd6" stroke-width="2" stroke-dasharray="3 4"/><path d="M60 14v92" stroke="#f2b43a" stroke-width="4" stroke-linecap="round"/><rect x="51" y="52" width="18" height="18" rx="3" fill="#e2483d" opacity=".85"/></g></svg></div></div></div><div class="sf-st st-leaf" style="--x:61%;--y:50%;--r:-6deg;--at:1.19s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><path d="M18 102 C18 52 52 14 104 14 C104 66 70 102 18 102 Z" fill="#3d6a50"/><path d="M18 102 C48 72 72 46 98 20" fill="none" stroke="#cfe3b8" stroke-width="3" stroke-linecap="round"/><path d="M40 80 l-4-18 M54 66 l-2-20 M68 52 l0-18 M50 74 l18 2 M64 60 l20 2 M78 46 l16 2" stroke="#cfe3b8" stroke-width="2" stroke-linecap="round"/></g></svg></div></div></div><div class="sf-st st-time" style="--x:74%;--y:28%;--r:7deg;--at:1.35s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><path d="M10 24 Q10 12 22 12 H98 Q110 12 110 24 V68 Q110 80 98 80 H52 L36 98 L38 80 H22 Q10 80 10 68 Z" fill="#b2452f"/><text x="60" y="54" text-anchor="middle" font-size="22" fill="#fbf6ea" style="font-family:var(--serif);font-style:italic">island time</text></g></svg></div></div></div><div class="sf-st st-kayak" style="--x:88%;--y:56%;--r:-14deg;--at:1.51s"><div class="sf-st-slap"><div class="sf-st-lift"><svg viewBox="0 0 120 120"><g filter="url(#diecut)"><path d="M6 62 C30 44 90 44 114 62 C90 78 30 78 6 62 Z" fill="#e9772f"/><ellipse cx="60" cy="61" rx="16" ry="6" fill="#2b2a26"/><path d="M22 92 L98 30" stroke="#f6ecd6" stroke-width="4" stroke-linecap="round"/><path d="M14 98 l12-10 4 6 -12 10z M106 24 l-12 10 -4-6 12-10z" fill="#f2b43a"/></g></svg></div></div></div>
+    </div>
+  </div>
+  <div class="sf-bot"><span>Champions Club, part of Champions Group</span><span class="sf-hint">Drag the stickers around. Double click one to send it home.</span><span>Images and film made for this preview</span></div>
+</footer>
+

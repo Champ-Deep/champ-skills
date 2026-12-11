@@ -7,6 +7,8 @@ description: "Builds landing pages that feel alive: glow-horizon opening scrolli
 
 Pages that only fade in on scroll and highlight one button read as flat. This skill is the default motion layer for every LakeB2B landing page: a scroll journey (opening scene that scrubs into the interactive hero), interactive sections, and a wide set of micro-interactions. It was proven on the Living Data Globe page (Oct 2026), where a glow horizon rises into a WebGL globe the visitor can hover, pin and filter, then scrolls on into content sections.
 
+For a landing page about a place or experience (Champions Club yachts, Champions Island, the Ranch, a retreat, a cruise), load `film-journey-page` instead. It holds the approved film journey template: a scroll-driven film or depth-glide hero, die-cut postcards, a painted postcard board, a ticket that is the enquiry form and a sticker footer.
+
 Source of the micro-interactions: MicroKit (github.com/henriquegpb/microkit, microkit.co, MIT, 49 shadcn registry items). Deep's note that triggered this skill: "the scroll effects, the beautiful interactive sections, ideally even more micro interactions and not just the one you use to highlight a button." Use a broad set, not one.
 
 The working kit is in the Celsus vault at `Other/Skills/lakekit/`: `lakekit.css`, `lakekit.js`, `lakekit-demo.html` (every effect on one page), `README.md`, and `LakeB2B_Living_Data_Globe_reference.html` (the full pinned journey into a WebGL globe). Copy `lakekit.css` and `lakekit.js` into the page; do not retype them. When the vault is not mounted, build the same attributes from the table below and the rules in this file.
