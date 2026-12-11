@@ -7,7 +7,7 @@ description: "Use when Deep hands over tasks, or asks about stuck cards and boar
 
 ## Block creation rule
 
-Never create a bare blocked card. For a human decision, use `needs_input` and the section 3 `DECISION` shape with A (recommended) first. Create one decision parent and make every preparation a `todo` child with `parents=[decision card]`. A DECISION inside a deliverable note also needs its own blocked needs_input card (floor+1, options verbatim, who acts on each); point the note's Reply line at it.
+Never create a bare blocked card. For a human decision, use `needs_input` and the section 3 `DECISION` shape with A (recommended) first. Create one decision parent and make every preparation a `todo` child with `parents=[decision card]`. A DECISION inside a deliverable note also needs its own blocked needs_input card (floor+1, options verbatim, who acts on each); point the note's Reply line at it. Give it a dated TASKS.md row `[kanban:<id>]` too: the shelf ignores deadlines. Default = the no-action option.
 
 Current builds of the `kanban_create` tool accept `initial_status="blocked"` with `initial_block_kind` and `initial_block_reason`: use them, then confirm the `blocked` event and its reason with `hermes kanban show <id>`. Only when the tool rejects those parameters as unknown (older builds did, and the card then lands without its block state), create the decision card through the CLI from a body file, so the DECISION text survives shell quoting:
 
