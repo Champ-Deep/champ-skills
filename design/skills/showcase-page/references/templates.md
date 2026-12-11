@@ -77,3 +77,7 @@ Fonts: Fraunces display, Inter Tight body, IBM Plex Mono labels. Hero gradient s
 | Champions Group | `champions-group-brand` | fill #F26722, ink text on orange | per skill | per skill |
 
 A client works with LakeB2B or SPAN, never both; strip the other brand from client pages.
+
+## Champions template library (December 2026)
+
+Before building from scratch, start from the tested pages in `design/template-library/` (gallery: `design/template-library/examples/index.html`). Prep, results, partner and decision pages, plus the visual slide deck, share one kit with eight switchable heroes (Beam, Lift, Radar, Confluence, Orbit, Stack, Dusk, Aurora), flip and open cards, and charts. The `design-director` skill picks the template and hero and runs the feedback step after delivery.

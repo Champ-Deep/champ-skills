@@ -13,6 +13,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `canvas-design` | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or  |
 | `deck-doctor` | Executive review, fact-verification, and rebuild of any pitch/partnership/sales slide deck, producing an enhanced master source document, a sanitized deck source, and a c |
 | `dembrandt-ux` | Use when reviewing or building UI, or extracting a site's design system. |
+| `design-director` | Start here for any design or visual work for Champ or his teams: pages, one-pagers, meeting preps, showcases, readouts, slide decks, dashboards, landing pages, microsites |
 | `editorial-web-direction` | Art-direct personal sites, portfolios and hero sections like a magazine spread: giant type on a visible grid, margin notes, scanline or dot image treatments. Use for any  |
 | `frontend-design` | Create distinctive, production-grade frontend interfaces with high design quality. Use when asked to build web components, pages, artifacts, posters, dashboards, data vis |
 | `frontend-design-pro` | Pro layer on frontend-design for marketing pages; load both: landing pages that convert, outcome-first page refreshes keeping every word of the copy, AI-default UI polish |

@@ -1,0 +1,114 @@
+<!--{"title":"Template library","brand":"cg","noswitch":true,"desc":"Gallery of page templates for Champions Group skills, batch 3 with eight switchable heroes per page, plus batch 1 options for Champions Group skills: counterparty meeting prep, team showcase slides, client results readout, partner pitch and decision one-pager, two options each. Live previews of every page, the 21st.dev components used, and a picker that builds a copyable list of choices.","idea":"a designer's contact sheet with a grease pencil for picks","picture":"two live page previews side by side for each template","voice":"a studio presenting options to the client"}-->
+<style>
+.ghero{background:var(--night);color:#fff;padding:clamp(120px,11vw,160px) 0 clamp(56px,6vw,90px);position:relative;overflow:hidden}
+.ghero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:90%;background:var(--halo);opacity:.6}
+.ghero .wrap{position:relative}
+.ghero h1{font-size:clamp(40px,5.4vw,84px);max-width:16ch}
+.ghero .lead{color:rgba(255,255,255,.8);margin-top:20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tpl{padding-block:clamp(48px,6vw,96px);border-bottom:1px solid var(--line)}
+.tpl:nth-of-type(even){background:var(--sand)}
+.thead{display:grid;gap:16px;margin-bottom:28px}
+@media(min-width:1000px){.thead{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.feeds{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.opts{display:grid;gap:clamp(16px,2vw,28px)}
+@media(min-width:900px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ocard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .4s,transform .4s cubic-bezier(.22,1,.36,1)}
+.ocard:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.ocard.picked{outline:3px solid var(--a);outline-offset:-3px}
+.prev{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--line2);border-bottom:1px solid var(--line)}
+.prev iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.prev a{position:absolute;inset:0;z-index:2}
+.prev .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.obody{padding:20px 22px 22px}
+.obody h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.obody h3 small{font:500 13px var(--f-m);color:var(--a-txt)}
+.obody p{color:var(--ink2);margin-top:8px}
+.comps{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.comps li{font-size:13px;padding:5px 9px;border-radius:6px;background:var(--line2);color:var(--ink2)}
+.oact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pickrow{display:grid;gap:12px;margin-top:22px}
+@media(min-width:900px){.pickrow{grid-template-columns:auto minmax(0,1fr);align-items:center}}
+.pickrow input[type=text]{width:100%;height:44px;border-radius:8px;border:1px solid var(--line);padding:0 14px;font:16px var(--f-b);background:#fff}
+.pickrow input:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+.summary{white-space:pre-wrap;font:500 14.5px/1.7 var(--f-m);background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:20px;min-height:120px}
+.srcs{display:grid;gap:10px}
+@media(min-width:860px){.srcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.srcs a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;background:#fff;transition:border-color .25s,background .25s}
+.srcs a:hover{border-color:var(--a);background:var(--a-soft)}
+.srcs a span{color:var(--mute);font-size:13.5px}
+.hthumb .nw{font:600 11px var(--f-m);font-style:normal;color:var(--a-txt);background:var(--a-tint);padding:2px 6px;border-radius:4px;margin-left:6px}
+.heros{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+@media(max-width:800px){.heros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hthumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.hthumb:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.hthumb .prev{aspect-ratio:16/10}
+.hthumb span{display:block;padding:8px 10px;font:500 13px var(--f-b)}
+.hthumb.sel{outline:3px solid var(--a);outline-offset:-3px}
+.changed{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.changed li{display:flex;gap:10px;color:var(--ink2)}
+.changed li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;background:var(--a);transform:rotate(45deg)}
+.big .prev{aspect-ratio:16/9}
+.b1 summary{cursor:pointer}
+
+</style>
+<header class="nav"><div class="wrap">{{LOGO}}<span class="occ">Template library, batch 2</span><nav class="links"><a href="#prep" data-ls>Prep</a><a href="#decks" data-ls>Decks</a><a href="#results" data-ls>Results</a><a href="#partner" data-ls>Partner</a><a href="#decision" data-ls>Decision</a></nav><a class="btn btn-pri sm" href="#picks"><span class="sw"><span>Your picks</span><span>Your picks</span></span></a></div></header>
+<section class="ghero hero"><div class="wrap">
+ <span class="eyebrow">Batch 3, built 11 December 2026 from your batch 2 picks</span>
+ <h1 data-words>Your picks locked in, and three new heroes that tell the story.</h1>
+ <p class="lead">Prep keeps Beam, the visual deck is cleaned up, and there are three new heroes: Lift (Beam when still, Stack when you scroll), Radar (a sweep that finds signals) and Confluence (many sources flowing into one). Orbit and Radar now use icons that open into cards, so no text overlaps. Every page can switch between all eight with the bar in its corner. The numbers are sample content.</p>
+ <div class="facts"><span class="chip dark">3 new heroes</span><span class="chip dark">Icons that open into cards</span><span class="chip dark">8 heroes on every page</span><span class="chip dark">Visual deck cleaned up</span></div>
+</div></section>
+<main id="tpls"></main>
+<section class="band" id="picks"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Your picks</span><h2>Choose a hero per page, add notes, then copy the list back to me.</h2><p class="lead">Picks stay in this browser. Once you send them, I add the pages to the skills on a branch.</p></div>
+ <div class="summary" id="sum" aria-live="polite"></div>
+ <div class="oact"><button class="btn btn-ink" type="button" id="copy">Copy my picks <span class="ar"></span></button><span class="label" id="copied" style="align-self:center"></span></div>
+</div></section>
+<section class="band sand"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">Where the ideas came from</span><h2>21st.dev components behind the heroes and cards, rebuilt in our kit.</h2></div>
+ <div class="srcs">
+  <a href="https://21st.dev/@automateflows/components/data-confluence-hero">Data Confluence Hero<span>Confluence hero, ported to plain canvas</span></a>
+  <a href="https://21st.dev/@manuarora700/components/radar-effect">Radar Effect<span>Radar hero</span></a>
+  <a href="https://21st.dev/@sarmaasis/components/aurora-hero">Aurora Hero<span>Aurora hero</span></a>
+  <a href="https://21st.dev/@minhxthanh/components/background-grid-beam">Background Grid Beam<span>Beam hero grid and rays</span></a>
+  <a href="https://21st.dev/@manuarora700/components/spotlight">Aceternity Spotlight<span>Beam hero light cone</span></a>
+  <a href="https://21st.dev/@jatin-yadav05/components/radial-orbital-timeline">Radial Orbital Timeline<span>Orbit hero and deck cover</span></a>
+  <a href="https://21st.dev/@scrollxui/components/hero-with-cards">Hero Section with Cards<span>Stack hero</span></a>
+  <a href="https://21st.dev/@skyleen77/components/flip-card">Flip Card<span>flip cards</span></a>
+  <a href="https://21st.dev/@patrick-xin/components/morphing-dialog">Morphing Dialog<span>cards that open</span></a>
+  <a href="https://21st.dev/@arihantcodes_1f7b8c4d/components/radial-chart">Radial Chart<span>visual deck usage rings</span></a>
+  <a href="https://21st.dev/@mirukullacode/components/tweenly-chart-kpi">Tweenly Chart KPI<span>figure cards, from batch 1</span></a>
+  <a href="https://21st.dev/@dhxwhy/components/spotlight-comparison-table">Spotlight Comparison Table<span>partner tiers, from batch 1</span></a>
+ </div>
+ <p class="mute" style="margin-top:18px">The morph card on the results page is rebuilt from the Reading Morph Card you sent, with chart scenes in place of photos.</p>
+</div></section>
+<footer class="foot"><div class="wrap">{{LOGO_FOOT}}<span>Champions template kit v2, sample content throughout</span></div></footer>
+<script>
+const H=[['lift','Lift'],['radar','Radar'],['confluence','Confluence'],['beam','Beam'],['stack','Stack'],['dusk','Dusk'],['aurora','Aurora'],['orbit','Orbit']],NEW={lift:'new',radar:'new',confluence:'new',orbit:'reworked'};
+const T=[
+ {id:'prep',f:'p1.html',name:'Counterparty meeting prep',what:'Locked to the Beam hero you picked. Agenda rail from A, the bento brief from B on a dusk gradient band.',hero:'beam',feeds:['meeting-prep','client-call-prep','showcase-page'],chg:['Opens with Beam, your pick','Bento brief from B now sits on a dusk gradient band that carries on from the hero','Figure cards and the what each side brings cards flip to their detail','The coverage card opens into a full table']},
+ {id:'decks',name:'Team showcase decks',what:'You picked the visual deck. Its slides are cleaned up so nothing overlaps.',feeds:['showcase-page','clf-meeting-prep','strategy summit decks'],decks:[{f:'d1.html',n:'Rich deck',d:'Flip cards with numbers, a team adoption grid and gauge, a release chart with pinned notes, tools that open, problems that flip to their fix, a quarter rail.'},{f:'d2.html',n:'Visual deck',d:'One large picture per slide: an orbit of teams, usage rings, a full width release curve, a treemap of hours, a before and after flow, a rising staircase plan.'}],chg:['Usage rings rebuilt: the centre figure now sits inside the rings, with room to spare','Release pins stay inside the chart on narrow screens, and their pointers still hit the right month','Cover orbit uses the polished orbit','Opening slide stays clean, inner slides get one large visual each','Slides spring in when you arrive, and the deck nudges at either end','Slide index on G or the All slides button, from A']},
+ {id:'results',f:'r1.html',name:'Client results readout',what:'New Lift hero: Beam\'s light when the page is still, and Stack\'s cards that rise and spread as you scroll.',hero:'lift',feeds:['showcase-page','visual-report-builder','campaign-visualization','b2b-growth-showcase'],chg:['Lift hero merges Beam and Stack, as you asked','Dusk, Aurora and Stack stay one click away in the corner bar','Trend chart is a small card that opens into a full chart you can switch, with the monthly table','Figure cards flip to their breakdown, channel card opens to a sortable table','Scroll story with the chart that re-highlights, from B','Your morph card, rebuilt for related results']},
+ {id:'partner',f:'q1.html',name:'Partner and reseller pitch',what:'New Radar hero: a sweep finds buyers in the market one signal at a time, which is what partners sell.',hero:'radar',feeds:['showcase-page','frontend-design-pro','affiliate program pages'],chg:['Radar: each blip is an icon. When the sweep finds one, a small card pops out beside it, one at a time, so nothing overlaps','Confluence is the second new option here: every partner channel flows into one pipeline','Day 1 to week 3 timeline: the line now runs behind the dots and through their centres','Reasons to partner flip to prices and terms']},
+ {id:'decision',f:'x1.html',name:'Decision one-pager',what:'New Confluence hero: the options, costs and deadlines flow into one decision.',hero:'confluence',feeds:['executive-one-pager'],chg:['Confluence tags name what feeds the decision','Orbit reworked: icons on tilted orbits that keep moving. Hover an icon and it stops and opens into a card','Option cards from A now re-rank live with the weights from B, and flip to show each score','Docket line and status board from B, decision age bar from A','Figure cards flip to what each number covers']}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let picks={};try{picks=JSON.parse(localStorage.getItem('tl3-picks')||'{}')}catch(e){}
+const prev=(src,label,href)=>`<div class="prev"><span class="ph">Loading preview</span><iframe title="${esc(label)} preview" loading="lazy" data-src="${src}" tabindex="-1" aria-hidden="true"></iframe>${href?`<a href="${href}" aria-label="Open ${esc(label)}"></a>`:''}</div>`;
+K.$('#tpls').innerHTML=T.map(t=>`<section class="tpl" id="${t.id}"><div class="wrap"><div class="thead"><div><span class="eyebrow">${esc(t.name)}</span><h2 style="margin-top:10px">${esc(t.what)}</h2><div class="feeds">${t.feeds.map(f=>`<span class="chip">${esc(f)}</span>`).join('')}</div><ul class="changed">${t.chg.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div></div>
+ ${t.decks?`<div class="opts">${t.decks.map((o,i)=>`<article class="ocard" data-t="${t.id}" data-o="${i}">${prev(o.f+'#static-embed',o.n,o.f)}<div class="obody"><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p><div class="oact"><a class="btn btn-pri sm" href="${o.f}"><span class="sw"><span>Open the deck</span><span>Open the deck</span></span></a></div></div></article>`).join('')}</div>
+  <div class="pickrow"><div class="seg pk" data-t="${t.id}"><button data-v="Rich deck">Rich</button><button data-v="Visual deck">Visual</button><button data-v="Keep both">Both</button><button data-v="Combine">Combine</button></div><input type="text" data-t="${t.id}" placeholder="Slides to keep from each, for example the flow from visual and the asks from rich" aria-label="Notes for ${esc(t.name)}"></div>`
+ :`<article class="ocard big">${prev(t.f+'#static-embed-hero-'+t.hero,t.name,t.f)}<div class="obody"><h3>${esc(t.name)}<small>Opens with the ${esc((H.find(x=>x[0]===t.hero)||[0,t.hero])[1])} hero</small></h3><div class="oact"><a class="btn btn-pri sm" href="${t.f}"><span class="sw"><span>Open the page</span><span>Open the page</span></span></a></div></div></article>
+  <div class="heros">${H.map(([k,v])=>`<a class="hthumb" data-t="${t.id}" data-h="${k}" href="${t.f}#hero-${k}" data-v="${v} hero">${prev(t.f+'#static-embed-hero-'+k,v+' hero','')}<span>${v}${NEW[k]?` <em class="nw">${NEW[k]}</em>`:''}</span></a>`).join('')}</div>
+  <div class="pickrow"><div class="seg pk" data-t="${t.id}">${H.map(([k,v])=>`<button data-v="${v} hero">${v}</button>`).join('')}</div><input type="text" data-t="${t.id}" placeholder="Anything to change on this page" aria-label="Notes for ${esc(t.name)}"></div>`}
+ </div></section>`).join('');
+const scaleAll=()=>K.$$('.prev').forEach(p=>{const f=K.$('iframe',p);f.style.transform=`scale(${p.clientWidth/1440})`});
+const ioF=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src){f.src=f.dataset.src;f.addEventListener('load',()=>{const ph=f.parentNode.querySelector('.ph');if(ph)ph.remove()})}ioF.unobserve(f)}}),{rootMargin:'300px'});
+K.$$('.prev iframe').forEach(f=>ioF.observe(f));scaleAll();new ResizeObserver(scaleAll).observe(document.body);
+const save=()=>{try{localStorage.setItem('tl3-picks',JSON.stringify(picks))}catch(e){}};
+const sum=()=>{K.$('#sum').textContent=T.map(t=>{const p=picks[t.id]||{};return `${t.name}: ${p.v||'not picked yet'}${p.n?' ('+p.n+')':''}`}).join('\n');K.$$('.hthumb').forEach(h=>h.classList.toggle('sel',(picks[h.dataset.t]||{}).v===h.dataset.v))};
+K.$$('.pk').forEach(seg=>{const id=seg.dataset.t,bs=K.$$('button',seg);const cur=bs.find(b=>b.dataset.v===(picks[id]||{}).v);bs.forEach(b=>b.setAttribute('aria-selected',b===cur));K.seg(seg);if(!cur)setTimeout(()=>{bs.forEach(b=>b.setAttribute('aria-selected','false'));const ind=K.$('.ind',seg);if(ind)ind.style.width='0px'},120);seg.addEventListener('pick',e=>{picks[id]=Object.assign(picks[id]||{},{v:e.detail});save();sum()})});
+K.$$('.pickrow input').forEach(i=>{i.value=(picks[i.dataset.t]||{}).n||'';i.addEventListener('input',()=>{picks[i.dataset.t]=Object.assign(picks[i.dataset.t]||{},{n:i.value});save();sum()})});
+sum();
+K.$('#copy').addEventListener('click',async()=>{const t='Template picks, batch 2\n'+K.$('#sum').textContent;try{await navigator.clipboard.writeText(t);K.$('#copied').textContent='Copied. Paste it in our chat.'}catch(e){const r=document.createRange();r.selectNodeContents(K.$('#sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);K.$('#copied').textContent='Selected. Press copy on your keyboard, then paste it in our chat.'}});
+</script>
