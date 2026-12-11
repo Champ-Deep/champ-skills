@@ -18,6 +18,8 @@ Standard `frontend-design` builds the first version of an interface. This skill 
 
 Mode files live in the Celsus vault at `Other/Skills/frontend-design-pro/modes/`. When the vault is not mounted, use the account skills `landing-page`, `page-refresh`, `ui-polish` and `design-trends` for the same jobs.
 
+Place or experience pages (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) start from the `film-journey-page` skill and its template kit. Run the `landing-page` mode for the message order, then this skill's quality gate.
+
 ## Pipeline
 
 For a new page: `landing-page` builds it (with `frontend-design` for the design system), then `ui-polish`, then `design-trends`, then the `visual-verify` skill as the closing gate. For an existing page: `page-refresh` or `ui-polish`, then `design-trends`, then `visual-verify`. Run only the modes the ask needs; say which ones you skipped and why.

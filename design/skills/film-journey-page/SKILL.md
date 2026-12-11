@@ -1,0 +1,118 @@
+---
+name: "film-journey-page"
+description: "Build a polished landing page for a place or experience (yachts, island, ranch, retreat, cruise) with a scroll film hero, postcards, a ticket form and a sticker footer."
+---
+
+# Film journey page
+
+A place sells on how it feels before anyone reads a word. This template opens with one continuous camera move that the visitor scrolls through, then hands them a postcard, a board of postcards to turn over, a ticket to fill in and a footer of stickers to play with. Champ approved it on the Champions Island page (11 Dec 2026): "this is great now and feels/looks polished". The Champions Club yacht page is the first build of the same pattern.
+
+Build it as one self-contained HTML file with no framework. It works as a private artifact page with its assets beside it, and as a single downloadable .html with every image inlined.
+
+## Reference builds and kit
+
+- Champions Island page: artifact `B7KZQnR2uXrzWeEFKnEq1d`. This is the approved template.
+- Champions Club yacht page: artifact `WwrD9RkBd8PvunaWayTA8W`.
+- Kit, beside this file (also in the champions-club channel's project files under `film-journey-page/`):
+  - `template/a-head.html` (head and all CSS), `template/b-body.html` (markup), `template/c-script.html` (scene loop, film, postcards, ticket, notes, footer).
+  - `scripts/film.py` (writes `film.js`: timing, drive curve, beats, silhouette, cuts, sound mix), `scripts/sil.py` (measures the silhouette), `scripts/sheets.sh` (cuts frame sheets), `scripts/assemble.py` (joins the parts, injects the film data, writes the page and the standalone file).
+- Copy the kit and change it. Do not retype it from this file.
+
+## Before you build
+
+1. **Load the house layers.** `design-director` for the house rules, the brand skill for the place (`champions-group-brand`, `champions-ranch-docs` or the brand's own), `vinh-copywriting` for any script, and `no-ai-slop` over every line of copy at the end.
+2. **Collect the real facts.** What the place has, how people get there, who replies to enquiries. Read the earlier plans, photos and notes for the place. Write down what is placeholder (contacts, inbox, prices).
+3. **Pick the palette from the place.** Yachts: deep sea and brass. Island: thatch, mangrove green and river gold. Each page gets its own colours and the same structure.
+4. **Plan the film.** Write two or three camera concepts, one line each, and say which you picked and why. The island used "machan to river" over "ferry in" and "aerial descent through cloud", because it showed the shot the team did not have yet.
+
+## The five sections, in order
+
+### 1. Film hero
+
+One continuous camera move, driven frame by frame by the scroll.
+- **Make the footage in Higgsfield.** First make a still of the first frame and one of the last frame, then a video between them. Generated footage often has hard cuts and glitches. Bridge a bad stretch with a short second clip from a frame before it to a frame after it. Hide the remaining joins with the canvas transitions in the kit: a leaf pass (blur plus a green dip) and a whip pan (horizontal shift plus blur).
+- **Cut it into frame sheets.** Use 896 by 504 frames, six stacked per sheet, JPEG quality around 52, under 500 KB a sheet. Take about every fourth frame, more near cuts and slow moments. `scripts/sheets.sh` has the steps.
+- **Drive it.** A monotone drive curve maps scroll to film time. A focus curve keeps the subject in frame on narrow screens. A poster still fades out at the start, and the final still fades in at the end.
+- **Text rises from behind a real edge** in the footage, such as a treeline, a hull or a ridge. Measure that edge from the frames with `scripts/sil.py`, smooth it over time and clip the text to it. Check the measured line over one frame before trusting it. Never guess the silhouette.
+- **Four beats of copy:** a cold open title, an "inside" label, the rising line, and a final line with a short note.
+- **Sound** is optional (filtered noise layers in WebAudio) and off until the visitor turns it on.
+- **Reduced motion** gets two stills, with no scrubbing.
+- **Honest footage.** If the generated place does not look like the real one, say so in the report. The island film shows a small islet, not Divar.
+
+**Second hero option: the depth glide.** In place of a video, one tall aerial still that the camera glides up as the visitor scrolls. A depth map drawn in WebGL makes the tree crowns slide against the ground, mist drifts at three depths, the copy rolls through line masks, and a small trail line counts the distance. The source is the 21st.dev forest passage hero that Champ shared for the Ranch (11 Dec 2026). It is cheaper than a film: one still and one depth map, with no video credits and no frame sheets. Port it to plain HTML, then give it rectangular buttons with text that is not bold, in place of its round pill button. Use it when the place reads best from above, such as a path, a ranch or a coastline. The Ranch page will try it first.
+
+### 2. Die-cut postcard
+
+- A full-bleed gouache or watercolour painting of the place, with a slow zoom and a little pointer parallax.
+- One die-cut postcard (a wavy clip path) that flips to a handwritten back with a postmark and an address. Two or three colour chips restyle the card.
+- Beside it: a heading, one line, and a button to ask about dates.
+
+### 3. Postcard board
+
+- Five or so postcards pinned on one board, a mix of portrait and landscape. Each flips to a short handwritten list. Add one pin note with a button to the form.
+- The board sits on its own painting in the same watercolour style as section 2. Make it in Higgsfield with the section 2 painting as the style reference, wide (about 21:9) with a quiet middle.
+- Keep the painting visible. Use a soft tint for text contrast, with no heavy blur and no darkening to black. Champ's words on the first try: the background "needs to be improved just like the art in the 1st scroll".
+- Under 1180 px the board becomes a grid.
+
+### 4. Ticket form
+
+The enquiry form is a themed ticket the visitor fills in: a boarding pass for yachts, a boat ticket for the island, an entry pass or a stable ticket for the ranch.
+- **Fill in on the ticket.** Type on dashed underline fields. The kind of visit is picked on the ticket itself, and the stub is the send button. What they type inks onto the stub and the back.
+- **On send,** a round stamp lands (for example "Island bound") and the ticket turns over to an "On the day" list. A "Turn it over" button flips it by hand.
+- **Movement.** It tilts a little and lifts on hover only. It never wiggles.
+- **The back face must sit behind the front.** Write `.pass.bp-back{position:absolute;inset:0}`. A plain `.bp-back` rule loses to `.pass{position:relative}` and leaves a ticket-sized empty block under the form. This happened on both reference builds.
+- **Four handwritten notes** (Caveat) with drawn arrows. Place them from the real field positions when the page runs:
+  - one note above the ticket;
+  - the notes for the middle fields in the free space to the left of the ticket, under the section copy, never below the ticket's bottom edge;
+  - the send note right under the stub.
+  - If a note would overlap another, hide it. Hide all notes under 860 px.
+  - Champ's words: "fit the text and arrows ... in the existing free space", and "the 'then send it off' part needs to be moved right next to/under the card".
+- **Its own painting.** The section has a painting of the place at dusk, calm on the copy side and detailed on the ticket side, with a light parallax.
+- **Tight padding.** Leave no dead space above or below the ticket.
+
+### 5. Sticker footer
+
+- A paper frame around a deep panel in the place's darkest colour.
+- Three columns with tape labels (for example "the island", "come over", "say hello").
+- A large wordmark that writes itself in.
+- Six or seven die-cut stickers the visitor can drag. They slap down with a thwack, and a double click sends one home. Make the stickers about the place. Island set: a sun with the Konkani word "suryo", a palm, the machan, a paddle board, a mangrove leaf, an "island time" bubble and a kayak.
+- A back-to-top button with its own animation, and a hint line about dragging.
+
+## Joins between sections
+
+Every join between two painted sections gets a soft blur band: `.seam`, a 140 to 160 px strip with a backdrop blur, masked at both ends. Skip it at the top of the footer. Champ's words: the seams "need to be blurred a bit so things dont look jarring from one scroll to another".
+
+## Facts
+
+- Invent no prices, capacities, permits, timings or claims. Contact details, the form inbox and prices are placeholders, labelled once.
+- An activity that depends on permits or conditions says so (the island's water sports depend on tide, weather and permits).
+- The page says once that its images and film were made for the preview.
+- Do not write copy that implies the pictures are real photos of guests or past events.
+
+## House rules that apply here
+
+Full width. No em dashes, en dashes or section signs anywhere. No short rule before an eyebrow. Rectangular CTA buttons with text that is not bold, with a different animation for each role (sweep, draw, nudge, glint, tide). Cards flip. When the page changes, update the same artifact and keep its link. Deliver the link and the standalone .html file. Ask before anything goes live on a public host or a domain.
+
+## Budget
+
+Most of the cost is Higgsfield credits. The island page used about 170 credits: the film, a bridge clip and the stills, plus about 2.5 credits for the two section paintings. Say the cost in the report.
+
+## Checks before delivery
+
+1. Render at 1440, 1180, 768 and 400, plus reduced motion. Open the screenshots and critique them. If no browser is available, say plainly that the page was not checked visually.
+2. Scroll the film at 0, 25, 50, 75 and 100 percent, including both cut transitions. The rising text should start hidden behind the edge.
+3. Flip the postcard and every board card and back.
+4. Turn the ticket over and back. Nothing sits under the ticket when it is face up. Send it once with a name and contact to see the stamp.
+5. At 1440 and 1180, check that no handwritten note overlaps the copy, another note or the buttons, and none runs past the ticket.
+6. Drag a sticker, drop it and double click it home.
+7. Count dashes and section signs: zero. Syntax-check the scripts. Every referenced asset exists.
+8. Keep the standalone .html under about 12 MB.
+
+## Good next places to try it
+
+Each one is a place or a trip people decide on by feel. Confirm the facts with the owning team first.
+- **Champions Ranch.** Champ has his own ideas for this one, and it has its own task. Wait for his brief before building.
+- **bake.fit.** Champ named it as a candidate. There are no notes yet on what bake.fit is, so ask him before planning a film.
+- **100X Longevity centres.** The film could walk from the street into a calm treatment room, with an appointment card as the form.
+- **Champions Yacht Club Goa and Royal Champion Yachts Dubai.** The yacht page can move onto this approved version: same structure, tighter ticket notes, painted board.
+- **Champion Lagoons**, the group's flagship. Only if the team wants an experience page rather than a project page.
