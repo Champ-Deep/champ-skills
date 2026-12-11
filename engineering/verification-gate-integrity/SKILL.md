@@ -447,6 +447,21 @@ that the live cause was found. Report "the fix survives a stalled request" and "
 production root cause is identified" as two separate claims, and never let the first
 stand in for the second.
 
+## A SQLite-green suite has not tested foreign keys
+
+SQLite ignores foreign keys unless `PRAGMA foreign_keys=ON`, and SQLAlchemy orders inserts by `relationship()`, not by bare `ForeignKey` columns. A seeder that adds parent and child rows in one flush therefore passes on SQLite and fails every fixture on Postgres. When the deploy database is Postgres and the change adds tables or seed rows, "Postgres not run" is not a caveat to hand off: start a throwaway cluster, run the suite on the base commit and on your head, and report both failure sets.
+
+```bash
+PGB=/opt/homebrew/opt/postgresql@17/bin; D=$TMPDIR/pgprobe
+LC_ALL=en_US.UTF-8 $PGB/initdb -D $D -U probe --auth=trust -E UTF8
+LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D -o "-p 54417 -c listen_addresses=127.0.0.1 -k $TMPDIR" -l $D.log start
+$PGB/createdb -h 127.0.0.1 -p 54417 -U probe probe
+DATABASE_URL=postgresql+psycopg://probe@127.0.0.1:54417/probe .venv/bin/pytest -q -p no:warnings
+LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D stop -m fast && rm -rf $D
+```
+
+Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
+
 ## Green lanes are not an integrated pass
 
 When the work is split across branches, worktrees or parallel workers, each lane goes
