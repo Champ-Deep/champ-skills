@@ -1,0 +1,7 @@
+{
+  "rules": {},
+  "exclude": [
+    "engineering/proof-first/kit/**",
+    "design/skills/visual-verify/scripts/proof.py"
+  ]
+}

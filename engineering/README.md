@@ -11,6 +11,7 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `chat-launch-strict-mode` | Use when a chat launch URL opens without a request. |
 | `clerk-auth` | Add Clerk authentication (sign-in, sign-up, user accounts, protected routes) to any web project. Use this skill whenever the user wants to add auth, add login, add sign-i |
 | `cloudflare-workers-r2-apps` | Use when building a Cloudflare Worker with R2, KV, Durable Objects, WebSockets, assets, or outbound email from a Worker. |
+| `correction-to-check` | Use when Champ corrects something that has gone wrong before. |
 | `cross-model-review` | Use when a medium or large change needs a second-model review. |
 | `defensible-data-counts` | Use when a detected or derived number is shown to a buyer. |
 | `deterministic-analysis-pipelines` | Use when a site-wide analysis must run on many inputs. |
@@ -18,7 +19,9 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `dograh-champvoice-provider` | Use when maintaining the Dograh Champvoice provider. |
 | `domain-modeling` | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. |
 | `factory-decision-gate` | Use when a factory agent is about to act without Deep. |
+| `feature-map` | Use when an app needs a FEATURE_MAP.md or a check done the way a user would. |
 | `firecrawl` | Firecrawl is the PRIMARY browser and web access tool for this workspace. Use it for any web interaction, reading, research, or scraping task BEFORE reaching for the Chrom |
+| `fresh-review` | Use before calling a build, page, deck, plan or proposal done. |
 | `frontend-resiliency-tester` | React frontend resiliency and edge-case testing. Generates layered test suites (component, integration, E2E) using Vitest + React Testing Library and Playwright. Covers i |
 | `graphify` | Transforms any directory of files, code, docs, PDFs, images, diagrams, into an interactive knowledge graph. Use this skill whenever the user wants to understand a codebas |
 | `guarantee-audit` | Use when auditing healthy-looking code before a merge. |
@@ -31,8 +34,10 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `llm-model-benchmarking` | Use when assessing a model on Deep's LLM bake-off suite. |
 | `mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MC |
 | `next-upgrade-reminder-retry` | Use when Next exits after an upgrade reminder. |
+| `one-way-doors` | Use when code, an agent or an automation can send, delete, pay or publish. |
 | `optional-input-degradation` | Use when an optional or external input can be absent. |
 | `permissioned-send-lane` | Use when adding an outbound send path to a read-only system. |
+| `proof-first` | Use when building, changing or reviewing code in any of Champ's repos, before calling work done, or when Champ corrects something that went wrong before. |
 | `rea-web-teardown` | Use when tearing down a web product with the REA CLI. |
 | `repo-design-probe-first` | Use when designing a repo feature from real file:line proof. |
 | `retro` | Conduct a retrospective on a coding session. |

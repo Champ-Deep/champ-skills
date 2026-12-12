@@ -1,0 +1,34 @@
+name: skill-tests
+
+# Unit tests for the checks the skills rely on: the proof-first checker
+# (and that every copy of it matches the kit) and the no-ai-slop lint.
+on:
+  pull_request:
+    paths:
+      - "engineering/proof-first/**"
+      - ".proof/**"
+      - "design/skills/visual-verify/scripts/**"
+      - "documents/no-ai-slop/**"
+      - ".github/workflows/skill-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "engineering/proof-first/**"
+      - ".proof/**"
+      - "design/skills/visual-verify/scripts/**"
+      - "documents/no-ai-slop/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Proof-first checker
+        run: python3 -m unittest discover -s engineering/proof-first/kit/tests -v
+      - name: No-ai-slop lint
+        working-directory: documents/no-ai-slop/evals
+        run: python3 test_slop_lint.py

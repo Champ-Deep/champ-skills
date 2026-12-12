@@ -265,7 +265,7 @@ Then look once: open the 390 light, 390 dark, and 1440 full screenshots with the
 6. **Width.** At 1440 the content spans the page with a gutter, not a narrow column.
 7. **Headline chain.** The h1 and h2s the gate printed read as one argument (Phase 4).
 
-Make one pass of fixes, re-run the script, and publish. In Presenter mode, count slide cards against source slides and confirm no script block is truncated. For client-facing pages, also run `visual-verify` (`audit.py` at 390 and 1440) for contrast and tap targets. If no browser is available, say so and label the page unverified.
+Run Deep's design corrections as a check on the final file: `visual-verify`'s `scripts/proof.py check <file>` must print 0 findings (dashes, section signs, pill or bold CTAs, logos on white boxes, a narrow page, a short line before an eyebrow, magnetic on every button, slop words). The cold read in item 1 keeps its own first-screen prompt; for a separate full-page review, use the `fresh-review` skill. Make one pass of fixes, re-run the script, and publish. In Presenter mode, count slide cards against source slides and confirm no script block is truncated. For client-facing pages, also run `visual-verify` (`audit.py` at 390 and 1440) for contrast and tap targets. If no browser is available, say so and label the page unverified.
 
 ## Phase 7: Deliver
 
