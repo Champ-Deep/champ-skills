@@ -7,6 +7,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, al |
 | `app-store-screenshots` | Use when building App Store or Google Play marketing screenshots. |
 | `apple-design` | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/s |
+| `asset-derive` | Use when an image (a generated still, a logo, a product shot, a photo) needs designer assets derived from it, locally and with no API cost: a true SVG vector trace, line  |
 | `awwwards-inspiration` | Use when a site build needs real award-winning design references. |
 | `brag-slim` | Use when asked for a ~20s launch video of a project or site. |
 | `campaign-visualization` | Turns a dull campaign report (vendor rollouts, lead sheets, meeting recaps) into a full-width visual review page for sales and marketing readers, like the Virtusa and Epi |
@@ -32,6 +33,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `ten-out-of-ten` | Use when scoring or rebuilding a website to 10/10. |
 | `text-art-eggs` | Make ASCII, block-letter and braille art (figlet logos, animated braille pictures, Nike-style robots.txt, humans.txt, agents.txt, console art) plus page eggs. Use for any |
 | `theme-factory` | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that y |
+| `ui-crawl-audit` | Use when a running web app or site needs a mechanical sweep before release: every page at desktop, tablet and phone sizes in headless Chrome, with screenshots and a JSON  |
 | `ui-library-picker` | Use when a UI needs a component and a library might do it better than hand-built code. Task in, library out, plus the three-layer rule and 21st.dev install flow. |
 | `visual-report-builder` | Build magazine-quality, single-file HTML reports, briefs, dashboards, and strategy pages with editorial design language. Use whenever the user asks to create a report, br |
 | `visual-verify` | Mandatory closing gate for anything visual. Renders the built output in a real browser, captures screenshots at multiple breakpoints and themes, runs a deterministic inte |
