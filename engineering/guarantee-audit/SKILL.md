@@ -83,6 +83,8 @@ The probe must exercise the real dependency, not a double (step 4).
 | The claim | The probe |
 |---|---|
 | "atomically consume" | N concurrent workers against a cap of 1, injected clock |
+| "one X per Y, asking again returns it" | two HTTP requests behind a `threading.Barrier`, on Postgres too; count rows, vendor calls, 500s, and which row the read route now returns (a check-then-insert left a 0-arm eval that GET served) |
+| "once per pack" via a fixed idempotency key | fail step 2 pre-send, then retry: a key constant per step replays step 1 as `reused` and refuses forever, though pre-send failures are safe to retry |
 | "never exceeds the daily cap" | 10 simulated days, assert the running sum |
 | "fails closed" when a secret is unset | boot it with the variable absent |
 | "always within active hours" | tick the scheduler at the last hour of the window |
