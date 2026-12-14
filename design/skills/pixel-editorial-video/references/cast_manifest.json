@@ -1,0 +1,77 @@
+{
+  "drive_folder_name": "Deep pixel art",
+  "drive_folder_id": "1GN9-Rgb96nffBL_aoHgo8c_SsQJ1v5mX",
+  "sprite_dimensions": [688, 1024],
+  "characters": {
+    "deep": {
+      "display_name": "DEEP",
+      "file": "Hi-bit-pixel-art-anime-character-sprite4.png",
+      "role": "Primary host / founder narrator",
+      "portrait_box": [232, 10, 428, 206],
+      "standing_box": [80, 10, 610, 740],
+      "mouth": {"x0": 305, "y0": 146, "x1": 328, "y1": 160},
+      "eyes": [
+        [286, 111, 304, 126],
+        [320, 111, 344, 126]
+      ],
+      "skin_hex": "#C67D41",
+      "skin_dark_hex": "#9E5C2E"
+    },
+    "analyst": {
+      "display_name": "ANALYST",
+      "file": "Hi-bit-pixel-art-anime-character-sprite5.png",
+      "role": "Product strategist / data co-host",
+      "portrait_box": [232, 20, 428, 216],
+      "standing_box": [80, 20, 610, 740],
+      "mouth": {"x0": 304, "y0": 152, "x1": 322, "y1": 164},
+      "eyes": [
+        [280, 118, 302, 140],
+        [320, 112, 348, 136]
+      ],
+      "skin_hex": "#CE844B",
+      "skin_dark_hex": "#A56232"
+    },
+    "tactician": {
+      "display_name": "ARCHITECT",
+      "file": "Hi-bit-pixel-art-anime-character-sprite.png",
+      "role": "Technical / systems narrator",
+      "portrait_box": [246, 14, 442, 210],
+      "standing_box": [70, 10, 610, 740],
+      "mouth": {"x0": 304, "y0": 148, "x1": 322, "y1": 159},
+      "eyes": [
+        [284, 112, 302, 126],
+        [316, 110, 342, 126]
+      ],
+      "skin_hex": "#F0C6A6",
+      "skin_dark_hex": "#CFA080"
+    },
+    "storyteller": {
+      "display_name": "STORY",
+      "file": "Hi-bit-pixel-art-anime-character-sprite2.png",
+      "role": "Editorial / GTM narrator",
+      "portrait_box": [242, 10, 438, 206],
+      "standing_box": [70, 12, 610, 740],
+      "mouth": {"x0": 318, "y0": 134, "x1": 336, "y1": 146},
+      "eyes": [
+        [292, 92, 310, 112],
+        [326, 90, 352, 112]
+      ],
+      "skin_hex": "#F3BA8E",
+      "skin_dark_hex": "#D19368"
+    },
+    "creator": {
+      "display_name": "CREATOR",
+      "file": "Hi-bit-pixel-art-anime-character-sprite6.png",
+      "role": "Quick-tip / reel host",
+      "portrait_box": [228, 12, 424, 208],
+      "standing_box": [60, 15, 620, 740],
+      "mouth": {"x0": 298, "y0": 150, "x1": 316, "y1": 162},
+      "eyes": [
+        [276, 116, 296, 138],
+        [312, 112, 342, 138]
+      ],
+      "skin_hex": "#F5C29B",
+      "skin_dark_hex": "#D49A74"
+    }
+  }
+}
