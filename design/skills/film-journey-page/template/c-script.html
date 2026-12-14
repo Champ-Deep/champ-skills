@@ -263,7 +263,7 @@ for(const f of document.querySelectorAll('.pcard .flip')){const t=()=>{const on=
  const set=(k,v)=>{for(const el of w.querySelectorAll('[data-p="'+k+'"]')){const t=v||el.dataset.ph||'';if(el.textContent!==t){el.textContent=t||'\u00a0';el.classList.remove('ink');void el.offsetWidth;el.classList.add('ink')}}};
  const fmt=v=>{if(!v)return'';const d=new Date(v+'T00:00');return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
  const bars=seed=>{let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);let y=0,out='';while(y<118){h=Math.imul(h^(h>>>13),1274126177);const th=1+(h>>>0)%4,gap=1+((h>>>8)>>>0)%3;out+='<rect x="0" y="'+y+'" width="40" height="'+th+'" fill="currentColor"/>';y+=th+gap}for(const c of codes)c.innerHTML=out};
- const sync=()=>{const e=f.elements,h=e.h.value;set('sub',subs[h]);set('name',e.n.value.trim().slice(0,40));set('date',fmt(e.d.value));set('guests',e.g.value);bars((e.n.value||'island')+(e.d.value||''));w.classList.remove('stamped')};
+ const sync=()=>{const e=f.elements,h=e.h.value;set('sub',subs[h]);set('kind',h);set('name',e.n.value.trim().slice(0,40));set('date',fmt(e.d.value));set('guests',e.g.value);bars((e.n.value||'island')+(e.d.value||''));w.classList.remove('stamped')};
  f.addEventListener('input',sync);f.addEventListener('change',sync);sync();
  const flip=on=>{on=on===undefined?!inn.classList.contains('flipped'):on;inn.classList.toggle('flipped',on);turn.setAttribute('aria-pressed',on);turn.querySelector('span').textContent=on?'Back to the front':'Turn it over'};
  turn.addEventListener('click',()=>flip());
