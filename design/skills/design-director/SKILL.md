@@ -30,6 +30,7 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 | Team showcase or summit session (teams prefer slides) | `power-design` | template `decks` (visual deck), `deck-doctor` for review |
 | Report people will study | `visual-report-builder` | `viz-kit` |
 | Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
+| Landing page for a place or experience (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) | `film-journey-page` | `landing-page` for the message order, the brand skill |
 | Refresh of an existing page | `page-refresh` | `ui-polish`, `ten-out-of-ten` to score before and after |
 | Product UI, dashboard, internal tool | `frontend-design` | `impeccable`, `dembrandt-ux`, `ui-library-picker`, `apple-design` for motion |
 | Charts and data visuals | `viz-kit` | `dataviz` where available |
@@ -58,6 +59,7 @@ The library holds tested pages with a shared kit of heroes, cards, charts and sl
 | `partner` | Partner and reseller pitch | Radar or Confluence |
 | `decision` | Decision one-pager | Confluence |
 | `decks` | Team showcase slides (visual deck) | slide cover with Orbit |
+| `journey` | Landing page for a place or experience: film or depth-glide hero, die-cut postcard, painted postcard board, ticket form, sticker footer (see `film-journey-page`) | film hero |
 
 **Heroes and what each one says**
 
