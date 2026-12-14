@@ -462,7 +462,7 @@ LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D stop -m fast && rm -rf $D
 
 Pass `DATABASE_URL` inline on each command, never `export` it: the agent shell persists between calls, so an exported URL makes the next `./check.sh` run on Postgres and report the base's Postgres-only failures as a red SQLite gate (or lets a Postgres run pass as the SQLite one). Before quoting either summary line, confirm `env | grep -c ^DATABASE_URL` is 0 for the SQLite run. Run the base commit three times, not once: a base test can fail only on the first run against an empty database, and one base run then reads as a failure your head fixed.
 
-Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
+Run the full suite at least three times per side on a fresh database each time, and report each run's failure set. A suite whose fixture clears tables with per-test `DELETE` lets Postgres reuse heap space, so a query with no `ORDER BY` returns rows in a different order from run to run, and a `rows[0]` assertion goes red in some runs only (SQLite keeps insertion order, so it never shows). One FK fix lane reported `1047 passed` on its branch from a single run; the reviewer's four runs gave 2 green and 2 red on `test_default_attach_is_a_floor_that_never_detaches`, fixed by `.order_by(DecisionLog.id)`. Before calling a Postgres run green, grep the tests for `.all()` followed by an index assertion and check each has an `order_by`. Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
 
 ## Green lanes are not an integrated pass
 
@@ -554,6 +554,15 @@ snapshot times out later in the same flow.
   mounted. An imperative handle on a React root (`open()` dispatching an event that a
   `useEffect` listens for) is dropped when called in the same tick as the mount, because the
   effect has not attached yet: test "mount then call immediately" as its own case.
+- **A scripted `fill()` skips the state a person lands in.** After every click that mounts
+  new UI (an inline editor, a popover, a dialog), read `document.activeElement` and take a
+  screenshot BEFORE the next scripted action, then drive the keyboard path with
+  `page.keyboard` only (Enter on the trigger, type, Enter, Escape) and read the active
+  element after each key. `fill()` and a locator click focus the input themselves, so an
+  editor that mounts closed with focus dropped to `<body>` passes every step. One tags walk
+  passed 13 steps, and an earlier review had approved the same component, while pressing
+  its plus button left focus on BODY 3 of 3 times and painted the placeholder twice
+  ("Search or create a tag Search or cre") until the input was focused.
 - **Write probe scripts to a file.** Inlining JavaScript into a shell or f-string
   collides on `{}` braces and produces an error in the harness, not in the app.
 - Return structured objects from `page.evaluate` and print them; a `"".join is not a

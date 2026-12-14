@@ -68,6 +68,8 @@ git merge --no-ff -m 'Step N: merge <branch> into release/<name>' origin/<branch
 
 After each clean merge, capture the merge commit, parents, file summary, and clean status before proceeding.
 
+**"Not in main" is never read from `--is-ancestor` or a sha search alone.** A consolidation release carries a branch as a rebased copy under a new sha, so a reviewed local branch can be on main for weeks while every sha check says it is missing. One review demanded a PR for an intake polish commit that main already held as a same-author, same-date copy; `git cherry -v origin/main <sha>` printed `-` and both `git diff <sha>^ <sha> | git patch-id --stable` values matched. Before you assert that an input is in no PR and not in main, or ask a lane to open a PR for it, run `git cherry -v` and compare patch-ids. A cherry-pick of it that stages nothing is the same proof.
+
 **When patch-equivalence says an input is already inside the base, do not merge it.** A squash-rebuilt base makes `git merge` read the shared content as modified on both sides, so a branch whose entire history is already contained conflicts across dozens of files and contributes nothing new. Merging is the wrong verb for that case; skip inputs with zero unique commits and cherry-pick the rest, one commit at a time in plan order:
 
 ```bash

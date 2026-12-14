@@ -56,6 +56,9 @@ Deployment claims take the same treatment: read the identity actually served (ve
 ## Pitfalls
 
 - **Building what already exists.** A named duplicate check exists because prior efforts usually contain part of the answer; skip it and two owners end up chasing one job. Coverage table first, design second.
+- **Counting one session as two channels' history.** Zoom history labels rows by meeting type, so a podcast interview can sit in TASKS.md as a "webinar live run". Before an asset appears under two options in an "exists today" row, match title, UTC start and UUID across the notes: one LakeB2B trial listed the 13 Nov Stephanie Dailey podcast recording as both the podcast asset and the only webinar run.
+- **Calling a tape-versus-summary conflict without searching the tape for the summary's figure.** Grep the transcript for the summary's number in digits and in words before writing "X on tape, Y in the summary". An ASR echo ("Alright seventy two") is not the speaker's figure when the same speaker said "around 142" a line earlier.
+- **Shipping a card's length or format bar as a "known deviation".** "One page" in the card is acceptance, not style. Measure it (about 800 body words for a one-page note with tables) and cut before handoff; a self-declared overrun is a return, not a caveat.
 - **Letting a placeholder card id ship.** Write `t_PENDING` in the note, create the card, back-patch the real id, then count its occurrences in the file: an unpatched placeholder leaves him with a ruling he cannot answer by id.
 - **Taking rep-reported revenue as a baseline.** Meeting-note figures are how a claim surfaced, not proof it holds. Quote them with source line and date, and make phase 0 re-derive them from the system of record.
 - **Filling a seat he did not name.** A plausible person dropped into an unowned seat silently assigns work to a human. Leave it unowned in the table and put it in the decision options instead.
