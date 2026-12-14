@@ -28,6 +28,7 @@ function monotone(pts,endZero){const n=pts.length,xs=pts.map(p=>p[0]),ys=pts.map
     return(2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1]}}
 function linear(pts){return x=>{if(x<=pts[0][0])return pts[0][1];for(let i=0;i<pts.length-1;i++){const[x0,y0]=pts[i],[x1,y1]=pts[i+1];if(x<=x1)return y0+(x-x0)/(x1-x0)*(y1-y0)}return pts[pts.length-1][1]}}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COARSE=matchMedia('(pointer: coarse)').matches;
 const F=window.FILM;
 
 /* ---------------- words and labels ---------------- */
@@ -103,8 +104,12 @@ if(reduce){
   const sheets=F.sheets.map(()=>null);let loaded=0;
   const poster=new Image();poster.src=F.poster;poster.onload=()=>wake();
   const finalStill=new Image();finalStill.src=F.finalStill;finalStill.onload=()=>wake();
-  F.sheets.forEach((src,i)=>{const im=new Image();im.decoding='async';im.onload=()=>{sheets[i]=im;loaded++;loadBar.style.width=(loaded/F.sheets.length*100)+'%';if(loaded===F.sheets.length)loadBar.style.opacity='0';wake()};
-    setTimeout(()=>{im.src=src},i<3?0:120*i)});
+  /* sheets load in order, two at a time, so the opening frames arrive first even on a slow phone connection */
+  {let next=0;const PAR=COARSE?2:4;
+   const one=()=>{if(next>=F.sheets.length)return;const i=next++,im=new Image();im.decoding='async';
+     const done=ok=>{if(ok){sheets[i]=im;loaded++;loadBar.style.width=(loaded/F.sheets.length*100)+'%';if(loaded===F.sheets.length)loadBar.style.opacity='0';wake()}one()};
+     im.onload=()=>done(true);im.onerror=()=>done(false);im.src=F.sheets[i]};
+   for(let k=0;k<PAR;k++)one()}
   const frameAt=i=>{i=Math.max(0,Math.min(F.n-1,i));const s=sheets[Math.floor(i/F.per)];return s?{img:s,sy:(i%F.per)*F.fh}:null};
   const nearest=i=>{for(let k=0;k<F.n;k++){const a=frameAt(i-k);if(a)return a;const b=frameAt(i+k);if(b)return b}return null};
 
@@ -127,7 +132,7 @@ if(reduce){
   writeGeo(stage);new ResizeObserver(()=>{writeGeo(stage);lastDraw='';wake()}).observe(stage);
 
   function draw(t,pan,scale){
-    const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(geo.w*Math.min(dpr,2048/geo.w)),H=Math.round(geo.h*W/geo.w);
+    const dpr=Math.min(COARSE?1.5:2,devicePixelRatio||1),W=Math.round(geo.w*Math.min(dpr,2048/geo.w)),H=Math.round(geo.h*W/geo.w);
     if(W!==cw||H!==ch){cv.width=cw=W;cv.height=ch=H;lastDraw=''}
     const T=F.times;let lo=0,hi=T.length-1;while(hi-lo>1){const mid=(lo+hi)>>1;if(T[mid]<=t)lo=mid;else hi=mid}
     const i0=lo,k=i0>=T.length-1?0:clamp((t-T[i0])/(T[i0+1]-T[i0]));
@@ -139,7 +144,7 @@ if(reduce){
     /* the two joins in the footage: a soft pass through the mangrove leaves, and a whip turn back to the island */
     const cut=CUTS.find(c=>Math.abs(t-c.t)<c.d);
     if(cut){const u=clamp((t-(cut.t-cut.d))/(2*cut.d)),e=smooth(u),A=frameAt(cut.i)||a,B=frameAt(cut.i+1)||a,bl=Math.sin(Math.PI*u)*(cut.kind==='whip'?16:12)*s;
-      const off=cut.kind==='whip'?dw*.22:0,canBlur='filter' in cx;
+      const off=cut.kind==='whip'?dw*.22:0,canBlur=!COARSE&&'filter' in cx;
       cx.save();if(canBlur&&bl>.4)cx.filter='blur('+bl.toFixed(1)+'px)';
       cx.globalAlpha=1;cx.drawImage(A.img,0,A.sy,F.fw,F.fh,dx-off*e,dy,dw,dh);
       cx.globalAlpha=e;cx.drawImage(B.img,0,B.sy,F.fw,F.fh,dx+off*(1-e),dy,dw,dh);
@@ -277,7 +282,10 @@ for(const f of document.querySelectorAll('.pcard .flip')){const t=()=>{const on=
      st.style.setProperty('--dx',(d.dx+mx)+'px');st.style.setProperty('--dy',(d.dy+my)+'px');st.style.setProperty('--tilt',Math.max(-18,Math.min(18,v*1.4))+'deg')});
    const up=e=>{if(!d||d.st!==st)return;st.classList.remove('is-drag');st.style.setProperty('--tilt','0deg');if(d.went){void st.offsetWidth;st.classList.add('thwack')}d=null};
    st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
-   st.addEventListener('dblclick',()=>{st.classList.add('home');st.style.setProperty('--dx','0px');st.style.setProperty('--dy','0px')})}}
+   const home=()=>{st.classList.add('home');st.style.setProperty('--dx','0px');st.style.setProperty('--dy','0px')};
+   st.addEventListener('dblclick',home);let lastTap=0;
+   st.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const now=performance.now();if(now-lastTap<320){home();lastTap=0}else lastTap=now})}
+ if(COARSE){const h=ft.querySelector('.sf-hint');if(h)h.textContent='Drag the stickers around. Double tap one to send it home.'}}
 {const eq=document.getElementById('enquire'),ei=document.getElementById('eqimg');let t=0;
  const upd=()=>{t=0;const r=eq.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;const k=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));
    ei.style.setProperty('--ey',((k-.5)*-48).toFixed(1)+'px');ei.style.setProperty('--es',(1.09-k*.05).toFixed(3))};

@@ -13,7 +13,7 @@ Build it as one self-contained HTML file with no framework. It works as a privat
 
 - Champions Island page: artifact `B7KZQnR2uXrzWeEFKnEq1d`. This is the approved template.
 - Champions Club yacht page: artifact `WwrD9RkBd8PvunaWayTA8W`.
-- Kit, beside this file (also in the champions-club channel's project files under `film-journey-page/`):
+- Kit, beside this file in the skills repo, and in the champions-club channel's project files under `film-journey-page/`:
   - `template/a-head.html` (head and all CSS), `template/b-body.html` (markup), `template/c-script.html` (scene loop, film, postcards, ticket, notes, footer).
   - `scripts/film.py` (writes `film.js`: timing, drive curve, beats, silhouette, cuts, sound mix), `scripts/sil.py` (measures the silhouette), `scripts/sheets.sh` (cuts frame sheets), `scripts/assemble.py` (joins the parts, injects the film data, writes the page and the standalone file).
 - Copy the kit and change it. Do not retype it from this file.
@@ -37,6 +37,12 @@ One continuous camera move, driven frame by frame by the scroll.
 - **Four beats of copy:** a cold open title, an "inside" label, the rising line, and a final line with a short note.
 - **Sound** is optional (filtered noise layers in WebAudio) and off until the visitor turns it on.
 - **Reduced motion** gets two stills, with no scrubbing.
+- **On phones** the same film plays, tuned for a small screen and a slow connection:
+  - Load the frame sheets in order, two at a time on touch screens and four on desktop. The opening frames then arrive first, and the page never asks for every sheet at once.
+  - Cap the canvas pixel ratio at 1.5 on touch screens (2 on desktop). The frames are 896 px wide, so a sharper canvas only costs battery.
+  - Skip the canvas blur in the cut transitions on touch screens. Keep the cross-fade, the green dip and the whip shift.
+  - Size the stage in `lvh` and the scroll track in `svh`, so the address bar showing and hiding never jolts the film.
+  - Use a shorter scroll track on phones and portrait screens (about 440 svh instead of 620), larger type for each beat, and beat positions set from the top of the screen rather than from the picture.
 - **Honest footage.** If the generated place does not look like the real one, say so in the report. The island film shows a small islet, not Divar.
 
 **Second hero option: the depth glide.** In place of a video, one tall aerial still that the camera glides up as the visitor scrolls. A depth map drawn in WebGL makes the tree crowns slide against the ground, mist drifts at three depths, the copy rolls through line masks, and a small trail line counts the distance. The source is the 21st.dev forest passage hero that Champ shared for the Ranch (11 Dec 2026). It is cheaper than a film: one still and one depth map, with no video credits and no frame sheets. Port it to plain HTML, then give it rectangular buttons with text that is not bold, in place of its round pill button. Use it when the place reads best from above, such as a path, a ranch or a coastline. The Ranch page will try it first.
@@ -52,7 +58,7 @@ One continuous camera move, driven frame by frame by the scroll.
 - Five or so postcards pinned on one board, a mix of portrait and landscape. Each flips to a short handwritten list. Add one pin note with a button to the form.
 - The board sits on its own painting in the same watercolour style as section 2. Make it in Higgsfield with the section 2 painting as the style reference, wide (about 21:9) with a quiet middle.
 - Keep the painting visible. Use a soft tint for text contrast, with no heavy blur and no darkening to black. Champ's words on the first try: the background "needs to be improved just like the art in the 1st scroll".
-- Under 1180 px the board becomes a grid.
+- Under 1180 px the board becomes a grid of two columns, and under 640 px one column. Cards still flip on a tap.
 
 ### 4. Ticket form
 
@@ -65,10 +71,11 @@ The enquiry form is a themed ticket the visitor fills in: a boarding pass for ya
   - one note above the ticket;
   - the notes for the middle fields in the free space to the left of the ticket, under the section copy, never below the ticket's bottom edge;
   - the send note right under the stub.
-  - If a note would overlap another, hide it. Hide all notes under 860 px.
+  - If a note would overlap another, hide it. Hide all notes under 860 px, where there is no free space beside the ticket.
   - Champ's words: "fit the text and arrows ... in the existing free space", and "the 'then send it off' part needs to be moved right next to/under the card".
 - **Its own painting.** The section has a painting of the place at dusk, calm on the copy side and detailed on the ticket side, with a light parallax.
 - **Tight padding.** Leave no dead space above or below the ticket.
+- **On phones** (under 640 px) the ticket is one column, with the stub as a strip at the bottom and the send button full width. It sits straight, with no tilt. Its back stays: the stamp lands and the ticket still turns over to the "On the day" list. Never hide the back on phones: a hidden back turns a sent ticket into a blank card. Every field is at least 16 px, so iOS does not zoom in when the visitor taps it. The section clips sideways overflow (`overflow-x:clip`), so a tilted ticket on a tablet never makes the page scroll sideways.
 
 ### 5. Sticker footer
 
@@ -77,10 +84,15 @@ The enquiry form is a themed ticket the visitor fills in: a boarding pass for ya
 - A large wordmark that writes itself in.
 - Six or seven die-cut stickers the visitor can drag. They slap down with a thwack, and a double click sends one home. Make the stickers about the place. Island set: a sun with the Konkani word "suryo", a palm, the machan, a paddle board, a mangrove leaf, an "island time" bubble and a kayak.
 - A back-to-top button with its own animation, and a hint line about dragging.
+- **On phones** the wordmark breaks onto two lines at about 19 vw instead of running off the panel. Stickers use `touch-action:pan-y`, so a finger that lands on a sticker can still scroll the page, and a sideways drag moves the sticker. A double tap sends a sticker home, and the hint line says "double tap" on touch screens.
+
+## Header
+
+A fixed header with the mark, the section links, a sound button and one button to the form. Hide the section links under 960 px. Under 520 px also hide the mark's small place label and the word "Sound", keep the sound icon as a 44 px tap target, and tighten the form button, so the header fits a 375 px screen with no overlap.
 
 ## Joins between sections
 
-Every join between two painted sections gets a soft blur band: `.seam`, a 140 to 160 px strip with a backdrop blur, masked at both ends. Skip it at the top of the footer. Champ's words: the seams "need to be blurred a bit so things dont look jarring from one scroll to another".
+Every join between two painted sections gets a soft blur band: `.seam`, a 140 to 160 px strip with a backdrop blur, masked at both ends. Skip it at the top of the footer. On touch screens use a lighter blur (10 px) and a 112 px band, because backdrop blur is costly while a phone scrolls. Champ's words: the seams "need to be blurred a bit so things dont look jarring from one scroll to another".
 
 ## Facts
 
@@ -97,14 +109,26 @@ Full width. No em dashes, en dashes or section signs anywhere. No short rule bef
 
 Most of the cost is Higgsfield credits. The island page used about 170 credits: the film, a bridge clip and the stills, plus about 2.5 credits for the two section paintings. Say the cost in the report.
 
+## On phones and tablets
+
+Champ's words (14 Dec 2026): "we really need to work on mobile opptimising these sites and the template skills as well". Every page built from this template gets this pass before delivery.
+
+1. **No sideways scroll** at 375, 390 and 768 px. Check the header, the footer wordmark, a tilted ticket and anything with `white-space:nowrap`.
+2. **Tap targets** are at least 44 px: the sound button, the colour chips (40 px is the floor), the "Turn it over" buttons, the send button and the form button in the header. Buttons get `touch-action:manipulation` and no grey tap flash.
+3. **Film:** the first frames show within a few seconds on a phone connection. The film scrubs smoothly at 390 px. The beat copy fits the screen and never sits under the header.
+4. **Postcards:** the postcard and every board card flip on a tap and flip back.
+5. **Ticket:** one column, fields at least 16 px, the stub at the bottom, and a send that stamps and turns the ticket over to its back.
+6. **Footer:** the wordmark fits on two lines. The page scrolls when a finger starts on a sticker. A sideways drag moves a sticker, and a double tap sends it home.
+7. **Weight:** say in the report how much the page downloads before the film plays, and the total for the film sheets.
+
 ## Checks before delivery
 
-1. Render at 1440, 1180, 768 and 400, plus reduced motion. Open the screenshots and critique them. If no browser is available, say plainly that the page was not checked visually.
+1. Render at 1440, 1180, 768, 390 and 375, plus reduced motion, and run the phone and tablet pass above. Open the screenshots and critique them. If no browser is available, say plainly that the page was not checked visually.
 2. Scroll the film at 0, 25, 50, 75 and 100 percent, including both cut transitions. The rising text should start hidden behind the edge.
 3. Flip the postcard and every board card and back.
 4. Turn the ticket over and back. Nothing sits under the ticket when it is face up. Send it once with a name and contact to see the stamp.
 5. At 1440 and 1180, check that no handwritten note overlaps the copy, another note or the buttons, and none runs past the ticket.
-6. Drag a sticker, drop it and double click it home.
+6. Drag a sticker, drop it and double click it home. On a touch screen, drag it sideways and double tap it home.
 7. Count dashes and section signs: zero. Syntax-check the scripts. Every referenced asset exists.
 8. Keep the standalone .html under about 12 MB.
 

@@ -49,7 +49,8 @@ a{color:inherit}
 .snd{display:flex;align-items:center;gap:8px;border:0;background:none;color:inherit;font:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:10px 4px;transition:opacity .4s}
 .snd svg{width:18px;height:18px}
 .snd:focus-visible,.btn:focus-visible,.turn:focus-visible,.chip:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(max-width:720px){.nav a.l{display:none}}
+@media(max-width:960px){.nav a.l{display:none}}
+@media(max-width:520px){.mark i{display:none}.snd span{display:none}.snd{min-width:44px;min-height:44px;justify-content:center;padding:0}.hdr .btn{padding:0 14px;min-height:42px;font-size:14px}.hdr{gap:10px}}
 
 /* ---------- buttons: rectangular, regular weight, each with its own motion ---------- */
 .btn{--bg:var(--ink);--fg:#fff;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--bg);
@@ -366,7 +367,9 @@ a{color:inherit}
 .noted .pn-svg path{stroke-dashoffset:0}
 @media(max-width:860px){.pn-set{display:none}.pass-stage{padding:0}.pass-wrap{justify-self:stretch;width:100%}}
 @media(max-width:640px){.bp-form{grid-template-columns:minmax(0,1fr)}.bp-form .bp-stub{-webkit-mask:none;mask:none;border-radius:0 0 6px 6px}.bp-form .bp-stub::before,.bp-form .bp-code{display:none}
-  .bp-route{grid-template-columns:minmax(0,1fr)}.bp-wv{display:none}.bp-row,.bp-row2{grid-template-columns:minmax(0,1fr)}.bp-back,.pass-turn{display:none}.pass-tilt{rotate:0deg}}
+  .bp-route{grid-template-columns:minmax(0,1fr)}.bp-wv{display:none}.bp-row,.bp-row2{grid-template-columns:minmax(0,1fr)}.pass-tilt{rotate:0deg}
+  .bp-back{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}.bp-back .bp-stub{-webkit-mask:none;mask:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.bp-back .bp-stub::before,.bp-back .bp-code{display:none}.bp-back .bp-stub b{margin:0 10px 0 0}
+  .bp-form .bp-main{padding:20px 18px}.bp-list{font-size:28px}.pass-stamp{right:8%;top:6%;width:30cqw;height:30cqw;font-size:5cqw}}
 @media(prefers-reduced-motion:reduce){.pass-tilt,.pass-in{transition:none;animation:none!important}.ink{animation:none}.pn span,.pn-svg path{transition:none}}
 
 /* ---------- footer: island stickers slapped on a mangrove panel inside a paper frame ---------- */
@@ -416,6 +419,27 @@ a{color:inherit}
 @media(max-width:900px){.sf-cols{grid-template-columns:minmax(0,1fr)}.sf-st{width:clamp(56px,15vw,90px)}}
 @media(prefers-reduced-motion:reduce){.sf.js .sf-panel,.sf.js .sf-tag,.sf.js .sf-word,.sf.js .sf-st-slap{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important}.col-bg img{animation:none}}
 
+
+/* ---------- phone and tablet pass ---------- */
+.eq{overflow-x:clip}
+.btn,.chip,.turn,.pass-turn,.bp-go,.snd,.sf-st,.pcard .flip{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(pointer:coarse){
+  .chip{width:40px;height:40px}.swatch{gap:12px}
+  .turn{min-height:44px}.pass-turn{min-height:44px}
+  .sf-st{touch-action:pan-y}
+  .seam::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+@media(max-width:860px){.seam::before{top:-56px;height:112px}}
+@media(max-width:640px){
+  .sf{padding:10px 10px calc(env(safe-area-inset-bottom,0px) + 10px)}
+  .sf-panel{border-radius:20px;padding:40px 20px 0}
+  .sf-mark{height:290px;margin-top:36px}
+  .sf-word{white-space:normal;font-size:19vw;line-height:.9;bottom:.12em;padding:0 12px}
+  .sf-big{font-size:30px}
+  .sf-bot{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 10px 4px}
+  .col{padding-top:48px;padding-bottom:56px}
+  .eq{padding-top:40px;padding-bottom:36px}
+}
 /* ---------- reveal on scroll ---------- */
 .rv{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.6,.2,1),filter 1s ease}
 .rv.in{opacity:1;transform:none;filter:none}
