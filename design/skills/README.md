@@ -15,6 +15,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `dembrandt-ux` | Use when reviewing or building UI, or extracting a site's design system. |
 | `design-director` | Start here for any design or visual work for Champ or his teams: routes to the right design skills, applies house rules, starts from the template library, and logs feedba |
 | `editorial-web-direction` | Art-direct personal sites, portfolios and hero sections like a magazine spread: giant type on a visible grid, margin notes, scanline or dot image treatments. Use for any  |
+| `film-journey-page` | Build a polished landing page for a place or experience (yachts, island, ranch, retreat, cruise) with a scroll film hero, postcards, a ticket form and a sticker footer. |
 | `frontend-design` | Create distinctive, production-grade frontend interfaces with high design quality. Use when asked to build web components, pages, artifacts, posters, dashboards, data vis |
 | `frontend-design-pro` | Pro layer on frontend-design for marketing pages; load both: landing pages that convert, outcome-first page refreshes keeping every word of the copy, AI-default UI polish |
 | `frontend-handoff` | Turns a backend into a frontend. Ingests routes, endpoints, schemas, auth, roles, and error codes from OpenAPI, Postman, a route file, source code, or live Supabase intro |
