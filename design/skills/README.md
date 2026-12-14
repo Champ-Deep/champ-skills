@@ -24,6 +24,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `landing-page` | Design and build landing pages, marketing sites, product pages, campaign pages, and pre-launch pages that convert rather than merely look finished. Covers the message hie |
 | `notebooklm-slide-deck` | Create a Google NotebookLM notebook from a set of prepared documents (client context files, meeting prep, research briefs, or any other document set for any client) and g |
 | `pdf-to-html` | Convert a PDF into a single, self-contained, faithful HTML file that the presales team can host, share as a web link, drop into a page, or edit. Use this skill whenever s |
+| `pixel-editorial-video` | Render code-drawn pixel-art editorial motion graphics with an audio-reactive RPG talking-face portrait, word-by-word karaoke subtitles, diagonal chapter wipes, and standi |
 | `power-design` | Generate beautiful HTML presentation slides in any brand's design language, combining brand DNA extracted via Firecrawl with 20 codified design principles and a library o |
 | `prospect-creative-campaign-builder` | Turns a prospect name into a full outbound package in one pass: vault + Zoom research, on-brand ad creatives (Higgsfield images/video), a multi-channel lead-gen playbook, |
 | `prospect-deck` | End-to-end prospect research and slide deck pipeline. Takes a name, company, LinkedIn URL, or brief as input. Researches via Proxycurl, Ahrefs, web search, and vault. Com |
