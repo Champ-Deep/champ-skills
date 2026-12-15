@@ -4,6 +4,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 
 | Skill | What it does |
 |---|---|
+| `agent-ready` | Makes a page or site readable and usable by AI crawlers, scrapers, AI search engines and browser agents, then proves it with an audit. Covers robots.txt for AI bots, llms |
 | `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, al |
 | `app-store-screenshots` | Use when building App Store or Google Play marketing screenshots. |
 | `apple-design` | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/s |
@@ -28,10 +29,15 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `power-design` | Generate beautiful HTML presentation slides in any brand's design language, combining brand DNA extracted via Firecrawl with 20 codified design principles and a library o |
 | `prospect-creative-campaign-builder` | Turns a prospect name into a full outbound package in one pass: vault + Zoom research, on-brand ad creatives (Higgsfield images/video), a multi-channel lead-gen playbook, |
 | `prospect-deck` | End-to-end prospect research and slide deck pipeline. Takes a name, company, LinkedIn URL, or brief as input. Researches via Proxycurl, Ahrefs, web search, and vault. Com |
+| `refresh-site` | Refreshes a Champions Group data-list microsite (homepage or list page) into a 2027-ready landing page that converts, serves visitors in two clicks and is readable by AI  |
 | `research-to-visual` | Entry point for any visual page built from text; routes to one-pager, report or showcase. Turns text research (notes, reports, transcripts, briefs, memos, data dumps) int |
 | `responsive-viewport-qa` | Use when a built page must be checked at phone, tablet and laptop sizes. |
+| `scroll-craft` | Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move |
 | `scroll-journey-kit` | Builds landing pages that feel alive: glow-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction  |
+| `ship-page` | Packages a refreshed microsite page for engineers and checks the Cloudflare side before and after launch. Use after refresh-site passes its gates, or when someone says "h |
 | `showcase-page` | Builds premium scroll pages that prove a result (case studies, campaign wins, event recaps, data snapshots, partner check-ins) with animated data visuals, MicroKit micro- |
+| `signature-hero` | Designs and builds the signature moment of a microsite refresh, an opening scene that scrolls into an interactive object tied to what the site sells (the LakeB2B Living D |
+| `site-intake` | Collects everything a microsite refresh needs before design starts (logo, brand colours, contact details, confirmed claims, full list catalog, audience, traffic) and writ |
 | `ten-out-of-ten` | Use when scoring or rebuilding a website to 10/10. |
 | `text-art-eggs` | Make ASCII, block-letter and braille art (figlet logos, animated braille pictures, Nike-style robots.txt, humans.txt, agents.txt, console art) plus page eggs. Use for any |
 | `theme-factory` | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that y |

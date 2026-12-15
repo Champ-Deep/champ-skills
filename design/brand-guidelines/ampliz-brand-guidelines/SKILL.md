@@ -7,6 +7,9 @@ description: Brand guidelines for Ampliz, a B2B and Healthcare Data Intelligence
 
 Brand guidelines for Ampliz, enabling creation of on-brand content and materials.
 
+
+> **Palette update (Champ, Dec 2026):** the Ampliz website has moved from the old blue, white and red palette to maroon (or a similar shade) and white. Ampliz work follows the latest live website design: take the maroon and white from ampliz.com as it stands today. The blue and coral tokens below are the previous palette, kept for reference until this guide is redrawn.
+
 ## Brand Overview
 
 **Company:** Ampliz (child company of Champions Group)
@@ -15,7 +18,7 @@ Brand guidelines for Ampliz, enabling creation of on-brand content and materials
 **Certifications:** ISO 27001
 **HQ:** Emeryville, California, USA
 
-Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Contextual Intelligence — transforming data points into qualified pipeline. Healthcare is a dominant vertical.
+Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Contextual Intelligence: transforming data points into qualified pipeline. Healthcare is a dominant vertical.
 
 ## Product Suite
 
@@ -25,7 +28,7 @@ Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Cont
 | Ampliz Healthcare Intelligence | Healthcare Intelligence | HCP data platform (4M+ physicians, 9K+ hospitals, 200K+ clinics) |
 | Ampliz SalesBuddy | SalesBuddy | Chrome extension for real-time prospect intelligence |
 
-**Naming:** Always capitalize "Ampliz". SalesBuddy is one word, camelCase. Product names: "Ampliz [Product]" — never hyphenated.
+**Naming:** Always capitalize "Ampliz". SalesBuddy is one word, camelCase. Product names: "Ampliz [Product]": never hyphenated.
 
 ## Quick Reference
 
@@ -33,7 +36,7 @@ Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Cont
 
 | Color | Name | Hex | RGB | Usage |
 |-------|------|-----|-----|-------|
-| 🔵 | Ampliz Blue | #0071EB | 0, 113, 235 | THE brand color — CTAs, headers, links, primary buttons |
+| 🔵 | Ampliz Blue | #0071EB | 0, 113, 235 | THE brand color: CTAs, headers, links, primary buttons |
 | ⚫ | Ampliz Black | #000000 | 0, 0, 0 | Body text, headlines, logo on light backgrounds |
 | ⚪ | Ampliz White | #FFFFFF | 255, 255, 255 | Backgrounds, reversed text, whitespace |
 
@@ -41,7 +44,7 @@ Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Cont
 
 | Color | Name | Hex | RGB | Usage |
 |-------|------|-----|-----|-------|
-| 🔴 | Ampliz Coral | #FE7678 | 254, 118, 120 | Accent only — max 15% of composition. Highlights, hover states, badges. |
+| 🔴 | Ampliz Coral | #FE7678 | 254, 118, 120 | Accent only: max 15% of composition. Highlights, hover states, badges. |
 
 ### Extended Palette
 
@@ -90,7 +93,7 @@ Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Cont
 | **Empowering** | Customer is the hero. Focus on their outcomes, use "you" language. |
 | **Trustworthy** | ISO 27001, HIPAA-aware, GDPR-compliant. Transparency earns trust. |
 
-**Frame Ampliz as:** "Intelligence platform" — never "data vendor" or "email list provider."
+**Frame Ampliz as:** "Intelligence platform": never "data vendor" or "email list provider."
 
 ## Healthcare-Specific Rules
 
@@ -129,18 +132,18 @@ React 19 + TypeScript (strict) + Tailwind CSS + React Query (TanStack Query)
 
 ### Ampliz Tailwind Config Essentials
 - **Brand colors as CSS variables / Tailwind theme extensions:** `ampliz-blue: #0071EB`, `ampliz-coral: #FE7678`, `ampliz-dark-blue: #003D80`, `ampliz-light-blue: #E6F0FD`
-- **Font:** Roboto (300–900) via Google Fonts. Fallback: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif`
-- **Border radius:** Buttons 6px, Cards 12px, Images 8–12px
-- **Use `cn()` from `clsx` + `tailwind-merge`** for conditional class merging — never concatenate className strings with template literals
+- **Font:** Roboto (300 to 900) via Google Fonts. Fallback: `-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif`
+- **Border radius:** Buttons 6px, Cards 12px, Images 8 to 12px
+- **Use `cn()` from `clsx` + `tailwind-merge`** for conditional class merging: never concatenate className strings with template literals
 - **Use `cva` (class-variance-authority)** for component variants (e.g., Button primary/secondary/accent/dark matching brand button specs)
-- **Never mix inline styles with Tailwind** — use arbitrary value syntax `bg-[#0071EB]` instead
+- **Never mix inline styles with Tailwind**: use arbitrary value syntax `bg-[#0071EB]` instead
 
 ### Component Architecture
-- **One responsibility per component** — split when they grow beyond a screenful
+- **One responsibility per component**: split when they grow beyond a screenful
 - **Feature-based folder structure** (not type-based): `features/dashboard/`, `features/contacts/`, `features/healthcare/`
 - **Always type props** with TypeScript. Never use `any`.
 - **Custom hooks** for reusable logic (`useContacts`, `useHealthcareSearch`). Prefix with `use`.
-- **React Query** for all server state — never `useEffect` + `useState` for data fetching
+- **React Query** for all server state: never `useEffect` + `useState` for data fetching
 - **Naming:** PascalCase components, camelCase functions/variables, `is/has/can` booleans, SCREAMING_SNAKE_CASE constants
 
 ### Ampliz Component Patterns
@@ -154,7 +157,7 @@ React 19 + TypeScript (strict) + Tailwind CSS + React Query (TanStack Query)
 - `useActionState` for form submissions (replaces manual loading/error state juggling)
 - `useOptimistic` for instant UI feedback (e.g., like counts, toggle states)
 - `use()` for conditional context reading and promise unwrapping
-- `ref` as a regular prop — no more `forwardRef`
+- `ref` as a regular prop: no more `forwardRef`
 
 ### Testing Standards
 For comprehensive testing patterns, see the **frontend-resiliency-tester** skill which covers component, hook, integration, and E2E tests aligned with these standards.

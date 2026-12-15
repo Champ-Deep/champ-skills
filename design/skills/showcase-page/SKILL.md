@@ -11,6 +11,9 @@ A showcase page proves one result to a buyer who skims. It earns a second look t
 
 The working kit is the `kit/` folder in this skill's directory (`core.css`, `core.js`, `build.py`, `shoot.py`, worked cases 02 and 03). The vault copy at `Other/Skills/showcase-page/kit/` has more worked cases (04, 05, 06, `fin`), which are worth reading for structure.
 
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
+
 ## Start here: compose on the kit, whatever model you are
 
 The kit is what makes these pages beautiful, and it is not optional. In a same-brief bake-off (Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol, 2026-11-19, `Efforts/LLM Bake-off/Showcase Page Eval v1/`), all three pages passed every technical gate. Deep picked the Opus page. It was the only one built on the kit: 70 kit classes, 21 scroll reveals, 12 count-ups, waffle charts, spotlight panels, and a 6 by 3 matrix of buying roles by channel. The other two read the skill, then wrote a standalone page from scratch with their own CSS: zero count-ups, zero unit charts, zero spotlight. The Astra page took one write and one look and was done in 7 minutes. It was also the plainest. Follow these steps in order:
