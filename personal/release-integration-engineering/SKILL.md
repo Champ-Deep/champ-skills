@@ -68,6 +68,8 @@ git merge --no-ff -m 'Step N: merge <branch> into release/<name>' origin/<branch
 
 After each clean merge, capture the merge commit, parents, file summary, and clean status before proceeding.
 
+**"Not in main" is never read from `--is-ancestor` or a sha search alone.** A consolidation release carries a branch as a rebased copy under a new sha, so a reviewed local branch can be on main for weeks while every sha check says it is missing. One review demanded a PR for an intake polish commit that main already held as a same-author, same-date copy; `git cherry -v origin/main <sha>` printed `-` and both `git diff <sha>^ <sha> | git patch-id --stable` values matched. Before you assert that an input is in no PR and not in main, or ask a lane to open a PR for it, run `git cherry -v` and compare patch-ids. A cherry-pick of it that stages nothing is the same proof.
+
 **When patch-equivalence says an input is already inside the base, do not merge it.** A squash-rebuilt base makes `git merge` read the shared content as modified on both sides, so a branch whose entire history is already contained conflicts across dozens of files and contributes nothing new. Merging is the wrong verb for that case; skip inputs with zero unique commits and cherry-pick the rest, one commit at a time in plan order:
 
 ```bash
@@ -284,6 +286,10 @@ receives the fix, and the next deploy from that base silently reverts it.
 ## 10. Act only on an explicit go
 
 Report first: the branch and PR, a per-input merits call (land vs close-with-reason), the exact merge command you would run, and every open decision. Then wait for the go.
+
+**Before you call an order safe, prove the combination, not the parts.** Each open PR's `mergeable`/`mergeStateStatus` is measured against its own base, so N clean PRs say nothing about N merged PRs. Build the tree you are about to describe: fresh `gh repo clone <o>/<r> <dir> -- -q` in scratch, branch from the base, merge every head in the exact order you will quote, run the repo's full gate there, then delete the clone from outside the directory so the shell keeps its cwd. Report the pass count and name every suite you did not run on the combined tree: a browser or UI suite skipped on the merge is unverified, never implied green by the suites that ran.
+
+**Plan gating is not git ancestry.** A head that was allowed to start only because an earlier fix landed elsewhere can still sit on a base cut before that fix existed, and it will report itself CLEAN. Measure it against the approved head before you accept the gate (`gh api repos/<o>/<r>/compare/<approved-sha>...<branch> --jq '.status+" behind="+(.behind_by|tostring)+" ahead="+(.ahead_by|tostring)'`, or `git merge-base --is-ancestor origin/<fix> origin/<head>`). A nonzero behind means that PR does not carry the fix: sequence it after the fix in the order you quote, and tell the reviewer which behavior to confirm in its own code instead of assuming the gate carried it across.
 
 **A scope change mid-run is a new go; make it durable.** When the user widens the authorization while work is in flight (for example preview-only becomes publish-to-production), record it where it survives the session: comment the new scope on the running work item and open the downstream task gated on it, stating both what is now authorized and what still is not (spending, migrations, policy changes). Do not carry the narrower earlier instruction forward just because it was the original brief.
 

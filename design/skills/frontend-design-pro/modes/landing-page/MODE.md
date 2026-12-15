@@ -8,6 +8,8 @@ Most AI-built landing pages fail before a single pixel is placed, because they s
 
 This skill runs the argument first, the layout second, and the render gate last.
 
+When the page sells a place or an experience (a yacht day, an island, a ranch, a retreat, a cruise), build the layout from `film-journey-page`. The five questions below still decide the copy.
+
 ---
 
 ## Phase 1: The message, before any layout

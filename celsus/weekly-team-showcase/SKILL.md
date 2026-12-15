@@ -95,6 +95,13 @@ Pack rules:
 
 ## Rules (learned)
 
+**Team sessions and summit decks (Champ, Dec 2026).**
+- **Slides first.** His teams react much better to interactive, easy-to-digest slides than to a scroll page. Build the session as a slide deck; an HTML showcase page is the reference copy only.
+- **Summit sessions follow the support team summit template, tighter.** Title plus five slides: the plan on a page, the year's scorecard, problems with fixes and stops, next year's one big move, asks and commitments. Keep it short and make it look beautiful: rich, expandable or flippable cards on inner slides, a minimal cover, never stuffed. Mobile-friendly.
+- **A team effort.** No self-scoring. Do not single out named people for praise or blame on slides or in the script; talk about results as the team's.
+- **Script slide by slide in his own voice.** Follow the "Scripts Champ will say himself" rules in `vinh-copywriting`, then `no-ai-slop`.
+- **Delivery.** The deck link to view, the `.html` as a download, and a readable Google Doc of the deck plus script in his Shared context folder (`shared-context-filing`). A narrated video is extra: quote the credits and wait for his yes before generating a voiceover.
+
 - **Confirm the scope of links with Deep before writing the sheet.** He often presents a subset of what was built. The run sheet covers only the links he names; the rest are not mentioned at all.
 - **Verify what each link actually runs by querying it live** (catalog/summary API or the admin console), not from deploy notes or seed config. When Deep names one canonical source file, make every showcased edition load it, so the comparison is branding only.
 - **Send a fake-path control before believing any probe.** Behind an auth gate a real path and a path that does not exist answer the same code (`401` on APIs, `307` on pages), so a response code proves nothing about whether a page, route or feature exists. Probe a deliberately wrong URL first; if it answers identically, report the surface as unverifiable from outside instead of reading the code as evidence.

@@ -41,7 +41,7 @@ Run on the nvm node (`/Users/deep/.nvm/versions/node/v24.13.1/bin` first on PATH
 
 ## Pitfalls
 
-- Full-page screenshots hide sticky and fixed elements that overlap content; check the first viewport separately.
+- Full-page screenshots hide sticky and fixed elements that overlap content; check the first viewport separately. Before scrolling or focusing anything at 375x812 and 390x844, hit-test each visible primary control's centre with `document.elementFromPoint` and confirm it is the control or a descendant. Use a coordinate tap for navigation and verify the destination question, not just its ID. A 44px button can still be under a floating guide, and a matching ID can still lead to unrelated sample content.
 - Responsively screenshots are downscaled; zoom with a crop before judging small type.
 - An element screenshot taller than the viewport comes back blank past the visible window when the app shell scrolls an inner container (Playwright `locator.screenshot()` cannot paint beyond it). The PNG has the full height, so size checks and DOM audits pass while the lower half is empty. Before reporting any capture, scan it for a solid band (every sampled pixel within a few levels of the background over 100px or more) and fail the run on a hit. Capture tall elements with a viewport taller than the element, or in scrolled segments.
 - `vision_analyze` downscales a tall PNG and then reports text that is not there. For anything over about 1000px tall, crop it into 400px tiles and read each one, and settle presence or blankness with a pixel scan rather than the model's description.

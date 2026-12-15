@@ -1,11 +1,11 @@
 ---
-name: design-director
-description: "Start here for any design or visual work for Champ or his teams: pages, one-pagers, meeting preps, showcases, readouts, slide decks, dashboards, landing pages, microsites, ads, charts, logos or UI. Picks the right design skills to load, applies Champ's standing design rules, starts from the Champions template library (21st.dev heroes and cards), and ends every delivery with a feedback step that logs what the user wants changed so the design skills keep improving. Use it even when another design skill is named, so the house rules and the feedback log still apply."
+name: "design-director"
+description: "Start here for any design or visual work for Champ or his teams: routes to the right design skills, applies house rules, starts from the template library, and logs feedback after each delivery."
 ---
 
 # Design director
 
-One entry point for every design job. This skill does not replace the craft skills. It decides which ones to load, holds the rules that apply to all of them, and closes the loop with feedback so the next page is better than the last.
+One entry point for every design job: pages, one-pagers, meeting preps, showcases, readouts, slide decks, dashboards, landing pages, microsites, ads, charts, logos or UI. This skill does not replace the craft skills. It decides which ones to load, holds the rules that apply to all of them, and closes the loop with feedback so the next page is better than the last. Use it even when another design skill is named, so the house rules and the feedback log still apply.
 
 ## The four steps
 
@@ -22,14 +22,15 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 |---|---|---|
 | Any page built from notes, research, transcripts or a meeting | `research-to-visual` (it picks one-pager, report or showcase) | the format skill it names |
 | Decision page, leadership summary, chairman or Chief brief | `executive-one-pager` | template `decision` |
-| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep` |
+| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep`, the live signature blocks |
 | CLF or leadership forum prep | `clf-meeting-prep` | template `prep` |
 | Proving a result: case study, campaign win, QBR, client readout | `showcase-page` | `case-study-builder` or `campaign-visualization`, template `results` |
 | B2B growth story for a prospect | `b2b-growth-showcase` | `meeting-growth-visuals` mode, `viz-kit` |
 | Partner, reseller or affiliate pitch | `showcase-page` | `frontend-design-pro`, template `partner` |
-| Team showcase or summit session (teams prefer slides) | `power-design` | template `decks` (visual deck), `deck-doctor` for review |
+| Team showcase or summit session (teams prefer slides) | `weekly-team-showcase` | `power-design`, template `decks` (visual deck), `deck-doctor` for review |
 | Report people will study | `visual-report-builder` | `viz-kit` |
-| Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero` |
+| Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
+| Landing page for a place or experience (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) | `film-journey-page` | `landing-page` for the message order, the brand skill |
 | Refresh of an existing page | `page-refresh` | `ui-polish`, `ten-out-of-ten` to score before and after |
 | Product UI, dashboard, internal tool | `frontend-design` | `impeccable`, `dembrandt-ux`, `ui-library-picker`, `apple-design` for motion |
 | Charts and data visuals | `viz-kit` | `dataviz` where available |
@@ -49,7 +50,7 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 
 ## Step 2: Start from the template library
 
-The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (kit.css, kit.js, pages, build.py) once the template branch merges.
+The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
 
 | Template | Use for | Default hero |
 |---|---|---|
@@ -58,6 +59,7 @@ The library holds tested pages with a shared kit of heroes, cards, charts and sl
 | `partner` | Partner and reseller pitch | Radar or Confluence |
 | `decision` | Decision one-pager | Confluence |
 | `decks` | Team showcase slides (visual deck) | slide cover with Orbit |
+| `journey` | Landing page for a place or experience: film or depth-glide hero, die-cut postcard, painted postcard board, ticket form, sticker footer (see `film-journey-page`) | film hero |
 
 **Heroes and what each one says**
 
@@ -77,22 +79,46 @@ Each hero reads its labels from the page's data (`data-orbit`, `data-radar`, `da
 
 These come from Champ's own corrections. They override any craft skill that says otherwise.
 
-- Full width. No narrow centered column with dead space either side.
+- Full width, no dead margins. A centred content column is fine only when the design fills the sides on purpose (full-width grid lines, scattered real photos, full-bleed bands), as pikvita.com does. Plain empty space either side is still not allowed.
 - Never use em dashes, en dashes or the section sign anywhere, including titles, labels, tables and date ranges.
 - No short horizontal rule before an eyebrow or label.
 - Logos sit on the page with no white box. Use transparent logo files.
 - CTA buttons are rectangular, text not bold. Vary button animations across roles; never one magnetic effect on every button.
 - Pages move: scroll reveals, charts and tables, MicroKit style micro-interactions, components from 21st.dev.
+- Richness goes into one or two signature moments (a hero collage, a route map, an interactive scene). Every other section stays plain and quiet. A page where every section performs reads as cheaper than one that holds back.
 - Cards flip or expand most of the time. A clean opening is fine; inner sections and slides are rich and easy to digest, never stuffed.
 - Content a team will present or consume becomes interactive slides. A scroll page is the reference copy.
 - Present two or three options when the direction is open, ask what to keep from each, then combine the picks.
 - Meeting preps are pages the other side can see, never internal notes.
+- Live signature blocks (ported from Systra Tools) on meeting preps, executive one-pagers and landing pages: animated highlight text, the floating cluster stat and photo metric cards, at least two where the content has real, sourced material. Spec, code and rules: `executive-one-pager/references/systra-blocks.md`.
+- Mobile-optimised by default: every page and deck is built for 390px first and checked there.
+- Playful or fun pages need more than flip cards. A page of plain flip cards reads as basic: use better-thought flips plus other interactions (drag, reveal, scroll scenes, small games), still mobile-first.
+- Internal tools (ChampHarbinger and the rest) share one design language: each tool keeps its own colours and modules, but they should feel made by the same team. A web app is designed for the desktop, never a phone layout stretched wide.
+- Design proposals show the work: rendered previews or screenshots of each proposed component, never only descriptions.
+- Use the Champions template library (built on 21st.dev components) as the default starting point for pages and one-pagers.
 
-**Gates before delivery:** `visual-verify` (or `responsive-viewport-qa`) at phone, tablet and laptop sizes, both themes where the page has them. A dash and section sign scan over the final file. `no-ai-slop` over the copy. If no browser is available, say plainly that the look was not checked.
+## The Pikvita pattern set (added Dec 2026)
+
+Taken from pikvita.com, which Champ rated as a great site for three reasons: real images, little text, and use cases that onboard the visitor. Use these on landing pages, microsites, showcases and partner pitches. Full build notes live in `landing-page` (sections) and `scroll-journey-kit` (motion).
+
+| Pattern | What it is | Rule |
+|---|---|---|
+| One-sentence test | Each section's job fits in one sentence before it is built | Two sentences means two sections, or a cut |
+| Real-photo rule | Real photos of real places, products, people and screens, with small numbered captions such as "(iv) Subko" | No stock, no AI-generated people. If real photos do not exist, say so and ask for them |
+| Use-case rows | Time stamp, scenario name, real photo, the actual ingredients (stores, datasets, services), and a CTA worded for that moment | At least one use-case block on any page meant to onboard or convert |
+| Signature diagram | One custom visual that explains the business model (Pikvita's route map joining stores to "You") | One per page. It replaces a features grid, it does not sit beside one |
+| Working-maths sample | A sample cart, quote or report with real numbers that add up | Check the arithmetic. Label sample figures as sample |
+| Handwritten note | One or two notes in a handwritten font with a drawn arrow, on the offer or the key number | Maximum two per page. Never on body copy |
+| Highlighter marks | A pale highlighter behind brand names and key nouns in body copy, tags and testimonials | Use instead of bold or coloured pills. Tint from the brand palette |
+| One motion signature | One easing curve and two durations for the whole page (Pikvita: cubic-bezier(0.25, 1, 0.5, 1), 0.45s for UI, 1.2s for reveals) | Set as tokens. Effects vary by role, timing does not |
+
+Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band at the end, and the last third loses discipline. Never repeat a section to fill length.
+
+**Gates before delivery:** The one-sentence test on every section (write the sentences in the page notes). `visual-verify` (or `responsive-viewport-qa`) at phone, tablet and laptop sizes, both themes where the page has them. A dash and section sign scan over the final file. `no-ai-slop` over the copy. If no browser is available, say plainly that the look was not checked.
 
 ## Step 4: Deliver, then ask for feedback
 
-**Deliver** the published page link to view, plus the `.html` file as a download. Never put raw `.html` in Drive as the viewing copy; a readable Google Doc goes in Drive if the page belongs in shared context. When the user corrects a page, update the same page and keep its link.
+**Deliver** the published page link to view, plus the `.html` file as a download. Never put raw `.html` in Drive as the viewing copy (Drive shows it as code); a readable Google Doc goes in Drive if the page belongs in shared context (see `shared-context-filing`). Files go to Google Drive, never OneDrive. When a page must be public, deploy it on Cloudflare (Pages or a Worker), not on Higgsfield or another host. When the user corrects a page, update the same page and keep its link.
 
 **Feedback step.** After every delivery, end with one short question, for example: "Anything you'd change on this page, or on the template it came from?" Then:
 

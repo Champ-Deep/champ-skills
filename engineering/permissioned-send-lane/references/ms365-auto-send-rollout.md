@@ -1,6 +1,6 @@
 # Flipping a draft-only Outlook lane to conditional auto-send
 
-Approval exists in principle for Mail.Send plus calendar write on the ms365 connector; what does not exist is the plumbing. Three gates, in order, each owned by someone outside the agent. While any gate is open the lane stages drafts and says so in its report.
+Approval exists in principle for Mail.Send only. Deep declined calendar write on 29 Oct (t_c46001ec, option B: "Mail only, invites stay staged"), so never name Calendars.ReadWrite or a create-event tool as the unblock for an ideation or booking card: the sanctioned path is an invite staged as an Outlook draft with its own send card, or Deep books it himself. Re-asking for calendar write needs a fresh decision card that cites that ruling. What does not exist for Mail.Send is the plumbing. Three gates, in order, each owned by someone outside the agent. While any gate is open the lane stages drafts and says so in its report.
 
 ## Gate 1: admin consent (external IT lead time)
 

@@ -23,7 +23,7 @@ The current synthesis. Change it only under step 6 of the procedure.
 | 4 | A named example or measured number inside 30 seconds of each claim | Claims without a name sound like a deck |
 | 5 | Raise the objection in the audience's own words before they do | Removes the heckle and shows he knows the floor |
 | 6 | Exercises with a clear start and end, and close on one | The close produces answers he can score next time |
-| 7 | A formula that ends in a number | Gives the room something to repeat and count |
+| 7 | A formula that ends in a number (Oren John, Gustaf Alströmer, David Skok). To teach what drives an outcome, keep the setup fixed and change one input (John Mauriello, Gustaf Alströmer, David Skok) | Gives the room something to repeat and count, and shows which change moved the result |
 | 8 | One short line they can repeat | The line survives the meeting when the slides do not |
 | 9 | End on asks with owners and dates, then invite corrections | Deep's own rule. The model speaker ends on "that is the end of my slides" |
 
@@ -87,6 +87,37 @@ Append only, newest last. One entry per talk.
   - 15:24 to 17:38 works backwards from a signed-customer goal, then runs the funnel again at lower outreach volume with the same conversion assumptions. The contrast shows why zero closes are not enough to conclude that the channel failed.
   - 19:51 to 20:07 recaps mistakes as actions founders can correct, then at 20:43 to 22:42 returns to the opening distinction between what works at scale and what helps founders learn from their first users.
 - Flaws: the illustrative funnel counts and stated response percentage do not reconcile cleanly as spoken. Rebuild the example from verified rates and show the denominator. The resource list dilutes the closing recap, and there is no live exercise or dated ask.
+
+### Omar Eddaoudi: The Psychology of Premium Branding
+
+- Source: YouTube `1kcxUhjuW_0`, channel Omar Eddaoudi. Uploaded 2025-10-07. 1,553,609 views when fetched on 2026-12-13. 17 min 32 s.
+- Field: marketing (brand positioning and creative testing).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 193 words a minute (3,390 caption words).
+- Moves, with timestamps:
+  - 0:00 to 0:24 starts with an everyday judgment, seeing a product and deciding it must be expensive, then asks what made the viewer reach that conclusion.
+  - 1:28 to 2:12 defines the first principle against its nearest lookalike: "exclusivity is not scarcity." Then names Packard to make the distinction concrete.
+  - 3:55 to 4:20 and 6:19 to 6:39 builds the three-part argument by giving each principle a different job: exclusivity gets attention, identity connects the customer to the product, and storytelling makes it memorable.
+  - 9:10 to 9:37 carries the same framework from print and TV to social instead of teaching a second one. Lululemon and Represent supply two contemporary applications.
+  - 12:06 to 12:34 turns the audience's likely question, "how do you apply them to your own products?", into the handoff from cases to process. At 13:54 to 15:01 gives creative testing a boundary: name what stays on brand, rule out what does not, then test within the remaining space.
+  - 17:02 to 17:26 recaps the three jobs in three parallel lines and closes on a diagnostic question: what world are you creating, and why would customers care to join it?
+- Flaws: the 10x claim in the hook and the agency's seven-figure result come without a baseline or attribution that the audience can check. The sales pitch interrupts the close, and the final question is not turned into a scored exercise or a dated ask.
+
+### David Skok: The SaaS business model & metrics: Understand the key drivers for success
+
+- Source: YouTube `5RR6M_d6eKc`, channel Web Summit. Uploaded 2018-11-06. 474,636 views when fetched on 2026-12-13. 21 min 56 s.
+- Field: digital products (subscription economics).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 192 words a minute (4,214 caption words).
+- Moves, with timestamps:
+  - 0:34 to 1:28 gives measurement two jobs, improving a number and aligning the team around it, then narrows the promise to which few numbers to track. He flags that the answer changes by company stage.
+  - 2:47 to 3:03 makes a tradeoff audible using two different growth and margin combinations that both land at 40. The parallel examples teach the rule faster than its label.
+  - 5:43 to 6:23 gives the whole talk one organizing picture, a funnel, then extends it past the sale to onboarding, retention and expansion. At 8:36 to 9:34 brings the same picture back and changes the bookings formula when rep capacity becomes the constraint.
+  - 13:04 to 14:11 keeps the same two accounts and changes which one leaves. Customer churn stays at 50%, but the revenue loss is very different. A third pass lets the survivor expand, showing how revenue churn can turn negative even after losing a customer.
+  - 16:47 to 17:40 starts the cash-flow story with one customer, adds five customers a month, then explains why faster growth can deepen the trough. The surprising conclusion comes after the audience sees how the inputs build it.
+  - 19:10 to 19:56 makes a ratio earn its place by telling the audience which decision it changed: HubSpot moved sales capacity toward the reseller channel after comparing acquisition economics.
+  - 20:42 to 21:12 returns to the funnel and recaps what to measure at each point, from bookings to retention, unit economics and cash collection.
+- Flaws: model outputs and benchmark ratios are illustrations or rules of thumb, not targets to import. The annual churn illustration does not spell out how the monthly loss is carried forward. The recap gives way to a blog and event plug instead of an audience exercise or action with an owner and date.
 
 ## Watchlist
 
