@@ -40,6 +40,25 @@ and the fetch you skipped is the one that would have corrected it. Probe the
 endpoint before claiming what exists, and when an earlier claim turns out wrong,
 correct it first and with the evidence rather than burying it mid-answer.
 
+### "Is it live?" spans three tiers when a local preview exists
+
+The same product routinely runs in three places at once: a preview process on
+`127.0.0.1`, a public host, and the archive handed over. Each answers a different
+question and none answers the others, so never reply with one tier's evidence.
+Give a row per tier:
+
+| Tier | Probe |
+|---|---|
+| Local preview | `lsof -nP -iTCP:<port> -sTCP:LISTEN` (is anything listening), its health endpoint, and the hash of the bytes it serves |
+| Public host | HTTP status with redirects followed, then a scan of the response for a literal only the new build contains |
+| Delivered package | hash of the file inside the archive (`unzip -p <zip> <path> \| shasum -a 256`) |
+
+A public host answering 200 while serving the previous generation means the new
+build is not live there; a healthy localhost health endpoint means the preview
+is up, not that anything was deployed. Name the tier explicitly in the answer
+("local preview only, public host still serves the previous generation") instead
+of a bare yes or no.
+
 ## Procedure
 
 1. **Find the real API host from the deployed frontend's own bundle.** The

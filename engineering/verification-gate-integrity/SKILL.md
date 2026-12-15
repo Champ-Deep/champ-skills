@@ -281,6 +281,22 @@ check the file's mtime moved. One ledger fix round claimed three JSON edits; the
 script had errored on its first assert, the JSONs kept their old mtime, and
 only the markdown summary was rewritten.
 
+The same staleness hits everything derived from that file: the archive you
+deliver, the running preview, the container image. After any source edit,
+rebuild each derived artifact, then prove equality by hash across all three
+surfaces (working tree file, bytes the preview serves, bytes inside the archive)
+before reporting the fix as shipped, and re-run the verification suite against
+the rebuilt artifact rather than the tree, because packaging is code too and can
+drop or truncate the file you just fixed. When a reviewer is already reviewing
+the old bytes, post the corrected hash on the open review card so the verdict
+attaches to the artifact that now exists.
+
+Scan for what must not ship in the bytes you actually ship: an HTML comment
+naming an internal dependency never renders, so visual QA and a rendered-page
+scan both pass while the archive still carries it. Run the forbidden-string
+assertion against the archive contents and the served response with the exact
+pattern you will quote, and treat a hit as a failed gate, not a nit.
+
 ## An empty search result with a backend error is a failed search
 
 `web_search` can return `"web": []` together with `backend_error` (for example
