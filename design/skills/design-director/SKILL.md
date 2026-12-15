@@ -50,7 +50,7 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 
 ## Step 2: Start from the template library
 
-The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (kit.css, kit.js, pages, build.py) once the template branch merges.
+The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
 
 | Template | Use for | Default hero |
 |---|---|---|

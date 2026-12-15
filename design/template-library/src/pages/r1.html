@@ -1,0 +1,122 @@
+<!--{"title":"Client results readout v2","brand":"lake","hero":"lift","heroes":true,"desc":"Template preview of a client results readout where every card flips or opens. A switchable hero, flip cards with figures, a bento of cards that open into full charts and tables, a sticky chart that re-highlights as the story scrolls, and morph cards for related results. Also called a QBR or campaign report.","idea":"a results board where every tile turns over to show its working","picture":"the bento of opening cards and the morph cards","voice":"precise, the client is the hero"}-->
+<style>
+.mini{height:170px;margin-top:14px}
+.bento>[data-x],.bento>.flip{min-height:250px}
+.bento .flip .fin>*{height:100%}
+.big-n{font:800 clamp(34px,3vw,46px)/1 var(--f-d);letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
+.stackbar{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:3px;margin-top:22px}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13.5px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.story{display:grid;gap:clamp(24px,4vw,64px)}
+@media(min-width:960px){.story{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.story .chartbox{position:sticky;top:100px;align-self:start;order:2}}
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2vw,28px);box-shadow:var(--shadow)}
+.chartbox .fig{height:clamp(260px,28vw,360px)}
+.chartbox .note{margin-top:14px;font-weight:600;min-height:3em;transition:opacity .3s}
+.story .steps{gap:34vh;padding-block:6vh 18vh}
+@media(max-width:959px){.story .steps{gap:16px;padding:0}}
+.mcs{display:grid;gap:22px}
+@media(min-width:1000px){.mcs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.callout .flip .fin>*{height:100%;padding:20px;border-radius:12px}
+.xp .fig{height:360px}
+.fc .label{display:block;margin-bottom:6px}.fc b.n{font:800 34px/1 var(--f-d);letter-spacing:-.03em}
+</style>
+<header class="nav"><div class="wrap">{{LOGO}}<span class="occ">Q3 and Q4 results readout</span><nav class="links"><a href="#glance" data-ls>At a glance</a><a href="#story" data-ls>The story</a><a href="#more" data-ls>More results</a></nav><a class="btn btn-pri sm" href="#next"><span class="sw"><span>Book the review</span><span>Book the review</span></span></a></div></header>
+
+<section class="hero" data-hv><div class="wrap hgrid">
+ <div class="htext"><div class="meta"><span class="chip dark">US healthcare SaaS client</span><span class="chip dark">July to December 2026</span></div>
+  <h1 data-words><span class="serif">412 meetings booked, <span class="hl">31% above</span> the target we set in July.</span></h1>
+  <p class="lead">Six months of outreach into hospital IT and revenue cycle leaders. Most of the gain came from the second message, written in September.</p>
+  <div class="ctas"><a class="btn btn-pri" href="#glance"><span class="sw"><span>See the results</span><span>See the results</span></span></a><a class="btn btn-ghost" href="#story">How it happened <span class="ar"></span></a></div></div>
+ <div class="hvis">
+  <div class="orbit" data-center="412|meetings booked" data-orbit='[{"t": "Revenue cycle", "d": "Booked at 11.4%, the best segment.", "i": "coin"}, {"t": "Clinical ops", "d": "Booked at 8.7%.", "i": "heart"}, {"t": "Hospital IT", "d": "Booked at 5.7%.", "i": "layers"}, {"t": "Email", "d": "196 meetings, $142 each.", "i": "mail"}, {"t": "Calls", "d": "121 meetings, 91% took place.", "i": "phone"}, {"t": "LinkedIn", "d": "64 meetings, budget moves to calls in Q1.", "i": "net"}]'></div>
+  <div class="fan"><div class="fc"><span class="label">Meetings booked</span><b class="n">412</b><p class="mute">131% of the 315 target</p></div><div class="fc"><span class="label">Pipeline created</span><b class="n">$3.8M</b><p class="mute">across six months</p></div><div class="fc"><span class="label">Cost per meeting</span><b class="n">$184</b><p class="mute">down from $236 in July</p></div></div>
+ </div>
+</div></section>
+
+<div class="wrap floaters"><div class="grid g4">
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Meetings booked</span><span class="pill">+31%</span></div><span class="num cu" data-to="412"></span><div class="goal"><div class="gl"><span><b>131%</b> of target</span><span>315</span></div><div class="track"><i style="--w:100%"></i></div></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">Meetings by quarter</span></div><div class="bk"><div><span>Q3</span><b>143</b></div><div><span>Q4</span><b>269</b></div><div><span>Took place</span><b>81%</b></div></div><span class="fhint">Flip back</span></article></div></div>
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Pipeline created</span><span class="pill">+18%</span></div><span class="num cu" data-to="3800000" data-f="money"></span><div class="spark" data-v="310000,420000,520000,560000,690000,700000" data-labels="Jul,Aug,Sep,Oct,Nov,Dec" data-f="money"></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">Pipeline by stage</span></div><div class="bk"><div><span>Qualified</span><b>$2.1M</b></div><div><span>Proposal</span><b>$1.2M</b></div><div><span>Negotiation</span><b>$0.5M</b></div></div><span class="fhint">Flip back</span></article></div></div>
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Reply rate</span><span class="pill">+1.9 pts</span></div><span class="num cu" data-to="7.2" data-f="dec1" data-suf="%"></span><div class="cmp">vs 5.3% in the first month</div><div class="spark" data-v="5.3,5.6,6.4,6.9,7.0,7.2" data-labels="Jul,Aug,Sep,Oct,Nov,Dec" data-f="dec1"></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">What moved it</span></div><p style="margin-top:12px;color:var(--ink2)">The September rewrite led with denial rates, the question most replies had asked about.</p><span class="fhint">Flip back</span></article></div></div>
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Cost per meeting</span><span class="pill dn">down 22%</span></div><span class="num cu" data-to="184" data-pre="$"></span><div class="cmp">vs $236 in July</div><div class="goal"><div class="gl"><span><b>$184</b> now</span><span>$236 start</span></div><div class="track"><i style="--w:78%"></i></div></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">Cost per meeting by channel</span></div><div class="bk"><div><span>Email</span><b>$142</b></div><div><span>LinkedIn</span><b>$198</b></div><div><span>Calls</span><b>$236</b></div></div><span class="fhint">Flip back</span></article></div></div>
+</div>{{SAMPLE}}</div>
+
+<section class="band" id="glance"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">At a glance</span><h2>Every card opens. Press the plus for the full chart and table.</h2></div>
+ <div class="bento">
+  <div class="panel b-4" data-x="Meetings, pipeline and reply rate by month" id="trendcard"><span class="label">Meetings per month</span><div class="big-n">97 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">in December, up from 38 in July</span></div><div class="fig mini" id="minitrend"></div>
+   <div class="xmore"><div class="seg" id="xseg"><button data-v="m" aria-selected="true">Meetings</button><button data-v="p">Pipeline</button><button data-v="r">Reply rate</button></div><div class="fig" id="xfig"></div><p class="label" id="xcap"></p>
+    <div class="tw"><table class="data"><thead><tr><th>Month</th><th class="n">Meetings</th><th class="n">Pipeline</th><th class="n">Reply rate</th></tr></thead><tbody><tr><td>July</td><td class="n">38</td><td class="n">$310K</td><td class="n">5.3%</td></tr><tr><td>August</td><td class="n">44</td><td class="n">$420K</td><td class="n">5.6%</td></tr><tr><td>September</td><td class="n">61</td><td class="n">$520K</td><td class="n">6.4%</td></tr><tr><td>October</td><td class="n">82</td><td class="n">$560K</td><td class="n">6.9%</td></tr><tr><td>November</td><td class="n">90</td><td class="n">$690K</td><td class="n">7.0%</td></tr><tr><td>December</td><td class="n">97</td><td class="n">$700K</td><td class="n">7.2%</td></tr></tbody></table></div></div></div>
+  <div class="panel b-2" data-x="Booking rate by segment"><span class="label">Booking rate by segment</span>
+   <div class="hbars" style="margin-top:18px"><div class="hb"><span>Revenue cycle</span><span class="t"><i style="--w:92%"></i></span><span class="v">11.4%</span></div><div class="hb"><span>Clinical ops</span><span class="t"><i style="--w:70%"></i></span><span class="v">8.7%</span></div><div class="hb"><span>Hospital IT</span><span class="t"><i style="--w:46%"></i></span><span class="v">5.7%</span></div></div>
+   <div class="xmore"><p class="lead">Share of contacted accounts that booked a meeting. Finance gets a new message in January.</p><div class="tw"><table class="data"><thead><tr><th>Segment</th><th class="n">Accounts contacted</th><th class="n">Meetings</th><th class="n">Booking rate</th></tr></thead><tbody><tr><td>Revenue cycle</td><td class="n">1,520</td><td class="n">173</td><td class="n">11.4%</td></tr><tr><td>Clinical operations</td><td class="n">1,310</td><td class="n">114</td><td class="n">8.7%</td></tr><tr><td>Hospital IT</td><td class="n">1,480</td><td class="n">84</td><td class="n">5.7%</td></tr><tr><td>Finance</td><td class="n">1,080</td><td class="n">41</td><td class="n">3.8%</td></tr></tbody></table></div></div></div>
+  <div class="panel b-3" data-x="Meetings by channel"><span class="label">Meetings by channel</span><div class="big-n">196 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">from email, the largest share</span></div>
+   <div class="stackbar"><i style="flex:196;background:var(--a)"></i><i style="flex:121;background:var(--g2)"></i><i style="flex:64;background:var(--g1)"></i><i style="flex:31;background:var(--ink2)"></i></div>
+   <div class="legend"><span style="--c:var(--a)">Email 196</span><span style="--c:var(--g2)">Calls 121</span><span style="--c:var(--g1)">LinkedIn 64</span><span style="--c:var(--ink2)">Events 31</span></div>
+   <div class="xmore"><p class="lead">Show rate is the share of booked meetings that took place. Sort any column.</p><div class="tw"><table class="data" data-sortable><thead><tr><th data-k>Channel</th><th class="n" data-k>Meetings</th><th class="n" data-k>Show rate</th><th class="n" data-k>Cost per meeting</th></tr></thead><tbody><tr><td>Email sequences</td><td class="n" data-s="196">196</td><td class="n" data-s="78">78%</td><td class="n" data-s="142">$142</td></tr><tr><td>Calls</td><td class="n" data-s="121">121</td><td class="n" data-s="91">91%</td><td class="n" data-s="236">$236</td></tr><tr><td>LinkedIn</td><td class="n" data-s="64">64</td><td class="n" data-s="72">72%</td><td class="n" data-s="198">$198</td></tr><tr><td>Event follow up</td><td class="n" data-s="31">31</td><td class="n" data-s="84">84%</td><td class="n" data-s="210">$210</td></tr></tbody></table></div></div></div>
+  <div class="flip b-3"><div class="fin"><div class="panel ff"><span class="label">Show rate</span><div class="big-n cu" data-to="81" data-suf="%"></div><p class="mute" style="margin-top:8px">of booked meetings took place, against 70% we planned for</p><div class="goal"><div class="track"><i style="--w:81%"></i></div></div><span class="fhint">Flip</span></div>
+   <div class="panel fb"><span class="label">Why meetings were missed</span><div class="bk"><div><span>Rescheduled, not rebooked</span><b>44</b></div><div><span>No show</span><b>23</b></div><div><span>Cancelled by client</span><b>11</b></div></div><span class="fhint">Flip back</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band sand" id="story"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">How it happened</span><h2>The month a second message doubled the meetings.</h2></div>
+ <div class="story">
+  <div class="chartbox"><span class="label">Meetings booked per month</span><div class="fig" id="sfig"></div><p class="note" id="snote">July: the first sequence goes live at 38 meetings.</p></div>
+  <div class="steps" id="ssteps">
+   <div class="step"><h3>The start was slow</h3><p>The first sequence led with product features. Replies came, few turned into meetings.</p></div>
+   <div class="step"><h3>We listened to the replies</h3><p>Most replies asked about denial rates, so the message was rewritten around that one problem.</p></div>
+   <div class="step"><h3>September changed the curve</h3><p>The rewrite went live on 4 September and meetings rose by 17 that month.</p></div>
+   <div class="step"><h3>The pace held through December</h3><p>97 meetings in December, against a monthly target of 53.</p></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">More results like this</span><h2>Hover a card, or tap it on a phone, to open the case.</h2></div>
+ <div class="mcs">
+  <div class="mcw"><div class="mc" aria-label="US healthcare SaaS case"><div class="mf"><div class="mtrack"><div class="msl" data-scene="area"></div><div class="msl" data-scene="bars"></div><div class="msl" data-scene="ring"></div></div><div class="mscrim"></div></div>
+   <div class="mt"><h3>US healthcare SaaS</h3><span>Revenue cycle software, six months</span></div><button class="mb" type="button">Read the case</button>
+   <p class="msyn">A second message built around denial rates took meetings from 38 to 97 a month on the same account list.</p>
+   <div class="ms"><div><b>412</b><span>Meetings</span></div><div><b>$3.8M</b><span>Pipeline</span></div><div><b>7.2%</b><span>Reply rate</span></div><div><b>$184</b><span>Per meeting</span></div></div></div></div>
+  <div class="mcw"><div class="mc" aria-label="APAC fintech case"><div class="mf"><div class="mtrack"><div class="msl" data-scene="bars"></div><div class="msl" data-scene="area"></div><div class="msl" data-scene="ring"></div></div><div class="mscrim"></div></div>
+   <div class="mt"><h3>APAC fintech</h3><span>Payments platform, four months</span></div><button class="mb" type="button">Read the case</button>
+   <p class="msyn">Local language sequences in three markets doubled reply rates against the English only start.</p>
+   <div class="ms"><div><b>186</b><span>Meetings</span></div><div><b>$1.4M</b><span>Pipeline</span></div><div><b>9.1%</b><span>Reply rate</span></div><div><b>3</b><span>Markets</span></div></div></div></div>
+  <div class="mcw"><div class="mc" aria-label="EU manufacturing case"><div class="mf"><div class="mtrack"><div class="msl" data-scene="ring"></div><div class="msl" data-scene="area"></div><div class="msl" data-scene="bars"></div></div><div class="mscrim"></div></div>
+   <div class="mt"><h3>EU manufacturing</h3><span>Industrial software, five months</span></div><button class="mb" type="button">Read the case</button>
+   <p class="msyn">Calls into plant managers booked a third of all meetings at the lowest cost per meeting of the program.</p>
+   <div class="ms"><div><b>241</b><span>Meetings</span></div><div><b>$2.2M</b><span>Pipeline</span></div><div><b>6.0%</b><span>Reply rate</span></div><div><b>5</b><span>Countries</span></div></div></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="next" style="padding-top:0"><div class="wrap"><div class="callout" data-r>
+ <span class="eyebrow">Next quarter</span><h2 style="margin-top:12px;max-width:20ch">Three changes we would make in Q1. Flip each for the reason.</h2>
+ <div class="grid g3" style="margin-top:26px">
+  <div class="flip"><div class="fin"><div class="glass ff"><h3>Rewrite the finance message</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>Finance books at 3.8%, a third of the best segment.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="glass ff"><h3>Move budget from LinkedIn to calls</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>91% of call meetings took place against 72% for LinkedIn.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="glass ff"><h3>Add Texas and Ohio</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>Both states are thin on today's target list.</p><span class="fhint">Flip back</span></div></div></div>
+ </div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap grid" style="gap:40px">
+ <p class="closing" data-r>412 meetings against a target of 315, <span class="g">and the cost of each one fell by a fifth.</span></p>
+ <div class="cta" data-r><div><h3>Pick a time to review Q1 together.</h3><p class="mute" style="margin-top:6px">Thirty minutes, with the plan above as the agenda.</p></div><a class="btn btn-ink btn-mag" href="#glance">Book the review <span class="ar"></span></a></div>
+</div></section>
+<footer class="foot"><div class="wrap">{{LOGO_FOOT}}<span>Results readout, December 2026</span></div></footer>
+<script>
+const L=['Jul','Aug','Sep','Oct','Nov','Dec'],data={m:{series:[{v:[38,44,61,82,90,97]},{v:[52,52,52,53,53,53],ghost:1}],f:'int',cap:'Meetings booked per month, dashed line is the monthly target'},p:{series:[{v:[310000,420000,520000,560000,690000,700000]}],f:'money',cap:'Pipeline created per month'},r:{series:[{v:[5.3,5.6,6.4,6.9,7.0,7.2]}],f:'dec1',cap:'Reply rate per month, in percent'}};
+K.line(K.$('#minitrend'),{labels:L,series:data.m.series,f:'int',aria:'Meetings per month'});
+K.$('#trendcard').addEventListener('xopen',e=>{const p=e.detail,fig=K.$('#xfig',p),cap=K.$('#xcap',p);const show=k=>{K.line(fig,{labels:L,series:data[k].series,f:data[k].f,aria:data[k].cap});cap.textContent=data[k].cap;fig.classList.remove('in');void fig.offsetWidth;requestAnimationFrame(()=>fig.classList.add('in'))};show('m');K.$('.seg',p).addEventListener('pick',ev=>show(ev.detail))});
+const sfig=K.$('#sfig'),note=K.$('#snote'),v=[38,44,61,82,90,97],notes=['July: the first sequence goes live at 38 meetings.','August: replies keep asking about denial rates.','September: the rewrite lifts meetings by 17.','December: 97 meetings, against a target of 53.'],hiFor=[0,1,2,5];
+K.cols(sfig,{labels:L,v,hi:0,aria:'Meetings booked per month'});
+K.$('#ssteps').addEventListener('step',e=>{const i=e.detail;K.$$('rect',sfig).forEach((r,j)=>r.style.setProperty('fill',j===hiFor[i]?'var(--a)':j<hiFor[i]?'color-mix(in oklab,var(--a) 45%,var(--line2))':'color-mix(in oklab,var(--a) 18%,var(--line2))'));note.style.opacity=0;setTimeout(()=>{note.textContent=notes[i];note.style.opacity=1},150)});
+/* Scenes for the morph cards: drawn charts in brand colours on a dark ground */
+const scene=t=>{const bg=`<defs><radialGradient id="g" cx="70%" cy="20%" r="90%"><stop offset="0" style="stop-color:var(--a)" stop-opacity=".55"/><stop offset=".6" style="stop-color:var(--night)" stop-opacity="1"/></radialGradient></defs><rect width="400" height="300" fill="url(#g)"/>`;
+ if(t==='area')return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}<path d="M0 250 C60 240 90 230 130 205 S200 150 250 120 330 70 400 55 L400 300 L0 300Z" style="fill:var(--a)" opacity=".35"/><path d="M0 250 C60 240 90 230 130 205 S200 150 250 120 330 70 400 55" fill="none" style="stroke:var(--g1)" stroke-width="3"/><circle cx="400" cy="55" r="6" style="fill:var(--g1)"/></svg>`;
+ if(t==='bars')return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${[70,95,120,160,190,215].map((h,i)=>`<rect x="${40+i*56}" y="${260-h}" width="34" height="${h}" rx="5" style="fill:${i===5?'var(--g1)':'var(--a-hi)'}" opacity="${i===5?1:.55}"/>`).join('')}</svg>`;
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}<circle cx="200" cy="150" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="22"/><circle cx="200" cy="150" r="84" fill="none" style="stroke:var(--g1)" stroke-width="22" stroke-dasharray="380 528" transform="rotate(-90 200 150)" stroke-linecap="round"/><circle cx="200" cy="150" r="52" fill="none" style="stroke:var(--a-hi)" stroke-width="14" stroke-dasharray="210 327" transform="rotate(-90 200 150)" stroke-linecap="round" opacity=".8"/></svg>`};
+K.$$('.msl[data-scene]').forEach(s=>s.innerHTML=scene(s.dataset.scene));
+</script>
