@@ -79,9 +79,10 @@ When the request asks for a style (pop art, neon, stained glass, claymation, gli
 6. Full width on wide screens: no narrow centered column with dead space either side.
 7. The Paddle bar. Would Paddle ship this? Editorial numbers on hairlines, real visuals in every section, responsive details under the pointer. If not, fix before delivery.
 8. Public/indexable pages ship SSR or build-time SSG/prerendered HTML (never a bare CSR SPA) and pass the raw-HTML `curl` SSR/SEO gate in `seo-toolkit/references/ssr-seo-hygiene.md` (first-byte copy, single `<h1>`, unique title/description/canonical, valid JSON-LD, real 404 on unknown slugs, real `<a href>` nav, no accidental `noindex`).
+9. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
 
 ## References
 
 - `ui-library-picker` (skill): task-to-library lookup, three-layer rule, install findings. Run it before step 3 and again inside the UI polish mode.
 
-`references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/art-styles.md`. When they are not in the account copy, read them from the vault at `Other/Skills/frontend-design-pro/references/`.
+`references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/art-styles.md`, `references/brand-world-2027.md` (editorial brand-world levers, 4/2 spec grids, earned behavior-triggered prompts). When they are not in the account copy, read them from the vault at `Other/Skills/frontend-design-pro/references/`.
