@@ -45,7 +45,8 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `span-answer-page` | Write short, answer-first SPAN pages (users lists, customers lists, comparisons) to the SPAN page standard with audio overview, Ask AI, copy as Markdown, preferred source |
 | `span-blog-builder` | Build a Span Global Services (SGS) blog end to end: research, Word draft, readability rewrite, Span theme design and a WordPress-safe paste-ready code block. |
 | `span-company-profile` | Build a SPAN company profile page (for example Zoho, HubSpot, NetSuite) with firmographics, technographics, install base, switching signals, reviews, sentiment, hiring, c |
+| `span-display-ads` | Create SPAN Google Display ad creatives (responsive display images plus every IAB banner size, horizontal and vertical) from a campaign brief, on brand and policy-safe. |
 | `video-description` | Use when writing or rewriting a YouTube video or Short description. Transcript in, fact-checked, AI-search-ready description out. |
-| `vinh-copywriting` | Writing layer that sharpens persuasive text, emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytell |
+| `vinh-copywriting` | Writing layer that sharpens persuasive text: emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytell |
 
 See the master [INDEX.md](../INDEX.md) for every skill.

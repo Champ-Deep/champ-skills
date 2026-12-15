@@ -22,12 +22,12 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 |---|---|---|
 | Any page built from notes, research, transcripts or a meeting | `research-to-visual` (it picks one-pager, report or showcase) | the format skill it names |
 | Decision page, leadership summary, chairman or Chief brief | `executive-one-pager` | template `decision` |
-| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep` |
+| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep`, the live signature blocks |
 | CLF or leadership forum prep | `clf-meeting-prep` | template `prep` |
 | Proving a result: case study, campaign win, QBR, client readout | `showcase-page` | `case-study-builder` or `campaign-visualization`, template `results` |
 | B2B growth story for a prospect | `b2b-growth-showcase` | `meeting-growth-visuals` mode, `viz-kit` |
 | Partner, reseller or affiliate pitch | `showcase-page` | `frontend-design-pro`, template `partner` |
-| Team showcase or summit session (teams prefer slides) | `power-design` | template `decks` (visual deck), `deck-doctor` for review |
+| Team showcase or summit session (teams prefer slides) | `weekly-team-showcase` | `power-design`, template `decks` (visual deck), `deck-doctor` for review |
 | Report people will study | `visual-report-builder` | `viz-kit` |
 | Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
 | Landing page for a place or experience (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) | `film-journey-page` | `landing-page` for the message order, the brand skill |
@@ -90,6 +90,12 @@ These come from Champ's own corrections. They override any craft skill that says
 - Content a team will present or consume becomes interactive slides. A scroll page is the reference copy.
 - Present two or three options when the direction is open, ask what to keep from each, then combine the picks.
 - Meeting preps are pages the other side can see, never internal notes.
+- Live signature blocks (ported from Systra Tools) on meeting preps, executive one-pagers and landing pages: animated highlight text, the floating cluster stat and photo metric cards, at least two where the content has real, sourced material. Spec, code and rules: `executive-one-pager/references/systra-blocks.md`.
+- Mobile-optimised by default: every page and deck is built for 390px first and checked there.
+- Playful or fun pages need more than flip cards. A page of plain flip cards reads as basic: use better-thought flips plus other interactions (drag, reveal, scroll scenes, small games), still mobile-first.
+- Internal tools (ChampHarbinger and the rest) share one design language: each tool keeps its own colours and modules, but they should feel made by the same team. A web app is designed for the desktop, never a phone layout stretched wide.
+- Design proposals show the work: rendered previews or screenshots of each proposed component, never only descriptions.
+- Use the Champions template library (built on 21st.dev components) as the default starting point for pages and one-pagers.
 
 ## The Pikvita pattern set (added Dec 2026)
 
@@ -112,7 +118,7 @@ Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band 
 
 ## Step 4: Deliver, then ask for feedback
 
-**Deliver** the published page link to view, plus the `.html` file as a download. Never put raw `.html` in Drive as the viewing copy; a readable Google Doc goes in Drive if the page belongs in shared context. When the user corrects a page, update the same page and keep its link.
+**Deliver** the published page link to view, plus the `.html` file as a download. Never put raw `.html` in Drive as the viewing copy (Drive shows it as code); a readable Google Doc goes in Drive if the page belongs in shared context (see `shared-context-filing`). Files go to Google Drive, never OneDrive. When a page must be public, deploy it on Cloudflare (Pages or a Worker), not on Higgsfield or another host. When the user corrects a page, update the same page and keep its link.
 
 **Feedback step.** After every delivery, end with one short question, for example: "Anything you'd change on this page, or on the template it came from?" Then:
 

@@ -1,6 +1,6 @@
 ---
 name: lakeb2b-brand-guidelines
-description: Brand guidelines for Lake B2B, a B2B data services company. Use when creating any Lake B2B branded content including presentations, documents, web pages, case studies, social media posts, marketing materials, emails, or any design work requiring Lake B2B branding. Also use when users ask about Lake B2B brand colors, fonts, logo files, logo usage, or visual identity standards.
+description: "Brand guidelines for Lake B2B: colours, fonts, transparent full-colour, reversed and all-white logo files with rules for which goes on which ground, web and case study tokens."
 ---
 
 # Lake B2B Brand Guidelines
@@ -65,7 +65,7 @@ The name "LakeB2B" symbolizes depth (data reservoirs) and collaborative B2B part
 
 | File | Use |
 |---|---|
-| `assets/LakeB2B_Logo_Transparent.png` (2042 x 579, transparent) | master for decks, documents and print-ready PDFs |
+| `assets/LakeB2B_Logo_Transparent.png` (2042 x 579, transparent) | master for decks, documents and print-ready PDFs on light grounds |
 | `assets/LakeB2B_Logo_Transparent_720.png` (720 x 204, transparent, about 60KB) | web pages, Artifacts and single-file HTML on white or light grounds, embedded as a base64 data URI |
 | `assets/LakeB2B_Logo_Reversed.png` and `_720.png` | dark grounds (navy, night heroes, dark photos): white wordmark, full-colour mark and B2B, as on brand book page 5 |
 | `assets/LakeB2B_Logo_White.png` and `_720.png` | purple or brand-gradient grounds: all-white logo, as on brand book page 5 |

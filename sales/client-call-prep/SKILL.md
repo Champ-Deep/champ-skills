@@ -1,5 +1,5 @@
 ---
-name: "client-call-prep"
+name: client-call-prep
 description: "Build the shareable client call agenda page (agenda, outcomes, attendees, asks, after-call steps) for any external call, plus the invite, email and Zoom chat text to send it."
 ---
 
@@ -32,6 +32,14 @@ If the vault is not mounted, ask the person to attach template.html. Do not rebu
 JSON keys: sample (set false), host {brand, name, role, email}, client, headline (wrap the client name in curly braces to colour it), lead, purpose, when {short, date, time, also, minutes, zoom}, outcomes[], agenda[] {min, title, owner, detail}, people[] {name, role, org, why}, fromYou[], fromUs[], after[] {when, what}, closing [main text, final punctuation], updated.
 
 If a subsidiary hosts the call (LakeB2B, SPAN, Ampliz, MetricFox), load that brand skill and override the colour tokens and logos. Default is Champions Group orange and white.
+
+**Live blocks (the beauty bar).** A static agenda page is not enough. Add at least two of the Systra blocks from `executive-one-pager` (animated highlight text, floating cluster stat, photo metric cards) whenever the call has the material. This is the one exception to leaving the template's CSS and script alone: append each block's CSS and JS as its own section after the template's, copied from `executive-one-pager/references/systra-blocks.md` (worked example: the GBG kick-off one-pager, 14 Dec 2026), and never edit the template's own rules.
+- The page is for the counterparty, so the highlight line speaks to them ("your questions by Tue 15 Dec"), the cluster stat headlines what they get, and every figure is one they already know or will see in the meeting.
+- Every number has a source you can name. No real figure, no block.
+- No vendor names, internal issues or unagreed pricing in any block.
+- Images: their own photos only when cleared; otherwise generated in brand style (quote credits, get Champ's yes first) or drawn SVG. Inline everything.
+- Content reads at rest and in print; motion only when JS runs and reduced motion is off. Never hotlink systra.tools or reuse its images.
+- Check the blocks at 1440 and 390, motion on and off, in Step 4.
 
 ## Step 3: Copy rules (run the no-ai-slop skill as the final gate)
 
