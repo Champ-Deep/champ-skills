@@ -364,7 +364,7 @@ Make one pass of fixes, re-run the script, and publish. In Presenter mode, count
 | `references/bilingual.md` | the page ships in two languages: toggle contract, per-language copy payloads, probe order |
 | `references/design-language.md` | the Warm Editorial language, only when it is the right call |
 
-When these files are not in the account copy of the skill, read them from the Celsus vault at `Other/Skills/executive-one-pager/references/`. The showcase kit lives at `Other/Skills/showcase-page/kit/`.
+When these files are not in the account copy of the skill, read them from the Celsus vault at `Other/Skills/executive-one-pager/references/`, or from the public champ-skills repo on GitHub (`Champ-Deep/champ-skills`, folder `documents/executive-one-pager/references/`, where `systra-blocks.md` lives). The showcase kit lives at `Other/Skills/showcase-page/kit/`.
 
 ## After delivery
 
