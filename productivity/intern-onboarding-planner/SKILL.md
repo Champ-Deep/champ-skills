@@ -1,11 +1,19 @@
 ---
 name: intern-onboarding-planner
-description: "Generate a day-by-day first-month onboarding plan for a new hire or intern from resume plus role brief, as a single-file HTML dashboard that answers on screen one: what do I do today, where am I in the month, what is due Friday, who do I ask. Trigger on onboarding plan for [name], 30-day plan, first month plan, ramp-up plan, onboarding dashboard, intern dashboard, or a resume with a request to plan someone's first weeks."
+description: "Build or update any plan for an intern or junior team member (onboarding, monthly, quarterly, KRA, or a mid-month update) as a plain-language live page with ? bubbles for detail and progress that syncs to Champ."
 ---
 
-# Intern and New Hire Onboarding Planner
+# Intern and Team Plan Builder
 
-Two readers, two jobs. The **intern** opens the dashboard every morning and needs, in five seconds: what do I do today, where am I in the month, what is due Friday, who do I ask. The **sponsor** (usually Deep) opens it once a week and needs, in ten seconds: is this person on track. The page is a map with today pinned, not a list of collapsed rows.
+Covers every plan for an intern or junior team member, not only onboarding: first-month onboarding plans, monthly plans ("October plan for Prudhvi"), quarterly and KRA plans, re-plans after a check-in, and updates when a new project lands mid-month. Onboarding is one plan type; the language, layout and hosting rules below apply to all of them.
+
+## Plan types
+
+| Type | Trigger | What changes |
+|---|---|---|
+| Onboarding | new joiner, resume plus role | Ramp, Week 1 immersion, resume-to-role mapping (Steps 1 to 2 below) |
+| Monthly or quarterly | "October plan", "Q4 plan", KRA, new month | No ramp. Start from last month's review, the KRA areas with weights, week-by-week deliverables, what Champ owes them |
+| Update | a meeting, a new project, a message to the intern | Edit the person's existing plan data and republish to the SAME link. Never start a new page for an update |
 
 ## Space utilization is a hard rule
 
@@ -20,13 +28,28 @@ Rules:
 
 Plan content follows tried and tested practice: light immersion first, real ownership by Week 3, fully productive by Week 4, and no new joiner ever aimless when their manager is busy.
 
+## Language (mandatory, every plan type)
+
+Interns told Champ the old plans were too complicated and read like AI wrote them. Write for a smart adult colleague who is new to our internal names. Never patronizing, never childish.
+
+1. Main text is short and plain: one idea per line, 6 to 14 words per task, verb first ("Fix the Railway build, or retire Railway and write down why").
+2. Detail goes behind a "?" bubble: reasons, specs, acceptance tests, file names, env vars, long lists. 1 to 3 plain sentences. Leave the bubble out when the line says it all.
+3. Keep every fact (dates, numbers, owners). Never drop a task to make it shorter.
+4. Internal names (Gate A, KRA, Jev, Sonar, Harbinger, golden set) stay in the text but each gets a one-line entry in a "Words we use" glossary on the page.
+5. Second person, direct, friendly. No cheerleading ("You've got this"), no hand-holding ("Don't worry"), no buzzwords, no em or en dashes. Run no-ai-slop as the final gate.
+6. Same rule for the email or message that sends the plan: short and plain, the page carries the detail.
+
+Two readers, two jobs. The **intern** opens the page every morning and needs, in five seconds: what do I do today, where am I in the month, what is due Friday, who do I ask. The **sponsor** (usually Deep) opens it once a week and needs, in ten seconds: is this person on track. The page is a map with today pinned, not a list of collapsed rows.
+
+Plan content follows tried and tested practice: light immersion first, real ownership by Week 3, fully productive by Week 4, and no new joiner ever aimless when their manager is busy.
+
 ## What went wrong before (do not repeat)
 
-Previous dashboards were 6,500 to 9,500px tall: a hero, then 22 identical collapsed day rows, then four wide tables. "Today" sat 5,000px down the page. There was no view of the month as a whole. The Skills and Glossary tables clipped their second column on a phone. A 0% progress ring greeted the intern on day one. The layout contract below replaces that structure; the plan content rules are kept.
+Previous dashboards were 6,500 to 9,500px tall: a hero, then 22 identical collapsed day rows, then four wide tables. "Today" sat 5,000px down the page. There was no view of the month as a whole. The Skills and Glossary tables clipped their second column on a phone. A 0% progress ring greeted the intern on day one. The October 2026 plans were also written in dense, jargon-heavy language the interns found hard to follow. The layout contract and language rules here replace both; the plan content rules are kept.
 
 ## Inputs (gather before writing anything)
 
-Required:
+For monthly plans and updates, the inputs are last month's plan and review, the KRA, and the meeting notes or message that changed things. For onboarding, required:
 1. **Resume** (file or pasted text).
 2. **Role or JD**: what they were hired to do.
 
@@ -37,9 +60,9 @@ Strongly recommended (ask via AskUserQuestion in ONE round if missing):
 
 Defaults: start date missing means the next working day. Mid-week start means a two-day Ramp block, then full weeks. Duration missing means 60 days, with Month 1 in full detail.
 
-## Step 1: Resume-to-role mapping
+## Step 1: Resume-to-role mapping (onboarding)
 
-Produce a `You bring -> We use it for` list of at most eight rows. Every relevant skill maps to a concrete need in the role or the Month 1 project. Unmapped skills are named as growth areas. This list opens the Markdown plan and sits behind a collapsed "Your background" toggle on the dashboard; it is for the sponsor's confidence and the intern's orientation, not for daily use.
+Produce a `You bring -> We use it for` list of at most eight rows. Every relevant skill maps to a concrete need in the role or the Month 1 project. Unmapped skills are named as growth areas. This list opens the Markdown plan and sits behind a collapsed "Your background" toggle on the page; it is for the sponsor's confidence and the intern's orientation, not for daily use.
 
 ## Step 2: Plan architecture
 
@@ -64,33 +87,35 @@ Produce a `You bring -> We use it for` list of at most eight rows. Every relevan
 
 **Month arc:** one row per month, theme plus outcome. Month 2 productises or extends and returns partial time to the hired role. Month 3 (90-day plans) hardens and hands off.
 
+For monthly and quarterly plans, skip the Ramp and Week 1 immersion: use KRA areas with weights, a weekly target per week, two to four tasks per working day, one deliverable per week, and "What Champ owes you".
+
 ## Step 3: Per-task guidance (mandatory)
 
-Every task carries a **help payload** rendered as an expandable "How to approach it" panel. Write it like a senior colleague leaning over the shoulder: the concrete first move (the exact command, tool, message template, or question), the judgment call where one exists (what to skip, the trap, what "done enough" means for a v0). One to three sentences plus at most one code snippet. No lectures.
+Every task that needs it carries a **help payload** rendered as a "?" bubble beside the line (a `<details>` with a round "?" summary), never as text in the main line. Write it like a senior colleague leaning over the shoulder: the concrete first move (the exact command, tool, message template, or question), the judgment call where one exists (what to skip, the trap, what "done enough" means for a v0). One to three sentences plus at most one code snippet. No lectures.
 
-Every deliverable carries a **"What good looks like"** panel: the acceptance test in plain words, phrased so someone else can apply it ("could another new joiner orient from your diagram in ten minutes?", "run it twice: it must not duplicate data").
+Every deliverable carries a **"What good looks like"** bubble: the acceptance test in plain words, phrased so someone else can apply it ("could another new joiner orient from your diagram in ten minutes?", "run it twice: it must not duplicate data").
 
 Safety rules to embed where relevant: never scan targets without written sponsor approval, never commit data to git, auth-gate stores from day one.
 
 ## Step 4: Operating rhythm (verbatim in every plan)
 
 1. Start of day: three-line standup (yesterday shipped / today target / blockers) to sponsor and buddy.
-2. End of day: ship note linking the day's deliverable. A deliverable may span two days, never silently; say so in the ship note with the new ETA.
+2. End of day: ship note linking the day's deliverable, or the daily update Champ asked for (for example "Done / Next / Blocked on whom" by 6 PM IST). A deliverable may span two days, never silently; say so with the new ETA.
 3. Friday: one-page weekly report (shipped, learned, blocked, next week) plus a 15-minute demo.
 4. Blocked? Pull from the Fallback Backlog. Never idle. Stuck more than two hours on one thing: ask. Asking early is a strength signal.
 
 ## Step 5: Orientation content
 
-1. **Glossary**: 10 to 15 terms they will hear in week one (entities, product names, project jargon), one plain line each. Source from the vault glossary (`_config/glossary.md`) when working in Celsus. A term missing there is defined in the sense the sponsor used it on the source call (read the transcript lines around it) or from its `Atlas/` note, never from general knowledge, and a product the call did not name stays off the list. One plan defined "decision model" as a hand-written scoring rule while Deep meant a small, cheap model that returns a yes/no at a fraction of an LLM call's cost (`Atlas/Decisions/Local Decision Model Evaluation.md`), and gave Champ IQ an architecture no source states.
+1. **Glossary ("Words we use")**: 10 to 15 terms they will hear (entities, product names, project jargon), one plain line each. Source from the vault glossary (`_config/glossary.md`) when working in Celsus. A term missing there is defined in the sense the sponsor used it on the source call (read the transcript lines around it) or from its `Atlas/` note, never from general knowledge, and a product the call did not name stays off the list. One plan defined "decision model" as a hand-written scoring rule while Deep meant a small, cheap model that returns a yes/no at a fraction of an LLM call's cost (`Atlas/Decisions/Local Decision Model Evaluation.md`), and gave Champ IQ an architecture no source states.
 2. **Who to ask**: at most six people, each with role, "go to them for", and channel.
 
-## Step 6: Fallback backlog (mandatory)
+## Step 6: Fallback backlog (mandatory for onboarding)
 
 Six to eight useful self-serve tasks specific to this person and project. This is the "no aimless interns" guarantee.
 
 ## Step 7: Success criteria
 
-Four to six measurable Month 1 outcomes the sponsor can verify in minutes ("X answers query Y in under 30 seconds", "zero high-severity findings").
+Four to six measurable outcomes the sponsor can verify in minutes ("X answers query Y in under 30 seconds", "zero high-severity findings").
 
 ## Step 8: Guardrails
 
@@ -98,85 +123,69 @@ Four to six measurable Month 1 outcomes the sponsor can verify in minutes ("X an
 - No em dashes or en dashes anywhere, including date ranges ("Aug 13 to Sep 11").
 - Never name a delivery vendor in anything the intern will forward outside the company.
 
-## Output 1: the dashboard (primary)
+## Output 1: the live page (primary)
 
-Single self-contained HTML file built through `frontend-design` with the company brand skill's tokens (Champions Group: orange #F26722 on white, Soft Peach #FFF4EC tints, Ink #1A1A1A, Inter plus JetBrains Mono for code; other entities per their brand skill). Plan data is a JS array (weeks -> days -> tasks {t, h} plus deliv and dh), rendered dynamically.
+Self-contained HTML page built through `frontend-design` with the company brand skill's tokens (Champions Group: orange #F26722 on white, Soft Peach #FFF4EC tints, Ink #1A1A1A, Inter plus JetBrains Mono for code; other entities per their brand skill), light and dark themes. Plan data is one JSON per person (weeks -> days -> tasks {text, more} plus deliverable, checkpoint, areas, owes, who, glossary), rendered by one shared template.
 
 ### Layout contract (desktop; phone stacks in the same order)
 
 ```
 +-------------------------------------------------------------------------+
-| Brand · {Name} · Month 1 · Day 12 of 22          Sponsor strip: ON TRACK |
-+-----------------------------------------+-------------------------------+
-| TODAY  Thu 27 Aug · Standardization     | MONTH MAP                     |
-| transforms                              | Ramp  [1][2]                  |
-|  [ ] task 1                        (?)  | Wk 1  [3][4][5][6][7*]        |
-|  [ ] task 2                        (?)  | Wk 2  [8][9][10][11][12*]     |
-|  [ ] task 3                        (?)  | Wk 3  [13][14][15][16][17*]   |
-|  Deliverable: Transform module     (?)  | Wk 4  [18][19][20][21][22*]   |
-|  [ ] shipped                            | done · today · next · demo    |
-|  Standup template  |  Ship-note template| Friday: Week 2 demo, in 2 days|
-+-----------------------------------------+-------------------------------+
-| WHO TO ASK  [Sponsor] [Buddy] [Collaborator] [Reviewer]  (cards, max 6) |
+| Brand · {Name} · role          Day 6 of 19 · 12 of 44 done · Synced     |
+| One-line headline for the month (?)                                      |
++------------------------+----------------------+-------------------------+
+| TODAY  Tue 6 Oct       | THIS WEEK            | WHAT CHAMP OWES YOU     |
+|  [ ] task 1       (?)  |  Mon: tasks          |  item (?)               |
+|  [ ] task 2       (?)  |  Tue: tasks (today)  | WHO TO ASK (cards)      |
+|  Deliverable (?)       |  ...                 |                         |
++------------------------+----------------------+-------------------------+
+| Week 1 | Week 2 | Week 3 | Week 4 | Week 5   (five columns, full width)  |
+|  bar, deliverable, days with ticks, Friday note box per week            |
 +-------------------------------------------------------------------------+
-| DELIVERABLE STRIP  o---o---o---●---o---o---o   4 shipped · 18 to go     |
-+-------------------------------------------------------------------------+
-| Week 1  |  Week 2  |  Week 3  |  Week 4  (tabs; one week open at a time)|
-|   day cards, today open, others collapsed, each with tasks and hints    |
-+-------------------------------------------------------------------------+
-| Glossary (chips, tap to reveal) · Backlog · Success criteria · Sponsor  |
-| view · Your background (collapsed) · Progress code                      |
+| Every day · Where your time goes · Month is done when · Weekly targets  |
+| Handoffs · Words we use · Next three months   (auto-fit cards)          |
 +-------------------------------------------------------------------------+
 ```
 
 ### Required features
 
-1. **Today panel, first thing on screen.** Picks the day from the real date: before the start date it shows Day 1 with a "starts {date}" note; after the plan it shows the Month 1 review. Shows the day's focus, its tasks with checkboxes and "?" hints, the deliverable with its "What good looks like" panel and a shipped checkbox, and the standup and ship-note templates as one-tap copy blocks. The page accepts `?today=YYYY-MM-DD` in the URL so the resolver can be tested without changing the system clock.
-2. **Month map.** A grid of one cell per working day in week rows, each cell showing the day number and a two-word label, coloured by state (done, today, upcoming, demo day), and clickable to open that day. The map is the "where am I" answer and must be visible in the first desktop viewport, and within the first 1.5 phone viewports.
-3. **Progress that does not discourage.** The primary number is "Day X of N"; percent complete and per-week bars are secondary. No lone 0% ring in the hero.
-4. **Next Friday callout.** The upcoming demo or report, with days remaining, inside the month map.
-5. **Who to ask as cards**, not a table: name, role, ask them for, channel. At most six. Sticky rail on desktop, a horizontal scroll row on phone.
-6. **Deliverable strip.** One node per deliverable on a horizontal line, filled when shipped, with the count beside it.
-7. **Week sections, all open by default.** Every week renders expanded so the intern sees the whole month in one pass; each is still a `<details>` so they can close one while working. Do NOT ship one-open-rest-collapsed: with five weeks that hides over half the page behind four bare summary bars. Today's day card may be emphasised, but no week is collapsed on load.
-8. **Sponsor strip.** One line at the top: ON TRACK, WATCH, or BEHIND, computed from working days elapsed versus deliverables shipped (behind when shipped falls two or more below elapsed days), with a "Sponsor view" tab listing success criteria, deliverable status, and any deliverable that slipped past its ETA. This is the ten-second answer for the manager.
-9. **No wide tables on the dashboard.** Glossary renders as tap-to-reveal chips or a two-column definition list; skills mapping is a collapsed two-column list; everything becomes single-column cards below 540px. Any table wider than two columns is a build error.
-10. **Persistence.** localStorage keyed per person (`{name}-onboarding-v1`) plus "Copy progress code" and "Restore from code" (base64 JSON) for device moves. Server sync is bring-your-own backend if ever needed.
-11. **Responsive discipline.** Fluid SVGs (viewBox plus width 100%), auto-fit grids, breakpoints around 860px and 540px, 44px touch targets, `prefers-reduced-motion` support. Phone shows the top five things (today, month map, who to ask, next Friday, progress) before anything else.
-12. **Hosting.** Works as one file on Netlify or ChampBeam Beam Pages, under 2 MB, inline JS allowed.
+1. **Today panel, first thing on screen.** Picks the day from the real date in India time: before the start it shows Day 1 with a "starts {date}" note; on a weekend or holiday it shows the next working day; after the plan it shows the last day. Shows the day's tasks with checkboxes and "?" bubbles, the week's deliverable and checkpoint. The page accepts `#d-MM-DD` in the link (artifacts drop query strings) so the resolver can be tested without changing the system clock.
+2. **Month view.** All weeks as columns with a progress bar each, today highlighted, past days muted.
+3. **Progress that does not discourage.** The primary number is "Day X of N"; tasks done is secondary. No lone 0% ring in the hero.
+4. **Friday note box per week** (shipped, next, blocked), saved with the ticks.
+5. **Who to ask as cards**, not a table: name and what to ask them for. At most six.
+6. **What Champ owes you**, always visible near the top.
+7. **Daily update template** with a copy button when the person has a daily update (for example the 6 PM "Done / Next / Blocked on whom").
+8. **No wide tables on the page.** Glossary and handoffs render as two-column definition lists that stack below 480px. Any table wider than two columns is a build error.
+9. **Persistence.** Ticks and Friday notes sync to Champ through the Artifact `db` capability (one doc, `progress/main`, with `tasks` and `notes` maps, merged with `update`), with localStorage as the fallback when the viewer is signed out or has view-only access. A status chip says which: "Synced with Champ", "Saving on this device only", or "View only: ask Champ for edit access". Champ reads progress with ArtifactData `list` on `progress`.
+10. **Responsive discipline.** Auto-fit grids, breakpoints around 1100px and 700px, 20px checkboxes with comfortable spacing, `prefers-reduced-motion` support. Phone shows today, this week, owes and who to ask before the month.
+11. **Hosting.** Publish each person's page as its own Claude artifact (declare `capabilities: {db: {}}`) so it is a live site Champ can update at the same link. Keep the plan as data (one JSON per person) plus one template and a `build.js`, saved in the vault next to the plan, so any update is: edit the JSON, rebuild, republish to the same URL. Keep task order stable so saved ticks line up. Remind Champ to share each link with the intern with Contributor access. Reference implementation: `Efforts/Active/Accelerator Team October 2026/sites/` (README lists the live links).
+12. **Full width.** Use the whole screen on desktop. No narrow centered column with dead space either side.
 
 ## Output 2: Markdown narrative plan (vault)
 
-Save both files to `Efforts/Active/{Name} Onboarding/` with frontmatter (type: effort, status, company, person, owner, start-date, tags), real calendar dates, five-day weeks, and `[[wikilinks]]` that pass `_config/link-policy.md`. Link from the person's `Atlas/People/` note. The Markdown plan holds the full skills mapping, the month arc, and the success criteria in prose; the dashboard holds the daily surface.
-
-## When the new joiner goes quiet: verify the artifact before judging the person
-
-A sponsor reporting "they are doing nothing" is a symptom with three candidate causes, and the deliverable I built is one of them. Check in this order before writing any performance language into a reply, a mail or a card:
-
-1. **Does the plan file actually work?** A single syntax error in the generated JS data array (a doubled `const`, a stray comma) makes the whole page render with zero tasks, so the intern opens a dashboard that says "0 of 0 tasks done" and has literally nothing to do. Extract the inline script, `node --check` it, load the file headlessly (Playwright `chromium`, `file://` URL), assert the Today panel has N tasks and the counter reads "N of M tasks done" with M greater than zero, then open a screenshot. Syntax errors on a `file://` page often do not surface as uncaught page errors, so assert on rendered text, not on the console being quiet.
-2. **Do they have what the plan's day one requires?** Compare the day one tasks against the sponsor's own "what you owe them" list (admin rights, repo access, mailbox, keys) and against any access request in the mailbox. A blocked day one reads identically to idleness.
-3. **Is the attendance source trustworthy?** Check the HR/time tool directly. Roster rows routinely carry mismatched shift labels (General, Night and Mid Day on one person), and late-login or early-logout alerts derived from them are noise. State which source you checked and which you could not (chat apps, badge data).
-
-Only then describe behaviour, and describe it as evidence: what was and was not received, from which channel, not "they are not working". If a source note conflicts with known facts about the person (a departure or replacement row naming someone who is not leaving), correct the record where it lives and leave a dated correction note, because a misattributed meeting-summary name becomes an action item somebody acts on.
+Save both files to `Efforts/Active/{Name} Onboarding/` (onboarding) or the team's month folder such as `Efforts/Active/Accelerator Team October 2026/` (monthly plans) with frontmatter (type: effort, status, company, person, owner, start-date, tags), real calendar dates, five-day weeks, and `[[wikilinks]]` that pass `_config/link-policy.md`. Link from the person's `Atlas/People/` note. The Markdown plan holds the full skills mapping, the month arc, and the success criteria in prose; the page holds the daily surface.
 
 ## Verify (mandatory before delivery)
 
 Run the `visual-verify` gate at 390 and 1440, open the screenshots with the Read tool, and add these checks specific to this skill:
 
-1. **First-screen test.** In the 1440px top screenshot, the Today panel and the month map are both visible without scrolling. In the 390px screenshot, the Today panel is complete within the first viewport and the month map begins within the first 1.5 viewports.
-2. **Today test.** Load the page with `?today=` set to a mid-plan date, a pre-start date, and a post-plan date; confirm the Today panel resolves correctly for each.
-3. **Five-second test.** From the top screenshot alone, write what the intern should do today and when the next demo is. If you cannot, the layout failed.
-4. **Completeness count.** Every day has two to four tasks, one deliverable, a hint on every task, and a "What good looks like" on every deliverable. Print the counts.
-5. **No clipped tables.** At 390px, no element has a scrollWidth larger than the viewport; the audit names the culprit if one does.
-6. **Names.** Every person named on the page appears in a Deep-confirmed source.
-7. **Space utilization.** Measure `scrollHeight` with every week open, then with the default load state. Hidden content behind collapsed sections must be under a third of the page. If it is more, the accordions are hiding the product, not decluttering it. Zero em or en dashes (`grep -cP '\xe2\x80[\x93\x94]' <output.html>` must print 0).
-8. `node --check` on the extracted script; zero em or en dashes; and a headless render assertion that the Today panel holds at least one task and the progress counter's denominator is greater than zero, with a screenshot of that render read before delivery. A green `node --check` proves the script parses, not that the page populates, so the render assertion is the check that catches a silently blank plan.
+1. **First-screen test.** In the 1440px top screenshot, the Today panel and This week are both visible without scrolling. In the 390px screenshot, the Today panel is complete within the first viewport.
+2. **Today test.** Load the page with `#d-MM-DD` set to a mid-plan date, a weekend or holiday, and a post-plan date; confirm the Today panel resolves correctly for each.
+3. **Five-second test.** From the top screenshot alone, write what the person should do today and when the next demo is. If you cannot, the layout failed.
+4. **Plain-language test.** Average task line under 12 words; every internal name on the page is in "Words we use"; no line reads like a spec.
+5. **Completeness count.** Every working day has two to four tasks, every week a deliverable, and a "?" hint wherever the line needs one. Print the counts, and for updates confirm no task or date from the previous version was lost.
+6. **No clipped content.** At 390px, no element has a scrollWidth larger than the viewport.
+7. **Names.** Every person named on the page appears in a Deep-confirmed source.
+8. `node --check` on the extracted script; zero console errors; zero em or en dashes in the output.
+9. **Sync pass.** After the first publish, one probe write to `progress/main` at `as_level: interact`, one `list`, then delete the probe.
 
 Zero FAILs before delivery. If no browser is available, say so and label the output unverified.
 
 ## Delivery note
 
-Two lines: where the files are, and the verification numbers (page heights at 1440 and 390, first-screen test result, task and deliverable counts). The sponsor reads about a third of any message; lead with those.
+Two lines: the live link (or the links table for a team), where the files are, and the verification numbers. Remind Champ to share each link with the person. The sponsor reads about a third of any message; lead with those.
 
 ## Reference implementations
 
-Content tone and hint granularity: `Efforts/Active/Prudhvi Onboarding/` (68 task hints, 22 deliverable hints, DuckDB versus Mongo bake-off day, security-hardening convergence day). Match that depth of guidance. Do not copy its layout; it predates this layout contract and is the list-not-map structure this version replaces.
+Language, layout, sync and hosting: `Efforts/Active/Accelerator Team October 2026/sites/` (nine live pages; `BRIEF.md` is the writing standard). Content depth and hint granularity for onboarding: `Efforts/Active/Prudhvi Onboarding/` (68 task hints, 22 deliverable hints). Do not copy its layout or its wording style; both predate this version.

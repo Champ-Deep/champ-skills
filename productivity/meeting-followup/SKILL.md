@@ -91,7 +91,7 @@ A table with: owner, commitment (verbatim where possible), due date (absolute, n
 ### Step 3: Draft every DEEP OWES deliverable
 
 For each commitment, produce the actual artifact: the plan, the document, the reviewed script, the email.
-Drafts only, never send anything externally. Ground every claim in the transcript or vault; mark assumptions
+Drafts by default. When Champ asks for the mails to go out, send them instead of leaving drafts: informational content only, never a decision made on his behalf, then follow `mail-send-and-agent-handoff` (format check, Sent Items check, tell Hermes so it deletes its matching draft). Ground every claim in the transcript or vault; mark assumptions
 with CONFIRM flags rather than inventing specifics. Before relying on an artifact (deck, doc, spreadsheet)
 pulled from mail or the vault, open it and confirm it is the current version: filenames and subjects get
 reused across rounds, so an attachment that matches by name can be an earlier iteration. Verify by content
@@ -138,11 +138,12 @@ vault note.
 
 ## Edge cases
 
-- Multiple meetings in one day (sweep mode): one ledger per meeting, one consolidated report, commitments
+- Before calling any follow-up unsent, read Sent Items: Champ often sends the drafts himself, and his Hermes agent may already have drafted or sent the same follow-up. Read Drafts too and do not make a second copy.
+- Multiple meetings in one day (sweep mode): sources for each meeting are the calendar, Zoom summaries, Wispr Flow notes, Sent Items and Drafts; one ledger per meeting, one consolidated report, commitments
   merged into a single YOU OWE list sorted by next-touchpoint date.
 - A commitment already satisfied by an existing vault artifact: link it, do not rebuild it.
 - Meeting with no commitments by Deep: run intake, produce the chase list, skip drafting.
-- Sensitive or external-facing drafts (client emails, offers): always drafts, clearly labeled, never sent.
+- Sensitive or external-facing mails that commit Champ (offers, pricing, terms, anything he has not decided): always drafts, clearly labeled, never sent.
 - A "call vs paper" comparison cites the counterparty's newest document per clause, not the first one read.
   List every dated written version first (proposal, draft agreement, MOU), then fill each "in writing"
   cell from the latest one that covers it. A schedule that quoted an 11 Nov "standard or expedited" offer
