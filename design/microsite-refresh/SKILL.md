@@ -18,7 +18,7 @@ Use this for any of Deep's marketing microsites (SellerLedger and the other Cham
 
 Trigger on: "use the microsite refresh plugin", a refresh of SellerLedger or another Champ site property, an intake contract run (site.json, catalog.json, page-map.json), or "rebuild the microsite and ship the handoff". Not for design-system work, live-site audits, or content-only edits; this is the build-and-ship pipeline.
 
-The plugin is the procedure; this skill is the entry point and the pitfalls. The authoritative step by step (intake contracts, signature hero workshop, build, agent-ready audit, preview and ship) lives in the plugin's own skill at `skills/refresh-site/SKILL.md` inside the repo. Read that file first and follow it; everything below is what that document assumes you already know.
+The plugin is the procedure; this skill is the entry point and the pitfalls. A copy of the plugin's own skills (refresh-site, site-intake, signature-hero, scroll-craft, agent-ready, ship-page, v0.4.0) also lives in `design/skills/` of this repo, for agents that cannot clone the plugin repo; the plugin stays the source. The authoritative step by step (intake contracts, signature hero workshop, build, agent-ready audit, preview and ship) lives in the plugin's own skill at `skills/refresh-site/SKILL.md` inside the repo. Read that file first and follow it; everything below is what that document assumes you already know.
 
 ## Entry
 

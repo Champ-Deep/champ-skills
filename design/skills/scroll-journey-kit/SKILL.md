@@ -13,6 +13,9 @@ Source of the micro-interactions: MicroKit (github.com/henriquegpb/microkit, mic
 
 The working kit is in the Celsus vault at `Other/Skills/lakekit/`: `lakekit.css`, `lakekit.js`, `lakekit-demo.html` (every effect on one page), `README.md`, and `LakeB2B_Living_Data_Globe_reference.html` (the full pinned journey into a WebGL globe). Copy `lakekit.css` and `lakekit.js` into the page; do not retype them. When the vault is not mounted, build the same attributes from the table below and the rules in this file.
 
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
+
 ## Workflow
 
 1. **Plan the journey before layout.** Pick the scenes: (1) opening, (2) the hero object the visitor can interact with (globe, map, product, dashboard, calculator), (3) content sections, (4) finale. Name the interactive thing in scene 2. A page with no interactive scene still gets scene 1 plus interactive sections.
