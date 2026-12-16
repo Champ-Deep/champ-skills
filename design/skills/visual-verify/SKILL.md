@@ -94,6 +94,15 @@ is absent, run the other steps and then write "timing unverified, no test hook"
 in the report rather than letting a clean interaction probe stand as proof the
 clock works.
 
+A scene-by-scene story (stepper, "one scene per decision") gets a copy-to-control
+check, because a probe that exercises every `<select>` it finds passes a scene that
+has none. For each scene, assert in the DOM that a headline worded as a choice
+("Choose", "Decide", "Select") has a control with at least two real options, that
+every control or label the copy names ("choose 'Run it for me'") exists by that
+text, and that every state the copy promises (a hold, an exit) is reachable. One
+buyer journey passed its own gate with a dead "Run it for me" reference and a
+"Choose which plants to watch" scene that offered no choice.
+
 ## Step 1: Audit — the machine pass
 
 ```bash
