@@ -57,7 +57,9 @@ Everything gathered here can end up in a public video. Never carry secrets, API 
 
 ## 2. Plan
 
-Write `brag-plan.md`: the angle, the hook, 2-3 highlights, the punchline, tone, visual identity, and a scene-by-scene storyboard with durations that sum to the target.
+Start from references, never from a blank page: pick 2 or 3 launch videos the user likes (or find them on X, Pinterest or Cosmos), name in the plan what to take from each (pacing, a transition, a type treatment), and copy the move, not the content.
+
+Write `brag-plan.md`: the angle, the hook, 2-3 highlights, the punchline, tone, visual identity, the references, and a scene-by-scene storyboard with durations that sum to the target.
 
 If the user points at one part, a new version, a new feature, one angle, make this the focus of the video.
 
@@ -98,6 +100,23 @@ Write the music and sound effects as one piece: effects in the same key and the 
 Build it with whatever works on this machine. If you draw the video in a browser, make every frame a pure function of time and wait for fonts and images to load before capturing each one.
 
 Before the full render, look at stills from every scene *and* from mid-transition, and fix overflow, collisions, and low contrast. A plain crossfade between two busy layouts makes a muddy double exposure; stagger it (old content out, then new content in) or dip through the background. Then render `brag.mp4`.
+
+### Watch and listen to the render
+
+Stills before the render miss what only playback shows. Review the encoded file itself, fix, re-render, and repeat until all three are clean. The first cut is never the final one; expect several rounds.
+
+```bash
+V=brag-output/brag.mp4; W=brag-output/work
+# Watch: contact sheet of the real render at 2 fps; open it and look.
+ffmpeg -v error -y -i "$V" -vf "fps=2,scale=320:-2,tile=6x5" -frames:v 1 "$W/render-sheet.jpg"
+# Stutter: a lone repeated frame inside motion (keep, drop, keep). Prints its time.
+ffmpeg -i "$V" -vf mpdecimate -loglevel debug -f null - 2>&1 | awk '/ (keep|drop) pts/{s=($0~/ drop pts/)?"d":"k"; match($0,/pts_time:[0-9.]+/); t=substr($0,RSTART+9,RLENGTH-9); if(p2=="k"&&p1=="d"&&s=="k") print "STUTTER " t1 "s"; p2=p1; p1=s; t1=t}'
+# Listen: gaps over 0.4 s, peak level, and audio length against video length.
+ffmpeg -i "$V" -vn -af silencedetect=n=-45dB:d=0.4,volumedetect -f null - 2>&1 | grep -E 'silence_(start|end)|max_volume'
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 "$V"
+```
+
+A STUTTER line is a frame the renderer repeated mid-motion (a slow ease can also trip it, so pull that frame pair and look before fixing). `max_volume` above about -1 dB clips; any silence the plan did not ask for is a gap in the mix; audio and video durations differ by more than a frame means drift. Scrub the flagged times in the render, not in the preview.
 
 ## 4. Deliver
 
