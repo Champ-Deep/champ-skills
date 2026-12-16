@@ -22,6 +22,12 @@ Use when an approved UI PR is stacked on a base that never merged (the rep shell
 - jsdom 31 computes an unresolved `var()` stroke or fill as `none`, so `toHaveStyle({ stroke: "var(--x)" })` fails on main while the element is right. Assert on the inline `style` attribute.
 - After adapting, delete each carried wire once and require red (the filter param in the fetch, the prop the page passes down).
 
+## Inline editors built on MultiSelect
+
+- A `MultiSelect` mounted on demand (the tag editor behind a plus button) must mount with `defaultOpen`. Without it the editor appears closed: focus drops to BODY, the list sits at `opacity: 0` and inert, the closed trigger paints its placeholder span next to the input's, and the outside-click listener (only live while open) never fires, so an abandoned editor stays forever. Escape unmounts the editor, so send focus back to the opener yourself (a keydown capture on the wrapper plus a ref).
+- `disabled={busy}` on the MultiSelect drops focus to BODY in Chromium during every save, while jsdom keeps it. Refocus the input when busy clears, and arm the jsdom test by blurring by hand mid-save behind a gated fetch.
+- Prove editors with a keyboard-only walk (`page.keyboard` from Tab, print `document.activeElement` after each key). `locator.fill()` focuses the input itself and hides every one of these states.
+
 ## Proof without the dead base's fixture server
 
 - `/Users/deep/.worktrees/t_769636a1/harbinger/.data/rv3.db` (user id and email `qa-seeded@example.test`) already has mailboxes with capacity, so the Overview queue renders real rows once drafts exist. Copy it, never open it in place. Seed drafts with a non-null `pilot_meta` or `/review` returns none.
