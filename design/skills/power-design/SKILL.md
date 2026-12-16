@@ -108,6 +108,16 @@ Run this checklist as part of the pre-emit checklist above, not as an afterthoug
 
 ---
 
+## HTML deck navigation gate
+
+An interactive HTML deck is presented with a keyboard or clicker on a projector, so check the presenting path, not just the pixels:
+
+- **Fit at 1280x720 and 1920x1080.** Every slide, nav included, fits without page scroll at both. A deck verified only at 1440x900 scrolled on three of eight slides at 720p, hiding the nav.
+- **Clicker keys.** Handle PageDown/PageUp as well as the arrows, Home and End; most presentation remotes send PageDown/PageUp.
+- **No ring on the moved heading.** Moving focus to the slide heading after an arrow key makes it match `:focus-visible`, so a global focus ring boxes every headline on screen. Add `h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}` and keep rings on real controls.
+- **Disabled must look disabled.** An id rule like `#next{background:#1a1a1a}` outranks `button:disabled`, so the last slide shows a live-looking Next. Style `#next:disabled` explicitly and read `getComputedStyle` on the last slide.
+- **Logo at brand minimum.** Footer wordmarks still obey the brand skill's minimum width (Champions Group: 160px digital), not a token 80px.
+
 ## After emitting
 
 1. Save the file to disk (use the Write tool).
