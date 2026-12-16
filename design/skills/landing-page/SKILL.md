@@ -164,6 +164,7 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | "Trusted by teams worldwide" with no names | Name three, or say nothing |
 | Copy that hedges: helps you to potentially improve | State the claim |
 | Em-dashes in generated copy | A recognisable tell. Restructure the sentence. |
+| Headline or paragraph ending on a single orphan word | Set `text-wrap: balance` on headings and `text-wrap: pretty` on body copy |
 | The stat strip or closing band repeated near the end to fill length | Say it once. End on the strongest close, not a recap |
 | A section that needs a paragraph to explain itself | Fails the one-sentence test. Split it or show it with a real image |
 

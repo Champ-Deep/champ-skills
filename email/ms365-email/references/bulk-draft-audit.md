@@ -53,12 +53,14 @@ Partition, first match wins, so the counts sum to the folder total:
 | needs-confirm | blocking flag: `bot-header` or `confirm-tag` | Cannot go out until Deep answers; a confirmation-table row |
 | empty-to | no `toRecipients` | Read the body before classifying: a scraped-lead note or an internal question with no addressee is scratch and gets deleted, a real thread missing an address is blocked and needs the address from Deep |
 | stale | `age_days >= 6` | Old enough that it needs a reason to still exist; list for deletion unless a live thread supersedes it |
-| ready | everything else | The send list |
+| needs-review | everything else | No initial blocker detected. Not cleared to send. |
 
 Rules:
 
 - Age is `lastModifiedDateTime` (fallback `receivedDateTime`) minus now, computed in code. Never eyeball dates from the listing, and state the threshold used: it is a heuristic, not a policy.
-- Advisory flags (spam words, dashes, markdown) do not move a draft out of ready or stale. They are edits for the redraft pass, not blockers.
+- Test for all unresolved fill-ins, not just CONFIRM. AMOUNT, BOT, template fields, incomplete tables and free-text TBD require review. A valid bracketed ticket ID is not a placeholder. Check required figures against the request and source even when no marker exists. See SKILL.md, Check the numbers the message owes.
+- Join to Sent by conversation and chronology. A later send is a reason to compare the actual answer, not automatic proof that the draft was used. Flag overlapping copies, newer inbound replies and dates outside coverage. Check Sent for leaked markers, separating author text from quoted history. Do not call unmatched drafts rejected or clear to send.
+- Advisory flags (spam words, dashes, markdown) do not move a draft out of needs-review or stale. They are edits for the redraft pass, not blockers.
 - Name the signal that decided each non-ready draft. "13 days old" and "superseded by a reply that already went out" both end in delete, but only one of them means the content was wrong, and Deep needs to know which.
 - Report the four counts beside the folder total and make them sum. A draft in two buckets or in none means the tally is wrong, and every downstream number inherits it.
 

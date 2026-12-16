@@ -19,8 +19,8 @@ person, with a human console as the secondary surface.
 
 Trigger on: "standalone application", "expose it via API or webhook or MCP", "make it
 agent-first", "simulated audience or simulated users for testing messaging", "bring X
-and Y into one suite", or any new tool where an agent, not a person, is expected to
-call it first. Not for a feature inside an existing product (use that product's
+and Y into one suite", an admin creating or tuning bots or channels for their team, or any new tool where
+an agent, not a person, is expected to call it first. Not for a feature inside an existing product (use that product's
 development skill) and not for an MCP server on its own (use `mcp-builder`).
 
 Each step gates the next.
@@ -42,6 +42,18 @@ metered like an API. Before any outside caller, settle three things:
   query, never from a model.
 - Where inference cost sits. A read-only tool backed by rules costs us no model spend;
   a tool that calls a model per request does, and needs its own cost line.
+
+### Pick the lightest agent pattern that fits
+
+When an agent or multi-agent workflow is genuinely needed, climb this ladder from simplest to heaviest instead of defaulting to a full orchestrator:
+
+1. **Tool agent:** one agent calling external systems via MCP or API (Gmail, Notion, HubSpot, Treg) for direct actions.
+2. **Skills agent:** one agent executing a repeatable SOP encoded once in a skill for consistent recurring outputs.
+3. **Router agent:** an intake classifier that reads incoming work and dispatches each item to the right downstream workflow or lane (support vs sales lead, triage).
+4. **Sequential agents:** a fixed chain where each stage hands off to the next with a check at every boundary (prefer ICM folder stages before custom multi-agent framework code).
+5. **Parallel agents:** N independent workers running simultaneously on separate items, with a final step that stitches and reconciles the results.
+6. **Human-in-the-loop (HITL) agent:** the agent completes all prep and pauses for explicit human approval before external side effects. Mandatory for anything touching money, clients, or outbound sends.
+7. **Orchestrator agent:** a main coordinator that decomposes open-ended goals and invokes specialist sub-agents dynamically. Use last, only when the work cannot be expressed as a simpler tool, skill, router, or pipeline.
 
 ## 1. Scope it standalone, before any code
 
@@ -123,6 +135,28 @@ never a weakened assertion.
 - Vendor third-party skill sets with a provenance pin (a SOURCE_SHA file naming the
   upstream repo and commit) and their licence, so the rules can be re-synced and
   attributed.
+
+## 7. Team bots are versioned configuration, never privilege
+
+When an admin creates or tunes bots and channels for their team:
+
+- One runtime, saved configurations: name, purpose, instructions, member and
+  legal-entity grants, an allowlist of enabled tools, pinned knowledge sources. A
+  product line that needs its own runtime, data or deployment is a separate app per
+  step 1, not another configuration inside the first product.
+- Grants are enforced in code. Instructions, uploaded files and retrieved content
+  must never be able to enable a tool, widen a grant, relax a policy or reach code
+  execution; assert it with the same test you would run against an unauthenticated
+  request, using a hostile channel prompt as the payload.
+- Configuration rights and data rights are different roles. An admin who edits
+  prompts does not inherit reads on every entity's documents, and the platform
+  operator is not a backdoor to tenant data.
+- Publish as a version: preview against sample data, publish, roll back, and stamp
+  the config version onto every result, so an answer traces to the instructions that
+  produced it and a rollback provably changes behavior.
+
+Money, withholding and tax features carry their domain rules in
+`references/financial-evidence-rules.md`.
 
 ## Handoff
 

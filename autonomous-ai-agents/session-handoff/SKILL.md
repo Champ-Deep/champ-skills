@@ -1,7 +1,7 @@
 ---
 name: session-handoff
-description: Use when handing off to a model or a source with no connector. Writes handoff.
-version: 1.0.0
+description: Use when work passes to another model or agent system.
+version: 1.1.0
 author: Deep (Champions Group)
 license: internal
 ---
@@ -12,11 +12,12 @@ license: internal
 
 Use when a session's work must pass to another model. The receiver knows nothing of this chat, so the handoff file is its whole context.
 
-Two modes. Pick one and state it in the header.
+Three modes. Pick one and state it in the header.
 - EXECUTE: a stronger model planned the work, a cheaper model runs it.
 - REVIEW: a cheaper model produced the work, a stronger model checks it and improves it.
+- COMPARE: a peer agent system builds the same deliverable from the same inputs, and both outputs are scored on a rubric locked before either result is seen (see "Comparison challenge handoffs").
 
-A third variant exists when the owner delegates thinking, not typing: mark it `EXECUTE, design-first` (see "Design-first handoffs" below).
+The design-first variant exists when the owner delegates thinking, not typing: mark it `EXECUTE, design-first` (see "Design-first handoffs" below).
 
 ## Where it lives
 - Vault effort folder: `<Efforts folder>/HANDOFF <YYYY-MM-DD> <topic>.md`, with `handoff-assets/` beside it for images and files.
@@ -24,7 +25,7 @@ A third variant exists when the owner delegates thinking, not typing: mark it `E
 - Never write to TASKS.md or dashboard.html.
 
 ## Sections, in this order (write "none" where empty)
-1. **Header.** Mode (EXECUTE, EXECUTE design-first, or REVIEW), date, sender model, intended receiver, goal in one sentence, deadline. In design-first, the header also states which instruction is current and which it supersedes.
+1. **Header.** Mode (EXECUTE, EXECUTE design-first, REVIEW, or COMPARE), date, sender model, intended receiver, goal in one sentence, deadline. In COMPARE, the deliverable is the challenge pack, so these sections are recorded in the vault HANDOFF file only: the pack carries START-HERE.md instead. In design-first, the header also states which instruction is current and which it supersedes.
 2. **State at handoff.** What is done, with file paths. Nothing else.
 3. **Decision log.** One row per decision: decision, options considered, why chosen, what would change it. Include rejected options and the reason they were rejected. The receiver does not reopen a rejected option without new evidence.
 4. **Evidence ledger.** Every fact tagged one of:
@@ -40,6 +41,7 @@ A third variant exists when the owner delegates thinking, not typing: mark it `E
 9. **Mode-specific block.**
    - EXECUTE: numbered steps with exact commands or paths, a verification command after each step, and a stop-and-report rule for anything off-plan.
    - REVIEW: check the sender's evidence first, then the decision log for consistency, then the artifacts. Output one verdict per artifact (accept, fix, redo) and a correction list with reasons. Name any item that needs the stronger model to re-run.
+   - COMPARE: no numbered steps here; "Comparison challenge handoffs" carries the procedure. The vault file logs state, decision log, evidence tags, the pack's path and SHA, and where the returned artifact landed.
 
 ## Pasteable brief when the receiver is another harness
 
@@ -69,6 +71,18 @@ When the owner says the next session should think part of it out, that part must
 - Capability claims (what an API, provider or platform can read or do) come from primary documentation with a link and a retrieval date, not from memory. An unverified capability claim fails acceptance.
 - Make acceptance test the proposal's honesty: it names its cost, its failure mode, its single point of failure and its fallback.
 - When the brief changes mid-write, rewrite the file rather than layering the new plan on top. Put the current instruction and the superseded one in the header, and log the rejected version as a decision row with its reason so the receiver never rebuilds it.
+
+## Comparison challenge handoffs
+When Deep wants his other agent system to build the same deliverable so the two outputs can be compared, hand over a challenge pack: a ZIP the receiver runs alone, not a brief that describes your own work.
+
+1. **Strip your own output.** The pack holds only the shared inputs: starting page or document, reference assets, licences, condensed design rules, deliverable spec. Your finished artifact, its screenshots and the code written for it never enter the pack. A leaked answer measures copying, not capability.
+2. **Lock the rubric before you see their output.** Write SCORECARD.md first: weights per category, every item scored 5/3/0, and safety gates that void a build (transmits data, executes text the user typed as markup, needs a network to render). Ship it inside the pack so both sides report on one instrument, and state the rule on every item: untested scores nothing until checked, so gaps surface instead of hiding. A rubric written after seeing the competitor's output is a description of your own strengths.
+3. **Package for integrity and isolation.** Inputs plus `START-HERE.md` (the spec), `SCORECARD.md`, an empty `output/` the receiver writes into, and `MANIFEST.sha256` over every input with a stop-and-report line if a hash differs. Scan the pack first for absolute local paths, keys and tokens. Nothing may reference this machine: the pack is what Deep carries to the system he chooses.
+4. **Keep it portable.** Paths relative to the pack root, no Hermes tool names and no skill names the receiver cannot resolve: condense your design guidance into a file inside the pack. Receiver prompt (extract, read, execute, verify against the scorecard, return the artifact plus what failed, never a plan) lives in START-HERE or as a pasteable block for Deep.
+5. **Test both builds on one instrument.** Same browser, viewports and settings, evidence kept per build, untestable items recorded as unknown. Never gate a foreign build with the test script written against your own selectors: port the checks to behavior any build must show.
+6. **Name the blind spot in the verdict.** You cannot be a truly blind judge of your own build. Randomize A and B for the visual read where the harness allows, and label the judgment unblinded where it does not.
+
+Skeleton for step 2: `templates/challenge-pack-scorecard.md`.
 
 ## Rules
 - Re-read a file before quoting it. Do not quote from memory.

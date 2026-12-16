@@ -284,6 +284,7 @@ Rings, screenless fitness bands, and camera or audio glasses have no canvas. The
 - NEVER default to Inter, Roboto, Arial, Open Sans, Lato, Montserrat
 - Modular type scale with fluid sizing (`clamp` for display, `rem` for body)
 - Body: 16px minimum, 1.5+ line-height, max 65ch measure
+- No orphan words: set `text-wrap: balance` on headings and display titles so lines wrap evenly, and `text-wrap: pretty` on body paragraphs and leads so no block ends on a single word
 - No monospace as lazy "technical" shorthand
 
 **Color:**

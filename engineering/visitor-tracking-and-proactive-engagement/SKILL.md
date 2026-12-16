@@ -104,6 +104,10 @@ visits rather than assuming it.
 
 Count what the browser rendered, not what the payload contained, and read the console.
 
+## Earned Timing and Context-Matched Offers
+
+Pair proactive prompts with the brand-world trigger standard in `frontend-design-pro/references/brand-world-2027.md`: never fire promotional modals on page load; trigger only on earned engagement (scroll depth, section dwell, multi-page intent, return visit, or exit intent) and tailor the offer to behavior, traffic source, and buying intent while keeping consent and graceful degradation authoritative.
+
 ## Pitfalls
 
 - **Announcing what you watched.** Reciting a visit history proves the widget was

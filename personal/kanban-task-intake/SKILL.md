@@ -9,7 +9,7 @@ description: "Use when Deep hands over tasks, or asks about stuck cards and boar
 
 Never create a bare blocked card. For a human decision, use `needs_input` and the section 3 `DECISION` shape with A (recommended) first. Create one decision parent and make every preparation a `todo` child with `parents=[decision card]`. A DECISION inside a deliverable note also needs its own blocked needs_input card (floor+1, options verbatim, who acts on each); point the note's Reply line at it. Give it a dated TASKS.md row `[kanban:<id>]` too: the shelf ignores deadlines. Default = the no-action option.
 
-Current builds of the `kanban_create` tool accept `initial_status="blocked"` with `initial_block_kind` and `initial_block_reason`: use them, then confirm the `blocked` event and its reason with `hermes kanban show <id>`. Only when the tool rejects those parameters as unknown (older builds did, and the card then lands without its block state), create the decision card through the CLI from a body file, so the DECISION text survives shell quoting:
+Current builds of the `kanban_create` tool accept `initial_status="blocked"` with `initial_block_kind` and `initial_block_reason`: pass both, because `initial_block_reason` is required whenever the status is blocked and its absence fails the create call outright instead of defaulting. Then confirm the `blocked` event and its reason with `hermes kanban show <id>`. Only when the tool rejects those parameters as unknown (older builds did, and the card then lands without its block state), create the decision card through the CLI from a body file, so the DECISION text survives shell quoting:
 
 ```bash
 hermes kanban create "<title>" --body-file card.md --assignee default \
@@ -76,7 +76,7 @@ One pass creates and subscribes dozens of cards in under a minute; temp files av
 
 **Write scope as a boundary, not a literal instruction.** A card that says "lift this file, adapting imports only" blocks the moment the donor code contradicts it, because the worker cannot tell whether fixing a hard FK, a wrong default or a missing test is in scope. The block is the card's fault, not the worker's: state the intent ("minimal behavioral and schema changes inside these named files where the target requires them") next to what stays out (unrelated modules, other subsystems), and the worker proceeds without asking. A literal rule reads as precise but is the fragile version of a boundary.
 
-Then approve the boundary where it lands: comment the ruling on the card **and** on any sibling or sub-card that inherits the original wording, and unblock. Approvals exist only on cards, so a ruling scoped to one card leaves the next worker to guess the same boundary again.
+Then approve the boundary where it lands: comment the ruling on the card **and** on any sibling or sub-card that inherits the original wording, and unblock. Approvals exist only on cards, so a ruling scoped to one card leaves the next worker to guess the same boundary again. When the ruling splits scope or moves a workstream onto its own track, the same pass edits every planning document that still prints the old boundary (the PRD decision-table row, the implementation contract's scope line) and points it at the new home: routed workers read those files verbatim, so a doc left asserting the old boundary rebuilds it at the next card.
 
 **When a worker blocks because the brief conflicts with the source material, the brief is usually the defect.** Read the source lines it cites, decide the ruling, and write it into the source file itself (a doc, a spec, a copy pack) rather than only into a chat reply, then comment the ruling on the blocking card and `hermes kanban unblock`. The source file is what the next worker reads verbatim, so a conflict resolved only in chat re-litigates at the next card. The common shape is a blanket prohibition in the brief ("no client numbers", "no placeholders") that the real source violates; narrow the rule to what it was protecting (keep company facts, strip other clients' figures, keep a safe placeholder) instead of scrapping the copy.
 
@@ -161,17 +161,7 @@ Never treat an alert as a request to decompose the task again, and never create 
 
 ## 1b. Clearing a blocked backlog (`~/.hermes/scripts/kanban_clear.py`)
 
-Never present 300 blocked cards one by one. The sweep once carded every DEEP row individually, including September rows, and left 364 blocked cards. The fix is packs and expiry, then one reply line:
-
-```bash
-python3 ~/.hermes/scripts/kanban_clear.py triage      # ~/.hermes/cache/blocked-triage.md: EXPIRED / SEND / CALENDAR / KEEP, Deep approves the lists
-python3 ~/.hermes/scripts/kanban_clear.py expire      # archives EXPIRED (title dated more than 3 days past) with a comment, TASKS.md row stays
-python3 ~/.hermes/scripts/kanban_clear.py fold send   # one running inbox card carrying every send card's body, originals archived with a pointer
-python3 ~/.hermes/scripts/kanban_clear.py sheet       # RETRY / ACCESS / DECIDE sheet for what is left
-python3 ~/.hermes/scripts/kanban_clear.py apply "go t_a t_b; drop t_c; done t_d; retry all"
-```
-
-Buckets are regex on title and body, so Deep approves the triage lists before `expire` or `fold` runs. The sweep now never cards a send row alone (it goes into the day's `Send Pack <date>` inbox card) and never cards a row dated more than 3 days past (tagged `[kanban:stale]`).
+Two rules stay here whatever happens: never present the backlog card by card, and never run `expire` or `fold` before Deep approves the lists (buckets are regex on title and body, so a blind run sweeps live decisions into the pack). The sweep also never cards a send row alone (it joins the day's `Send Pack <date>` inbox card) and never cards a row dated more than 3 days past (tagged `[kanban:stale]`). Commands, bucket semantics and the reply line: `references/clearing-blocked-backlog.md`.
 
 ## 1c. Swipe triage: let Deep clear blocked cards one gesture at a time
 
@@ -298,9 +288,7 @@ Reply: "A on <task id>" (or comment on the card)
 
 The recommended option comes first and is the one that is reversible or cheapest. If no option can be recommended honestly, say "no recommendation, need X from you" and name X.
 
-One card, one question: swipe triage renders buttons from a single `DECISION:` with `A:`/`B:` options, so a card carrying two questions gets no buttons at all. Create a second card instead. Only when both rulings genuinely belong to one reply, stack them as `1.` / `2.` each with its own `A/B/C`, and instruct `Reply with the numbers, e.g. "1A 2B"`, so one message still answers both. Do not bury the second question in a comment: comments are evidence, not decisions.
-
-**Stacked questions must be stacked section 3 blocks, not prose with recommendations.** A numbered list where each item reads `1. Build order ... Recommended: yes` has no `A:`/`B:` lines, so swipe triage renders it as text with no buttons, no `Default if silent by` line and no `Reply:` line: exactly the shape this format exists to prevent, arriving from an architecture plan where the recommendation reads naturally as prose. Each stacked item gets the full shape (`DECISION` or bare `A (recommended)` / `B:` / `C:`), one default-by line for the whole card, and one `Reply with the numbers` line. Bundling is for rulings that are genuinely one reply (one plan, one reply); independent rulings get their own cards, because one card holding four unrelated questions is the backlog pattern the sweep then cannot triage.
+**One card, one question.** Swipe triage renders buttons from a single `DECISION:` with `A:`/`B:` options, so a card carrying two questions gets no buttons at all: create a second card, and never park the second question in a comment (comments are evidence, not decisions). Only when both rulings are genuinely one reply, stack them as `1.` / `2.`, each item a full section 3 block (`DECISION`, then `A (recommended)` / `B:` / `C:`, one `Default if silent by` line for the whole card, and `Reply with the numbers, e.g. "1A 2B"`), because prose items like `1. Build order ... Recommended: yes` carry no `A:` lines and render as text with no buttons, no default line and no Reply line. Independent rulings get their own cards: one card holding four unrelated questions is the backlog pattern the sweep then cannot triage.
 
 **The multi-row variant: a change list he ticks.** When the ruling is "which of these should ship" rather than "which path", the body is a numbered table (the change, where it lands, why, cost) with a Yes / No / Later column left blank, plus one recommendation line and one sentence of grounding per row in an existing review or standard file. Point at that source file instead of restating it. It answers in one read and one pass, and it wins over seven separate cards when the rows are one theme. Tradeoff: it renders as text only (swipe triage buttons parse one `A:`/`B:` shape), so he answers in a comment, and the reply arrives as row numbers rather than a single option letter, so the block reason must say so. A row that is a real either-or, not a tick, gets split into its own section 3 card.
 
@@ -310,7 +298,7 @@ Put the same contract in every card body you create, under a heading `If you mus
 
 **Refresh an already-blocked decision in place.** The CLI `hermes kanban block` refuses a card already in `blocked`. Use `hermes kanban edit <id> --body <complete DECISION block>` and a source-evidence comment, then read back the exact body, status and block_kind. Do not unblock and re-block just to refresh wording, because that can release dependent work or spend a retry. The historical blocked-event reason is not changed by a body edit, so do not claim it was refreshed too.
 
-The CLI has `--body` only, no `--body-file`, so a multi-line body goes in as a shell
+`hermes kanban create` takes `--body-file`, so card creation never needs shell substitution; for verbs offering only `--body` (like `hermes kanban edit`), pass a multi-line body as a shell
 substitution (`--body "$(cat <file>)"`) after the file is written. Read the target body
 back first, rewrite the whole file, then assert the new sentence is present and the old
 one absent before reporting the edit: a failed flag prints an argument error while the

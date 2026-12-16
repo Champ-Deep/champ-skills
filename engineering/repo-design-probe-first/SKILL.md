@@ -37,9 +37,14 @@ doc that asserts "the gate has no parameter X" is worth nothing unless checked.
    Note: alembic `env.py` is async, so the URL needs an async driver
    (`sqlite+aiosqlite://`) even for a sync inspection client.
 
-5. **Run the full suite and explain every failure.** Distinguish pre-existing
+5. **Run the suite and explain every failure.** Distinguish pre-existing
    from introduced. Check for wall-clock / env dependencies rather than
-   assuming your change caused it.
+   assuming your change caused it. When the repo is not yours to modify
+   (a read-only reuse audit), run the narrow subset that covers only the
+   modules you intend to cite (e.g. `vitest run <the test files for those
+   modules>`) and report the test-file and test counts as your evidence;
+   name the repo's dirty state so the counts are reproducible, and never
+   claim a reuse candidate is verified on the strength of a read alone.
 
 6. **Correct your own probe's printed claims.** A probe that prints a wrong
    arithmetic result or a mislabelled conclusion is worse than no probe. When

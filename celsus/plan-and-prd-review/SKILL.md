@@ -93,6 +93,16 @@ can be a stub that reports success without doing the work, and the plan built on
 it is wrong in a way no amount of gap-filling will fix. The code claim, not the
 doc claim, is the one that survives.
 
+**Audit where a response's fields get attached, not only where access is
+checked.** A route or service gate can deny the deep read while the row
+serializer still appends the sensitive fields (source quotes, meeting topics,
+member names) to the view object it builds, so the data ships in API payloads,
+notifications and search while every handler-level test passes. Grep the
+serializer/view mapper for the field, not just the handler, and require a
+per-audience safe representation at serialization time rather than hiding a
+control in the UI. Same mechanism applies to outbound notices built from rows
+the sender never re-reads.
+
 
 Every acceptance criterion is one of two kinds:
 
@@ -213,6 +223,11 @@ numbers as **proposals until ruled**, not as decisions taken.
 - Ground every recommendation in the repo before writing it: cite `file:line` for the mechanism you are changing, and mark each system as already-built / partially-built / not-built so the plan never claims work that does not exist.
 
 - **A child brief never settles a decision the plan leaves to Deep.** When the plan lists a ruling as "Decision N for Deep", the child card carries it as "PROPOSED, pending Deep's Decision N" plus what the child does if he rules the other way, never "decisions already made, do not reopen". Workers treat a card body as ground truth, so one 100X analysis card pre-ruled the scope and the pilot market that the plan itself held open. The same plan's decision list also needs a home a reply can land in (one stacked blocked needs_input card at desk floor+1, or the agenda of a booked meeting), because "Default if silent" with no card and no date never fires and never gets answered.
+  A decision card whose options touch a sensitive capability (monitoring,
+  capture, sending, money) additionally gets a short follow-up comment on the
+  card stating what the ruling does NOT authorize (deployment, real data,
+  production sends, HR delivery), scoped as a proposal not an approval; an
+  answered A/B/C with no such comment is later read as green-lit shipping.
 - **Check an auto-decomposed card's premise against the source quote before writing.** The decomposer paraphrases the TASKS.md row and can turn "first iteration of their app, for feedback" into "build a feedback app". Read the linked desk note and the original transcript; if the product differs or the brief lives somewhere you cannot read, block with one decision instead of writing a PRD for an invented product.
 - **A card's "reuse this" table can name the wrong host.** Before planning private endpoints into a named server, check the repo's visibility (`gh repo view <owner>/<repo> --json visibility`) and what its write path actually mutates. A Celsus OS Mobile card named the public `celsus-os` serve.ts (vault-entity labels) as the host, while the Kanban decision desk was the private `swipe_triage.py` plus `celsus-os-ui`. Run every named source script once too: `fleet_dashboard.py --json` returned 0 chats because it reads only the root state.db, and `decision_scan.py --decisions-only` crashed.
 - **A permission row quotes the sub-item for the plan's own category, not the general row.** Rules schedules split hours and conditions by category (entry fee charged, berthing vs event, guest tier), so read every sub-item that matches the format you compare and quote its wording. One Island New Year brief gave liquor hours as "09:00 to 23:00, or to 01:00" for every format, while Goa excise item 6(iii), the entry-fee category its ticket option fell into, reads "for consumption upto 11.00 p.m."; the same brief cited a 12-month vessel berthing NOC as the jetty permission for a one-night event and built a filing deadline on it.

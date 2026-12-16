@@ -134,6 +134,15 @@ A per-team staff NDA must be team and role specific in its body, not the same fo
 - **Send gate, run on the sendable file itself** (the note never gets this pass): extracted text must show no em dashes, no other client's name, and no `Examples:` / `Note N` / how-to / version-footer remnants; the count of `[CONFIRM` markers must equal the count of highlighted runs, so every placeholder is highlighted and nothing else is; then `docx_validate.py` plus a visual first-page check. Nothing leaves until all of it passes, and if no renderer exists say in your reply that only the first page was seen.
 - End every deliverable: "Commercial drafting for internal use, not legal advice." Recommend a counsel pass on modified clauses; India s.27 restraint-of-trade risk on NC/methodology bars is specifically flagged for counsel.
 
+### Step 7: Counsel sign-off and template release (DocuSign or shared library)
+
+Counsel approval binds to one exact file, never to a template name.
+
+- One release record per form, version and contracting entity: file name plus the SHA-256 of the draft actually submitted, entity and use-case scope, reviewer, written decision (hold / revise / approved within scope, with conditions), evidence link, review-by date. Hash the file you sent, and never label an internal-draft hash "approved".
+- A named reviewer is not sign-off, and routing a review request is not approval: only the written ruling opens the next step, and wording approval never authorises a specific send.
+- Nothing enters DocuSign or any shared template library before that ruling. Only the final clean file goes in, behind sign-in; test permissions, an incomplete envelope and archive retrieval in a sandbox before first live use. Never report the setup done on a routing decision alone.
+- Finance evidence (registered entity, director authority) and any data/privacy clearance are separate records from the legal wording ruling. All three must exist before a template is marked usable.
+
 ## 100X Longevity people and vendor NDAs (not a Champions master)
 
 100X Longevity Private Limited signs on its own paper, never as Champions. CIN U86900KA2026PTC224883 per public registry aggregators: Finance verifies it against the Certificate of Incorporation. The set is three 2-page variants (Employee, Consultant, Vendor mutual) generated from one script: `Atlas/Context Docs/Legal/100X Longevity NDA/build_nda_100x.py`. Edit clause text there and rebuild, never hand-edit one variant, or the three drift.

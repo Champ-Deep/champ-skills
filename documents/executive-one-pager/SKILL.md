@@ -13,6 +13,8 @@ One test judges the page: **cover everything below the first screen. Can the rea
 
 A page that must explain HOW a physical mechanism works (rate limiter, pipeline, verification gate) can carry an `anatomy` isometric figure: read `references/mechanism-figure.md` before building one.
 
+Before briefing and at final review, use `references/visual-benchmark.md` to compare a playable Claude or Champions reference with the opening, first interaction and next section. Include the checks in the frontend brief.
+
 ## What went wrong before (do not repeat)
 
 **A format conversion is still a design task.** When Deep asks for HTML from a run sheet or Markdown note, distill it into visual evidence, ownership and decision structures before styling. A polished contents rail plus verbatim paragraphs is not a visual executive brief, even if it uses a real 21st.dev component and passes accessibility checks. Read and render a relevant prior branded showcase, borrow its hierarchy and section rhythm, and put exhaustive source detail in closed disclosures. Choose 21st.dev components for the information interaction, not just the navigation. Prove the first-screen answer and ask, default-rest height, source-preserving detail, and honest unknown states.

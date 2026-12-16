@@ -18,6 +18,14 @@ One entry point for every design job: pages, one-pagers, meeting preps, showcase
 
 Pick the row that matches the job. Load the "first" skill, then the layers. When two rows fit, the one closer to the reader's job wins. Say in one line which route you took.
 
+**Functionality gates styling.** When the ask criticizes a prototype's UI but
+says functionality must be set first, that is not a design job yet. Say the
+sequencing in one line (settle functional scope and architecture, then redesign
+the interface), route to the planning lane instead of a design skill, and come
+back to design once the functionality is decided. Starting a visual pass on a
+prototype whose behaviour is still unsettled burns the round Deep just told you
+not to spend.
+
 | Job | Load first | Then layer |
 |---|---|---|
 | Any page built from notes, research, transcripts or a meeting | `research-to-visual` (it picks one-pager, report or showcase) | the format skill it names |
@@ -28,6 +36,7 @@ Pick the row that matches the job. Load the "first" skill, then the layers. When
 | B2B growth story for a prospect | `b2b-growth-showcase` | `meeting-growth-visuals` mode, `viz-kit` |
 | Partner, reseller or affiliate pitch | `showcase-page` | `frontend-design-pro`, template `partner` |
 | Team showcase or summit session (teams prefer slides) | `power-design` | template `decks` (visual deck), `deck-doctor` for review |
+| Deck that ships as one self-contained PDF with drawn diagrams (flows, timelines, dot grids) and no later edits | the brand skill | `references/pdf-deck-as-code.md` for build and gate, `visual-verify` for the look pass |
 | Report people will study | `visual-report-builder` | `viz-kit` |
 | Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
 | Landing page for a place or experience (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) | `film-journey-page` | `landing-page` for the message order, the brand skill |
@@ -75,6 +84,18 @@ The library holds tested pages with a shared kit of heroes, cards, charts and sl
 
 Each hero reads its labels from the page's data (`data-orbit`, `data-radar`, `data-flow`), so the visual always carries the page's own story. Orbit and Radar items take an `i` icon key (mail, phone, net, coin, cart, db, clock, cal, shield, check, users, userplus, pin, swap, tag, home, heart, layers, trend, zap, target, flag, help, screen, leaf); keep labels on icons short, since text sits in cards, never on the orbit itself. When no template fits, search 21st.dev (`find`) for one section per query, take structure and motion, keep our tokens, and link the source in the page notes.
 
+## Step 2.5: The brief gate (before any build)
+
+A brief is what the page must make the visitor think, feel and do, plus what would count as a bad result. Naming ingredients (palette, composition, component file) is not a brief: a build briefed that way keeps the reference's vocabulary and loses its meaning.
+
+- Every build brief carries five things: the visitor takeaway in one sentence; what changes on interaction and why; the reference features that must survive (geometry, proportions, connectors, sequence of states) versus what gets replaced (brand, subject matter); one concrete failure the build must not ship (a detached tab strip on an exploded stack, motion that carries no information); and a checkpoint before the full build.
+- The checkpoint is rendered frames, not prose: opening screen at rest, expanded and selected, at 1440 and 390, looked at before any inner section is written. A hero that is wrong gets caught there, at one screen of cost.
+- Three creative directions differ in argument: emotional appeal, visual device, interaction, sales angle. Three headlines on one concept are one direction, and asking for "options" that way burns a round on wording.
+- When a comparison shows another build's screen clearly better than ours, audit the brief that produced ours before touching the code. The usual defect is a rule the brief never stated, not a feature the build failed to include.
+- A brief that already carries our settled design decisions can only test implementation. To test another builder's thinking, hand over source content and brand references only: no prior HTML, no named hero, no pre-written headline.
+
+Comparing two builds of one brief (ours versus another builder's, before versus after): see `references/comparison-boards.md`. It carries the capture discipline, the caption gate on the finished sheet, and the scoring rules that keep an aggregate from hiding the deciding defect.
+
 ## Step 3: House rules (apply to every route)
 
 These come from Champ's own corrections. They override any craft skill that says otherwise.
@@ -82,6 +103,7 @@ These come from Champ's own corrections. They override any craft skill that says
 - Full width, no dead margins. A centred content column is fine only when the design fills the sides on purpose (full-width grid lines, scattered real photos, full-bleed bands), as pikvita.com does. Plain empty space either side is still not allowed.
 - Never use em dashes, en dashes or the section sign anywhere, including titles, labels, tables and date ranges.
 - No short horizontal rule before an eyebrow or label.
+- No orphan words on a line: set `text-wrap: balance` on headings and `text-wrap: pretty` on body paragraphs in CSS; on slides, PDFs, Figma and social posts, break lines manually (or use Figma's text-wrap setting) so no headline or text block ends on a single word.
 - Logos sit on the page with no white box. Use transparent logo files.
 - CTA buttons are rectangular, text not bold. Vary button animations across roles; never one magnetic effect on every button.
 - Pages move: scroll reveals, charts and tables, MicroKit style micro-interactions, components from 21st.dev.
@@ -112,7 +134,7 @@ Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band 
 
 ## Step 4: Deliver, then ask for feedback
 
-**Deliver** the published page link to view, plus the `.html` file as a download. Never put raw `.html` in Drive as the viewing copy; a readable Google Doc goes in Drive if the page belongs in shared context. When the user corrects a page, update the same page and keep its link.
+**Deliver** the published page link to view, plus the `.html` file as a download. A deck that ships as a single PDF is delivered as the file path plus a PNG of its opening slide, so it can be seen in chat without opening the file, with its generator script kept beside the PDF. Never put raw `.html` in Drive as the viewing copy; a readable Google Doc goes in Drive if the page belongs in shared context. When the user corrects a page, update the same page and keep its link.
 
 **Feedback step.** After every delivery, end with one short question, for example: "Anything you'd change on this page, or on the template it came from?" Then:
 

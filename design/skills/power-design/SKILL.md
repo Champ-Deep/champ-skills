@@ -79,6 +79,7 @@ Emit a **single self-contained HTML file** at the path the user specifies (or `~
 - [ ] **#8** Body ≥24px, title ≥48px, caption ≥18px.
 - [ ] **#9** Line-height 1.4–1.6 for body; 1.05–1.2 for display type.
 - [ ] **#10** Line length ≤60 characters (slides shouldn't have paragraphs anyway).
+- [ ] **#10b (No orphan words)** Never leave a single word alone on the last line of a headline, subtitle, or callout: set `text-wrap: balance` on headings, `text-wrap: pretty` on short body blocks, and adjust line breaks manually where fixed slide widths still strand one word.
 - [ ] **#11** WCAG contrast ≥4.5:1 body, ≥3:1 large; **aim for 7:1 (AAA)** for projector resilience.
 - [ ] **#12** 60-30-10 color split. 60% dominant (usually background), 30% secondary, 10% accent.
 - [ ] **#13** One accent color per slide. Multiple accents = no accent.

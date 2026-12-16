@@ -259,7 +259,12 @@ switch the pin.
 - A committed deploy config (`wrangler.jsonc`, a `deploy.sh`, a DEPLOY doc that
   prints a URL) is intent, not state. Confirm with `wrangler deployments list
   --name <worker>`: an error that the Worker does not exist means the config was
-  never run, and the documented URL is aspirational.
+  never run, and the documented URL is aspirational. Then read what that version
+  actually carries: take its version id from the same list and run `npx wrangler
+  versions view <version-id>`, which prints the deployed bindings and vars. A
+  binding or env var present in the repo but missing there is the whole diagnosis
+  for a feature that is wired in code and dead in production, and it is invisible
+  to both the local config and the HTTP probe.
 - On big platform JSON (`railway status --json` can exceed 50 KB), parse and
   print a reduced projection inside `execute_code` instead of letting the raw
   dump hit the terminal: service name, status, sha, domains only.

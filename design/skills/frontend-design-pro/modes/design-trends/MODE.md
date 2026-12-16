@@ -11,6 +11,7 @@ The last pass before anything ships. Three jobs, in this order.
 Source frameworks:
 - Satori Graphics, *Graphic Design Trends 2026 and How to Actually Use Them* (youtu.be/yHs9-RVTwsA). The trend layer.
 - Kole Jain, *The one thing vibe coding CAN'T fix about your website* (youtu.be/RCneB_MQ7qs). The soul, identity, composition, and motion layer.
+- Oren (@orenmeetsworld), *How brand websites are changing in 2027* (youtu.be/uZx8jkw7YQI, vendor ad excluded). Brand-world craft without tanking conversion: see `../../references/brand-world-2027.md`.
 
 ---
 
