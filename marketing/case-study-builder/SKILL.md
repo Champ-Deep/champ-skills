@@ -26,6 +26,12 @@ published study, run each through the credibility gate in Phase 5, and return a 
 READY / HOLD / NEEDS EVIDENCE verdict per study. NEEDS EVIDENCE studies go to Mode B
 with their gaps as the intake.
 
+Inventory a live page from its raw HTML, not a markdown extract: `curl -sL -A "Mozilla/5.0" <url>`,
+then list every testimonial attribution line and every `alt="..."` on the page. Extractors drop
+carousel slides, so one Ampliz audit saw only the Cytiva quote while the page also named
+RegenQuest and Biovigil attributions and an eight-name customer logo strip. Every named
+client use (quote, title, logo) gets its own row and goes into one owner ask.
+
 ---
 
 ## Step 0: Mode and Brand Selection
