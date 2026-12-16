@@ -15,4 +15,6 @@ For a screen reached after form submission, assert the transient toast has dismi
 
 Audit the expanded mobile menu, not only its opener. A 44px opener does not prove the Home anchor, theme toggle or close button meets the same target floor.
 
+A seam-delta check at a section junction does not prove animated artwork fades into the next background. Also capture the hero in each theme over at least 10 s of animation (one frame every 1.5 s) and inspect every highlighted or "locked" state: script that clears a fade filter or raises z-index can expose an image's own flat bottom edge above the container mask. Fade each figure's own bottom, not only the container.
+
 Open every delivery screenshot and record machine findings and confirmed visual defects beside the artifact. Report hypotheses disproved by geometry so later passes do not repeat them.
