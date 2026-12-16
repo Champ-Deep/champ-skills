@@ -126,6 +126,17 @@ sample is too small. A band with no disposition passes silently.
 A no-escalation rule ("an admin cannot grant what they do not hold") is checked
 against the role matrix's own grantor row. If the grantor holds none of the
 capabilities a story step asks them to grant, the rule makes the story impossible.
+The fix ("grantors compose any capability inside their scope") opens proxy
+escalation for a team-scoped grantor, who can hand capabilities they lack to a
+colleague or a freelancer. So re-run every negative grant test in the story against
+the rewritten rule, as written, and say whether the per-member-kind matrix columns
+are ceilings the rule enforces.
+
+A fallback path must not depend on the gated probe it falls back from. Walk the
+child dependency list once with every decision at its Hold default: if the manual
+path (paste, direct entry) sits behind the live-integration probe, split the child
+into a fallback part and a live part, and make the test harness depend only on the
+fallback part plus its fixtures.
 
 ### Ranking and personalization plans need a fair test
 
