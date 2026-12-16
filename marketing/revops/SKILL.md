@@ -317,6 +317,10 @@ When the ask is to stop Marketing being measured on leads and Sales on revenue w
 - **Name the revenue basis on every figure**: booked by close date, recognized by service period, cash by payment date. Three teams can each be right on different bases and still contradict each other.
 - **Keep unworked, rejected, and lost as three different states.** Unworked is a coverage failure owned by Sales, rejected needs a reason code that routes to an owner (targeting, qualification, proof, price), and lost needs stage plus reason with "no decision" as a first-class value. Collapsing them leads to buying targeting fixes for a routing bug.
 - **Keep pending in the acceptance denominator** so handoff quality cannot be improved by not reviewing handoffs.
+- **Count duplicates as workload, not as rejections.** Acceptance is per distinct account need; a duplicate routing attempt is a separate workload line that routes to Ops, so one need rejected twice never doubles the rejected count.
+- **A tranche is a payment, not an order type.** Order types are new, repeat, refresh, renewal; a payment row carries its parent order ID, and a correction or replacement is a support record linked to the original order.
+- **Contribution subtracts actual cohort spend once.** Take the group's real acquisition or expansion selling cost, including unsuccessful pursuits, never per-account CAC multiplied back; divide by all selling hours, failed pursuits included.
+- **A named owner with no recorded delivery is "receipt unverified", not "no owner".** Limit every absence claim to the extracts actually inspected.
 - **State the unit before the number.** Accounts, contacts, projects, orders and payments are different units, and a count in one unit never becomes a rate in another without naming the denominator.
 
 ---
