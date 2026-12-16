@@ -118,6 +118,15 @@ sessions" are different products.
 Prioritise the threshold that decides whether the effort ships at all. The rest
 are instrumentation.
 
+Ship and kill must cover the whole range. The band between them (ship 80%, kill
+under 50%) needs its own written disposition, such as hold the dependency,
+investigate by error code, retest on a fresh window, plus what happens when the
+sample is too small. A band with no disposition passes silently.
+
+A no-escalation rule ("an admin cannot grant what they do not hold") is checked
+against the role matrix's own grantor row. If the grantor holds none of the
+capabilities a story step asks them to grant, the rule makes the story impossible.
+
 ### Ranking and personalization plans need a fair test
 
 Before accepting a precision-at-k gate, compute the per-case ceiling from candidate relevance prevalence. A perfect ranker cannot pass an absolute precision bar when fewer than k useful candidates exist. Label the whole frozen candidate pool blind to all rank orders, report raw precision with its ceiling, and use a justified ceiling-aware metric plus paired gains against the same gated baseline. Test the existing heuristic as well as recency ordering, and require results per offer profile so aggregate success cannot conceal failed personalization.
@@ -228,6 +237,7 @@ numbers as **proposals until ruled**, not as decisions taken.
   card stating what the ruling does NOT authorize (deployment, real data,
   production sends, HR delivery), scoped as a proposal not an approval; an
   answered A/B/C with no such comment is later read as green-lit shipping.
+- **A note the card calls "v0 brief only" is not the human's ask.** Read Deep's own message that triggered the card (`sqlite3 "file:$HOME/.hermes/state.db?mode=ro" "select timestamp, content from messages where role='user' and content like '%<product words>%'"`) before keeping anything the old note decided. One Freelance Workspace PRD kept the 14 Dec visual direction for its UI child while Deep's message said "the UI on this desperately needs improvements".
 - **Check an auto-decomposed card's premise against the source quote before writing.** The decomposer paraphrases the TASKS.md row and can turn "first iteration of their app, for feedback" into "build a feedback app". Read the linked desk note and the original transcript; if the product differs or the brief lives somewhere you cannot read, block with one decision instead of writing a PRD for an invented product.
 - **A card's "reuse this" table can name the wrong host.** Before planning private endpoints into a named server, check the repo's visibility (`gh repo view <owner>/<repo> --json visibility`) and what its write path actually mutates. A Celsus OS Mobile card named the public `celsus-os` serve.ts (vault-entity labels) as the host, while the Kanban decision desk was the private `swipe_triage.py` plus `celsus-os-ui`. Run every named source script once too: `fleet_dashboard.py --json` returned 0 chats because it reads only the root state.db, and `decision_scan.py --decisions-only` crashed.
 - **A permission row quotes the sub-item for the plan's own category, not the general row.** Rules schedules split hours and conditions by category (entry fee charged, berthing vs event, guest tier), so read every sub-item that matches the format you compare and quote its wording. One Island New Year brief gave liquor hours as "09:00 to 23:00, or to 01:00" for every format, while Goa excise item 6(iii), the entry-fee category its ticket option fell into, reads "for consumption upto 11.00 p.m."; the same brief cited a 12-month vessel berthing NOC as the jetty permission for a one-night event and built a filing deadline on it.
