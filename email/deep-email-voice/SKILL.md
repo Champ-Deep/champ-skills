@@ -46,6 +46,8 @@ When the ask is for data he does not have, the ask goes out as an attached input
 
 **A colleague's live initiative on the same topic is the thread, not background.** When the pre-draft search finds a colleague already running the thing (Deep To or Cc), reply on that thread or say in the handback why not, name it in the body by its own name and date, and when the draft asks for something different from what that colleague asked (keep records with HR while she asked for an export), write that conflict as the DECISION on the send card. Otherwise the recipient holds two contradictory asks and the colleague learns from a Cc that Deep overruled her.
 
+**Deep's own mail to a rival vendor for the same purchase goes on the decision card.** Before you stage an ask to vendor B, list Deep's Sent Items and the replies to them since the source event, on every thread for that purchase. A thread that is not the brief's is not "separate" just for that reason. If Deep has told vendor A "go ahead" or promised to sign or pay, quote that line and A's reply on the send card, and frame the DECISION as which route to take. Otherwise he approves B's ask without seeing that he is already committed to A. A WHX Kallman draft named a three-side-open shell stand. Its card called the inD thread separate, yet Deep had already told inD that day to go ahead with that exact stand, and inD had already replied that three open sides needs 30 sqm.
+
 ## 2. Structure
 
 Every draft is: greeting, one context line, the body, one clear ask with a date, sign-off.
