@@ -66,6 +66,13 @@ Decide and write down, in this order:
   reissue route (`credential-and-secret-handling`).
 - Prove sign-up is closed rather than assuming it: the public sign-up route
   answers with a status saying it is disabled.
+- Social sign-in is sign-up too, and a Clerk app's gate lives in the Clerk
+  dashboard (Restrictions: invite-only or domain allowlist), not in the repo, so
+  it does not move with the code. On a Clerk to Better Auth move, rebuild the
+  gate in the app: a new account maps only to an existing row, a pending invite
+  or the owner email, else 403 with no row written. Test it with a verified
+  stranger (`someone@gmail.com`, no invite): the ChampVault staging gave that
+  stranger a viewer row that listed every asset and minted delivery links.
 
 ## 3. Enforce caps at the choke point, not in the UI
 
