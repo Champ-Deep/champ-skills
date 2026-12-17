@@ -46,8 +46,10 @@ Decide and write down, in this order:
    override, and "use the default" is its own state.
 4. **Tiers.** Optional capabilities (premium lookup, live reachability) are
    per-account switches, off by default, implicitly on for admins.
-5. **Ownership.** Anything a person uploads or creates belongs to them; another
-   account gets a 404 on that id, never a 403 that confirms it exists.
+5. **Ownership.** For each resource, declare whether it is personal or shared by an
+   explicit company, entity or channel grant. Test the same scope on lists, direct IDs,
+   downloads and background jobs. Return the same 404 for missing and out-of-scope
+   records so another caller cannot learn which IDs exist.
 
 ## 2. Auth plumbing
 
@@ -69,10 +71,9 @@ Decide and write down, in this order:
 
 - Check the ceiling in the charged route itself, on every path that spends:
   single check, batch upload, background job run.
-- **Reserve before, release after.** A batch reserves its full run ceiling up
-  front and releases the unused remainder when it finishes, so two concurrent
-  runs cannot spend the same allowance. Reserve against both the personal cap and
-  the company ceiling.
+- **Claim and reserve before dispatch.** Atomically claim one stable operation ID and reserve its bounded cost against each applicable cap before calling a provider. A second request returns the existing result or in-progress state, not another call. Keep approval thresholds distinct from hard caps: approval binds an exact payload revision and never raises a cap. Recheck the grant, revision, quote and caps at dispatch.
+- **Settle or hold, never guess.** Record actual usage and release only the unused reservation after a confirmed outcome. A timeout with unknown acceptance stays pending reconciliation; do not release the hold or retry it blindly. A confirmed pre-dispatch failure may be retried within a documented bound. Deduplicate callbacks and settlement by operation ID.
+- **Track workflow completion separately from provider settlement.** Persist confirmed results or provider handles before parsing or assembling the final artifact. Give in-progress claims an expiry and a recovery path: resume from saved outputs without recharging, reconcile uncertain acceptance, or record a terminal failure a human can resolve. A settled charge with no saved artifact is not an active job. Test malformed provider output and a failed result write after settlement, plus a process restart mid-run; assert a bounded outcome and no duplicate dispatch or charge.
 - Failures carry the whole story: a 402 whose `detail` names spent, limit and
   company ceiling; a 403 whose `detail` names the tier and who can switch it on.
   The UI displays what the API returned and invents no numbers of its own.
@@ -89,6 +90,8 @@ month, edit caps, switch on/off, reissue setup link, change role), limits
 (allowed domains, default caps, company ceiling), usage (month, total against
 the ceiling, spend by person, recent activity). Write that endpoint contract
 verbatim into the brief; the frontend lane never invents endpoints.
+
+Before freezing the brief, exercise each screen's endpoints over HTTP as the least-privileged role that can open it. Write down which controls each effective grant enables. A chart-only grant can show cited row numbers already returned with the chart, not fetch source records or run history. If history is unavailable, show the latest result without a picker. Return a distinct empty state only after the full access check passes; keep the same not-found response for missing explicit IDs and out-of-scope requested IDs. Verify both callers against the same route. When the brief asks for more data than the approved API permits, narrow the brief or seek a separate access ruling; never widen grants to make the UI work.
 
 ## 5. Verify honestly
 
@@ -108,7 +111,12 @@ verbatim into the brief; the frontend lane never invents endpoints.
    The clamp is armed only by a request above the ceiling: one Treg suite never
    sent more than 1.0 against a 1.00 ceiling, so deleting the clamp left 119
    passed while the two daily caps each went red.
-6. Name which layer each claim rests on, and call an unexercised layer
+6. Exercise the shared execution boundary over real HTTP on the intended database.
+   Race duplicate submissions and assert one dispatch per intended operation, with
+   no incomplete result marked ready. Simulate an ambiguous timeout and assert the
+   hold remains; replay a callback and assert one settlement. Use fixture providers
+   and separately label live provider behavior unverified.
+7. Name which layer each claim rests on, and call an unexercised layer
    unexercised (`verification-gate-integrity`). A route-selection claim needs the
    probe that exercises it; otherwise report it as fixed in code, unproven in
    production.

@@ -21,6 +21,11 @@ gates these features; these are the rules they carry.
 - Absent withholding, remittance or statement evidence is `null` in the result plus
   its own exception code. Coercing it to 0 silently reconciles records that were
   never compared.
+- Sum known values only. If a column has no known values, its total stays `null`,
+  not `0`. Show "Missing evidence" in both the chart and CSV total row. Keep a known
+  zero numeric, and label sums of incomplete inputs as partial so they do not read
+  like complete balances. Test all-missing, mixed and known-zero cases against both
+  API and export.
 - Keep three quantities as separate fields: observed (what a document states),
   calculated (what our arithmetic derives), confirmed (what both sides agree). Only
   the first two may be produced automatically.
@@ -66,7 +71,10 @@ gates these features; these are the rules they carry.
 1. Fixture-only deterministic core carrying the one-minor-unit test: no UI, no model,
    no uploads.
 2. Review queue with citations over fictional data.
-3. Charts and exports generated from the same result object.
+3. Charts and exports generated from the same result object. Before a fixture-only
+   app is reachable by users, enforce a server-side allowlist of approved synthetic
+   files or hashes before persisting rows. A sample-mode banner cannot stop real data
+   from being uploaded.
 4. Real uploads, then any model call, each gated separately: named approver,
    retention rule for original files, capped spend, and a denial proof for
    cross-entity access attempted by record id, download url, background job and

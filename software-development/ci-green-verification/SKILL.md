@@ -45,10 +45,13 @@ Two results that both mean "not verified", and are not the same thing:
   way to collect real runs: the PR event fires the workflow, and a draft cannot
   be merged by accident. Wait a minute first, then read
   `gh pr checks <n>`; image and frontend jobs finish minutes after the PR exists.
-- **A run that exists and is red.** Triage per job. One job red usually means
-  one environmental cause, not one code bug. Check it is the latest run first:
-  `commits/<sha>/check-runs` and `gh run list` keep a failed run after its
-  re-run passed, so read the current state from `gh pr checks <n>`.
+- **A run that exists and is red.** Match the run's `headSha` to the current PR `headRefOid` and check the latest attempt, since the provider retains older failures. Inspect jobs before reading failure logs:
+  ```bash
+  gh run view <run-id> --json headSha,jobs --jq '{headSha, jobs: [.jobs[] | {name, conclusion, databaseId, stepCount: (.steps | length)}]}'
+  gh api repos/<owner>/<repo>/actions/runs/<run-id>/jobs --jq '.jobs[] | {id, name, runner_name, conclusion}'
+  gh api repos/<owner>/<repo>/check-runs/<job-id>/annotations --jq '.[].message'
+  ```
+  Zero steps and no runner mean the suite did not execute, not that the code failed. Use the check-run annotation to name the cause; do not infer billing from zero steps alone. When the annotation confirms a provider-side hold, record any local test evidence separately and leave the hosted CI gate open. After the hold is cleared, verify the required jobs actually execute and pass on the current head.
 - **A green run is not a completed gate when a required check was never
   configured.** If the default branch has no required status checks, the PR page
   shows every job green while `gh pr checks` reports nothing for a gate that
@@ -64,9 +67,7 @@ git clone --depth 1 --branch <branch> <url> /tmp/verify && cd /tmp/verify
 
 ## 2. Classify the divergence before fixing it
 
-Read the first real error, not the last line of the log. The families and their
-fixes are tabulated in `references/divergence-taxonomy.md`. The ones that recur
-most:
+For a job that actually started, read the first real error, not the last line of the log. Common causes:
 
 - **Lockfile generated under a different npm major.** npm 10 and npm 11 resolve
   optional platform-specific dependencies differently, so a lockfile written on
@@ -157,7 +158,3 @@ healthiest in a set, and correct any ranking you already published.
 - No branch is described as green on the strength of a subagent report, a local
   run, or a test count alone.
 
-## Supporting files
-
-- `references/divergence-taxonomy.md` - local-green/CI-red failure families with
-  the diagnosis command and the fix for each.

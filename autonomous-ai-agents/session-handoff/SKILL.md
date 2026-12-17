@@ -22,6 +22,7 @@ The design-first variant exists when the owner delegates thinking, not typing: m
 ## Where it lives
 - Vault effort folder: `<Efforts folder>/HANDOFF <YYYY-MM-DD> <topic>.md`, with `handoff-assets/` beside it for images and files.
 - Copy artifacts into `handoff-assets/`. Do not point at scratch (pruned after 24h) or at CDN URLs that may expire.
+- When handing off to another agent that reads from Google Drive, or when required files are local-only or untracked in git, stage the handoff brief and every required non-secret dependency (source files, shared imports, assets, review evidence) on Google Drive as well, following the `knowledge-tier-boundaries` skill and its Drive handoffs guide. Do not hand over a brief that relies on local paths the receiver cannot reach.
 - Never write to TASKS.md or dashboard.html.
 
 ## Sections, in this order (write "none" where empty)
@@ -60,8 +61,16 @@ Pitfalls:
 - A decision only Deep can make (a staged draft nobody sent, a parked card) goes at the top of YOUR reply to him, not inside the brief: the other harness cannot act on it either, and buried in the brief it never reaches his desk.
 - Name the shared-repo hazard in the brief: other lanes edit the same repos, so the receiver works on its own branch in its own worktree (`shared-checkout-safety`), or it overwrites live work.
 - A verification script the brief points at must run in the receiver's harness. One written against Hermes browser helpers (`js`, `cdp`, `goto_url`) is dead weight elsewhere: tell the receiver to port the method to a tool the repo already has, and name that tool.
-- Before promising a cloud receiver, prove the code can reach it: repo visibility, whether a push triggers a build or deploy, and whether anything on the branch is barred from that repo by licence. When it cannot be pushed, write the brief for a local harness and say why.
+- Before promising a cloud or external receiver, prove every required file can reach it: check `git status` for untracked or unpushed files (including shared imports outside the target subdirectory and Kanban attachments), repo visibility, whether a push triggers a build or deploy, and licence constraints. When required code or artifacts are not on a pushed remote branch, stage every non-secret file the receiver needs on Google Drive (per `knowledge-tier-boundaries`) or push to a clean branch first; never hand over a local-only brief with a footnote warning that the receiver cannot see the files.
 - No brief implies deploy rights. A config or cost change gets a branch, a test or a dry run, and a note of what is left for Deep to approve.
+
+## Operational ownership handoffs
+
+When Deep asks another agent to take an ongoing workflow off his hands, delegate the loop, not just the first draft.
+
+1. Name the owner and the first evidence to recover. For email-led work, have the agent find the original authorized thread, check replies and Drafts, verify the internal recipient against a prior exchange, and request only what is missing. A copied link or brief is not proof the receiver can open the source, and an existing draft is not permission to send.
+2. Define each checkpoint: what the agent records, what it verifies, when it checks again, and which exceptions come back to Deep. Reopen any staged draft and verify recipients, subject, body and unsent status. Start follow-up timing only after a sent copy is confirmed; respect existing commitments, combine gaps into one reply, and bound reminders and escalation. If monitoring is not active, record the next check in the existing task tracker and say so.
+3. Make the handoff state explicit: brief prepared, receiving agent assigned, access confirmed, draft verified, monitoring active and workflow complete are separate claims. Name the exact draft for approval when one exists. Let the agent handle routine reconciliation and follow-up preparation; surface only approvals, real blockers and the final verified outcome.
 
 ## Design-first handoffs
 When the owner says the next session should think part of it out, that part must not appear in the file as steps. Handing over a design problem as commands gets it executed literally and wastes the receiver's session.

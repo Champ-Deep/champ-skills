@@ -40,9 +40,14 @@ a figure that changes with the design.
 *inside* nodes (a percentage badge sitting on a section name passes a node-only check); and
 the bounds of the whole group.
 
-**That every control changes state.** A filter that silently returns everything looks
-identical to a working one until you count rows before and after. Toggle each one, assert
-the count moved, toggle it back.
+**That every promised choice exists and has the right effect.** For a guided flow, build an
+independent checklist from the brief and buyer-facing copy: scene, accessible control name,
+real options, and the visible consequence of each. In Playwright, assert the expected controls
+and option labels before iterating; discovering what happens to exist in the DOM lets an
+empty loop pass when a control is missing. Drive each option by label and assert its specific
+output, including promised hold and exit states. Restore the starting selection and assert
+its original output. For a data filter, compare rendered row counts or IDs before and after.
+Capture the corrected non-default states as well as the opening view.
 
 **That text direction is right.** CSS `direction:rtl` with `text-overflow:ellipsis`
 truncates the *front* of a slug, which is the identifying part. Assert the first characters

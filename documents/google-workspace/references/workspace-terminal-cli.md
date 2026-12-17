@@ -32,6 +32,7 @@ management). The Google Workspace CLI's brew formula is
 - **`oauth2: "invalid_grant"` on every call means the stored refresh token is
   dead, not that the query is wrong.** Re-run `gog auth add <email>`; do not
   debug the command or the API path.
+- **Do not use `gog drive upload --dry-run` against a real folder.** In v0.11.0, an upload run with this flag followed by the live command produced two identical remote copies. Preview locally with a content check and a read-only query for the exact name and parent. Make one upload, then read back by ID and confirm the exact-name count in that parent. If a duplicate exists, verify both first and label the noncanonical copy rather than deleting it without approval.
 - **`gog auth list` proves a token is stored, not that it is valid.** An account
   stays listed long after its refresh token was revoked, so confirm the lane
   with one live read (`gog drive ls`) before calling it working.

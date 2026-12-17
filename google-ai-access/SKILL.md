@@ -26,25 +26,16 @@ first; mixing lanes is how advice becomes wrong.
 
 | Lane | What pays | What it covers | Wired into |
 |---|---|---|---|
-| Google AI plan (Plus/Pro/Ultra) | monthly subscription | Quota inside Google's own surfaces: AI Studio web UI, Gemini app, NotebookLM, Antigravity, Jules | human use, Antigravity (`agy`), and Hermes through the `antigravity-subscription-directsdk` plugin (Gemini 4 Argon, Gemini 3.8 Flash, Claude Opus/Sonnet 5.5, GPT-OSS; quota via `agy -p /usage --output-format json`). Verified with real tool calls 2026-11-07; see `model-routing` reference `subscription-first-routing.md` |
+| Google AI plan (Plus/Pro/Ultra) | monthly subscription | Quota inside eligible Google surfaces; account-specific model catalog and limits | Gemini app, AI Studio web UI, NotebookLM, Antigravity (`agy`), Jules. For Hermes through `antigravity-subscription-directsdk`, verify the exact invocation against the subscription billing gate in `model-routing`. |
 | Gemini API key | Google Cloud billing, pay per token with a spend cap; free tier exists but is rate-limited | Programmatic Gemini API | Hermes `gemini` provider: `GOOGLE_API_KEY` or `GEMINI_API_KEY` in `~/.hermes/.env`, then `hermes model` |
 | Vertex AI | Google Cloud billing | Same models under enterprise controls | Hermes `vertex` provider via Application Default Credentials |
 | Workspace agent (Ask Gemini in Chat) | eligible Google Workspace subscription | Gemini inside Chat/Gmail/Drive/Docs, reading that account's Workspace data | Google Chat, admin-enabled |
 
 ## Always-on rules
 
-- **Subscription coverage stops at Google's own UI surfaces.** Google's docs
-  state plan benefits apply "only within the Google AI Studio web interface"
-  and that direct API use "is billed and managed separately". Never promise
-  that an API key, a CLI, or a script will draw on the Google AI plan.
-- **Check entitlement on the live account, not the plan table.** Published tier
-  tables lag account-level rollouts; Deep has run models that his plan's table
-  lists as higher-tier only. Follow the method in
-  `model-api-capability-verification`: his account screen outranks the docs.
-- **An agent lane needs paid billing or acceptance of throttling.** The Gemini
-  API free tier cannot carry long agent runs because Hermes makes several model
-  calls per turn. Any API-key setup gets billing enabled with a spend cap.
-- **Antigravity is the subscription CLI surface.** Both `antigravity-oauth` and `antigravity-subscription-directsdk` can drive the same signed-in `agy`; they do not create separate quota pools. When one looks broken, compare a short completion through each adapter with the same live model ID and no fallback. OAuth status only proves model discovery. Check `agy usage` separately for model-family exhaustion. The `antigravity-subscription-directsdk` plugin drives `agy` headlessly; the plugin must be installed and enabled per profile (`hermes -p worker plugins list`), or Hermes reports Unknown provider and falls through to the next fallback, which may be paid. Google redirects personal Gemini CLI logins to the Antigravity suite, so do not build automation on the personal Gemini CLI login path.
+- **Separate plan surfaces from API billing.** Do not apply AI Studio's web-only plan wording to Antigravity. A Gemini API key or Vertex route is not included Google AI plan usage. Do not enable API billing or extra usage as a workaround for a subscription-only route.
+- **Check both entitlement and capacity on the signed-in account.** Read the live Antigravity catalog for exact model and effort IDs, then read `agy -p /usage --output-format json` for available allowance and reset by pool. A pool label such as `Claude and GPT models` is not a model roster. Count only models that the live catalog lists, and distinguish listed but exhausted from not listed. Recheck both before recommending a fallback after reset. For claims about included billing and permitted invocation, corroborate account evidence against current provider terms and the billing gate in `model-routing`.
+- **Verify Antigravity in the executing profile.** Check `hermes -p <profile> plugins list`, the exact model ID and effective fallback chain before any invocation. Adapters using the same signed-in account do not create separate quota pools. If an adapter comparison is needed and the billing gate passes, use the same live model ID with no fallback and verify the actual route and allowance evidence. Login, discovery and a successful completion alone do not establish included billing.
 - **Account topology decides visibility.** The consumer Google account holds
   the AI plan, personal Drive, AI Studio, and Antigravity. The Workspace
   account (Deep admins `championsmail.com`) is what Ask Gemini in Chat and

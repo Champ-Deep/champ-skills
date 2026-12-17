@@ -94,6 +94,8 @@ A brief is what the page must make the visitor think, feel and do, plus what wou
 - When a comparison shows another build's screen clearly better than ours, audit the brief that produced ours before touching the code. The usual defect is a rule the brief never stated, not a feature the build failed to include.
 - A brief that already carries our settled design decisions can only test implementation. To test another builder's thinking, hand over source content and brand references only: no prior HTML, no named hero, no pre-written headline.
 
+**For personal and managed assistants, design for outcomes, not agent administration.** Brief one plain-language composer with no required model, lane, or priority picker. Test the flow from assignment to a finished, inspectable artifact on phone and desktop. On return, lead with what changed, what is ready to review, and genuine decisions with a recommendation. Use plain-language progress tied to observed work, not guessed percentages. Put plans, activity and optional model overrides in task details, with Auto by default. Let Deep pause, redirect, or request a revision in place. Do not turn routine planning into an approval queue or imply that a staged external action has happened. Use `model-routing` for the execution and billing contract.
+
 Comparing two builds of one brief (ours versus another builder's, before versus after): see `references/comparison-boards.md`. It carries the capture discipline, the caption gate on the finished sheet, and the scoring rules that keep an aggregate from hiding the deciding defect.
 
 ## Step 3: House rules (apply to every route)

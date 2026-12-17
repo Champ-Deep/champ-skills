@@ -392,7 +392,7 @@ canonical record independently of the list (in Celsus, grep TASKS.md and the dat
 the same action phrase, open rows and later dates included), then diff the two sets and
 report each item on the record but absent from the output with a one-line reason it was
 excluded. A brief that names N items is a starting list, not the denominator, when the
-record has kept growing since the brief was written.
+record has kept growing since the brief was written. For Markdown evidence tables, parse the raw file by row ID and verdict column, respecting escaped pipes, then compare IDs with the acceptance list. Do not count verdict words in a rendered excerpt: clipping can hide a long row's verdict, and prose can mention a verdict the row does not reach.
 
 Key the denominator on the entity, not on one failure phrase. For a meeting-series set,
 group every calendar stub by title and organizer (organizer is not Deep), whatever the

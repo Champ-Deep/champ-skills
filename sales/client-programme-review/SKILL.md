@@ -45,6 +45,19 @@ This repo is public. Nothing client-specific goes into this skill: no client nam
 
 Steps 1 to 3 finish before any design work. A beautiful draft creates pressure to ship numbers nobody confirmed.
 
+### Route multi-output reviews before intake
+
+Name the audience, decision and acceptance test for each requested artifact before reusing copy or a template. Use the review engine below for a client-facing programme report, not as a common slide sequence for a year-end pack.
+
+| Output | Audience and job | Include |
+|---|---|---|
+| Wrapped | Client leadership: celebrate the year | A short, sourced story. Use `data-wrapped`; keep disputes and rep-only signals out. |
+| Internal account review | Account owners: resolve open decisions | One decision sheet when possible. For each row, state the evidence, the unresolved question and the owner’s next check. Do not repeat Wrapped charts or metrics unless they change a decision. Separate programmes or scopes before reconciling totals; a delivered row is not proof of client acceptance. |
+| Year-end growth strategy | Business leadership: decide where to invest | For each sourced client initiative, identify the seller’s opportunity, target buyers or markets, quarterly actions, measures and the condition for scaling. Separate public signals from unconfirmed budget, timing or priorities. |
+| Campaign storyboard | Marketing and production: decide what to make or test | Show a concrete buyer problem as timed scenes. For each beat specify what viewers see and hear, then show how the problem leads to the CTA. Label fictional scenarios and unapproved offers. |
+
+Keep internal decisions in a separate file from client-facing assets. If testing a shared exporter, verify that strategy and storyboard produce different content structures, not just different headers, and rerun existing-format regressions. Keep raw exporter outputs and separately polished files labelled so the handoff does not imply polish shipped in the exporter.
+
 ## 1. Intake
 
 Ask the owner for all of this in one batch, and say why each is needed:

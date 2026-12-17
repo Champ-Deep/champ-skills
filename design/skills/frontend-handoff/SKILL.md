@@ -127,9 +127,9 @@ of the matrix:
 
 ### Permissions produce variants, not just hiding
 
-Build the role matrix. For each role, per screen: what is visible, what is enabled, what is hidden entirely.
+Build the capability matrix per screen. List every endpoint the screen or its secondary actions call, and the effective grant each needs (role, membership, resource scope and tool permission). Probe the whole populated journey over real HTTP with the least-privileged fixture, not only an admin or an empty account: permission to see a chart does not imply permission to fetch its source records or run history.
 
-Two rules that keep this honest. Hiding a control is a UX courtesy, never a security measure, and the server rejects regardless. And a role that can see but not act needs a designed explanation of why, otherwise the interface reads as broken to the person with the least power in the system.
+Specify what each caller can see, do, or cannot access. If the approved contract permits only a summary, show the latest permitted view and any citations already returned; do not request drill-down or history endpoints the caller cannot use. A reference is not a grant. Keep server checks in place even when the UI omits a control. Distinguish an authorized empty state from an unavailable or out-of-scope resource; only the server may return the empty-state detail after authorization passes. Include populated, authorized-empty and out-of-scope cases in the handoff checks.
 
 ---
 
@@ -202,7 +202,7 @@ Any backend whose state hides information from some viewers (other players, othe
 - [ ] Endpoint-to-screen matrix built. No orphan endpoints, no unexplained eight-endpoint screens.
 - [ ] Every screen has its full state list enumerated, not improvised.
 - [ ] Every nullable field has a designed empty treatment. Every enum has a designed value set.
-- [ ] Role matrix complete. Visible, enabled, and hidden defined per role.
+- [ ] Effective capability matrix complete. Least-privileged populated journeys, authorized empty states and denied paths verified against the actual API.
 - [ ] Product archetype named, and the primary job stated in one sentence.
 - [ ] Two or three design directions offered with trade-offs, never one.
 - [ ] `design-trends` mode and trend selection recommended.

@@ -12,8 +12,8 @@ metadata:
 
 # Agent-first products
 
-Build order for a standalone product whose primary caller is an agent working for a
-person, with a human console as the secondary surface.
+Build order for standalone products that expose controlled workflows to people or
+agent callers.
 
 ## When to Use
 
@@ -27,13 +27,13 @@ Each step gates the next.
 
 ## 0. Name the outcome before building any agent
 
-Customers want an outcome from their own harness (Claude Code, ChatGPT, Gemini, Hermes),
-not our agent. Before an orchestrator or sub-agents, ask whether the outcome ships as
-tools (step 3) plus a consumer skill folder: SKILL.md saying when to call each tool,
-what each result means and what it does not prove. Build our own agent only where it
-takes a side effect a customer's harness must not (sending, spending, writing to a
-client system). Heuristic from one creator's talk, not evidence: the access can be
-metered like an API. Before any outside caller, settle three things:
+Start with the outcome the caller needs, not a choice of runtime. Before adding an
+orchestrator, write down who builds and reviews the app, what executes the workflow,
+and where model calls run. A build harness is not a product dependency. Default to
+a typed app-owned workflow with bounded model steps when the job has a known order;
+keep authorization, spend and release gates in code. If an external assistant
+contributes, give it a scoped structured handoff or an authorized tool surface,
+never the owner's profile, vault or keys. Before any outside caller, settle three things:
 
 - Who may call it, and how each caller is metered and revoked (a per-customer key, not
   the owner login).
@@ -80,7 +80,9 @@ needs no platform app review. Run the adoption checks in
 - Pass the broker's cost-cap and attribution headers on every call, so one retry loop
   cannot run up the bill.
 
-## 3. The surface every agent-first product ships
+## 3. Expose only the surface the caller needs
+
+For a private human-operated pilot, start with the authenticated workflow API and the approved UI. Do not add external agent interfaces before a real caller needs them. For a product meant to be called by external agents, ship and verify:
 
 1. REST under `/v1`, bearer key minted once at init, OpenAPI at `/docs`.
 2. MCP over HTTP at `/mcp/`, bearer auth, host allow-list configured for deployment.
@@ -113,14 +115,14 @@ Prove items 2 and 3 from an external client; see `mcp-builder`.
 
 ## 5. Verification gate, in order
 
-1. Tests: the full API loop plus at least one MCP test.
+1. Tests: the full API loop, plus at least one MCP test if MCP ships.
 2. Lint with a project config: known-idiomatic patterns become project-level ignores,
    not per-file suppressions.
 3. Restart the server before re-driving anything. A running process serves the pre-fix
    code, and the next hour goes into hunting a bug that is already fixed.
 4. UI: Playwright driving the real flow at 390 and 1440, console errors zero, then the
    full `visual-verify` gate (audit, shoot, look, fix, re-run).
-5. An external MCP client over stdio proving the packaged launch path, per `mcp-builder`.
+5. If stdio MCP ships, prove the packaged launch path with an external client, per `mcp-builder`.
 6. Dash count zero on generated HTML.
 
 Numeric assertions take a tolerance wherever either side is rounded for display:
@@ -143,14 +145,16 @@ When an admin creates or tunes bots and channels for their team:
 - One runtime, saved configurations: name, purpose, instructions, member and
   legal-entity grants, an allowlist of enabled tools, pinned knowledge sources. A
   product line that needs its own runtime, data or deployment is a separate app per
-  step 1, not another configuration inside the first product.
+  step 1, not another configuration inside the first product. Reuse reviewed contracts and patterns, not the other app's operational stores, credentials or grants.
 - Grants are enforced in code. Instructions, uploaded files and retrieved content
   must never be able to enable a tool, widen a grant, relax a policy or reach code
   execution; assert it with the same test you would run against an unauthenticated
   request, using a hostile channel prompt as the payload.
 - Configuration rights and data rights are different roles. An admin who edits
   prompts does not inherit reads on every entity's documents, and the platform
-  operator is not a backdoor to tenant data.
+  operator is not a backdoor to tenant data. State the actual data partition. If
+  runs are entity-scoped, channels granting that entity can share those runs;
+  never describe those channels as isolated data rooms.
 - Publish as a version: preview against sample data, publish, roll back, and stamp
   the config version onto every result, so an answer traces to the instructions that
   produced it and a rollback provably changes behavior.
