@@ -141,6 +141,28 @@ Proof is what the page is made of. Everything else is scaffolding around it.
 
 ---
 
+## Phase 6b: Live components (the beauty bar)
+
+A page that argues well but sits still is half done. Champ's bar is live, beautiful components that respond to the visitor. Every landing page carries at least three from this list, each tied to a claim from Phase 1, never added as decoration.
+
+| Component | Use it for | Rules |
+|---|---|---|
+| Turning Portrait Hero (Systra) | Demonstration or outcome-forward hero where a person is the face of the claim ("buyers already looking your way") | Real footage only, never a clay or 3D stand-in. Generate a short head-turn clip (Higgsfield; quote credits and get Champ's yes), extract about 120 frames, map pointer x to frame. Touch and reduced motion show the centre frame still. Keep frames as a compressed sequence; headline beside the face, one CTA. Worked example: MetricFox hero, 14 Dec 2026. |
+| Floating cluster stat | The page's one headline result | Sourced number only; spec in `executive-one-pager/references/systra-blocks.md`. |
+| Photo metric cards | Three proof metrics with a shape over time | Real series only; spec in `executive-one-pager/references/systra-blocks.md`. |
+| Animated highlight text | One paragraph that states the offer in 3 or 4 phrases, each opening a one-line fact | 4 highlights at most, each 28 characters or fewer. |
+| Dimmed panel mega nav | Sites with four or more product lines (LakeB2B, SPAN) | Top bar, page dims behind the open panel, menus laid side by side. |
+| Cascading drawer | Only for a deep taxonomy inside one menu (SPAN Technographic Data: 13 categories, 511 technologies) | Lives inside that one mega panel, not site-wide. Full keyboard and phone support. Worked example: LakeB2B and SPAN nav test, 14 Dec 2026. |
+
+Port rules:
+- Source structure and behaviour from 21st.dev or Systra Tools, then rebuild in plain HTML, CSS and vanilla JS unless the site already runs React. Keep the brand's own fonts, colours and tokens.
+- Never hotlink systra.tools or reuse its images.
+- Content reads at rest; motion is added only when JS runs and reduced motion is off.
+- Vary motion by role (glow, arrow slide, underline sweep, press); never the same magnetic button everywhere. CTAs rectangular, text not bold. Full-width layouts, no narrow centred column.
+- A live component counts only once it renders: check each one in `visual-verify` at 1440 and 390, with motion on and with reduced motion.
+
+---
+
 ## Phase 7: Conversion-specific anti-slop
 
 Beyond the general tells in `ui-polish`, these are specific to marketing pages:

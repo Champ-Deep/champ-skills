@@ -1,6 +1,6 @@
 ---
 name: "film-journey-page"
-description: "Build a polished landing page for a place or experience (yachts, island, ranch, retreat, cruise) with a scroll film hero, postcards, a ticket form and a sticker footer."
+description: "Builds a landing page for a place or experience (yachts, an island, a ranch, a retreat, a cruise, a clinic) where the visitor feels the place first: a scroll-driven film hero, a die-cut postcard, a painted postcard board, a ticket that is the enquiry form and a sticker footer. Use it for any Champions Club, hospitality or experience page Champ wants to look polished."
 ---
 
 # Film journey page
@@ -139,4 +139,5 @@ Each one is a place or a trip people decide on by feel. Confirm the facts with t
 - **bake.fit.** Champ named it as a candidate. There are no notes yet on what bake.fit is, so ask him before planning a film.
 - **100X Longevity centres.** The film could walk from the street into a calm treatment room, with an appointment card as the form.
 - **Champions Yacht Club Goa and Royal Champion Yachts Dubai.** The yacht page can move onto this approved version: same structure, tighter ticket notes, painted board.
+- **A wellness cruise with a cruise partner.** It needs a waitlist page. The film could run from the ship's deck out to sea, with a boarding pass for the waitlist form.
 - **Champion Lagoons**, the group's flagship. Only if the team wants an experience page rather than a project page.

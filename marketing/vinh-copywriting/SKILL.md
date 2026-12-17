@@ -1,16 +1,16 @@
 ---
 name: vinh-copywriting
-description: "Writing layer that sharpens persuasive text — emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytelling frameworks. COMPANION SKILL: pptx, power-design, clf-meeting-prep, reach-engage, outbound-email, prospect-deck, reach-cadence load this when producing copy meant to persuade. MANDATORY TRIGGER for writing, copywriting, content creation, or any text improvement request. Also trigger on: \"make this clearer,\" \"simplify,\" \"too corporate,\" \"jargon,\" \"punch this up,\" \"tighten this,\" \"write like a human,\" \"make this land,\" \"strip the fluff,\" \"tell a story,\" \"add a story,\" \"rewrite for clarity.\" NOT for landing pages. If persuasive words are being written, this skill applies."
+description: "Writing layer that sharpens persuasive text: emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytelling frameworks. COMPANION SKILL: pptx, power-design, clf-meeting-prep, reach-engage, outbound-email, prospect-deck, reach-cadence load this when producing copy meant to persuade. MANDATORY TRIGGER for writing, copywriting, content creation, or any text improvement request. Also trigger on: \"make this clearer,\" \"simplify,\" \"too corporate,\" \"jargon,\" \"punch this up,\" \"tighten this,\" \"write like a human,\" \"make this land,\" \"strip the fluff,\" \"tell a story,\" \"add a story,\" \"rewrite for clarity.\" NOT for landing pages. If persuasive words are being written, this skill applies."
 ---
 
 # The Vinh Giang Writing Method
 
 > "Simple words work. Complicated ones don't."
-> — Vinh Giang
+> Vinh Giang
 
-This skill translates Vinh Giang's spoken communication and storytelling mastery into a repeatable system for written copy. Vinh is an award-winning keynote speaker, communication coach, and magician who teaches that communication — like magic — is a simple process practiced until it feels effortless. His core insight: **the moment your audience stops understanding you, you've lost them.**
+This skill translates Vinh Giang's spoken communication and storytelling mastery into a repeatable system for written copy. Vinh is an award-winning keynote speaker, communication coach, and magician who teaches that communication: like magic: is a simple process practiced until it feels effortless. His core insight: **the moment your audience stops understanding you, you've lost them.**
 
-This is a **writing layer** — a companion methodology that other skills invoke when they need sharper, more human, more persuasive text. It is not a standalone content generator. It is the quality filter that makes emails land, slides stick, pitches convert, and talking points feel natural.
+This is a **writing layer**: a companion methodology that other skills invoke when they need sharper, more human, more persuasive text. It is not a standalone content generator. It is the quality filter that makes emails land, slides stick, pitches convert, and talking points feel natural.
 
 ---
 
@@ -38,7 +38,7 @@ When a skill above reaches its "write copy" step, it should:
 
 1. **Load this skill's principles** (Complexity Ladder, P.A.R.A., Speed Variation, Storytelling Engine)
 2. **Run the Vinh Rewrite Checklist** on every piece of text before delivering it
-3. **Apply the Banned Word List** — search-and-replace every banned word
+3. **Apply the Banned Word List**: search-and-replace every banned word
 4. **Calibrate** using the Calibration Guide table for the specific copy type
 
 The calling skill owns the structure and format. This skill owns the **quality of the words**.
@@ -49,7 +49,7 @@ The calling skill owns the structure and format. This skill owns the **quality o
 
 These six laws govern every piece of writing produced under this skill. They are non-negotiable. Internalize them before writing a single word.
 
-### Law 1: The Complexity Ladder — Always Descend
+### Law 1: The Complexity Ladder: Always Descend
 
 Any idea can be expressed at 5 levels of complexity. Most business writing sits at Level 3-5. Effective copy lives at Level 1-2.
 
@@ -61,13 +61,13 @@ Any idea can be expressed at 5 levels of complexity. Most business writing sits 
 | 4 | Dense, insider language | "Our multi-signal intent enrichment pipeline surfaces in-market decision-makers across your TAM." |
 | 5 | Incomprehensible to outsiders | "Leveraging proprietary technographic + firmographic + psychographic data fusion, we enable omnichannel ABM orchestration across the full revenue waterfall." |
 
-**The rule:** Write at Level 1-2. If a sentence creeps to Level 3+, rewrite it. Read it out loud — if you'd never say it to a friend, delete the jargon.
+**The rule:** Write at Level 1-2. If a sentence creeps to Level 3+, rewrite it. Read it out loud: if you'd never say it to a friend, delete the jargon.
 
 **Self-test:** At which level does your reader stop understanding you? That's where you've lost the deal, the click, the reply. Back up one level.
 
-### Law 2: Your Copy Has a Voice — Earn It
+### Law 2: Your Copy Has a Voice: Earn It
 
-Most business copy defaults to a habitual corporate drone: passive voice, hedge words, empty superlatives. That's not the brand's real voice — it's just a habit.
+Most business copy defaults to a habitual corporate drone: passive voice, hedge words, empty superlatives. That's not the brand's real voice. It's just a habit.
 
 **Earning your written voice means:**
 - Stripping away reflexive corporate language ("leverage," "synergize," "cutting-edge")
@@ -80,7 +80,7 @@ Most business copy defaults to a habitual corporate drone: passive voice, hedge 
 **After (earned voice):**
 > "Our AI tool tells your reps which leads to call first."
 
-### Law 3: Vary the Speed — Rhythm Is Meaning
+### Law 3: Vary the Speed: Rhythm Is Meaning
 
 In writing, rhythm = sentence length variation.
 
@@ -94,7 +94,7 @@ Short sentences land a specific fact, not a slogan. Stacked fragments ("They lan
 
 Monotone sentence length is the written equivalent of speaking in a flat drone. Mix it up. Let the important stuff breathe in its own short sentence.
 
-### Law 4: The Pause — Whitespace Is Persuasion
+### Law 4: The Pause: Whitespace Is Persuasion
 
 In copy, **the pause is whitespace.**
 
@@ -108,7 +108,7 @@ Let a powerful line stand alone.
 
 Give the reader time to absorb before you move on. Strategic whitespace signals confidence. Dense text signals anxiety.
 
-### Law 5: P.A.R.A. — The Anti-Ramble Structure
+### Law 5: P.A.R.A.: The Anti-Ramble Structure
 
 Vinh's P.A.R.A. framework prevents rambling. It works even better in copy:
 
@@ -116,23 +116,23 @@ Vinh's P.A.R.A. framework prevents rambling. It works even better in copy:
 |------|-----------|---------|
 | **P**oint | State your belief clearly | Lead with the headline / hook / value prop |
 | **A**ction | What you did about it | Show what the product/service does (specifics, not platitudes) |
-| **R**esult | What happened | Proof — numbers, outcomes, testimonials |
-| **A**sk | Throw the ball back | CTA — tell the reader exactly what to do next |
+| **R**esult | What happened | Proof: numbers, outcomes, testimonials |
+| **A**sk | Throw the ball back | CTA: tell the reader exactly what to do next |
 
 Every email, every slide, every pitch paragraph should follow P.A.R.A. If you can't identify all four elements, something is missing.
 
-### Law 6: The Storytelling Engine — Make Them Feel It
+### Law 6: The Storytelling Engine: Make Them Feel It
 
 From Vinh's storytelling framework: stories make facts stick to the brain. A pitch without a story is forgettable. An email with a story gets replied to. Three ingredients turn flat copy into something people remember:
 
 **Ingredient 1: Be Specific (5 Senses + Emotion)**
 
-Most copy is too general. "We helped a client grow" means nothing. Specificity activates mirror neurons — the reader's brain simulates the experience.
+Most copy is too general. "We helped a client grow" means nothing. Specificity activates mirror neurons: the reader's brain simulates the experience.
 
 - **Sight:** "The three interviewers were wearing dark suits, staring at me like I was on trial."
 - **Sound:** "The only thing I could hear was the clicking of a pen."
 - **Touch:** "My palms were so sweaty the paper in my hands began to wrinkle."
-- **Emotion (the gamechanger):** Don't just describe what happened — describe the wave of panic, the relief, the moment of "I don't belong here."
+- **Emotion (the gamechanger):** Don't just describe what happened. Describe the wave of panic, the relief, the moment of "I don't belong here."
 
 **In copy:** Replace "We helped Company X improve results" with "Company X's sales team was calling 200 people a day and booking 3 meetings. After 60 days with us, same 200 calls, 14 meetings."
 
@@ -174,23 +174,23 @@ The audience doesn't want to know what happened to you. They want to know what i
 Apply P.A.R.A. compressed to its tightest form:
 
 ```
-Subject: [Point — the one thing they care about]
+Subject: [Point: the one thing they care about]
 
 Hey [Name],
 
-[1 sentence: Point — what you believe about their problem]
-[1-2 sentences: Action + Result — what you did for someone like them, with a number]
-[1 sentence: Ask — specific, low-friction next step]
+[1 sentence: Point: what you believe about their problem]
+[1-2 sentences: Action + Result: what you did for someone like them, with a number]
+[1 sentence: Ask: specific, low-friction next step]
 
 [Signature]
 ```
 
-**Example — Before (Level 4):**
+**Example: Before (Level 4):**
 > Subject: Exploring Strategic Partnership Opportunities in Data-Driven Customer Acquisition
 >
 > Dear [Name], I hope this email finds you well. I wanted to reach out to introduce our company, which specializes in providing comprehensive B2B data intelligence solutions...
 
-**Example — After (Level 1-2 Vinh method):**
+**Example: After (Level 1-2 Vinh method):**
 > Subject: Your sales team is calling the wrong people
 >
 > Hey Sarah,
@@ -219,7 +219,18 @@ Since this method is rooted in speech, talking points should feel like natural s
 3. Write in short spoken beats where a speaker would pause: "Most teams blame their reps. / The reps are fine. / They are calling a list that went stale in March." Never open with "Here's the thing" and never use the "Not because X. Because Y." shape (see `no-ai-slop`).
 4. End every section with a transition question or bridge phrase
 5. Mark **[PAUSE]** where the speaker should let a point breathe
-6. Include one anchor story per major talking point (Law 6 — Relive, don't Report)
+6. Include one anchor story per major talking point (Law 6: Relive, don't Report)
+
+### Scripts Champ will say himself (speaker, video, deck scripts)
+
+Champ's own corrections ("such a bad script", "humanise it like I speak") set these rules for any script he will read out:
+
+1. Write the way he talks: plain, conversational, first person, short sentences he could say without rehearsing. Read every line aloud; if it sounds like a voiceover ad, rewrite it.
+2. No invented characters, no made-up scenes ("Meet Priya, a sales rep..."), no dramatic pauses or [PAUSE] marks, no one-word fragments for effect. The [PAUSE] guidance above is for other speakers, not for him.
+3. Carry what was learned, not only the setup. A behind-the-scenes or update script says what worked, what failed and what changes next, with the real numbers.
+4. A script for a deck goes slide by slide: one block per slide, headed by the slide number and title, about 30 to 45 seconds each unless the brief gives a length.
+5. Team sessions speak about the work as a team effort: no self-scoring and no singling out named individuals for praise or blame.
+6. Run `no-ai-slop` last.
 
 ### Slide Copy (for pptx / power-design)
 
@@ -244,7 +255,7 @@ Slides are not documents. They are visual cues for a speaker. Apply these rules:
 Every section of a pitch document should follow this rhythm:
 
 1. **Point:** Bold claim in one sentence. Level 1.
-2. **Story:** One specific example — relived, not reported (Law 6). 2-4 sentences.
+2. **Story:** One specific example: relived, not reported (Law 6). 2-4 sentences.
 3. **Result:** The number. The outcome. The proof.
 4. **Ask:** What you want them to do / believe / approve next.
 
@@ -262,13 +273,13 @@ Every section of a pitch document should follow this rhythm:
 One post = one idea. Apply Law 4 (Whitespace) aggressively.
 
 ```
-[Hook line — bold claim or surprising stat]
+[Hook line: bold claim or surprising stat]
 
 [2-3 lines expanding the point]
 
 [The turn: the specific fact or result that changes the picture]
 
-[The insight — the thing only you can say]
+[The insight: the thing only you can say]
 
 [CTA or question to invite engagement]
 ```
@@ -338,7 +349,7 @@ These words are the written equivalent of Level 4-5 jargon. When you find them, 
 | Cold email | 1 | Fast throughout | Aggressive breaks | Direct, human | One micro-story with a number |
 | Follow-up email | 1-2 | Medium, builds to punch | Medium | Warm, persistent | "Here's what happened for X..." |
 | Talking points | 1 | Speech rhythm, fragments OK | Mark pauses | Conversational | Anchor story per point |
-| Slide titles | 1 | Punchy, 6-8 words max | Extreme | Bold, clear | None — story lives in notes |
+| Slide titles | 1 | Punchy, 6-8 words max | Extreme | Bold, clear | None: story lives in notes |
 | Speaker notes | 1-2 | Alternating fast/slow | Natural | Storytelling | Full relived story |
 | Pitch document | 1-2 | Build to punch | Strategic | Confident, precise | One per section |
 | Proposal / one-pager | 2 | Measured, steady | Moderate | Professional but human | Case study as narrative |
@@ -390,8 +401,8 @@ When this skill triggers (standalone or as a companion layer), follow this seque
 
 1. **Identify the copy type** (email, slide, pitch, talking points, etc.) and select the matching playbook.
 2. **Assess the current draft** (if one exists) against the Complexity Ladder. What level is it at?
-3. **Run the Banned Word List** — search and replace.
-4. **Apply the 6 Laws** — Complexity, Voice, Speed, Whitespace, P.A.R.A., Storytelling.
+3. **Run the Banned Word List**: search and replace.
+4. **Apply the 6 Laws**: Complexity, Voice, Speed, Whitespace, P.A.R.A., Storytelling.
 5. **Run the Vinh Rewrite Checklist** (all 10 items).
 6. **Calibrate** using the Calibration Guide for the specific copy type.
 7. **Run the friend test** one final time: read the output aloud. If any sentence sounds like a brochure instead of a human, rewrite that sentence.
@@ -403,7 +414,7 @@ When this skill triggers (standalone or as a companion layer), follow this seque
 
 When someone says they "can't tell stories," they're usually stuck in one of these:
 
-1. **"My life isn't interesting."** Stories aren't about events. Walking your dog can be a better story than climbing Everest — if the meaning is relatable. In copy: you don't need a dramatic case study. A small, specific result told well beats a vague big win.
+1. **"My life isn't interesting."** Stories aren't about events. Walking your dog can be a better story than climbing Everest, if the meaning is relatable. In copy: you don't need a dramatic case study. A small, specific result told well beats a vague big win.
 
 2. **"Stories are just fluff."** Facts without stories are forgettable. Stories are the glue that makes facts stick to the brain. In copy: the data point lands harder when wrapped in a 2-sentence narrative.
 
@@ -413,13 +424,13 @@ When someone says they "can't tell stories," they're usually stuck in one of the
 
 ## Attribution
 
-This skill is built on the communication and storytelling frameworks of **Vinh Giang** (vinhgiang.com), an award-winning keynote speaker, magician, and communication coach with 4.71M+ YouTube subscribers. His core teaching — that simplicity is the ultimate sophistication in communication — has been adapted from spoken communication to written copywriting.
+This skill is built on the communication and storytelling frameworks of **Vinh Giang** (vinhgiang.com), an award-winning keynote speaker, magician, and communication coach with 4.71M+ YouTube subscribers. His core teaching, that simplicity is the ultimate sophistication in communication, has been adapted from spoken communication to written copywriting.
 
 **Source material includes:**
-- "When do you stop understanding?" — The 5-level Complexity Ladder demonstration
-- "I was SO CLOSE!!" — The 5 communication tips (voice, speed, pausing, P.A.R.A.)
-- "The ONLY 3 Ingredients You Need To Be A Better Storyteller!" — The Storytelling Engine (Specificity, Reliving, Meaning)
-- vinhgiang.com/blog — "The Three Core Ingredients of Telling A Great Story"
+- "When do you stop understanding?": The 5-level Complexity Ladder demonstration
+- "I was SO CLOSE!!": The 5 communication tips (voice, speed, pausing, P.A.R.A.)
+- "The ONLY 3 Ingredients You Need To Be A Better Storyteller!": The Storytelling Engine (Specificity, Reliving, Meaning)
+- vinhgiang.com/blog: "The Three Core Ingredients of Telling A Great Story"
 
 Vinh Giang's YouTube: https://www.youtube.com/@askvinh
 Vinh Giang's Website: https://www.vinhgiang.com

@@ -30,12 +30,12 @@ not to spend.
 |---|---|---|
 | Any page built from notes, research, transcripts or a meeting | `research-to-visual` (it picks one-pager, report or showcase) | the format skill it names |
 | Decision page, leadership summary, chairman or Chief brief | `executive-one-pager` | template `decision` |
-| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep` |
+| Meeting prep the other side will see | `meeting-prep` or `client-call-prep` | `showcase-page`, template `prep`, the live signature blocks |
 | CLF or leadership forum prep | `clf-meeting-prep` | template `prep` |
 | Proving a result: case study, campaign win, QBR, client readout | `showcase-page` | `case-study-builder` or `campaign-visualization`, template `results` |
 | B2B growth story for a prospect | `b2b-growth-showcase` | `meeting-growth-visuals` mode, `viz-kit` |
 | Partner, reseller or affiliate pitch | `showcase-page` | `frontend-design-pro`, template `partner` |
-| Team showcase or summit session (teams prefer slides) | `power-design` | template `decks` (visual deck), `deck-doctor` for review |
+| Team showcase or summit session (teams prefer slides) | `weekly-team-showcase` | `power-design`, template `decks` (visual deck), `deck-doctor` for review |
 | Deck that ships as one self-contained PDF with drawn diagrams (flows, timelines, dot grids) and no later edits | the brand skill | `references/pdf-deck-as-code.md` for build and gate, `visual-verify` for the look pass |
 | Report people will study | `visual-report-builder` | `viz-kit` |
 | Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
@@ -59,7 +59,7 @@ not to spend.
 
 ## Step 2: Start from the template library
 
-The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (kit.css, kit.js, pages, build.py) once the template branch merges.
+The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
 
 | Template | Use for | Default hero |
 |---|---|---|
@@ -114,6 +114,12 @@ These come from Champ's own corrections. They override any craft skill that says
 - Content a team will present or consume becomes interactive slides. A scroll page is the reference copy.
 - Present two or three options when the direction is open, ask what to keep from each, then combine the picks.
 - Meeting preps are pages the other side can see, never internal notes.
+- Live signature blocks (ported from Systra Tools) on meeting preps, executive one-pagers and landing pages: animated highlight text, the floating cluster stat and photo metric cards, at least two where the content has real, sourced material. Spec, code and rules: `executive-one-pager/references/systra-blocks.md`.
+- Mobile-optimised by default: every page and deck is built for 390px first and checked there.
+- Playful or fun pages need more than flip cards. A page of plain flip cards reads as basic: use better-thought flips plus other interactions (drag, reveal, scroll scenes, small games), still mobile-first.
+- Internal tools (ChampHarbinger and the rest) share one design language: each tool keeps its own colours and modules, but they should feel made by the same team. A web app is designed for the desktop, never a phone layout stretched wide.
+- Design proposals show the work: rendered previews or screenshots of each proposed component, never only descriptions.
+- Use the Champions template library (built on 21st.dev components) as the default starting point for pages and one-pagers.
 
 ## The Pikvita pattern set (added Dec 2026)
 
@@ -136,7 +142,7 @@ Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band 
 
 ## Step 4: Deliver, then ask for feedback
 
-**Deliver** the published page link to view, plus the `.html` file as a download. A deck that ships as a single PDF is delivered as the file path plus a PNG of its opening slide, so it can be seen in chat without opening the file, with its generator script kept beside the PDF. Never put raw `.html` in Drive as the viewing copy; a readable Google Doc goes in Drive if the page belongs in shared context. When the user corrects a page, update the same page and keep its link.
+**Deliver** the published page link to view, plus the `.html` file as a download. A deck that ships as a single PDF is delivered as the file path plus a PNG of its opening slide, so it can be seen in chat without opening the file, with its generator script kept beside the PDF. Never put raw `.html` in Drive as the viewing copy (Drive shows it as code); a readable Google Doc goes in Drive if the page belongs in shared context (see `shared-context-filing`). Files go to Google Drive, never OneDrive. When a page must be public, deploy it on Cloudflare (Pages or a Worker), not on Higgsfield or another host. When the user corrects a page, update the same page and keep its link.
 
 **Feedback step.** After every delivery, end with one short question, for example: "Anything you'd change on this page, or on the template it came from?" Then:
 

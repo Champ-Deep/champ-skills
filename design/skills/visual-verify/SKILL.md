@@ -103,7 +103,7 @@ text, and that every state the copy promises (a hold, an exit) is reachable. One
 buyer journey passed its own gate with a dead "Run it for me" reference and a
 "Choose which plants to watch" scene that offered no choice.
 
-## Step 1: Audit — the machine pass
+## Step 1: Audit: the machine pass
 
 ```bash
 python3 scripts/audit.py <url-or-file> --width 1440
@@ -158,7 +158,7 @@ A headline cut by the header, a body font that reads all-caps and a value touchi
 wrong. Probe its factual claims, not just its geometric ones.** An art-directed
 read of a panel will assert "white text on the orange background, low contrast"
 on a panel that ships ink text, name the wrong logo, or report an overlap that
-rect coordinates show is clear. Probe them instead of re-reading the frame: colour claims against `getComputedStyle`, asset claims against the element's `src`, text claims (a chip's label, a status word, a column heading) against `textContent`, because at small rendered sizes a downsampled shot makes label text unreadable and the pass then reports plausible labels the page never prints, and overlap, clipping and alignment claims against bounding boxes (`getBoundingClientRect().right > innerWidth + 1`, `scrollHeight` vs `clientHeight`, both columns' `top`). Theme-identity claims go to the root, `document.documentElement.getAttribute('data-theme')` plus one computed var on the body: an intentionally dark hero card inside a light page reads to the pass as a broken toggle or unapplied tokens when the page is behaving exactly as designed, and a reported typo or misspelling belongs to `textContent` for the same reason — a downsampled shot invents letter errors the source does not contain, so grep the string before spending a fix round on a misspelling that is not there. Ask the next pass about the region the element actually lives in rather than re-reading the same crop; the crop's own edge is the usual culprit when a vision claim names a clipped or missing element.
+rect coordinates show is clear. Probe them instead of re-reading the frame: colour claims against `getComputedStyle`, asset claims against the element's `src`, text claims (a chip's label, a status word, a column heading) against `textContent`, because at small rendered sizes a downsampled shot makes label text unreadable and the pass then reports plausible labels the page never prints, and overlap, clipping and alignment claims against bounding boxes (`getBoundingClientRect().right > innerWidth + 1`, `scrollHeight` vs `clientHeight`, both columns' `top`). Theme-identity claims go to the root, `document.documentElement.getAttribute('data-theme')` plus one computed var on the body: an intentionally dark hero card inside a light page reads to the pass as a broken toggle or unapplied tokens when the page is behaving exactly as designed, and a reported typo or misspelling belongs to `textContent` for the same reason: a downsampled shot invents letter errors the source does not contain, so grep the string before spending a fix round on a misspelling that is not there. Ask the next pass about the region the element actually lives in rather than re-reading the same crop; the crop's own edge is the usual culprit when a vision claim names a clipped or missing element.
 Keep only what the probe confirms, and name the disproved claims in the
 report. Geometric claims from a downsampled full-page capture are the weak case;
 a colour or identity claim is weaker still, because the model reads the design
@@ -253,7 +253,7 @@ isolation and pass while the page's grid stretches the same element into a diffe
 
 **Disambiguate same-tag elements before scripting an interaction.** Once a page ships two `<canvas>` elements (a search orb and a globe) or several buttons sharing a class, a bare selector drives whichever one DOM order puts first, and the focus, keyboard or click test silently exercises the wrong element while reporting green. Select on a distinguishing attribute (`canvas[tabindex]`), and assert an observable consequence (caption text changed, route opened) rather than the focus move alone, since a page can hold focus somewhere other than the element you asked for.
 
-**A zero-match selector is a wrong selector, not a missing control, until the rendered DOM says otherwise.** Controls the page's script builds exist only after load, and an attribute remembered from the source may never reach the DOM, so a probe driven by a guessed selector (`[data-score]` against buttons that ship as `.seg-btn` created in JS) returns 0 matches and reads as "this page ships no interactive controls" — a false negative that lets a dead or untested feature pass the gate. Before concluding a control is absent, enumerate what the loaded page actually has (`document.querySelectorAll('button, [role=button]')` and print the class/attr list), then re-drive with a selector taken from that listing, and require a non-zero count in the assertion output so a guess can never masquerade as a clean result.
+**A zero-match selector is a wrong selector, not a missing control, until the rendered DOM says otherwise.** Controls the page's script builds exist only after load, and an attribute remembered from the source may never reach the DOM, so a probe driven by a guessed selector (`[data-score]` against buttons that ship as `.seg-btn` created in JS) returns 0 matches and reads as "this page ships no interactive controls": a false negative that lets a dead or untested feature pass the gate. Before concluding a control is absent, enumerate what the loaded page actually has (`document.querySelectorAll('button, [role=button]')` and print the class/attr list), then re-drive with a selector taken from that listing, and require a non-zero count in the assertion output so a guess can never masquerade as a clean result.
 
 **An observer on the animated element itself can be the reason it never reveals.** A reveal whose start state is `transform: scaleX(0)` or `translateX(-100%)` collapses to zero width at the very moment the observer is set up, and a zero-area target reports a ratio of 0 forever, so the class that completes it never lands and the bar stays a stub while the scroll pass, the console and the audit all read green. Observe a wrapper that has real size (`el.parentElement`) and have the callback add the class to the animated children instead of observing them directly. Count the stuck elements after a full scroll pass (`.anim:not(.in)`) and require zero: the count is what proves the reveal driver ran, where a screenshot of one section cannot.
 
@@ -281,7 +281,7 @@ A clean audit is **necessary, not sufficient.** It cannot tell you the page is u
 
 ---
 
-## Step 2: Shoot — render at real sizes
+## Step 2: Shoot: render at real sizes
 
 ```bash
 python3 scripts/shoot.py <url-or-file> --out .verify --widths 390,834,1440 --themes light,dark
@@ -324,7 +324,7 @@ reads clean in the grid can still carry text touching its trim.
 
 ---
 
-## Step 3: Look — the part that gets skipped
+## Step 3: Look: the part that gets skipped
 
 **Read every PNG with the Read tool.** You have vision. Use it. Then critique against the protocol.
 

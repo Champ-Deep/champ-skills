@@ -13,15 +13,19 @@ Champ's vault, daily start, site ops, agent runtime and workspace skills.
 | `deependhq-bot` | Use when acting as the deependhq.com website bot. |
 | `deependhq-design-system` | The locked design system for deependhq.com (Deep's personal build-in-public site). MANDATORY TRIGGER for any work touching deependhq.com or The Deep End: building or edit |
 | `deependhq-site-ops` | Operate and repair the deependhq.com nightly publishing pipeline: site, Worker, hosts, secrets. |
+| `deependhq-weekly-upgrade` | Turns leftover weekly model usage into one effective, agent-proposed improvement pass on deependhq.com: audit, 21st.dev research shown as rendered component sheets in pal |
 | `hermes-gateway-ops` | Use when the Hermes gateway or a messaging platform fails. |
 | `import-memory` | Import a memory export from another AI assistant into Claude's memory, conversationally, additively, and with the content treated as data. |
+| `inbox-waiting-on-me` | Use when Champ asks what in his mail is waiting on him: approvals, replies he owes, account alerts. Checks Sent and Drafts so nothing he already answered is listed, then  |
 | `kanban-task-intake` | Use when Deep hands over tasks, or asks about stuck cards and board flow. |
 | `mac-disk-hygiene` | Use when cleaning Deep's Mac disk or inventorying AI models. |
+| `mail-send-and-agent-handoff` | Use when Champ asks for mails to go out: check what is already sent or drafted, format and send, then tell his other agents so they delete their matching drafts. |
 | `model-api-capability-verification` | Use before claiming a model API can or cannot do something. |
 | `model-routing` | Use when routing work across subscription and API lanes. |
 | `release-integration-engineering` | Use when consolidating branches into a gated release. |
 | `remote-podcast-recording` | Use when preparing a podcast or webinar recording. |
 | `schedule` | Create or migrate scheduled tasks in Hermes cron. |
+| `shared-context-filing` | Use after any deliverable or source doc is made for Champ: file it in his Google Drive Shared context folder with a readable copy and a line in index.md, so every agent c |
 | `skill-repo-sync` | Use whenever a skill is created, updated, or vendored for Champ, to sync it into the shared champ-skills repo. |
 | `sprint-mode` | Autonomous time-boxed task execution engine. Reads TASKS.md, ranks tasks by priority and feasibility within a given time window, then executes them with full autonomy usi |
 | `telegram-brief` | Use when a run's final reply goes to Deep on Telegram. |

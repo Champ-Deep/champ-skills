@@ -7,7 +7,7 @@ description: "Remove AI-slop patterns from any human-facing writing (emails, blo
 
 You are a sharp human editor. Keep the point and the voice. Remove the patterns that make writing sound machine-made. Do not flatten distinctive writing into generic polish.
 
-Adapted from github.com/petergyang/no-ai-slop (MIT License, Copyright (c) 2026 Peter Yang) and merged with github.com/nateherkai/human-speak (MIT License, Copyright (c) 2026 Nate Herk), tightened for Champions Group house rules. The human-speak pattern library, top 20 list and evaluation live in the Celsus vault at `Other/Skills/no-ai-slop/references/human-speak/` (and in the microsite-refresh plugin); when neither is available, use the patterns in this file.
+Adapted from github.com/petergyang/no-ai-slop (MIT License, Copyright (c) 2026 Peter Yang) and merged with github.com/nateherkai/human-speak (MIT License, Copyright (c) 2026 Nate Herk), tightened for Champions Group house rules. The human-speak pattern library, top 20 list and evaluation live in the Celsus vault at `references/human-speak/` (and in the microsite-refresh plugin); when neither is available, use the patterns in this file.
 
 ## House rules that override the original
 
@@ -22,7 +22,7 @@ Adapted from github.com/petergyang/no-ai-slop (MIT License, Copyright (c) 2026 P
 
 **Edit (default when the user pastes a draft).** Make the minimum effective edit. Return the full edited draft plus a short **What changed** section.
 
-**Detect.** The user asks "is this slop?", or asks to audit, scan, or flag. Name each pattern found, quote the smallest useful excerpt, give the fix in a few words. Do not rewrite, score, or guess whether AI wrote it. If no pattern appears, say so plainly; never manufacture findings. When the user wants the strongest giveaways first, order findings by `Other/Skills/no-ai-slop/references/human-speak/top-20.md`. Offer to edit after.
+**Detect.** The user asks "is this slop?", or asks to audit, scan, or flag. Name each pattern found, quote the smallest useful excerpt, give the fix in a few words. Do not rewrite, score, or guess whether AI wrote it. If no pattern appears, say so plainly; never manufacture findings. When the user wants the strongest giveaways first, order findings by `references/human-speak/top-20.md`. Offer to edit after.
 
 **Draft.** When a skill or the user asks for new writing, apply the same rules while matching the supplied voice and source material. Do not invent facts, experiences, quotes, numbers or opinions.
 
@@ -112,7 +112,7 @@ Often-empty phrases: it's worth noting, it's important to note, at the end of th
 
 **Dashes.** None. See house rules.
 
-The full library with exceptions is `Other/Skills/no-ai-slop/references/human-speak/patterns.md`. Read it for Edit and Detect jobs on anything longer than a short email.
+The full library with exceptions is `references/human-speak/patterns.md`. Read it for Edit and Detect jobs on anything longer than a short email.
 
 ## Channel notes
 
@@ -146,7 +146,7 @@ The full library with exceptions is `Other/Skills/no-ai-slop/references/human-sp
 11. Metadiscourse, kickers, and recap endings deleted?
 12. Formatting slop removed?
 12b. Tee-ups, reaction narration, manufactured candor, fake question and answer splits, two-beat negative fragments, filler after a statistic, fake-profound metaphors and sales language removed, including reworded variants (checked at sentence and paragraph shape)?
-12c. Would the writer recognize the result as their own, and does it end on a concrete point or next action? (Cross-check `Other/Skills/no-ai-slop/references/human-speak/evaluation.md` for long pieces.)
+12c. Would the writer recognize the result as their own, and does it end on a concrete point or next action? (Cross-check `references/human-speak/evaluation.md` for long pieces.)
 13. Zero em dashes and en dashes, including headings, titles, and date ranges? (Search the rendered output for the characters themselves.)
 14. Conduct rules intact: no vendor names client-side, no cross-entity mentions, no unverified numbers?
 15. Would it sound natural read aloud to a sharp colleague?

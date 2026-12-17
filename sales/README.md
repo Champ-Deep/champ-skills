@@ -10,6 +10,7 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `client-call-prep` | Build the shareable client call agenda page (agenda, outcomes, attendees, asks, after-call steps) for any external call, plus the invite, email and Zoom chat text to send |
 | `client-programme-review` | Use when a client needs a programme review or report. |
 | `data-wrapped` | Use when a client needs a Wrapped year-in-review carousel. |
+| `event-pricing-from-cost` | Use when pricing a ticketed event or experience (island party, yacht day, ranch weekend, retreat, gala): set ticket tiers from real costs, tax and channel commission, che |
 | `influencer-sourcing` | Use when shortlisting influencers for a paid collaboration. |
 | `infratech-card-to-pitch` | Turns a business card or bare contact details into a researched Champions Infratech meeting request. Researches the company, assigns it to one of 14 audience categories,  |
 | `negotiation-coach` | Real-time negotiation coaching (Getting to Yes framework). Three modes: PREP before a meeting (BATNA, interest mapping, opening strategy, concession plan), CATCH-ME-UP du |

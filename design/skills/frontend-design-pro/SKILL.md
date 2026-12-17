@@ -20,6 +20,9 @@ Mode files live in the Celsus vault at `Other/Skills/frontend-design-pro/modes/`
 
 Place or experience pages (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) start from the `film-journey-page` skill and its template kit. Run the `landing-page` mode for the message order, then this skill's quality gate.
 
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
+
 ## Pipeline
 
 For a new page: `landing-page` builds it (with `frontend-design` for the design system), then `ui-polish`, then `design-trends`, then the `visual-verify` skill as the closing gate. For an existing page: `page-refresh` or `ui-polish`, then `design-trends`, then `visual-verify`. Run only the modes the ask needs; say which ones you skipped and why.
