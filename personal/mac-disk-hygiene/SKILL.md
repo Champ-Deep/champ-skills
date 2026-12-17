@@ -94,6 +94,13 @@ Any "clean up my disk / storage is full" ask, before a big install (model pull, 
 - To shrink OrbStack's RAM use `orb restart docker` (bare `orb restart` only prints help). All 23 containers came back on their restart policies within 60 s; Helper RSS fell 9.3 to 7.2 GB and swap 9.4 to 7.7 GB.
 - Hugging Face pulls here run at 1 to 3 MiB/s. A second parallel downloader (`hf download` beside `curl`) splits the line and slows both, so run one resumable `curl -C -` under `caffeinate -i` and verify size plus sha256 against the repo tree API.
 
+## Context safety net (17 Dec 2026)
+
+- Deep's rule: clearing local files must never lose context. Before any vault-side deletion, confirm cron `celsus-mirror` (hourly, `celsus_mirror.sh`) ran clean: it keeps a readable, additive copy of the whole vault in My Drive `Celsus Mirror/` (no `--delete`, so local removals keep their Drive copy; credentials and build dirs skipped).
+- `hermes_state_backup.py` failed for days because crons prune `cron/output/*.md` between listing and tar (bsdtar exit 1, "Cannot stat"). It now tolerates vanished files only and clears stale `.partial` archives. Read a red run's stderr before assuming disk or Drive trouble.
+- Removing an unused agent (OpenClaw, IronClaw): `launchctl bootout` its LaunchAgent, kill the process, `pg_dump` any local DB, age-archive the home dir to Drive `Hermes Backup/`, verify the listing count, then uninstall from every npm prefix (Homebrew node AND each nvm node: `nvm exec` fails silently, call that node's npm by path) and brew.
+- Kanban workspaces: `ws_archive.py` pattern (done/archived, not a live cwd, tar without build dirs, verify every dir in the listing, then delete) took 289 workspaces to a 2.6 GiB archive and was the biggest single win with Docker prune (22.6 GB reported) and build dirs in repos/Celsus (22 GiB, skipping paths named in cron, scripts, LaunchAgents or any config.yaml).
+
 ## Maintenance cadence
 
 - Weekly: run the existing approved native uv/npm/pip cleanup, then re-check `df`; keep additional caches outside that policy until separately approved.
