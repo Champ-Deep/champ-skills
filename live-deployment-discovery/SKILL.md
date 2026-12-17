@@ -243,6 +243,26 @@ switch the pin.
   push within minutes. One December plan called the live `queryable-chatbot`
   Worker the HR chatbot of "unproven commit" while it served an unrelated
   Agent-to-Agent demo pushed from another org repo two minutes before upload.
+- **Wrangler OAuth carries no Access scope**, so an empty Access app, policy or
+  IdP list (or error 10000) read through its token is not evidence. Read Zero
+  Trust through the Cloudflare MCP (`zeroTrust_organization_get`,
+  `zeroTrust_access_applications_list`) and match the redirect's `kid` query
+  parameter to an app's `aud`: that names the exact app and tenant serving a
+  `*.cloudflareaccess.com` redirect.
+- **Classify request and error counts by trigger before calling them people.**
+  Group observability by `$metadata.trigger` (`o11y_telemetry_query`, `dry:
+  true`): a `* * * * *` cron alone is 10,080 invocations a week, and an hourly
+  cron failing every run is 168 errors with no browser involved. Keep windows
+  apart: a count read today does not itemise a register's figure from an earlier
+  7-day window, so write "consistent with" for the older number, never "all".
+- **An anonymous 200 page is not "no login".** Before writing that data is
+  reachable without auth, grep the served HTML for `type="password"` and auth
+  headers in its `fetch` calls (`x-access-key`, `authorization`), and send an
+  empty-body POST to each data route: a 401 is a gate. One APAC Agent row said
+  "internal account data reachable without login" from a 200 root and a skipped
+  POST, while the Worker required a shared passcode on `/api/ask` and
+  `/api/knowledge`. Record a shared key as "shared passcode, no per-person
+  identity", which is a different ask than "open".
 - An auth provider's **publishable/frontend key is origin-bound** while its
   secret key is not: a live key refuses to initialize on a host outside the
   provider's allowed origins (an `*.workers.dev` URL), and a test key usually
