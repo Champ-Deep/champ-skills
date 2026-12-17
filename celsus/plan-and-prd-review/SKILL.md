@@ -128,15 +128,20 @@ against the role matrix's own grantor row. If the grantor holds none of the
 capabilities a story step asks them to grant, the rule makes the story impossible.
 The fix ("grantors compose any capability inside their scope") opens proxy
 escalation for a team-scoped grantor, who can hand capabilities they lack to a
-colleague or a freelancer. So re-run every negative grant test in the story against
-the rewritten rule, as written, and say whether the per-member-kind matrix columns
-are ceilings the rule enforces.
+colleague or a freelancer. So replay the positive and negative grant cases against the rewritten rule and role
+matrix. Check assigned-role edits as well as new grants: an edit can confer the
+same capability without a new assignment. Mark which member-kind columns are
+ceilings, and test any self-only access separately from delegated access to others.
+Call this a specification check until executable authorization tests pass.
 
-A fallback path must not depend on the gated probe it falls back from. Walk the
-child dependency list once with every decision at its Hold default: if the manual
-path (paste, direct entry) sits behind the live-integration probe, split the child
-into a fallback part and a live part, and make the test harness depend only on the
-fallback part plus its fixtures.
+A fallback path must not depend on the gated probe it falls back from. Parse the
+child dependency table into prerequisites, mark the integration probe and live
+branch unavailable, then resolve tasks whose prerequisites are met until no more
+can be added. Name any independent rulings assumed resolved, and leave all other
+optional decisions on Hold. Require the fallback, its fixtures and the end-to-end
+harness to be reachable without the live branch. If they are not, split the child
+into fallback and live work and make the harness depend on the fallback path,
+not the live probe. This proves plan reachability, not that the harness ran.
 
 ### Ranking and personalization plans need a fair test
 
@@ -240,6 +245,7 @@ numbers as **proposals until ruled**, not as decisions taken.
 - **A card's train list is a snapshot: list every open PR before picking.** Run `gh pr list --state open` plus `git merge-base --is-ancestor <approved branch head> <each open head>`, not only the PRs the card names. A W50 deependhq card named drafts #36 and #38, while an unnamed draft #39 already carried the approved hero, the footer and 259 lines of Home.jsx; picking home work from the card alone would have collided with it. Pick surfaces no open head touches (`git diff --name-only origin/main...<head>` per head) and flag the shared files as hotspots.
 - **When the 21st MCP is not connected in the planner session, read Deep's bookmark lists from the last cached tool results** (`sqlite3 -readonly ~/.hermes/state.db "select id from messages where role='tool' and content like '%source=\"mcp__twentyfirst__get_bookmark_list%'"`), say the cache date in the brief (search every profile db, since the newest copies usually sit in `~/.hermes/profiles/frontend/state.db`, and `https://21st.dev/community/components/s/<tag>.md` lists candidates with no key), verify licences on the public `21st.dev/@author/components/<slug>.md` page, and make the frontend card's step 0 re-read the lists live. Never read the lane's `.env` to call the MCP yourself.
 - **Fan-out cards inherit a priority, not 0.** Create the Deep decision card at the live desk floor plus 1 (read the floor with `sqlite3 ~/.hermes/kanban.db "select min(priority) from (select priority from tasks where status='blocked' order by priority desc limit 15)"`; a fixed 95 was shelved under a floor of 101 on 21 Nov) and each build child at the root's priority or the assignee's current ready-queue top (`select max(priority) from tasks where assignee='<lane>' and status='ready'`). `kanban_wip.py` shelves every needs-Deep card below the top 15, so a p0 decision sits `scheduled` unseen and every child parented on it waits forever; a p0 child in a lane with 40 ready cards is `skipped_nonspawnable` on every tick. An RFP Engine decision card at p0 was shelved 6 minutes after creation, holding 3 build cards behind it.
+- **Read the gate chain before you date a step or parent a child on an existing card.** For every existing card a sequence row dates, or a new child waits on, walk its `task_links` parents to the root and read each one's status, priority and run count. A `scheduled` DECISION whose default already fired, or a `ready` p0 card with `skipped_nonspawnable` events, means the row cannot move: undate it, name the stalled gate in the exceptions, and put the unblock ask on an open main-lane card. One auth sequence dated a ChampBeam importer step for "Thu 17 Dec" while its card waited on a decision whose hold default fired 20 Nov. It also hung the whole production-proof card off one tool's child, which in turn waited on a p0 UI card with 0 runs.
 - Ground every recommendation in the repo before writing it: cite `file:line` for the mechanism you are changing, and mark each system as already-built / partially-built / not-built so the plan never claims work that does not exist.
 
 - **A child brief never settles a decision the plan leaves to Deep.** When the plan lists a ruling as "Decision N for Deep", the child card carries it as "PROPOSED, pending Deep's Decision N" plus what the child does if he rules the other way, never "decisions already made, do not reopen". Workers treat a card body as ground truth, so one 100X analysis card pre-ruled the scope and the pilot market that the plan itself held open. The same plan's decision list also needs a home a reply can land in (one stacked blocked needs_input card at desk floor+1, or the agenda of a booked meeting), because "Default if silent" with no card and no date never fires and never gets answered.
