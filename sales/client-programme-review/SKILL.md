@@ -28,6 +28,8 @@ The skill is self-contained: the page engine, the showcase kit it runs on and a 
 
 House rules for every build: never invent a number. Never name an outside delivery partner: it is "our team". No prices unless the owner asks for them. No em or en dashes anywhere, including the PDF. The real logo from the kit, never a drawn one. Look at the built page before calling it done.
 
+Opening rule for every report, update or newsletter: line 1 what changed, line 2 why it matters to this reader, line 3 one recommended action; details below. The three lines together stay within 60 words, carry no figure without its denominator, and presuppose nothing the client has not seen. Background (who the client is, what they wanted) moves under the opening. Count the words with a script, not by eye.
+
 This repo is public. Nothing client-specific goes into this skill: no client name, figure, lead list or copy. Client builds live with the client's material (for Deep: the vault).
 
 ## Order of work
