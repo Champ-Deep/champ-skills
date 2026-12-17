@@ -274,6 +274,14 @@ a fix round at a defect that is not there, and a genuinely corrupted value judge
 redacted ships. Never quote a printed identifier as proof of what the file holds.
 Measure the artifact, report the measurement.
 
+For a patch handed off from a dirty worktree, record `git rev-parse HEAD` and
+hash the delivered patch. Compare its bytes to `git diff HEAD` with `cmp` and
+verify `git apply --reverse --check <patch>` in that worktree without applying
+it. Compare attached test hashes against the test files that ran and read the
+original runner summary for each count. That reconciles the handoff; label a
+check an independent rerun only if you actually ran it, and never turn artifact
+identity or local fixture results into release approval.
+
 ## An edit is claimed only after the file reads back changed
 
 A script that raises before its `write` leaves the file as it was, and every
@@ -364,7 +372,7 @@ responded".
 
 ## A rejection from one HTTP client is not a deployment verdict
 
-Edge networks and WAFs block default library user-agents, so one client can get 403 while another gets 200 from the identical URL. Before reporting a deployment as down, an asset as missing, or access as broken, retry with a second client (curl, then the browser) and report which client saw what. A single-client failure is a client signal until reproduced.
+Edge networks and WAFs can make two clients see different results at the same URL. Before reporting a deployment as down, an asset as missing, or access as broken, corroborate the original response with a permitted second client or the service's control plane. If a managed challenge intervenes, stop that probe series and record the original response and the challenge separately: the edge response neither reproduces the upstream error nor proves recovery. If uncorroborated, report the response as observed and the outage or cause as unconfirmed.
 
 ## Behind an auth gate, a real route and a fake one answer alike
 
@@ -434,7 +442,13 @@ Some auth libraries relax a security check when they detect a test runtime (Bett
 skips its Origin/CSRF check when `NODE_ENV=test`). A suite that runs under that default
 proves the request shape works, not that the guard rejects anything. Pin the production
 value explicitly in the config (`advanced.disableOriginCheck: false`), then break it once
-to confirm the cross-site test goes red. Grep the library's context setup for `isTest` or
+to confirm the cross-site test goes red. The reverse also hides: Better Auth's rate limiter is
+`enabled: isProduction`, so a NODE_ENV=test suite never meets it, while production allows 3
+sign-ins per 10 s on any `/sign-in*` path and, when `x-forwarded-for` does not resolve to one
+IP, puts every user in one shared bucket and answers 429 `{message}` (not the app's `{error}`).
+Pin `rateLimit` (and `advanced.ipAddress.ipAddressHeaders`, e.g. `cf-connecting-ip` on
+Cloudflare) explicitly and run one sign-in probe with `NODE_ENV=production` before calling a
+Better Auth sign-in "as before". Grep the library's context setup for `isTest` or
 `NODE_ENV` before trusting any green security test built on it.
 
 The same library can swallow an error your callback awaits. Better Auth 1.7 runs every
