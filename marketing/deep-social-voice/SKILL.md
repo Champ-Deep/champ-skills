@@ -117,7 +117,7 @@ Every daily draft carries a `## Video script` section: the same idea as the post
 | CLOSE | 1 sentence | The same closer as the post. |
 
 Rules:
-- 110 to 150 spoken words, which is 45 to 60 seconds. Short sentences. Nothing that only works when read.
+- 110 to 150 spoken words, which is 45 to 60 seconds. Short sentences. Nothing that only works when read. The weekly Free Fix Friday script follows the effort note's 60 to 90 second brief instead (about 150 to 200 words), with HOOK, WHY, FIX, CHECK, CLOSE beats.
 - Same sourcing rules as the post: nothing the post's source file does not carry, no client names, no banned words.
 - Put 2 to 4 emphasis words in CAPS. The edit uses them for caption accents and punch-ins, so pick the words that carry the idea, not the loud ones.
 - Add one `On-screen:` line: the title card, 6 words at most.
@@ -127,6 +127,6 @@ Plan and format split: `/Users/deep/Celsus/Efforts/Active/Deep Socials Engine/Vi
 
 ## Batch-writing a week
 
-Weekly batch for the Deep Socials Engine (Thursday card): before picking hooks, read the Calendar table's last 6 weeks of rows in `Deep Socials Engine.md`, including rows still `drafted`. Do not reuse a move (the same check applied to a new object, such as "the handler finds the test item from their own login" for replies and then for form entries) inside 6 weeks, posted or not: Deep reads every batch decision, so a repeat costs his attention even when the audience never saw the first one. Match the topic to the pillar's own column (P2 is deliverability, not form routing). The batch decision card also gets a TASKS.md row naming the draft path, its sha256 and the dated default, because kanban_wip shelves the card within hours and the row is what Deep still reads.
+Weekly batch for the Deep Socials Engine (Thursday card): before picking hooks, read the Calendar table's last 6 weeks of rows in `Deep Socials Engine.md`, including rows still `drafted`. Do not reuse a move (the same check applied to a new object, such as "the handler finds the test item from their own login" for replies and then for form entries) inside 6 weeks, posted or not: Deep reads every batch decision, so a repeat costs his attention even when the audience never saw the first one. Match the topic to the pillar's own column (P2 is deliverability, not form routing). Vary the vehicle as well as the move: count the 6-week rows whose fix is "add a column" (reason, evidence, domain, action, original title, extra work all landed between 24 Nov and 23 Dec) and, when three or more already exist, teach the next fix through a different artifact (a filter, a checklist line, a test send, a sentence in the handover). The batch decision card also gets a TASKS.md row naming the draft path, its sha256 and the dated default, because kanban_wip shelves the card within hours and the row is what Deep still reads.
 
 When a week is drafted up front (launch week, a planned series), write all seven posts in one pass and keep them in `Week 1 Posts.md` as `## Day N (<date>)` sections with `**LinkedIn**` / `**X / Bluesky**` cuts and an `Artifact:` line, then seed `log.md` with one row per date. Seeding the log is what makes the cron pick each batch post up on its own date rather than drafting a second post for the same day. Comment words across the batch must be unique and must not collide with existing log rows.
