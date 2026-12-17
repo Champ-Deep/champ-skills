@@ -111,6 +111,13 @@ hermes cron create "<cron or 30m>" --name <kebab-name> --script <file.py> \
   and drop or replace any figure the script takes from a default baked in from a one-off study
   (a baseline count such as "vs 381 notifications"): it is false for every later period. A brief
   that quotes the script's output format ("total N vs ...") names the line, not every number in it.
+- **A job that must reach Deep on Telegram needs an explicit chat id.** A job created from a
+  CLI or a kanban lane has no origin, so bare `--deliver telegram` resolves no home channel and
+  every fire ends `delivery_failed: no delivery target resolved for deliver=telegram` (a weekly
+  Monday job's scheduled fire failed this way with nobody told). Copy the `telegram:<chat id>` value the
+  working jobs use (`jq -r '.jobs[].deliver' ~/.hermes/cron/jobs.json | sort | uniq -c`). A
+  manual trigger that ends `delivery_failed` is the scheduled fire's result too, not a
+  manual-run artifact: fix the target and re-trigger until `last_status` reads `ok`.
 - Read the script's flags from its own `--help` before wiring it; a `--no-agent` job runs
   the script exactly as declared, so a flag that does not exist fails on the first fire.
 - **Pin the interpreter and every CLI by absolute path.** A cron job's PATH is not the shell's:
