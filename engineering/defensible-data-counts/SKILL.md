@@ -180,6 +180,32 @@ empty one. When only some sources were checked, label each source's status on
 its own (checked live, quoted as reported, not reachable) rather than one
 blanket disclaimer over the whole artifact.
 
+## Email validation counts: one vocabulary, one denominator each
+
+A validation figure is only defensible when every status names its denominator, so a
+pass rate cannot quietly borrow a bigger base. Use these statuses verbatim:
+
+| Status | Definition | Denominator |
+|---|---|---|
+| records | rows in the delivered or audited segment | itself |
+| address_present | rows with a non-empty email field | records |
+| checked | address_present rows submitted to a validator in the named run | address_present |
+| valid | validator label deliverable, valid or ok | checked |
+| unknown_or_catch_all | validator label accept-all, catch-all, unknown or risky | checked |
+| invalid | validator label invalid, undeliverable, bounce, disposable or spamtrap | checked |
+| unchecked | address_present minus checked | address_present |
+| observed_delivery | send logs only: sent, delivered, hard_bounce, soft_bounce | sent |
+
+Assert the identities before quoting anything: `checked = valid + unknown_or_catch_all + invalid`
+(any other vendor label keeps its own name and is added), `address_present = checked + unchecked`,
+`sent = delivered + hard_bounce + soft_bounce + other`. A summary that cannot reconcile them is
+not a validation run, however official it looks.
+
+Write every rate as "N of D (definition, run date, method)" and never quote it without all
+four parts. A pass rate never uses records or address_present as its denominator: a share of
+input rows labelled deliverable is a yield, and address coverage is not validation. A
+summary email's date is not the run date; mark the run date not stated.
+
 ## Published numbers must agree with each other
 
 Before a figure goes in front of anyone, audit the artifact's own arithmetic and
