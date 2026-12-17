@@ -450,6 +450,14 @@ env var) for each pending one.
   partial progress to repeat the same transfer.
 - Do not run post-deploy checks before the build reports its new identity. Checks
   issued during the window measure the old code and read as a failed fix.
+- Do not write "repo not found" or "nothing deployed" for a teammate's app after
+  searching only your own orgs by topic words. Interns push to personal accounts
+  under a product nickname. Run `gh search repos <spoken name and variants>`
+  globally, search the builder's mailbox and the board (`tasks.body`, comments)
+  for the app's deploy name, then curl `<name>.<subdomain>.workers.dev/healthz`.
+  One walkthrough called a benchmark dashboard unfound and undeployed while
+  `developer00777/Champ_Mark` (public) was live on Deep's own workers.dev and an
+  Access DECISION card already named it.
 - Do not quote the `LIVE` line without reading the log tail after it. A deploy
   script can report a failed post-deploy smoke test after the container is already
   live, and the first line alone then reports success for a build that just failed.
