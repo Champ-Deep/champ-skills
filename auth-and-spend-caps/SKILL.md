@@ -142,6 +142,7 @@ Before freezing the brief, exercise each screen's endpoints over HTTP as the lea
   (`Sec-Fetch-Mode: navigate`) to `/api/auth/reset-password/<token>` is answered by
   index.html, so every setup link opens the app shell and never redirects. curl
   sends no such header and passes, so prove setup links in a real browser.
+- **Better Auth's Origin check covers `/api/auth/*` only.** Your own routes that act on its session cookie accept a cross-origin POST unless you check the Origin yourself. On a non-GET request from a cookie session, refuse any Origin that differs from the origin in `trustedOrigins`. API-key callers send no Origin. Compare against the trusted origin, not `url.origin`, so a Vite dev proxy keeps working. Prove it with the same request twice, changing only the Origin: phone-validator answered 200 to an `evil.example` POST to `/api/v1/validate/batch` while its sign-in route refused it.
 - **Prove the setup link in a browser before you report it as working.** Open it
   with a real browser and confirm the Set password screen. Opening it does not use
   the token up; only submitting a password does.
