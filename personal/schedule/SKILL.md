@@ -106,6 +106,11 @@ hermes cron create "<cron or 30m>" --name <kebab-name> --script <file.py> \
   visibly in `hermes cron list` and promotes with one `hermes cron resume <id>` named
   in the decision card, instead of pinging the user with output nobody has judged.
   Use it for message-producing jobs (briefs, digests); shadow (above) is for jobs that write.
+- **A job that relays a script's stdout to Deep must be true for every future fire.** Label
+  each delivered line with the period it covers (two months on one fire otherwise read as one),
+  and drop or replace any figure the script takes from a default baked in from a one-off study
+  (a baseline count such as "vs 381 notifications"): it is false for every later period. A brief
+  that quotes the script's output format ("total N vs ...") names the line, not every number in it.
 - Read the script's flags from its own `--help` before wiring it; a `--no-agent` job runs
   the script exactly as declared, so a flag that does not exist fails on the first fire.
 - **Pin the interpreter and every CLI by absolute path.** A cron job's PATH is not the shell's:
