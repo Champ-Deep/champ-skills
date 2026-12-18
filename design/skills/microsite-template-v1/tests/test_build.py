@@ -7,9 +7,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build  # noqa: E402
 
 EXAMPLE = ROOT / "examples" / "prepackagelists"
-# sha256 of the approved prepackagelists version B build (Champ picked it on 18 Dec 2026).
+# sha256 of the approved prepackagelists build: version B (picked 18 Dec 2026) plus his same-day changes
+# (globe second fold, request form fourth fold, "Ready to launch. Built for you." positioning).
 # If you change template.html on purpose, rebuild, look at it, and update this hash.
-GOLDEN = "2a00dd6f7476c0fd2ba1a67c3217777e4a5bf5b83d5c646a5c514c1fe947a343"
+GOLDEN = "a5c38936074b14a1413f33d2c31e7e7f473004e28c7e8a2923e5d4920cc96dab"
 
 
 def test_example_matches_approved_build():
@@ -32,6 +33,20 @@ def test_house_rules_in_output():
     assert "\u2014" not in out and "\u2013" not in out and "\u00a7" not in out
     assert not re.search(r"{{[A-Z0-9_]+}}", out)
     assert "data-open-check" in out and 'id="checkDlg"' in out  # check opens from the hero
+    assert 'id="globe"' in out and 'id="bf"' in out  # globe fold and request form
+
+
+def test_pin_with_unknown_list_stops_build(tmp_path):
+    site = json.loads((EXAMPLE / "site.json").read_text())
+    site["globe_pins"][0]["lists"] = ["A list we do not sell"]
+    shutil.copy(EXAMPLE / "logo.png", tmp_path / "logo.png")
+    (tmp_path / "site.json").write_text(json.dumps(site))
+    try:
+        build.build(tmp_path)
+    except SystemExit as e:
+        assert "not a list in groups" in str(e)
+    else:
+        raise AssertionError("build should stop on a pin naming an unknown list")
 
 
 def test_other_site_with_four_groups(tmp_path):
@@ -41,15 +56,17 @@ def test_other_site_with_four_groups(tmp_path):
     s["groups"] = s["groups"][:4]
     s["copy"]["wordmark"] = "EXAMPLE"
     shutil.copy(EXAMPLE / "logo.png", tmp_path / "logo.png")
+    s["globe_pins"] = [{"name": "Germany", "lat": 51.0, "lon": 10.0, "lists": ["EU B2B List"]},
+                       {"name": "France", "lat": 46.5, "lon": 2.5, "lists": ["EU B2C List"]}]
     (tmp_path / "site.json").write_text(json.dumps(s))
     out = build.build(tmp_path)
-    assert out.count('<article class="pn') == 4 and out.count('class="float"') == 4
+    assert out.count('<article class="pn') == 4 and out.count('class="lpk"') == 12
     assert out.count('<button class="box"') == 12
 
 
 def test_dash_in_copy_stops_build(tmp_path):
     site = json.loads((EXAMPLE / "site.json").read_text())
-    site["copy"]["cta_h2"] = "Ask today \u2014 now"
+    site["copy"]["build_sub"] = "Ask today \u2014 now"
     shutil.copy(EXAMPLE / "logo.png", tmp_path / "logo.png")
     (tmp_path / "site.json").write_text(json.dumps(site))
     try:

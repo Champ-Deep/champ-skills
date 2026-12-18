@@ -93,6 +93,25 @@ def build(site_dir: pathlib.Path) -> str:
         inner = "".join(f'<h5>{E(g["name"])}</h5><ul>' + "".join(f'<li><a href="{u(p)}">{E(n)}</a></li>' for n, p, _ in g["lists"]) + '</ul>' for g in pr)
         fc.append(f'<div><h4>Lists</h4>{inner}</div>' if i == 0 else f'<div><h4 aria-hidden="true">&#160;</h4>{inner}</div>')
 
+    by_name = {n: (g, p) for g in groups for n, p, _ in g["lists"]}
+    picks = "\n        ".join(
+        f'<div class="bf-grp"><small>{E(g["name"])}</small><div>' + "".join(
+            f'<button class="lpk" type="button" aria-pressed="false" data-name="{E(n)}" style="--c:{g["color"]}">{E(n)}</button>'
+            for n, _, _ in g["lists"]) + '</div></div>' for g in groups)
+    pins = []
+    for pin in site.get("globe_pins", []):
+        lists = []
+        for n in pin["lists"]:
+            if n not in by_name:
+                fail(f"globe pin {pin['name']!r} names {n!r}, which is not a list in groups")
+            lists.append([n, u(by_name[n][1])])
+        g = by_name[pin["lists"][0]][0]
+        pins.append({"name": pin["name"], "lat": pin["lat"], "lon": pin["lon"], "group": g["name"], "color": g["color"], "lists": lists})
+    if not 2 <= len(pins) <= 12:
+        fail("globe_pins needs 2 to 12 pins, each naming real lists")
+    globe_keys = "".join(f'<button type="button" style="--c:{p["color"]}"><i></i>{E(p["name"])}</button>' for p in pins)
+    land = json.loads((HERE / "land.json").read_text())["points"]
+
     css = lambda sel: [f'.{sel}[data-g={g["id"]}]{{--c:{g["color"]}}}' for g in groups]
     box = css("box")
 
@@ -125,10 +144,12 @@ def build(site_dir: pathlib.Path) -> str:
         "EYEBROW": E(c["eyebrow"]), "H1": c["h1_html"], "SUBHEAD": E(c["subhead"]), "SEARCH_HINT": E(c["search_hint"]),
         "LIST_NOUN": E(c["list_noun"]), "CLUSTER_CORE": E(c["cluster_core"]), "CLUSTER_H2": E(c["cluster_h2"]),
         "CLUSTER_HL": E(c["cluster_highlight"]), "CLUSTER_SUB": E(c["cluster_sub"]), "MCARDS": mcards, "STEPS": steps,
-        "FAQ": faq, "CTA_H2": E(c["cta_h2"]), "FOOT_BLURB": E(c["foot_blurb"]), "SOCIAL": social, "COMPANY_LINKS": company,
+        "FAQ": faq, "FOOT_BLURB": E(c["foot_blurb"]), "SOCIAL": social, "COMPANY_LINKS": company,
         "LEGAL": E(c["legal"]), "HUB_LINE": hub_line, "WORDMARK": E(c["wordmark"]),
         "SHELF": "".join(shelf), "CHIPS": chips, "FLOATS": floats, "PANELS": "".join(panels), "FOOTCOLS": "".join(fc),
-        "MARQUEE": marquee, "LOGO": logo,
+        "MARQUEE": marquee, "LOGO": logo, "PICKS": picks, "GLOBE_KEYS": globe_keys,
+        "PINS": json.dumps(pins, separators=(",", ":")).replace("</", "<\\/"), "LAND": json.dumps(land, separators=(",", ":")),
+        "BUILD_H2": c["build_h2_html"], "BUILD_SUB": E(c["build_sub"]),
     }
     out = re.sub(r"{{([A-Z0-9_]+)}}", lambda m: fills.get(m.group(1), m.group(0)), tpl)
     # Second pass: tokens that copy may carry ({{N}}, {{PHONE}}).

@@ -33,7 +33,7 @@ Work folder per site, beside the site's own source: one `build/` folder holding 
 
 ## List-selling microsites: microsite template v1
 
-For any data-list microsite whose job is "find a ready-made list, then ask for a quote", build with `design/skills/microsite-template-v1/` (in this repo): the list-shelf hero, the list check opening from a hero button, expanding group panels, a scroll timeline, FAQ, a marquee CTA and the contact-card footer. Champ approved it on 18 Dec 2026 as version B of the prepackagelists.com refresh. Its build test pins the approved output. Applying it to another live site needs his OK for that site, and nothing deploys without his yes.
+For any data-list microsite whose job is "find a ready-made list, then ask for a quote", build with `design/skills/microsite-template-v1/` (in this repo): the list-shelf hero, the list check opening from a hero button, an interactive globe of the regions the lists cover, expanding group panels, a request form that builds the visitor's list request, FAQ and the contact-card footer, with "Ready to launch. Built for you." positioning. Champ approved it on 18 Dec 2026 as version B of the prepackagelists.com refresh. Its build test pins the approved output. Applying it to another live site needs his OK for that site, and nothing deploys without his yes.
 
 ## Corporate and portfolio motion template
 
