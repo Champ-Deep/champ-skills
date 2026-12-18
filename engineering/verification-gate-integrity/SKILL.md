@@ -135,6 +135,8 @@ same harness first: the control proves your harness reproduces green, so a red u
 mutation is the mutation and not a broken copy. One mutation per guard, never a combined
 patch, because a suite red on a combined mutation does not say which guard is unarmed.
 
+For an inclusive numeric cutoff, seed the exact cutoff on every decision path that uses it, and assert the selected result, not just eligibility in a helper. If the path requires all members of a group to qualify, put each member at the cutoff and make the competing fallback produce a different outcome. For a scoped default, omit one item and choose a scoped value different from the global default. Assert the missing item uses the scoped value. Otherwise `>=` changed to `>` or a scoped lookup replaced by a global fallback can survive a fully green suite. Require each mutation to fail the targeted assertion, then restore the code and rerun it.
+
 A `disabled` assertion is vacuous when the fixture trips a second disabling condition. A
 Send button asserted disabled "while unpublished" on an event with an empty team, with
 audience `team`, stays disabled for the empty team even after the publish guard is removed.
@@ -231,19 +233,18 @@ Count the work, not only the waits. Removing a real-clock deadline (a fake `SECO
 
 Hoisting an import into `beforeEach` to keep cold setup out of the assertion fills the module registry before the test body runs. A test named "importing X does not throw when the key is missing" then imports a module already evaluated with the key set, and stays green when X is made to validate eagerly. Call `vi.resetModules()` inside any test whose claim is about import-time behaviour, and prove it with that mutation.
 
-## A failure set of only timeouts measures the machine, not the code
+## Separate suite timeouts from assertion failures
 
-When every failure in a full run is `Test timed out in Nms` with zero assertion failures
-and the summary shows import, transform or environment times in the hundreds of seconds,
-the run reports contention: the global timeout fires on whichever test lost the race that
-round, whatever that test's correctness, so the failure set tracks machine load rather
-than the change. Do not attribute it to the change and do not call the run green. Rerun
-the whole suite at reduced workers with raised test and hook timeouts as a diagnostic
-run, never as the reported gate, and compare the two failure sets: failures that survive
-as assertion failures are real, failures that vanish are contention and still need a
-per-test timeout proven under load. Report both runs with their timeout configuration,
-because a pass count whose timeout default went unnamed cannot be compared with the next
-run's.
+When the only failures are timeouts and setup or transform times are unusually high,
+treat contention as a hypothesis, not a diagnosis: shared load can consume a test's
+deadline before its assertion runs. Do not attribute the failures to the change or call
+the run green without more evidence. Rerun the named tests alone,
+then rerun the whole suite with fewer workers and the original test and hook deadlines.
+A clean bounded-worker run is evidence for that configuration only, not proof that
+isolated passes fixed the combined run or that timeouts at default concurrency are gone.
+If needed, raise deadlines for a separately labelled diagnostic run, never for the
+acceptance gate. Report the original failure set and the final pass and skip counts with
+worker and timeout settings so the two runs can be compared.
 
 ## Time a delay inside the page, not around the driver
 
@@ -277,8 +278,13 @@ Measure the artifact, report the measurement.
 For a patch handed off from a dirty worktree, record `git rev-parse HEAD` and
 hash the delivered patch. Compare its bytes to `git diff HEAD` with `cmp` and
 verify `git apply --reverse --check <patch>` in that worktree without applying
-it. Compare attached test hashes against the test files that ran and read the
-original runner summary for each count. That reconciles the handoff; label a
+it. Also run `git apply --check <absolute-patch-path>` in a clean worktree of the pinned base, because reverse applicability checks the edited tree, not the recipient's starting point. For stacked patches with new files, seed a fresh temporary `GIT_INDEX_FILE`
+with `git read-tree HEAD`, apply each patch in order with `git apply --cached`,
+then compare the reconstructed index to the worktree with `git diff --exit-code`
+and check `git ls-files --others --exclude-standard` for unexpected paths. A
+plain `git diff HEAD` misses untracked inputs, so a byte match alone cannot
+prove that the handoff reconstructs the tested tree. Compare attached test hashes
+against the test files that ran and read the original runner summary for each count. That reconciles the handoff; label a
 check an independent rerun only if you actually ran it, and never turn artifact
 identity or local fixture results into release approval.
 
@@ -468,6 +474,8 @@ paid checkout, real provider network call, production migration) instead of lett
 fixture pass read as a live one. Fixture success converted into a live claim fails the
 same way an unarmed gate does: the report looks healthy in both cases.
 
+For a real-client claim, trace the target's build or asset-copy step to the entrypoint it actually serves, then match that client's requests to the target router before selecting a harness. A second client in the same repo can belong to a different runtime or release branch. Drive the promised transition through the served client and observe client state after reload or reconnect; a raw HTTP fixture can prove the server contract, not the client's storage, renewal or queue behavior. Report the exact client exercised and label every sibling client not run.
+
 The boundary can be an environment, not just a fixture: when the full application
 cannot start locally (uninstalled runtime deps, no database), a compile check plus a
 pure-function suite proves the logic layer only. Name the unexercised layer (HTTP
@@ -479,6 +487,15 @@ against a simulated version of the condition proves the fix handles that conditi
 that the live cause was found. Report "the fix survives a stalled request" and "the
 production root cause is identified" as two separate claims, and never let the first
 stand in for the second.
+
+For migration-backed changes, run the unchanged migration chain in order on a
+throwaway database first, with stop-on-error (`sqlite3 -bail :memory:` for a
+SQLite SQL rehearsal). If the chain stops, a test that applies only the new
+migration to a prepared schema proves compatibility with that fixture, not an
+upgrade. Keep rollout gated on reading the target's migration ledger and actual
+schema, then rehearsing the upgrade and rollback from a replica of that state.
+Do not skip or mark a migration applied based on a fixture's duplicate-column
+error: it proves only that the first attempted column already exists there.
 
 ## A SQLite-green suite has not tested foreign keys
 

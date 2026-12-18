@@ -65,7 +65,7 @@ Use only these icons, one per line, at the line start: 🙋 needs you, 🚨 at r
 - A file only reaches Deep when it goes out as an attachment with a caption. Send the cover message and the file in one batch so a failure on one does not leave a bare link with no context.
 - Nothing new: the whole message is one line, `Quiet: <job> ran, nothing new.`
 - NEEDS YOU holds only decisions or hands-only actions, each a question with a recommended answer.
-- READY TO SEND lists Outlook drafts by recipient and subject. Never claim a draft exists without the create_draft_email result.
+- READY TO SEND lists Outlook drafts by recipient and subject. Require readback of the exact draft in Outlook, whether created or updated. A queued inbox card belongs under WATCHING, not READY TO SEND or NEEDS YOU.
 - DONE is one line per deliverable. No sentences about how it was produced.
 - No em dashes. Vault-relative paths only. 
 - Gaps and failures go in one line at the end, starting `Gap:`, with the named fix. Never fail the run over a gap.

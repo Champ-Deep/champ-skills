@@ -31,10 +31,18 @@ mismatch.** Every probe below costs seconds. Run them in order and report which
 one settled the question.
 
 Once weights are already downloading, switch to
-`references/local-runtime-verification.md`: device benchmark warm vs cold, offline
-rerun, dependency freeze, the loader warnings that decide whether the numbers
+`references/local-runtime-verification.md`: device benchmark warm vs cold,
+fresh-frame timing for vision models, offline rerun, dependency freeze, the loader warnings that decide whether the numbers
 can be trusted, and the disk-plus-swap gate that decides whether the load may
 start at all.
+
+## 0. Shortlist for the job and check hosted availability before downloading
+
+Split the workload into roles before ranking candidates. For desktop vision, rank target grounding and multi-step task completion separately: a model that finds a button accurately is not necessarily the best planner. Use published results to prioritize tests, not as a pass on the app's own fixtures.
+
+If hosted testing is requested, check the exact model ID, instruction variant and image-input support in the provider's public catalog and endpoint list. For OpenRouter, use `GET /api/v1/models` and `GET /api/v1/models/{author}/{slug}/endpoints` without credentials; use search and independent catalogs to discover candidates, not to prove they are callable. A public page alone does not prove a serving endpoint exists. Report each exact match separately from any larger or otherwise different stand-in, and distinguish listed from inference-tested.
+
+Apply Deep's current provider permissions before any authenticated request, including free endpoints and fallback routes. If inference is not permitted, report the public lookup results and what remains untested. When permitted, use identical synthetic inputs for the hosted quality screen and the installed adapter test. Do not transfer hosted latency or accuracy to a local quantized build; verify both on the target machine.
 
 ## 1. Parse the config through the loader that would read it
 

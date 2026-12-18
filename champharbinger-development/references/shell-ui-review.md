@@ -7,6 +7,11 @@
 
 - A review fix line that names a prop ("`ScoreBadge` gets `label=\"Score\"`") is a guess until you read the component's render for the variant in use. `ScoreBadge` prints `label` only in `variant="inline"` (`src/components/ui/score-badge.tsx:42`); the default pill renders `{score}` alone, so PR 238 at 48149b06 applied the line verbatim and the rail still read "Rank 1 | Acme | 3". Before writing the fix, grep the prop's use in the component; when verifying it, read the rendered text (`inner_text()` of the row), never the JSX.
 
+## Insights and strategy handoff
+
+- Exercise low-volume and sufficient-volume fixtures in both the totals band and breakdown table. Show the denominator beside every displayed rate. For a null rate, assert the insufficient-data copy and the absence of the progress indicator in the DOM, not just a correct label: a null-to-zero fallback can still paint a misleading 0% bar. Force that fallback once and require the test to fail. Include an unattributed row beside attributed rows to test its label and last-place sort.
+- Drive both the time-window and campaign filters and assert the resulting request parameters. Follow the strategy handoff into chat, edit the prefilled text, and assert that neither navigation nor editing dispatches a message. Use keyboard focus to verify control reachability and tooltip behaviour; screenshots only verify the painted state.
+
 ## Fixed controls
 
 - Room for a fixed shell control (the agent bubble, `fixed bottom-6 right-6`) goes in the page scroll container's padding (`pb-24` on the inner content block), never a margin on the scroll container. `mb-24` on `.settings-v2` (PR 227 round 1) shrank the scroll box, so every Settings tab clipped at a hard edge over a 96 px blank band at every width.

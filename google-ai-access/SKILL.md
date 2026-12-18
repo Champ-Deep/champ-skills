@@ -14,8 +14,8 @@ metadata:
 
 ## When to Use
 
-- Deep asks whether he can use Gemini, Argon, or "his Google subscription"
-  from Hermes, a CLI, or a script.
+- Deep asks whether he can use Gemini or his Google subscription from Hermes,
+  a CLI, a script, or a third-party desktop app.
 - Choosing between a Gemini API key, Vertex, or an AI plan for a task.
 - Any question about what his Google plan does or does not pay for.
 - Wiring Ask Gemini in Chat or a Drive folder into an agent workflow.
@@ -36,11 +36,19 @@ first; mixing lanes is how advice becomes wrong.
 - **Separate plan surfaces from API billing.** Do not apply AI Studio's web-only plan wording to Antigravity. A Gemini API key or Vertex route is not included Google AI plan usage. Do not enable API billing or extra usage as a workaround for a subscription-only route.
 - **Check both entitlement and capacity on the signed-in account.** Read the live Antigravity catalog for exact model and effort IDs, then read `agy -p /usage --output-format json` for available allowance and reset by pool. A pool label such as `Claude and GPT models` is not a model roster. Count only models that the live catalog lists, and distinguish listed but exhausted from not listed. Recheck both before recommending a fallback after reset. For claims about included billing and permitted invocation, corroborate account evidence against current provider terms and the billing gate in `model-routing`.
 - **Verify Antigravity in the executing profile.** Check `hermes -p <profile> plugins list`, the exact model ID and effective fallback chain before any invocation. Adapters using the same signed-in account do not create separate quota pools. If an adapter comparison is needed and the billing gate passes, use the same live model ID with no fallback and verify the actual route and allowance evidence. Login, discovery and a successful completion alone do not establish included billing.
+- **Treat Antigravity re-sign-in as an account action, not a quota or picker fix.** Check `agy login --status`, then `agy usage` for the signed-in account's allowance and reset. If Deep requests a clean sign-in or account switch, hand him `agy logout && agy login` to run in his own Terminal and have him choose the entitled account in the browser. Logout clears the CLI session used by adapters that rely on `agy`; do not run it on his behalf. Recheck `agy login --status && agy usage` afterward, then verify the exact model in the affected Hermes profile. Re-signing into the same account does not reset its quota. For models missing despite a healthy login, use the picker catalog workflow in `hermes-agent` instead.
 - **Account topology decides visibility.** The consumer Google account holds
   the AI plan, personal Drive, AI Studio, and Antigravity. The Workspace
   account (Deep admins `championsmail.com`) is what Ask Gemini in Chat and
   Workspace agent features search. A folder or file must live on the account
   the agent reads; see `knowledge-tier-boundaries` before syncing anything up.
+
+- **Verify access in the actual client.** Identify the selected provider and
+  exact model before testing. Use the client's own credential status check;
+  a missing credential in a shell does not establish whether the GUI has one.
+  Report the specific client and scope checked, not machine-wide absence. Use
+  `model-api-capability-verification` to distinguish provider reachability
+  from a working feature.
 
 ## Pitfalls
 
@@ -55,6 +63,9 @@ first; mixing lanes is how advice becomes wrong.
   registry in Hermes.
 
 ## References
+
+- `references/desktop-gemini-api.md`: scoped credential checks and dry-run
+  provider and vision verification for desktop clients, with Freefall CLI usage.
 
 - `references/ask-gemini-in-chat.md` — setup gates, entry points, what Ask
   Gemini in Chat can and cannot reach.

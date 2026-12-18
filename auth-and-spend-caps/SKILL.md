@@ -53,8 +53,8 @@ Decide and write down, in this order:
 
 ## 2. Auth plumbing
 
-- Library: Better Auth is Deep's default for new sign-in work, not Clerk. Clerk stays only in apps that have not been migrated yet, and each of those moves on its own card. Read the current Better Auth setup through Context7 before writing code.
-- Moving an app off another auth provider is a data migration, not an import swap: wallets, runs, files and API keys are keyed by the old provider's user id. Keep those ids, add a mapping from the new user to the old id matched on a verified email only, stage it behind a flag, rehearse the rollback, and make the cutover its own decision. A card that says "remove the old imports and rewire" orphans every account.
+- Apply the suite standard to new and existing apps: Better Auth for public products and Cloudflare Access for small internal utilities. For internal tools that need app-level accounts, roles or spend caps, enforce those in the app; the Access gate does not replace per-user authorization. Migrate existing Clerk apps on their own cards. Read the current Better Auth setup through Context7 before writing code.
+- Moving an app off another auth provider is a data migration, not an import swap: wallets, runs, files and API keys can be keyed by the old provider's user id. Preserve app user IDs, link only through an unambiguous verified email, stage the browser switch behind a flag, and leave service keys and signed links unchanged unless in scope. Before requesting cutover, pin the tested Git base and the live deployment version separately; a clean patch against repo HEAD does not identify what is serving traffic. With authorized aggregate reads, count legacy human accounts lacking a usable email and plan continuity for them. For a flag-based switch, state what each mode issues, accepts and revokes before changing the code. Hold cutover if account or session continuity is unproven.
 - Session cookie for the browser UI. No API key field anywhere in the UI: a key
   in the browser bypasses every per-account cap, and a shared key can only be
   bounded by the company ceiling.
@@ -66,13 +66,7 @@ Decide and write down, in this order:
   reissue route (`credential-and-secret-handling`).
 - Prove sign-up is closed rather than assuming it: the public sign-up route
   answers with a status saying it is disabled.
-- Social sign-in is sign-up too, and a Clerk app's gate lives in the Clerk
-  dashboard (Restrictions: invite-only or domain allowlist), not in the repo, so
-  it does not move with the code. On a Clerk to Better Auth move, rebuild the
-  gate in the app: a new account maps only to an existing row, a pending invite
-  or the owner email, else 403 with no row written. Test it with a verified
-  stranger (`someone@gmail.com`, no invite): the ChampVault staging gave that
-  stranger a viewer row that listed every asset and minted delivery links.
+- Inventory the active Clerk dashboard Restrictions before migrating: invite and domain gates are provider configuration, not behavior that moves with the code. Rebuild the approved admission policy in the app before provisioning a user or linking a provider identity. For an invite-gated app, admit a verified email only by an unambiguous existing human membership, a valid pending invite, or an explicitly configured owner exception. A service identity is never a human membership. Without a grant, return 403 without creating a membership or identity link. In the frontend brief, require an app-level access check before rendering private content: a provider session authenticates identity, not membership. Distinguish an invitation-required 403 from a signed-out 401 so denial does not trigger a login loop. If app middleware reads the provider session without forwarding its renewal cookie, call the provider's session endpoint from the browser and verify renewal there; successful protected API reads alone do not extend the browser session.
 
 ## 3. Enforce caps at the choke point, not in the UI
 
@@ -108,7 +102,9 @@ Before freezing the brief, exercise each screen's endpoints over HTTP as the lea
 2. Exercise every refusal, not just the happy path: wrong password, banned
    account, duplicate email, wrong domain, reusing a consumed setup link, a
    non-admin on an admin route, a person at a $0 cap, another person's job id, a
-   self-service cap raise.
+   self-service cap raise. For a sign-in migration, use a local verified but uninvited fixture and confirm denial on the identity endpoint, private reads and privileged writes with all unrelated request checks satisfied. Assert no membership or identity-link rows were created. Pair it with an invited fixture that receives the intended role and consumes the invite. A signed-out 401 or an Origin rejection does not verify the admission gate.
+   For a flag-based migration, start on the unchanged base, then test the flag unset, each explicit mode, and the switch back on the same disposable database. Assert that an active session survives each transition if promised, expired sessions stay expired regardless of issuer, sign-out revokes sessions on either side of the switch, and users created under the new provider can sign in after rollback with the same app ID. Use the actual admin and browser or mobile clients for the journeys they own (`verification-gate-integrity`, "Name the fixture boundary of every pass"); include a queued write across the switch if the client supports offline work. Raw HTTP checks do not verify persistence or replay in the client.
+   Check provider readiness before creating records that depend on it. If missing configuration or session issuance can refuse registration, assert the refused attempt leaves no partial account or identity link and the same identity can retry after configuration is restored. A protected-route refusal or a healthy public endpoint cannot prove registration is atomic.
 3. On the deployed URL, signed-out checks only unless Deep approves a paid probe:
    health, sign-in route present, public sign-up refused, signed-out API 401.
    Never bootstrap, create accounts or sign in on live to test.
@@ -149,7 +145,7 @@ Before freezing the brief, exercise each screen's endpoints over HTTP as the lea
   (`Sec-Fetch-Mode: navigate`) to `/api/auth/reset-password/<token>` is answered by
   index.html, so every setup link opens the app shell and never redirects. curl
   sends no such header and passes, so prove setup links in a real browser.
-- **Better Auth's Origin check covers `/api/auth/*` only.** Your own routes that act on its session cookie accept a cross-origin POST unless you check the Origin yourself. On a non-GET request from a cookie session, refuse any Origin that differs from the origin in `trustedOrigins`. API-key callers send no Origin. Compare against the trusted origin, not `url.origin`, so a Vite dev proxy keeps working. Prove it with the same request twice, changing only the Origin: phone-validator answered 200 to an `evil.example` POST to `/api/v1/validate/batch` while its sign-in route refused it.
+- **Specify the Origin policy on cookie-authenticated writes outside `/api/auth/*`.** Better Auth does not apply its Origin check to your app routes. Compare the request Origin against the configured trusted origins, not `url.origin`, so a dev proxy does not change policy. Reject foreign origins and decide explicitly what to do when Origin is absent. Verify trusted, foreign and absent Origin separately with the same local session and request; a foreign-Origin denial does not prove a missing-Origin denial. Verify the API-key path separately without Origin so the browser rule does not break scripts.
 - **Prove the setup link in a browser before you report it as working.** Open it
   with a real browser and confirm the Set password screen. Opening it does not use
   the token up; only submitting a password does.

@@ -26,7 +26,7 @@ Content Dispatch runs four phases in sequence. Execute all four autonomously wit
 
 ### Phase 1: EXTRACT
 
-Detect the link type and pull content.
+Before pulling content, check for an existing capture by stable source ID or canonical URL in the vault and the Shared context index. Reuse it and continue with the requested application instead of re-extracting the source. `shared-context-filing` owns the cross-agent entry and index; Content Dispatch owns extraction, relevance and the local capture.
 
 **YouTube** (`youtube.com`, `youtu.be`):
 1. Install yt-dlp if not present: `pip install yt-dlp --break-system-packages`
@@ -237,6 +237,6 @@ The content-dispatch skill itself does NOT modify the morning routine. It simply
 
 **Paywalled articles:** If WebFetch returns minimal content due to a paywall, note this in the vault note and work with whatever was extracted. The user can manually add content later.
 
-**Already-captured content:** Before creating a new note, check if a note with the same source_url already exists in the vault (grep for the URL). If it does, notify the user: "You've already captured this. See [[existing note]]." Do not create a duplicate.
+**Already-captured content:** Link the existing capture. If Deep asked to apply the lesson to something new, apply it and update the handoff rather than stopping at the duplicate check.
 
 **Multiple links in one message:** If the user pastes multiple links, process each one independently. Create separate vault notes and tasks for each.

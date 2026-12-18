@@ -59,6 +59,12 @@ point.
 | 0.00 delta | 0.00 delta | **No discriminating power.** Both converge to the same fixed point. Do not quote the 0.00 |
 | 0.00 delta | 0.00 at endpoint, differs mid-run | The endpoint is stable in both. Measure the trajectory, not the resting state |
 
+## Live API latency checks
+
+1. **Keep the baseline reproducible.** Save the exact fixture and request parameters with the timings and deployed revision. For a comparison, hold payload, options, test concurrency and warm-up policy constant. A timing from a different or missing fixture can flag a question, not quantify a regression.
+2. **If the baseline cannot be replayed, measure the current build only.** Run a small, bounded series of sequential requests with one fixed fixture. Record HTTP status and wall time, and validate the returned artifact against the request (for example, decode the image and check the requested dimensions). A 200 alone does not prove the output is usable.
+3. **Give functionality and latency separate verdicts.** Report the sample count and observed spread. Variation on one fixture proves the timing varies, not why. Do not attribute it to shared load or rule out a regression without comparable baseline runs or evidence that isolates the cause.
+
 ## Instrument confounds
 
 Each of these produces a confident, meaningless number, and each reads as a

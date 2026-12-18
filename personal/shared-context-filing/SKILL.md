@@ -30,19 +30,20 @@ Champ wants context to flow both ways between all his agents. Anything an agent 
 
 ## Steps
 
-1. **Find the folder.** Search Drive for the `Shared context` folder and read the current `index.md`. Pick the subfolder that fits.
+1. **Find the folder and the current record.** Search Drive for `Shared context` and read its current `index.md`. For learning from a link, locate the Drive `Link-drop routine for all agents` and follow its filing route. Check the index for the canonical source URL or stable source ID before extracting or filing again. Reuse the existing learning entry when found; update it if there is new evidence or a new application.
 2. **Upload a readable copy.**
    - HTML pages: upload as a Google Doc by sending the HTML as `text/html` with conversion on, so it opens as a readable document. Never put a raw `.html` file in Drive as the viewing copy (Drive shows it as code). The rendered page link (Artifact or Cloudflare URL) goes in the Doc's first line.
    - Decks: the deck link plus a Doc with the slide text and the script.
    - Data: a Google Sheet, or the CSV or XLSX with a one-line description.
    - Markdown notes: upload as a Google Doc.
+   - Link-drop learning: file one readable analysis with the source URL, the usable takeaway, evidence limits, links to the actual changes, and a handoff row per affected agent (change, owner, status). Point each agent to that entry instead of asking them to analyze the source again. If the Drive routine calls for a Celsus intake digest, file a short pointer to the same entry, not a second analysis.
 3. **Name it** `<What it is>, <counterparty or team>, <d Mon yyyy>`. No dashes.
 4. **Update the index without losing history.** Drive has no partial edit for a plain `.md` file, so:
    - rename the current file to `index (superseded <d Mon yyyy h:mm AM/PM>).md`;
    - upload a new `index.md` with every old line kept plus the new ones.
    - Each line: `- <file name> | <subfolder> | <one line on what it is and why it matters> | <Drive link> | <date>`.
 5. **Read back** the new index and the uploaded file once (titles, links open, conversion worked).
-6. **Tell the other agents** in the agents' Slack channel (`#hermes-tasks` today) what was filed and where, so it reaches the Celsus vault. Ask there for any Celsus context that bears on the next step.
+6. **Hand off without duplicating work.** Name the owning agent and the exact action in the indexed entry. Route any outbound draft to the inbox lane with instructions to check for a sent message or existing draft before creating another. A Slack notice is separate from filing: resolve the intended agents' channel before any approved post, never substitute a DM, and leave the notice staged if approval or the channel is missing.
 
 ## Tools and fallbacks
 
@@ -51,4 +52,4 @@ Champ wants context to flow both ways between all his agents. Anything an agent 
 
 ## Hand back
 
-One line: what was filed, the subfolder, and that `index.md` was updated (with the superseded copy kept).
+Report the canonical entry link and verified index update. State separately whether an agent was notified or acknowledged the handoff; a discoverable Drive entry is not evidence either happened.

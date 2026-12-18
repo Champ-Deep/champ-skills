@@ -58,6 +58,8 @@ building against. Steps 1 to 5 above still apply; these are the ones a removal a
 A broker (treg, or anything shaped like it) picks which vendor answers, on every call. That
 makes the price a per-call property of the route rather than a property of the layer.
 
+**Check activation before staging configuration.** Trace the condition that enables each paid capability. A shared broker credential may serve several routes, so leaving it unset does not keep a deferred route safely off if its provider selector is already staged. Keep the feature-specific gate off in both pending and deployed config until Deep approves activation. Verify setting presence by name only and check the live capability response without invoking the paid route. In tests, prove that adding the shared credential alone neither advertises the feature nor calls the provider.
+
 1. **Cap every call, not just the run.** A per-run or per-month spend cap bounds the bill and
    says nothing about what one call costs: the broker climbs to a pricier vendor when the
    cheap ones miss, so one layer can quietly run at ten times its catalog floor. Set a

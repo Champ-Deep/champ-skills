@@ -110,13 +110,12 @@ still running the last successful one, and fixing the build must come first.
      on rather than dev-bypassed.
 2b. **Isolate a user-reported broken feature before touching code.** Split the
    path at the network boundary, cheapest evidence first:
-   - Hit the backend endpoint directly with a synthetic input (a curl POST with a
-     generated fixture file, an auth token from a throwaway registered user).
-     Registering one throwaway account on prod is the cheapest way to get past
-     auth; never report the API as untestable because you had no credentials.
-     A correct response proves the API, the API key, and the model provider all
-     work, so the break is upstream in the client. This answers "is it an API key
-     issue?" with a measurement instead of a guess.
+   - Test the backend directly with synthetic input in staging, using an
+     approved test identity if auth is required. For a read-only production
+     audit, stop at permitted read probes and record any unexercised path.
+     Creating accounts or sending write requests requires explicit scope.
+     A correct response verifies the backend path exercised and lets you test
+     the client separately rather than guessing which side failed.
    - Then drive the deployed frontend headlessly (Python Playwright, mobile
      viewport): log in, open the feature, exercise it through the real UI, and
      capture console plus every response status. Screenshots at each step are
@@ -125,12 +124,14 @@ still running the last successful one, and fixing the build must come first.
      build, denied permission, cold-start timeout). Name the candidates rather
      than shipping a speculative code fix.
 2c. **Rule out a stale deployment by comparing bytes, not by trusting the
-dashboard.** Hash the served HTML and its chunks against the local branch:
-identical hashes mean the deployed build is the branch you are reading, so the
-bug is not "an old deploy" and no redeploy will fix it. When several hosts serve
-the same product (apex, www, workers.dev, staging), hash each one's index HTML
-and asset filenames against each other too: three different bundle hashes mean
-three different live builds, so "the link works" may be pointing at a stale one.
+dashboard.** Compare the served HTML and chunks against known build outputs.
+Matching hashes identify the served assets, not the source commit or the
+backend revision: different revisions can emit identical frontend bytes.
+Confirm the backend separately using its own runtime build marker or correlated
+deployment record, or label its revision unmapped. When several hosts serve the
+same product (apex, www, workers.dev, staging), compare their index HTML and
+asset filenames too. Different hashes identify different served assets, not
+which host is stale without a known release to compare against.
 2d. **For an SPA behind an auth provider, an HTTP 200 that renders a loading
 message is a failed login config, not a working deploy.** Confirm it with a
 headless browser (the stuck loading text is the evidence), then corroborate at
@@ -231,18 +232,18 @@ switch the pin.
 - Cross-check the deployed head against the **served bundle**, not the repo:
   fetch `/`, extract `src="(/assets/*.js)"`, grep that file for a literal that
   exists only on one branch (an auth-provider key prefix, a feature string).
-  Bundle hashes never match a local build, so a branch-specific literal is the
-  only cheap "is my code the running code" probe. If the string you are chasing
-  appears in neither the repo nor the served bundle, say so and label the cause
-  an inference rather than presenting it as verified.
-- A Worker name is not a product identity: several repos can carry the same
-  `name` in wrangler config, and the last upload wins. Before calling a Worker
-  "the deployed build of X", fetch its root and read the `<title>`, then list
-  every repo whose config names it (`gh repo list <org> --limit 300` for each
-  owner in the team's remotes, grep the config) and match the upload time to a
-  push within minutes. One December plan called the live `queryable-chatbot`
-  Worker the HR chatbot of "unproven commit" while it served an unrelated
-  Agent-to-Agent demo pushed from another org repo two minutes before upload.
+  If a comparable build output is unavailable, use a distinctive literal as
+  evidence that the served bundle contains the feature, not as a commit ID.
+  If neither the repo nor the served bundle contains it, report that absence
+  and keep the revision unmapped unless the platform identifies it.
+- **Attribute the served build separately from the product.** Several repos can
+  declare the same Worker name, and one product can have multiple repos. List
+  candidates with `gh repo list <org> --limit 300` and inspect matching deploy
+  configs. Corroborate the root title with a distinctive served asset, route or
+  build marker and compare the platform upload with candidate pushes. Prefer a
+  deployed commit or build ID; matching titles and close timestamps alone are
+  clues. Record separately whether the repos belong to the same product, which
+  build is serving, and whether a maintainer is only an owner candidate.
 - **Wrangler OAuth carries no Access scope**, so an empty Access app, policy or
   IdP list (or error 10000) read through its token is not evidence. Read Zero
   Trust through the Cloudflare MCP (`zeroTrust_organization_get`,
@@ -255,14 +256,15 @@ switch the pin.
   cron failing every run is 168 errors with no browser involved. Keep windows
   apart: a count read today does not itemise a register's figure from an earlier
   7-day window, so write "consistent with" for the older number, never "all".
-- **An anonymous 200 page is not "no login".** Before writing that data is
-  reachable without auth, grep the served HTML for `type="password"` and auth
-  headers in its `fetch` calls (`x-access-key`, `authorization`), and send an
-  empty-body POST to each data route: a 401 is a gate. One APAC Agent row said
-  "internal account data reachable without login" from a 200 root and a skipped
-  POST, while the Worker required a shared passcode on `/api/ask` and
-  `/api/knowledge`. Record a shared key as "shared passcode, no per-person
-  identity", which is a different ask than "open".
+- **Verify the data gate, not the public shell.** Inspect the served HTML for a
+  passcode field or auth headers, then trace the server-side check for each
+  relevant route and method. Use only in-scope anonymous reads without following
+  redirects; prefer a safe account-status endpoint that returns no private data.
+  Record a `401` as evidence for that route and method only. Do not probe write
+  methods in a read-only audit, even with an empty body. If source is not pinned
+  to the deployed build, say so. Distinguish a shared passcode with no per-person
+  identity from an open route. A frontend auth stub proves only that the served
+  client does not complete sign-in, not that the production store has no users.
 - An auth provider's **publishable/frontend key is origin-bound** while its
   secret key is not: a live key refuses to initialize on a host outside the
   provider's allowed origins (an `*.workers.dev` URL), and a test key usually
@@ -412,6 +414,14 @@ Five rules that decide whether that audit comes out right:
   query existed to catch.
 
 ## Reporting honestly
+
+For a fleet inventory, derive counts from the saved evidence rows. Use one row
+per scoped repo or deployment, and compare exact row membership against the
+source list, not just the total. Record the host, method, status, evidence time
+and where you looked. Distinguish a confirmed live match, no matching deployment
+found in checked sources, and an unread control plane. Keep unread leads in
+verification only: an old deployment note is not current proof for migration.
+Check existing rollout, hold and retirement cards before proposing another.
 
 State what you found before what you plan. A user asking for a key to be added
 frequently does not know the key is already there, and telling them so is more
