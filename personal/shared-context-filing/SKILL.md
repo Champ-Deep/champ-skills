@@ -38,11 +38,9 @@ Champ wants context to flow both ways between all his agents. Anything an agent 
    - Markdown notes: upload as a Google Doc.
    - Link-drop learning: file one readable analysis with the source URL, the usable takeaway, evidence limits, links to the actual changes, and a handoff row per affected agent (change, owner, status). Point each agent to that entry instead of asking them to analyze the source again. If the Drive routine calls for a Celsus intake digest, file a short pointer to the same entry, not a second analysis.
 3. **Name it** `<What it is>, <counterparty or team>, <d Mon yyyy>`. No dashes.
-4. **Update the index without losing history.** Drive has no partial edit for a plain `.md` file, so:
-   - rename the current file to `index (superseded <d Mon yyyy h:mm AM/PM>).md`;
-   - upload a new `index.md` with every old line kept plus the new ones.
+4. **Update the existing index by Drive ID.** Drive can display several files named `index.md` under the same parent. Identify the canonical one by its existing index links, current contents and metadata, not by filename or mount path. If uncertain, leave the handoff at its verified link and flag the index update as pending. Preserve every prior line and the canonical file ID. Compare a fresh read with the staged base and check the revision or modified time before replacing content; if the index changed, re-read and merge instead of overwriting. Never rename and recreate the working index.
    - Each line: `- <file name> | <subfolder> | <one line on what it is and why it matters> | <Drive link> | <date>`.
-5. **Read back** the new index and the uploaded file once (titles, links open, conversion worked).
+5. **Read back** the index and the uploaded file by ID. Verify the parent, permissions, content and links; the newly added index line must occur exactly once.
 6. **Hand off without duplicating work.** Name the owning agent and the exact action in the indexed entry. Route any outbound draft to the inbox lane with instructions to check for a sent message or existing draft before creating another. A Slack notice is separate from filing: resolve the intended agents' channel before any approved post, never substitute a DM, and leave the notice staged if approval or the channel is missing.
 
 ## Tools and fallbacks
