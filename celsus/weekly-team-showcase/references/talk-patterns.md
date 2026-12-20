@@ -119,6 +119,34 @@ Append only, newest last. One entry per talk.
   - 20:42 to 21:12 returns to the funnel and recaps what to measure at each point, from bookings to retention, unit economics and cash collection.
 - Flaws: model outputs and benchmark ratios are illustrations or rules of thumb, not targets to import. The annual churn illustration does not spell out how the monthly loss is carried forward. The recap gives way to a blog and event plug instead of an audience exercise or action with an owner and date.
 
+### Neil Patel: The Only Marketing Strategy That Is Working In 2026
+
+- Source: YouTube `UlfniLzuwa0`, channel Neil Patel. Uploaded 2026-08-12. 205,990 views when fetched on 2026-12-20. 9 min 10 s.
+- Field: marketing (search and content distribution).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 178 words a minute (1,636 caption words).
+- Moves, with timestamps:
+  - 0:00 to 0:34 puts one buyer through four search surfaces before naming the thesis: "Search didn't die, it multiplied."
+  - 1:21 to 2:00 gives the argument two wrong answers, staying all-in on Google and abandoning Google entirely. Both pick a single door. He replaces the forced choice with a question the audience can use: where does your buyer ask questions?
+  - 2:53 to 3:36 clarifies what changed and what did not: the dashboard reports visibility; it does not change rankings. Then he contrasts content built for the scroll with posts that answer a question a buyer would type.
+  - 6:47 to 7:25 voices the cost objection as three teams, strategies and budgets. Rather than asking the audience to do more, he follows one piece of research as it becomes a blog post, a video and three short answers.
+  - 7:36 to 8:35 tests the principle by showing how it breaks: the TikTok account, website and LinkedIn tell incompatible stories. At 8:47 to 8:56 he returns to the buyer question from the opening.
+- Flaws: the eightfold AI referral conversion claim lacks the sample and comparison details needed to reuse it. Claims about what AI systems recommend are stated more categorically than the captions support. Tool plugs and the agency and next-video pitches displace an audience exercise or dated ask.
+
+### Marc Wayshak: 7 Insider Secrets To B2B Sales Success
+
+- Source: YouTube `IlogQSTRoAc`, channel Founder-Led Revenue Growth. Uploaded 2019-11-13. 195,468 views when fetched on 2026-12-20. 9 min 57 s.
+- Field: data and go to market (B2B sales process).
+- Consumed: full English manual captions. Video not watched.
+- Pace: about 161 words a minute (1,603 caption words).
+- Moves, with timestamps:
+  - 0:34 to 0:42 promises seven numbered moves, then starts with the whole sale. At 1:25 to 1:38 spells out the path from reaching the prospect to onboarding, rather than stopping at the signature.
+  - 2:24 to 3:05 gives the entry-point rule two edges: too junior to help, or too senior to be relevant. Title, challenges and industry make the abstract choice usable.
+  - 4:22 to 5:35 makes a numbered item sound like a contradiction, "don't try to close," then replaces the pressure tactic with understanding the challenge and agreeing the next step.
+  - 5:50 to 6:47 pairs expertise with a check against overconfidence. Share the challenges you see in the industry, ask which one rings true, then tailor the solution to what the buyer confirms.
+  - 7:59 to 9:04 defines a clear next step by acting out its convincing lookalike: both sides agree on a day to follow up, but nothing is booked. He then gives a visible pass condition: send the calendar invite and get a positive reply. Leave time in the meeting to do it.
+- Flaws: the claim about seven decision-makers has no named source or denominator in the captions. The advice would be easier to judge with one worked account example. The close sells a training and asks for likes and subscriptions instead of rehearsing the booking move with the audience.
+
 ## Watchlist
 
 Candidates seen but not logged as entries. Views as listed on 2026-11-30.
