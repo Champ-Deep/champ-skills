@@ -1,7 +1,6 @@
 ---
 name: content-dispatch
-description: >
-  Activates when a user pastes a bare URL (YouTube, blog, podcast, Twitter/X thread) with little or no text. Extracts content, analyzes business relevance via CLAUDE.md, creates a vault insight note with next steps, and plants reminders in the daily note Tasks section plus a Content Queue for the morning routine. MANDATORY TRIGGER when the message is primarily a URL (bare link, "check this out [link]", "thoughts on this [link]"). Also trigger on "dispatch this", "apply this to my business", "what can I learn from this". Also trigger on any YouTube or repo-roundup link Deep sends with a "use case or save" ask (see the Video and Repo Links section). Do NOT trigger when the link is part of a larger request like "write a blog about this" or "summarize for my team". This is the "paste link, get business intel + vault note + task reminders" workflow.
+description: "Use on link drops. Extract, apply, and file the lesson."
 ---
 
 # Content Dispatch
@@ -10,13 +9,14 @@ description: >
 
 Content Dispatch is your "capture and contextualize" skill. When you encounter a YouTube video, blog post, podcast episode, or Twitter/X thread that sparks an idea, just paste the link. This skill handles the rest: it extracts the content, maps it to your business world, files an insight note in your vault, and ensures it surfaces in your next morning routine so you can decide what to act on.
 
-## When This Skill Activates
+## When to Use
 
 The trigger is simple: the user's message is **primarily a URL**. This means:
 
 - A bare link with nothing else
 - A link with minimal context like "check this out", "thoughts?", "interesting", "dispatch this"
 - A link with a brief note like "saw this, might help with ChampGraph"
+- A source link with a learn, apply, use-case or save request, including a YouTube Community post or a repo roundup
 
 The skill does NOT activate when the link is part of a bigger ask. If the user says "write a blog post inspired by this link" or "summarize this article for my Lake B2B team", that is a different workflow handled by other skills (b2b-blog-writer, internal-comms, etc.). Content Dispatch is the "capture now, act later" path.
 
@@ -29,11 +29,8 @@ Content Dispatch runs four phases in sequence. Execute all four autonomously wit
 Before pulling content, check for an existing capture by stable source ID or canonical URL in the vault and the Shared context index. Reuse it and continue with the requested application instead of re-extracting the source. `shared-context-filing` owns the cross-agent entry and index; Content Dispatch owns extraction, relevance and the local capture.
 
 **YouTube** (`youtube.com`, `youtu.be`):
-1. Install yt-dlp if not present: `pip install yt-dlp --break-system-packages`
-2. Extract transcript: `yt-dlp --write-auto-sub --sub-lang en --skip-download --print-to-file "%(title)s|||%(channel)s|||%(upload_date)s|||%(duration)s" info.txt <url>`
-3. If auto-subs unavailable, try `--write-sub` for manual subs
-4. Fallback: use WebFetch on the video page and extract whatever text is available
-5. Collect: title, channel name, upload date, duration, transcript text
+1. Classify the URL before choosing an extractor. `/post/<id>` is a Community post, not a video. Use [the Community post recipe](references/youtube-community-posts.md) to get the post text, attachments and linked sources; do not try a transcript tool.
+2. For watch, Shorts, live or short-link videos, use `youtube-content` for transcripts and captions. Collect title, channel, upload date, duration and transcript. Label any description-only or partial analysis.
 
 **Blog / Article** (any non-video, non-social, non-podcast URL):
 1. Use WebFetch to retrieve the page
@@ -207,8 +204,9 @@ For YouTube, tool and repo links, the output is a decision, not a summary. For e
 3. **Skip**: one line why, usually "we already have X".
 
 Rules:
-- Check the repo before filing: `gh api repos/<owner>/<repo>` for license, last push, archived. Flag AGPL and missing licenses. Claims from the video are labelled as claims, not tested.
-- Check the existing skills first and say when a tool duplicates one (for example `rea-web-teardown`, `opencode`, `computer-use`).
+- Resolve repo URLs from the creator's linked write-up or the primary project site before checking `gh api repos/<owner>/<repo>` for license, last push and archive status. Flag AGPL and missing licenses. Read upstream release notes and the security policy where permissions, privacy or release integrity matter. Stars measure attention, not trust or fitness. Separate author or maker claims from independently verified facts and from tests actually run.
+- Check existing skills, handoffs and the installed version before recommending adoption. Compare the local baseline with current release notes; separate fixes available without a new dependency from features that need one. State which setup was verified live and which details came from a handoff. Do not present an optional privileged helper as a base requirement or promise a free setup without verifying plan and client requirements.
+- Treat a link as research, not authorization to install software or widen access. If a real adoption decision remains, run the decider and put the recommendation, options and no-change default on one Kanban `needs_input` card.
 - Save entries to `Atlas/Research/Tool Radar.md` (one dated section per video, no wikilinks). Do not create one vault note per video for roundups.
 - If the link teaches a repeatable method (a security routine, a workflow), build or extend a skill and push it to champ-skills. Say which.
 - Reply format: use-now first, then save, then skip, in under 15 lines. Decision first.

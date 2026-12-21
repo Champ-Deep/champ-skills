@@ -39,13 +39,14 @@ Champ wants context to flow both ways between all his agents. Anything an agent 
    - Link-drop learning: file one readable analysis with the source URL, the usable takeaway, evidence limits, links to the actual changes, and a handoff row per affected agent (change, owner, status). Point each agent to that entry instead of asking them to analyze the source again. If the Drive routine calls for a Celsus intake digest, file a short pointer to the same entry, not a second analysis.
 3. **Name it** `<What it is>, <counterparty or team>, <d Mon yyyy>`. No dashes.
 4. **Update the existing index by Drive ID.** Drive can display several files named `index.md` under the same parent. Identify the canonical one by its existing index links, current contents and metadata, not by filename or mount path. If uncertain, leave the handoff at its verified link and flag the index update as pending. Preserve every prior line and the canonical file ID. Compare a fresh read with the staged base and check the revision or modified time before replacing content; if the index changed, re-read and merge instead of overwriting. Never rename and recreate the working index.
-   - Each line: `- <file name> | <subfolder> | <one line on what it is and why it matters> | <Drive link> | <date>`.
-5. **Read back** the index and the uploaded file by ID. Verify the parent, permissions, content and links; the newly added index line must occur exactly once.
+   - Follow the current index's format and insert into the intended section, not after the last table row. For a plain list, use `- <file name> | <subfolder> | <one line on what it is and why it matters> | <Drive link> | <date>`.
+5. **Read back** the canonical index ID and each uploaded file ID, including any intake digest. Verify the parent, permissions, content and links; the newly added index line must occur exactly once. A verified index does not prove the linked document or digest is readable, and a verified digest does not prove Celsus ingested it. Report each separately.
 6. **Hand off without duplicating work.** Name the owning agent and the exact action in the indexed entry. Route any outbound draft to the inbox lane with instructions to check for a sent message or existing draft before creating another. A Slack notice is separate from filing: resolve the intended agents' channel before any approved post, never substitute a DM, and leave the notice staged if approval or the channel is missing.
 
 ## Tools and fallbacks
 
-- Google Drive connector (search, create with conversion, rename, read). If conversion is not available, upload the HTML and also a plain-text Doc version, and say which one to open.
+- Use the Drive connector for discovery, conversion and readback. If HTML conversion is unavailable, keep the original as source and file a readable text copy, then tell readers which one to open.
+- For the index, use only an operation that updates content on the existing file ID. If the available tool only uploads new files or renames existing ones, leave the verified entry link and mark indexing pending; a replacement with the same name leaves links pinned to the old ID.
 - If the Shared context folder cannot be found, do not create a second one; ask Champ where it moved.
 
 ## Hand back

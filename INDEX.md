@@ -72,7 +72,7 @@ Searchable index of every skill in this repo. Each skill is a self-contained fol
 | `champ-brainstorm` | Marketing & Content | Interactive brainstorming skill using the CHAMP framework, a structured ideation method that adapts its lens depending on context. Use this skill whenever a user wants to |
 | `chatgpt-query-spy` | Marketing & Content | Reveal the exact web search queries ChatGPT runs behind any prompt (its fan-out sub-queries) by reading the conversation response in browser DevTools, then place that exa |
 | `compact-keywords` | Marketing & Content | Find compact keywords (short, warm, low difficulty buyer phrases) for SPAN, LakeB2B or any Champions Group site and turn each into a one-page brief routed to the right pa |
-| `content-dispatch` | Marketing & Content | Activates when a user pastes a bare URL (YouTube, blog, podcast, Twitter/X thread) with little or no text. Extracts content, analyzes business relevance via CLAUDE.md, cr |
+| `content-dispatch` | Marketing & Content | Use on link drops. Extract, apply, and file the lesson. |
 | `conversion-tracking` | Marketing & Content | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixe |
 | `cro` | Marketing & Content | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landi |
 | `customer-research` | Marketing & Content | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next |
@@ -374,7 +374,7 @@ Blog, campaign, SEO, copywriting, social, thought leadership.
 | `champ-brainstorm` | Interactive brainstorming skill using the CHAMP framework, a structured ideation method that adapts its lens depending on context. Use this skill whenever a user wants to |
 | `chatgpt-query-spy` | Reveal the exact web search queries ChatGPT runs behind any prompt (its fan-out sub-queries) by reading the conversation response in browser DevTools, then place that exa |
 | `compact-keywords` | Find compact keywords (short, warm, low difficulty buyer phrases) for SPAN, LakeB2B or any Champions Group site and turn each into a one-page brief routed to the right pa |
-| `content-dispatch` | Activates when a user pastes a bare URL (YouTube, blog, podcast, Twitter/X thread) with little or no text. Extracts content, analyzes business relevance via CLAUDE.md, cr |
+| `content-dispatch` | Use on link drops. Extract, apply, and file the lesson. |
 | `conversion-tracking` | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixe |
 | `cro` | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landi |
 | `customer-research` | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next |
