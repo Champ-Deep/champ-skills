@@ -93,6 +93,7 @@ A brief is what the page must make the visitor think, feel and do, plus what wou
 - Three creative directions differ in argument: emotional appeal, visual device, interaction, sales angle. Three headlines on one concept are one direction, and asking for "options" that way burns a round on wording.
 - When a comparison shows another build's screen clearly better than ours, audit the brief that produced ours before touching the code. The usual defect is a rule the brief never stated, not a feature the build failed to include.
 - A brief that already carries our settled design decisions can only test implementation. To test another builder's thinking, hand over source content and brand references only: no prior HTML, no named hero, no pre-written headline.
+- When the card maps sections to components (a 21st.dev table: section, component, use), check each row by name against the final render before handoff and name it in the handoff. Copy that already contains separators ("Read the lead / Start the conversation") tempts a literal inline setting, which ships a breadcrumb where the brief asked for a Steps strip, and a vision pass asked whether the page is clean will not notice the substitution.
 
 **For personal and managed assistants, design for outcomes, not agent administration.** Brief one plain-language composer with no required model, lane, or priority picker. Test the flow from assignment to a finished, inspectable artifact on phone and desktop. On return, lead with what changed, what is ready to review, and genuine decisions with a recommendation. Use plain-language progress tied to observed work, not guessed percentages. Put plans, activity and optional model overrides in task details, with Auto by default. Let Deep pause, redirect, or request a revision in place. Do not turn routine planning into an approval queue or imply that a staged external action has happened. Use `model-routing` for the execution and billing contract.
 
@@ -143,6 +144,8 @@ Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band 
 ## Step 4: Deliver, then ask for feedback
 
 **Deliver** the published page link to view, plus the `.html` file as a download. A deck that ships as a single PDF is delivered as the file path plus a PNG of its opening slide, so it can be seen in chat without opening the file, with its generator script kept beside the PDF. Never put raw `.html` in Drive as the viewing copy (Drive shows it as code); a readable Google Doc goes in Drive if the page belongs in shared context (see `shared-context-filing`). Files go to Google Drive, never OneDrive. When a page must be public, deploy it on Cloudflare (Pages or a Worker), not on Higgsfield or another host. When the user corrects a page, update the same page and keep its link.
+
+When the deliverable is handed off on a kanban card that lists evidence to return (an absolute PNG path, a sha256, a page count, the last extracted line), put each item verbatim in the handoff summary or metadata, one line each. A one-line "verified, no clipping" leaves the card's acceptance line unmet and makes the reviewer or main lane recompute the hash and reopen the file.
 
 **Feedback step.** After every delivery, end with one short question, for example: "Anything you'd change on this page, or on the template it came from?" Then:
 
