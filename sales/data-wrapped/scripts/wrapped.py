@@ -14,9 +14,9 @@ import argparse, base64, calendar, datetime as dt, hashlib, html, json, pathlib,
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 MONTHS = list(calendar.month_name)[1:]
-# brand -> (display name, reversed logo for the night cover). Another brand needs its own tokens in the template first.
-BRANDS = {'lakeb2b': ('LakeB2B', 'lakeb2b-brand-guidelines/assets/LakeB2B_Logo_Reversed_720.png', 'LakeB2B, Enabling Growth')}
-LOGO_ROOTS = [SKILL.parent.parent / 'design/brand-guidelines', pathlib.Path.home() / 'Celsus/Other/Skills']
+THEMES = SKILL / 'assets/brands'
+BRANDS = {p.stem: json.loads(p.read_text()) for p in THEMES.glob('*.json')}
+LOGO_ROOTS = [THEMES, SKILL.parent.parent / 'design/brand-guidelines', pathlib.Path.home() / 'Celsus/Other/Skills']
 BEATS = ('audience', 'rhythm', 'persona', 'campaigns', 'also', 'shelf', 'moves')
 SAY_MAX, TITLE_MAX, WHY_MAX = 80, 30, 52  # what one square slide can hold at a readable size
 esc = html.escape
@@ -170,16 +170,64 @@ def guard(copy, f):
 
 
 def logo_uri(L, override=None):
-    rel = BRANDS[L['brand']][1]
+    rel = BRANDS[L['brand']]['logo']
     for p in ([pathlib.Path(override)] if override else [r / rel for r in LOGO_ROOTS]):
         if p.exists():
             return 'data:image/png;base64,' + base64.b64encode(p.read_bytes()).decode()
     die(f'brand logo not found ({rel}); pass --logo PATH. A substitute mark is never drawn.')
 
 
-RINGS = ''.join(f'<i style="--k:{k};--d:{d};--c:{c}"></i>' for k, (d, c) in enumerate(
-    [('100%', '#6D08BE'), ('80%', '#DD1286'), ('62%', '#E8033A'), ('45%', '#FF6903'), ('30%', '#FFB703')]))
-BANDS = [('var(--purple)', '#fff'), ('var(--gold)', 'var(--night)'), ('var(--magenta)', '#fff')]
+def theme_style(t):
+    palette, grounds = t['palette'], t['grounds']
+    for key, value in palette.items():
+        if not isinstance(value, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', value):
+            die(f'palette.{key} must be a literal #RRGGBB colour')
+    if grounds['cover']['bg'] != t['logo_ground'] or palette['idle'].lower() == palette['risk'].lower():
+        die('unapproved logo ground or risk colour on idle lists')
+    def lum(color):
+        rgb = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
+        return sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), rgb))
+    # Theme CSS is layout only. Keep every text colour and opacity in checked roles.
+    layout = set('width height min-width max-width right top bottom inset padding-bottom position display gap align-items transform border-radius rotate aspect-ratio overflow-wrap font-family'.split())
+    for rule in t['css']:
+        if not re.fullmatch(r'(?:[.a-zA-Z0-9 +:,()-]+\{[a-zA-Z0-9 :.,%()!;-]+\})+', rule):
+            die('theme css must contain simple layout rules only')
+        for block in re.findall(r'\{([^}]+)\}', rule):
+            if any(d.split(':', 1)[0].strip() not in layout for d in block.split(';') if d.strip()):
+                die('theme css must contain layout properties only')
+    def blend(bg, fg, opacity):
+        return '#' + ''.join(f'{round(int(bg[i:i+2],16)*(1-opacity) + int(fg[i:i+2],16)*opacity):02x}' for i in (1,3,5))
+    pairs = list(t['bands'])
+    for g in grounds.values():
+        alpha = g.get('footerOpacity', .72)
+        if not 0 <= alpha <= 1:
+            die('invalid footer opacity')
+        pairs.extend((g['bg'], ink) for ink in (g['fg'], g['acc'], blend(g['bg'],g['fg'],alpha)))
+    high, dark = palette['highlight'], palette['dark']
+    badge = palette.get('badge', high)
+    if badge.lower() == grounds['total']['bg'].lower():
+        die('badge fill disappears on total ground')
+    for k in ('cover','rhythm'):
+        pairs.append((grounds[k]['bg'], grounds[k].get('monthInk', high)))
+    cover = grounds['cover']
+    if 'pickBorder' in palette:
+        lo, hi = sorted((lum(palette['pickBorder']), lum(cover['bg'])))
+        if (hi + .05) / (lo + .05) < 3:
+            die('pick border needs 3:1 contrast against the cover ground')
+    pairs.extend([(high,dark), (badge,palette.get('badgeInk',dark)), (grounds['audience']['bg'],palette['primary']),
+                  (palette.get('sendFill','#FFFFFF'),palette.get('sendInk',dark)),
+                  (palette.get('pickFill',blend(cover['bg'],'#FFFFFF',.09)),cover['fg']),
+                  (cover['bg'],blend(cover['bg'],cover['fg'],.85))])
+    for bg, fg in pairs:
+        lo, hi = sorted((lum(bg), lum(fg)))
+        if (hi + .05) / (lo + .05) < 4.5 or (bg in t['light'] and fg.lower() == '#ffffff'):
+            die(f'unapproved text pair: {fg} on {bg}')
+    props = lambda d: ';'.join(f'--{k}:{v}' for k,v in d.items())
+    font = lambda name: f'"{name}",Arial,Helvetica,sans-serif'
+    return {'{{TOKENS}}': props({**palette, 'heading': font(t['fonts'][0]), 'f': font(t['fonts'][1])}),
+            '{{GROUNDS}}': ' '.join('.t-' + k + '{' + props(v) + '}' for k,v in grounds.items()),
+            '{{DISC}}': ','.join(t['shapes'][:1] + [palette['discMid']] + t['shapes'][2:] + t['shapes'][:1]),
+            '{{FONT_QUERY}}': esc(t['font_query']), '{{STYLE}}': chr(10).join(t['css'])}
 
 
 def split_num(n):
@@ -190,6 +238,9 @@ def split_num(n):
 
 def slides(f, c, L, logo):
     """One square poster per beat: (theme class, slide class, label, inner HTML)."""
+    t = BRANDS[L['brand']]
+    rings = ''.join(f'<i style="--k:{k};--d:{d}%;--c:{color}"></i>' for k,(d,color) in enumerate(zip((100,80,62,45,30),t['shapes'])))
+    bands = t['bands']
     hide = set(L.get('hide', []))
     if hide - set(BEATS):
         die(f'hide lists unknown beats {sorted(hide - set(BEATS))}; valid: {list(BEATS)}')
@@ -198,16 +249,16 @@ def slides(f, c, L, logo):
     say = lambda k, i, cls='say push': f'<p class="{cls}" {a(i)}>{esc(c[k])}</p>' if c.get(k) else ''
     out = []
 
-    out.append(('t-night', 's-cover', 'Cover', f'''<div class="rings" aria-hidden="true" style="right:-42cqw;top:-42cqw;width:84cqw">{RINGS}</div>
-<img class="logo" src="{logo}" alt="{esc(BRANDS[L['brand']][2])}" {a(0)}>
-<p class="kick push" {a(1)}>{acct}</p>
+    out.append(('t-cover', 's-cover', 'Cover', f'''<div class="rings" aria-hidden="true" style="right:-42cqw;top:-42cqw;width:84cqw">{rings}</div>
+<img class="logo" src="{logo}" alt="{esc(BRANDS[L['brand']]['alt'])}" {a(0)}>
+<p class="kick push" {a(1)} data-fit>{acct}</p>
 <h1 class="mega one gap" {a(2)} data-fit>Your {f['year']},<br>wrapped.</h1>
 {say('cover', 3, 'say gap')}
 <p class="hint" {a(5)}>Tap to start</p>'''))
 
     num = ''.join(f'<span data-fit data-a={"lr"[i % 2]} style="--i:{i + 1}">{x}</span>' for i, x in enumerate(split_num(f['total_contacts'])))
-    out.append(('t-purple', 's-total', 'Your year in contacts', f'''<div class="orb" aria-hidden="true" style="right:-14cqw;top:-14cqw;width:36cqw"></div>
-<div class="orb" aria-hidden="true" style="right:-21cqw;top:36cqw;width:44cqw;--c:var(--magenta)"></div>
+    out.append(('t-total', 's-total', 'Your year in contacts', f'''<div class="orb" aria-hidden="true" style="right:-14cqw;top:-14cqw;width:36cqw"></div>
+<div class="orb" aria-hidden="true" style="right:-21cqw;top:36cqw;width:44cqw;--c:var(--secondary)"></div>
 <p class="kick" {a(0)}>Your year in contacts</p>
 <p class="num push">{num}</p>
 <p class="stk gap" {a(3, 'pop')}>contacts delivered across {f['n_orders']} orders</p>
@@ -219,7 +270,7 @@ def slides(f, c, L, logo):
             f'<li {a(i + 4)}><span class="rk">{i + 2}</span><div><div class="nm">{esc(s["name"])}</div>'
             f'<div class="bar"><i style="--w:{s["contacts"] / mx * 100:.2f}%"></i></div></div><span class="sh">{s["share"]}%</span></li>'
             for i, s in enumerate(f['segments'][1:4]))
-        out.append(('t-paper', 's-aud', 'Your top audiences', f'''<div class="orb" aria-hidden="true" style="right:6cqw;top:13cqw;width:27cqw"><b>On<br>repeat</b></div>
+        out.append(('t-audience', 's-aud', 'Your top audiences', f'''<div class="orb" aria-hidden="true" style="right:6cqw;top:13cqw;width:27cqw"><b>On<br>repeat</b></div>
 <p class="kick" {a(0)}>Your number one audience</p>
 <p class="num gap" {a(1, 'l')} data-count="{top['share']}" data-suf="%">{top['share']}%</p>
 <h2 class="st gap" {a(2)}>{esc(top['name'])}</h2>
@@ -232,7 +283,7 @@ def slides(f, c, L, logo):
         cols = ''.join(
             f'<div class="m{" hi" if MONTHS[i] == f["big_month"] else " on" if v else ""}"><div class="col"><i style="--h:{v / mx * 100:.2f}%;--i:{i}"></i></div><span>{MONTHS[i][:3]}</span></div>'
             for i, v in enumerate(f['month_contacts']))
-        out.append(('t-navy', 's-rhythm', 'Your biggest month', f'''<p class="kick" {a(0)}>Your biggest month</p>
+        out.append(('t-rhythm', 's-rhythm', 'Your biggest month', f'''<p class="kick" {a(0)}>Your biggest month</p>
 <h2 class="mega one gap" {a(1, 'l')} data-fit>{f['big_month']}</h2>
 <p class="stk gap" {a(2, 'pop')}>{f['big_month_orders']} orders, {f['big_month_contacts']:,} contacts</p>
 <div class="eq push" role="img" aria-label="Contacts delivered per month. {f['big_month']} was the biggest at {f['big_month_contacts']:,}.">{cols}</div>
@@ -243,17 +294,17 @@ def slides(f, c, L, logo):
         pulse = ''.join(
             f'<div class="pm{" hi" if MONTHS[i] in f["burst_months"] else ""}"><div class="dots">{"".join(f"<i style=--i:{j}></i>" for j in range(k))}</div><span>{MONTHS[i][:3]}</span></div>'
             for i, k in enumerate(f['month_orders']))
-        out.append(('t-night', 's-persona', 'Your buying style', f'''<div class="disc grad" aria-hidden="true" style="right:-10cqw;top:-12cqw;width:46cqw"></div>
+        out.append(('t-cover', 's-persona', 'Your buying style', f'''<div class="disc grad" aria-hidden="true" style="right:-10cqw;top:-12cqw;width:46cqw"></div>
 <p class="kick" {a(0)}>Your buying style</p>
 <h2 class="mega one push" {a(1, 'l')} data-fit>{esc(p['name']).replace(' ', '<br>', 1)}</h2>
 <p class="say gap" {a(2)}>{esc(p['trait'])}</p>
-<div class="pulse" {a(3)} role="img" aria-label="Orders per month. One dot is one order. Gold marks your two busiest months.">{pulse}</div>
+<div class="pulse" {a(3)} role="img" aria-label="Orders per month. One dot is one order. Highlighted dots mark your two busiest months.">{pulse}</div>
 <p class="rule" {a(4)}>{esc(p['rule'])}</p>'''))
 
     if 'campaigns' in f and 'campaigns' not in hide:
         best, rest = f['campaigns'][0], f['campaigns'][1:3]
         ranks = ''.join(f'<li><span>{i + 2}</span><span>{esc(x["name"])}</span><b>{x["clicks_pct"]}%</b></li>' for i, x in enumerate(rest))
-        out.append(('t-gold', 's-camp', 'Your chart-topper', f'''<div class="disc vinyl" aria-hidden="true" style="right:-42cqw;top:26cqw;width:76cqw"></div>
+        out.append(('t-campaign', 's-camp', 'Your chart-topper', f'''<div class="disc vinyl" aria-hidden="true" style="right:-42cqw;top:26cqw;width:76cqw"></div>
 <p class="kick" {a(0)}>Your chart-topper</p>
 <h2 class="st gap" {a(1)}>{esc(best['name'])}</h2>
 <p class="num gap" {a(2, 'l')} data-count="{best['clicks_pct']}" data-dec="1" data-suf="%">{best['clicks_pct']}%</p>
@@ -265,16 +316,16 @@ def slides(f, c, L, logo):
         items = [(cr[k], lab) for k, lab in (('assets', 'creatives made for you'), ('landing_pages', 'landing pages built'),
                                               ('fastest_hours', 'hours, your fastest creative turnaround')) if k in cr]
         rows = ''.join(
-            f'<li data-a={"lr"[i % 2]} style="--i:{i + 1};--c:{BANDS[i][0]};--t:{BANDS[i][1]}"><b data-count="{v}">{v:,}</b><span>{lab}</span></li>'
+            f'<li data-a={"lr"[i % 2]} style="--i:{i + 1};--c:{bands[i][0]};--t:{bands[i][1]}"><b data-count="{v}">{v:,}</b><span>{lab}</span></li>'
             for i, (v, lab) in enumerate(items))
-        out.append(('t-night', 's-also', 'Also this year', f'''<p class="kick" {a(0)}>Also this year</p>
+        out.append(('t-cover', 's-also', 'Also this year', f'''<p class="kick" {a(0)}>Also this year</p>
 <ul class="bands">{rows}</ul>
 {say('also', 5)}'''))
 
     if 'lists_idle' in f and 'shelf' not in hide:
         n, on = f['n_orders'], f['lists_run']
         dots = ''.join(f'<i{" class=f" if i < on else ""} style="--i:{i}"></i>' for i in range(n))
-        out.append(('t-purple', 's-shelf', 'Your lists at work', f'''<p class="kick" {a(0)}>Your lists at work</p>
+        out.append(('t-total', 's-shelf', 'Your lists at work', f'''<p class="kick" {a(0)}>Your lists at work</p>
 <h2 class="mega one push" {a(1, 'l')} data-fit>{on} of {n}</h2>
 <p class="cap" {a(2)}>lists had a campaign behind them</p>
 <div class="units" style="--cols:{n if n <= 9 else 10}" role="img" aria-label="{on} of {n} lists had a campaign. {n - on} are still on the shelf.">{dots}</div>
@@ -287,7 +338,7 @@ def slides(f, c, L, logo):
             f'<button class="pick" type="button" aria-pressed="false" data-move="{esc(m["title"])}" {a(i + 2)}><b>{esc(m["title"])}</b><small>{esc(m["why"])}</small><span class="ck" aria-hidden="true">&#10003;</span></button>'
             for i, m in enumerate(mv))
         subject = esc(f"{L['account']['name']}: our {f['next_year']} moves")
-        out.append(('t-night', 's-moves', f"Your {f['next_year']} shortlist", f'''<p class="kick" {a(0)}>Your {f['next_year']} shortlist</p>
+        out.append(('t-cover', 's-moves', f"Your {f['next_year']} shortlist", f'''<p class="kick" {a(0)}>Your {f['next_year']} shortlist</p>
 <h2 class="mega one gap" {a(1, 'l')} data-fit>{len(mv)} moves for {f['next_year']}</h2>
 <div class="picks">{picks}</div>
 <div class="sendrow live-only" {a(6)}><p class="status" id="pickst" role="status"></p><a class="send" id="send" href="mailto:{esc(rep['email'])}" data-to="{esc(rep['email'])}" data-subject="{subject}">Send my picks to {first}</a></div>
@@ -374,7 +425,7 @@ def build(L, out, do_export=False, logo=None, sha=''):
     bad = guard(c, f)
     if bad:
         die('copy problems:\n  ' + '\n  '.join(bad))
-    acct, brand = L['account']['name'], BRANDS[L['brand']][0]
+    acct, brand = L['account']['name'], BRANDS[L['brand']]['name']
     deck = slides(f, c, L, logo_uri(L, logo))
     tail = ', sample data' if L.get('sample') else ''
     n = len(deck)
@@ -388,7 +439,7 @@ def build(L, out, do_export=False, logo=None, sha=''):
         if leak in visible:
             die(f'spend leaked into a slide: {leak!r}')
     page = (SKILL / 'assets/carousel.html').read_text()
-    for k, v in {'{{TITLE}}': esc(f"{acct} {f['year']} Wrapped"),
+    for k, v in {**theme_style(BRANDS[L['brand']]), '{{TITLE}}': esc(f"{acct} {f['year']} Wrapped"),
                  '{{DESC}}': esc(f"{acct}: your {f['year']} with {brand}, in {n} slides." + (' Sample data.' if tail else '')),
                  '{{SEGS}}': '<span><i></i></span>' * n, '{{SLIDES}}': body}.items():
         page = page.replace(k, v)
@@ -426,7 +477,20 @@ def check():
         raise AssertionError('a one-order year must be refused')
     except Thin:
         pass
+    span = BRANDS['span']
+    for mutation in ({'palette': {**span['palette'], 'highlight': '#FFFFFF'}},
+                     {'palette': {**span['palette'], 'pickBorder': 'var(--line)'}},
+                     {'palette': {**span['palette'], 'pickBorder': span['logo_ground']}},
+                     {'css': span['css'] + ['.s-total .num{color:#fff}']}):
+        try:
+            theme_style({**span, **mutation})
+            raise AssertionError('unreadable theme accepted')
+        except SystemExit:
+            pass
     with tempfile.TemporaryDirectory() as d:
+        for brand in BRANDS:
+            _, sample = build({**L, 'brand': brand}, d)
+            assert sample.read_text().count('Wrapped, sample data</span>') == 9
         _, final = build(L, d)
         text = re.sub(r'data:[^"]+', '', final.read_text())
         assert text.count('<section class="slide') == 9 and 'USD' not in text and '61,400' not in text

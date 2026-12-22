@@ -1,0 +1,101 @@
+{
+  "name": "MetricFox",
+  "logo": "metricfox-logo.png",
+  "alt": "MetricFox",
+  "logo_ground": "#FFFFFF",
+  "fonts": [
+    "Dosis",
+    "Open Sans"
+  ],
+  "font_query": "Dosis:wght@600;700&family=Open+Sans:wght@400;600;700",
+  "grounds": {
+    "cover": {
+      "bg": "#FFFFFF",
+      "fg": "#00529C",
+      "acc": "#00529C",
+      "line": "#9AAAC0",
+      "footerOpacity": 1,
+      "monthInk": "#00529C"
+    },
+    "total": {
+      "bg": "#F7F7F7",
+      "fg": "#00529C",
+      "acc": "#00529C",
+      "line": "#9AAAC0",
+      "footerOpacity": 1
+    },
+    "rhythm": {
+      "bg": "#00529C",
+      "fg": "#FFFFFF",
+      "acc": "#FFFFFF",
+      "line": "rgba(255,255,255,.26)",
+      "monthInk": "#FFFFFF"
+    },
+    "campaign": {
+      "bg": "#EAF1F8",
+      "fg": "#00529C",
+      "acc": "#00529C",
+      "line": "rgba(12,4,32,.3)",
+      "footerOpacity": 1
+    },
+    "audience": {
+      "bg": "#FFFFFF",
+      "fg": "#00529C",
+      "acc": "#00529C",
+      "line": "rgba(26,18,48,.16)",
+      "footerOpacity": 1
+    }
+  },
+  "palette": {
+    "dark": "#111111",
+    "primary": "#00529C",
+    "highlight": "#FDB813",
+    "secondary": "#F36523",
+    "active": "#EAF1F8",
+    "idle": "#666666",
+    "backdrop": "#111111",
+    "discMid": "#F68C1F",
+    "groove": "#666666",
+    "risk": "#B00020",
+    "pickBorder": "#666666",
+    "badge": "#EAF1F8",
+    "badgeInk": "#00529C",
+    "pickFill": "#EAF1F8",
+    "sendFill": "#00529C",
+    "sendInk": "#FFFFFF",
+    "pulseFill": "#00529C",
+    "pulseHi": "#F36523"
+  },
+  "shapes": [
+    "#FDB813",
+    "#F68C1F",
+    "#F36523"
+  ],
+  "bands": [
+    [
+      "#00529C",
+      "#FFFFFF"
+    ],
+    [
+      "#EAF1F8",
+      "#111111"
+    ],
+    [
+      "#F7F7F7",
+      "#111111"
+    ]
+  ],
+  "light": [
+    "#FFFFFF",
+    "#F7F7F7",
+    "#EAF1F8",
+    "#FFFFFF"
+  ],
+  "css": [
+    ".s-cover .logo{position:absolute;bottom:9cqw;right:7cqw;width:18cqw;min-width:100px}.s-cover .say{max-width:66%}.s-cover{padding-bottom:20cqw}",
+    ".rings{inset:15cqw auto auto 7cqw!important;width:24cqw!important;display:flex;gap:1cqw;align-items:end;height:9cqw}.rings i{position:static;border-radius:0;width:22%;height:33%}.rings i:nth-child(2){width:30%;height:66%}.rings i:last-child{width:40%;height:100%}",
+    ".s-total .orb{display:none}.stk{border-radius:0;rotate:0deg}.s-aud .orb{border-radius:0;aspect-ratio:2}.s-aud .orb b{rotate:0deg}",
+    ".static .slide{font-family:Arial,sans-serif}.static .slide :is(.num,.mega,.st,.bands b){font-family:inherit}",
+    ".s-cover .kick{overflow-wrap:anywhere;max-width:85%}.s-persona .disc{width:30cqw!important;top:-10cqw!important}.s-aud .st{max-width:60cqw}"
+  ]
+}
