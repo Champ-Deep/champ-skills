@@ -31,6 +31,10 @@ Standard invocation (full bundle, 21st.dev connector on): run the whole plugin f
 
 Work folder per site, beside the site's own source: one `build/` folder holding the intake (`site.json`, `catalog.json`, `page-map.json`, `notes.md`, `inspiration.md`) with the output under `build/dist/` (`artifact.html` plus `handoff/` containing `index.html`, `index.md`, `robots.txt`, `llms.txt`, `sitemap.xml`). Gate evidence goes in `build/brief.md`.
 
+## List-selling microsites: microsite template v1
+
+For any data-list microsite whose job is "find a ready-made list, then ask for a quote", build with `design/skills/microsite-template-v1/` (in this repo): the list-shelf hero, the list check opening from a hero button, an interactive globe of the regions the lists cover, expanding group panels, a request form that builds the visitor's list request, FAQ and the contact-card footer, with "Ready to launch. Built for you." positioning. Champ approved it on 18 Dec 2026 as version B of the prepackagelists.com refresh. Its build test pins the approved output. Applying it to another live site needs his OK for that site, and nothing deploys without his yes.
+
 ## Corporate and portfolio motion template
 
 For a corporate group or product-suite homepage, use the opt-in `skills/venture-story/SKILL.md` route when that sibling is present in the plugin checkout. Its separate JSON contract represents ecosystems, ventures and attributed proof. Do not force corporate content through `build_site.py`, which requires a list catalog and verification offer. Keep the default verify-skin unchanged. Inspect the live reference's scroll behavior before borrowing its design language; static palette extraction does not capture scroll craft. Treat preview noindex policies separately from production crawler gates, and never report an isolated template as installed or deployed.

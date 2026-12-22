@@ -24,6 +24,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `identity-kit` | Build a full visual identity at studio depth: brandmark, wordmark, mascot, icon set, tagline and ornaments, drawn as SVG on a labelled brand sheet. Use for any logo, pers |
 | `impeccable` | Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a |
 | `landing-page` | Design and build landing pages, marketing sites, product pages, campaign pages, and pre-launch pages that convert rather than merely look finished. Covers the message hie |
+| `microsite-template-v1` | Builds a Champions Group list-selling microsite homepage from one site.json using microsite template v1, the "list shelf" pattern Champ approved on 18 Dec 2026 (prepackag |
 | `notebooklm-slide-deck` | Create a Google NotebookLM notebook from a set of prepared documents (client context files, meeting prep, research briefs, or any other document set for any client) and g |
 | `pdf-to-html` | Convert a PDF into a single, self-contained, faithful HTML file that the presales team can host, share as a web link, drop into a page, or edit. Use this skill whenever s |
 | `power-design` | Generate beautiful HTML presentation slides in any brand's design language, combining brand DNA extracted via Firecrawl with 20 codified design principles and a library o |
