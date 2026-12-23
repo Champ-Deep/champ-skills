@@ -41,7 +41,7 @@ h2.display{font-size:clamp(2rem,3.6vw,3.6rem)}
 .nav-pill .lbl{font-weight:600;font-size:.86rem;color:var(--ink)}
 .chip-ind{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:10px 16px;white-space:nowrap}
 .nav .sp{flex:1}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;border-radius:999px;padding:6px 8px 6px 22px;font-family:var(--f-body);font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;border-radius:6px;padding:6px 8px 6px 22px;font-family:var(--f-body);font-weight:500;font-size:.92rem;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
 .btn .arr{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gold);color:var(--night);font-size:1rem;transition:transform .25s var(--ease)}
 .btn:hover .arr{transform:translateX(3px)}
 .btn-dark{background:var(--night);color:#fff;box-shadow:0 10px 30px -12px rgba(12,4,32,.7)}

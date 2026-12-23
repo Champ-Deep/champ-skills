@@ -78,8 +78,9 @@ When the request asks for a style (pop art, neon, stained glass, claymation, gli
 5. Zero console errors.
 6. Full width on wide screens: no narrow centered column with dead space either side.
 7. The Paddle bar. Would Paddle ship this? Editorial numbers on hairlines, real visuals in every section, responsive details under the pointer. If not, fix before delivery.
-8. Public/indexable pages ship SSR or build-time SSG/prerendered HTML (never a bare CSR SPA) and pass the raw-HTML `curl` SSR/SEO gate in `seo-toolkit/references/ssr-seo-hygiene.md` (first-byte copy, single `<h1>`, unique title/description/canonical, valid JSON-LD, real 404 on unknown slugs, real `<a href>` nav, no accidental `noindex`).
-9. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
+8. Deep's design corrections pass as a check: `visual-verify`'s `scripts/proof.py check <file>` prints 0 findings (rectangular CTAs, regular-weight CTA text, no logos on white boxes, full width, no short line before an eyebrow, varied button motion, no section signs or dashes, no slop words).
+9. Public/indexable pages ship SSR or build-time SSG/prerendered HTML (never a bare CSR SPA) and pass the raw-HTML `curl` SSR/SEO gate in `seo-toolkit/references/ssr-seo-hygiene.md` (first-byte copy, single `<h1>`, unique title/description/canonical, valid JSON-LD, real 404 on unknown slugs, real `<a href>` nav, no accidental `noindex`).
+10. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
 
 ## References
 
