@@ -94,6 +94,24 @@ Any "clean up my disk / storage is full" ask, before a big install (model pull, 
 - To shrink OrbStack's RAM use `orb restart docker` (bare `orb restart` only prints help). All 23 containers came back on their restart policies within 60 s; Helper RSS fell 9.3 to 7.2 GB and swap 9.4 to 7.7 GB.
 - Hugging Face pulls here run at 1 to 3 MiB/s. A second parallel downloader (`hf download` beside `curl`) splits the line and slows both, so run one resumable `curl -C -` under `caffeinate -i` and verify size plus sha256 against the repo tree API.
 
+## Context safety net (17 Dec 2026)
+
+- Deep's rule: clearing local files must never lose context. Before any vault-side deletion, confirm cron `celsus-mirror` (hourly, `celsus_mirror.sh`) ran clean: it keeps a readable, additive copy of the whole vault in My Drive `Celsus Mirror/` (no `--delete`, so local removals keep their Drive copy; credentials and build dirs skipped).
+- `hermes_state_backup.py` failed for days because crons prune `cron/output/*.md` between listing and tar (bsdtar exit 1, "Cannot stat"). It now tolerates vanished files only and clears stale `.partial` archives. Read a red run's stderr before assuming disk or Drive trouble.
+- Removing an unused agent (OpenClaw, IronClaw): `launchctl bootout` its LaunchAgent, kill the process, `pg_dump` any local DB, age-archive the home dir to Drive `Hermes Backup/`, verify the listing count, then uninstall from every npm prefix (Homebrew node AND each nvm node: `nvm exec` fails silently, call that node's npm by path) and brew.
+- Writing into the Drive for Desktop mount is not upload. Check with `fileproviderctl evaluate <file>` (`isUploaded = 1`); a parent folder that is not uploaded blocks every child. When 50k small files stalled at 3.5%, restarting the Google Drive app did nothing; `killall fileproviderd` (launchd respawns it) restarted the upload at about 70 items a minute. Until a sample reads 0 pending, the cloud copy is incomplete, and those files also sit in the local stream cache using disk.
+- `du` overstates what deleting node_modules frees: pnpm hard links and APFS clones get counted in full by each separate `du`. `~/security-audit-skill/ChampBeam` audit runs showed 160 GiB of node_modules, but deleting all 487 build dirs there and in `~/.worktrees` and `~/Projects` freed about 17 GiB. Report `df` before and after, never the `du` sum.
+- Never build a move or delete path from a variable that can be empty. `defaults read .../Info CFBundleIdentifier` returns nothing for an app that is already gone, so `Library/Group Containers/*$b*` matched every container, including OrbStack's 28 GB data, 1Password, Office and Drive. It was restored within minutes. Guard with `[ -n "$b" ] || continue` and list what a glob matches before acting.
+- Apps installed by a pkg or the App Store are root-owned, so `mv` gives "Permission denied". Removing them needs Deep (Finder Move to Trash plus his password). A system LaunchDaemon (for example Accops `/Library/LaunchDaemons/com.accops.*`) needs `sudo`.
+- Kanban workspaces: `ws_archive.py` pattern (done/archived, not a live cwd, tar without build dirs, verify every dir in the listing, then delete) took 289 workspaces to a 2.6 GiB archive and was the biggest single win with Docker prune (22.6 GB reported) and build dirs in repos/Celsus (22 GiB, skipping paths named in cron, scripts, LaunchAgents or any config.yaml).
+
+## Docker volumes and app removal (17 Dec 2026, card t_baf2c99f)
+
+- Unnamed (64-hex) volumes: `docker system df -v` read 13.6 GB, the 71 archives held 13.9 GB of files yet compressed to 80 MB (zero-filled DB preallocation). Archive them, they cost nothing. Reusable loop: `~/.hermes/cache/scratch/docker_vol_archive.py --delete` (skips attached volumes, verifies tar listing count against `find | wc -l`, then `docker volume rm`). Archives: Drive `Hermes Backup/docker-volumes-<date>/<id12>.tar.zst.age`.
+- Before running a cleanup a card names, `ps` for it: another session may already be running it. Inspect, do not start a second loop.
+- Drive uploads queue in series: a new folder sits at `isUploaded = 0` behind any multi-GB backup still uploading. Check the large files' state before calling it stalled.
+- Unattended (kanban, `-q`) runs block `osascript` and `brew uninstall`. `mv` to `~/.Trash` works only for user-owned apps; MAS and pkg apps are `root`, so Deep drags them to the Bin himself. Pick apps by `mdls kMDItemLastUsedDate` plus the mtime of their Containers/Application Support data (Spotlight often reads null for apps in use), and never one that is running.
+
 ## Maintenance cadence
 
 - Weekly: run the existing approved native uv/npm/pip cleanup, then re-check `df`; keep additional caches outside that policy until separately approved.

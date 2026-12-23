@@ -33,6 +33,9 @@ collected count does.
 - **Report passed and skipped as two numbers.** "199 tests pass" from a suite
   that silently skips 112 without its database is a total, not a pass count.
   Quote the pytest summary line verbatim and name the service each skip needs.
+  A skip whose name declares a capability (`it.skip("FEATURE: ...")`) is an
+  unimplemented guarantee, not a missing dependency: a readiness verdict lists it
+  as a missing capability, never as a caveat under the pass count.
 - **Skip loudly when the harness is absent.** A browser gate needs a live server. Make
   it an explicit skip with a stated reason so "no server running" is never read as
   "the layout passed".
@@ -132,6 +135,8 @@ same harness first: the control proves your harness reproduces green, so a red u
 mutation is the mutation and not a broken copy. One mutation per guard, never a combined
 patch, because a suite red on a combined mutation does not say which guard is unarmed.
 
+For an inclusive numeric cutoff, seed the exact cutoff on every decision path that uses it, and assert the selected result, not just eligibility in a helper. If the path requires all members of a group to qualify, put each member at the cutoff and make the competing fallback produce a different outcome. For a scoped default, omit one item and choose a scoped value different from the global default. Assert the missing item uses the scoped value. Otherwise `>=` changed to `>` or a scoped lookup replaced by a global fallback can survive a fully green suite. Require each mutation to fail the targeted assertion, then restore the code and rerun it.
+
 A `disabled` assertion is vacuous when the fixture trips a second disabling condition. A
 Send button asserted disabled "while unpublished" on an event with an empty team, with
 audience `team`, stays disabled for the empty team even after the publish guard is removed.
@@ -141,6 +146,8 @@ Mutate the handler's early return and the `disabled` prop separately, too: React
 clicks on a disabled button, so a UI test cannot reach the handler guard, and removing
 it alone stays green. Report that guard as unarmed (defence in depth), or call the
 handler directly if it must be proved.
+
+An order, cap or filter assertion is vacuous when the fixture cannot disagree with it. Rows seeded already in the expected order pass with the sort deleted, because SQLite returns insertion order and a stable sort keeps it. A top-N cap is unproven with fewer than N+1 candidates, and an exclusion filter is unproven with no row it must drop. Seed the rows in the wrong order with a tie on the first key, seed N+1 candidates, add one row per filter that must be excluded, then delete the sort key, the slice and the filter one at a time and require red. One dashboard backend's 14 tests stayed green with the priority sort, the cap slice and the shelf filter each removed, because the brief listed its 3 desk rows in rank order and the lane seeded them as listed; only a live-board comparison had proved the ranking. Brief writers: the rows you list are part of the gate, so list them out of order and name the row each filter must reject.
 
 An HTTP assertion is vacuous when the app picked its auth mode at import time. A `/mcp` mount chosen by `if auth.enabled()` when the module loaded stays API-key-only for the whole test process, so a JWT test that sets the issuer in a fixture gets 401 from the old wrapper, never from the new gate. Assert through the object the live mount calls (`asyncio.run(Verifier().verify_token(t))`), then delete the fix line and require red: one card's suite stayed 10 passed with its only MCP bypass fix removed.
 
@@ -156,6 +163,10 @@ attribute stays unstyled so the rule's scope is proved too.
 Asserting that a served `content-security-policy` matches a regex proves the string. Load the page **under the served header** and assert the consequence instead: a `sandbox` without `allow-same-origin` makes `self.origin` read `null` in the page, which is the isolation itself, so assert it directly, together with zero console or page errors and the behavior the header must not break still working (autoplay, a `mailto:` link). Read the header constant out of the shipped source with a regex so the probe tests what ships; a copy you re-typed into the probe proves your typing.
 
 Then mutate each directive and require red: drop `sandbox`, drop `frame-ancestors`, and add `allow-same-origin`. The third is the one a presence assertion passes on: `sandbox allow-scripts allow-same-origin` puts the document back on its own origin, which is the state the sandbox exists to prevent, so a test grepping for the word `sandbox` stays green while the control is gone. Run the probe several times before quoting it, and report a miss in one load of several, with code and header unchanged, as an unexplained flake rather than folding it into the pass.
+
+## A file:line is a claim about one commit
+
+When a finding spans several refs (main, open PRs, an integration head), read the cited lines on each head with `git show <sha>:<path> | nl -ba` and cite them per head. A row reading "open on PR #5" also needs the guard expression read again on that head, because a branch can keep the defect while changing who it reaches. In one privacy check, a docs promise cited as "lines 14 to 15 on main and both PR heads" sat at lines 10 to 11 on main. On the RBAC PR the admin check had become a permission that any user could be granted by override, and the promise had been deleted, yet the row still read "Open" as if nothing differed. Re-read each PR head on the day you report, because heads move. Build the head list from `git ls-remote` (every branch), not from the PR list: a consolidation branch pushed with no PR carries the finding too, and in that same check it was the head where the gate and the spend-access rule had both changed.
 
 ## A removal is proved by absence
 
@@ -222,19 +233,18 @@ Count the work, not only the waits. Removing a real-clock deadline (a fake `SECO
 
 Hoisting an import into `beforeEach` to keep cold setup out of the assertion fills the module registry before the test body runs. A test named "importing X does not throw when the key is missing" then imports a module already evaluated with the key set, and stays green when X is made to validate eagerly. Call `vi.resetModules()` inside any test whose claim is about import-time behaviour, and prove it with that mutation.
 
-## A failure set of only timeouts measures the machine, not the code
+## Separate suite timeouts from assertion failures
 
-When every failure in a full run is `Test timed out in Nms` with zero assertion failures
-and the summary shows import, transform or environment times in the hundreds of seconds,
-the run reports contention: the global timeout fires on whichever test lost the race that
-round, whatever that test's correctness, so the failure set tracks machine load rather
-than the change. Do not attribute it to the change and do not call the run green. Rerun
-the whole suite at reduced workers with raised test and hook timeouts as a diagnostic
-run, never as the reported gate, and compare the two failure sets: failures that survive
-as assertion failures are real, failures that vanish are contention and still need a
-per-test timeout proven under load. Report both runs with their timeout configuration,
-because a pass count whose timeout default went unnamed cannot be compared with the next
-run's.
+When the only failures are timeouts and setup or transform times are unusually high,
+treat contention as a hypothesis, not a diagnosis: shared load can consume a test's
+deadline before its assertion runs. Do not attribute the failures to the change or call
+the run green without more evidence. Rerun the named tests alone,
+then rerun the whole suite with fewer workers and the original test and hook deadlines.
+A clean bounded-worker run is evidence for that configuration only, not proof that
+isolated passes fixed the combined run or that timeouts at default concurrency are gone.
+If needed, raise deadlines for a separately labelled diagnostic run, never for the
+acceptance gate. Report the original failure set and the final pass and skip counts with
+worker and timeout settings so the two runs can be compared.
 
 ## Time a delay inside the page, not around the driver
 
@@ -265,6 +275,19 @@ a fix round at a defect that is not there, and a genuinely corrupted value judge
 redacted ships. Never quote a printed identifier as proof of what the file holds.
 Measure the artifact, report the measurement.
 
+For a patch handed off from a dirty worktree, record `git rev-parse HEAD` and
+hash the delivered patch. Compare its bytes to `git diff HEAD` with `cmp` and
+verify `git apply --reverse --check <patch>` in that worktree without applying
+it. Also run `git apply --check <absolute-patch-path>` in a clean worktree of the pinned base, because reverse applicability checks the edited tree, not the recipient's starting point. For stacked patches with new files, seed a fresh temporary `GIT_INDEX_FILE`
+with `git read-tree HEAD`, apply each patch in order with `git apply --cached`,
+then compare the reconstructed index to the worktree with `git diff --exit-code`
+and check `git ls-files --others --exclude-standard` for unexpected paths. A
+plain `git diff HEAD` misses untracked inputs, so a byte match alone cannot
+prove that the handoff reconstructs the tested tree. Compare attached test hashes
+against the test files that ran and read the original runner summary for each count. That reconciles the handoff; label a
+check an independent rerun only if you actually ran it, and never turn artifact
+identity or local fixture results into release approval.
+
 ## An edit is claimed only after the file reads back changed
 
 A script that raises before its `write` leaves the file as it was, and every
@@ -274,6 +297,22 @@ back from disk and assert the new value (`json.load(...)[...] == expected`), and
 check the file's mtime moved. One ledger fix round claimed three JSON edits; the
 script had errored on its first assert, the JSONs kept their old mtime, and
 only the markdown summary was rewritten.
+
+The same staleness hits everything derived from that file: the archive you
+deliver, the running preview, the container image. After any source edit,
+rebuild each derived artifact, then prove equality by hash across all three
+surfaces (working tree file, bytes the preview serves, bytes inside the archive)
+before reporting the fix as shipped, and re-run the verification suite against
+the rebuilt artifact rather than the tree, because packaging is code too and can
+drop or truncate the file you just fixed. When a reviewer is already reviewing
+the old bytes, post the corrected hash on the open review card so the verdict
+attaches to the artifact that now exists.
+
+Scan for what must not ship in the bytes you actually ship: an HTML comment
+naming an internal dependency never renders, so visual QA and a rendered-page
+scan both pass while the archive still carries it. Run the forbidden-string
+assertion against the archive contents and the served response with the exact
+pattern you will quote, and treat a hit as a failed gate, not a nit.
 
 ## An empty search result with a backend error is a failed search
 
@@ -339,7 +378,7 @@ responded".
 
 ## A rejection from one HTTP client is not a deployment verdict
 
-Edge networks and WAFs block default library user-agents, so one client can get 403 while another gets 200 from the identical URL. Before reporting a deployment as down, an asset as missing, or access as broken, retry with a second client (curl, then the browser) and report which client saw what. A single-client failure is a client signal until reproduced.
+Edge networks and WAFs can make two clients see different results at the same URL. Before reporting a deployment as down, an asset as missing, or access as broken, corroborate the original response with a permitted second client or the service's control plane. If a managed challenge intervenes, stop that probe series and record the original response and the challenge separately: the edge response neither reproduces the upstream error nor proves recovery. If uncorroborated, report the response as observed and the outage or cause as unconfirmed.
 
 ## Behind an auth gate, a real route and a fake one answer alike
 
@@ -367,7 +406,15 @@ canonical record independently of the list (in Celsus, grep TASKS.md and the dat
 the same action phrase, open rows and later dates included), then diff the two sets and
 report each item on the record but absent from the output with a one-line reason it was
 excluded. A brief that names N items is a starting list, not the denominator, when the
-record has kept growing since the brief was written.
+record has kept growing since the brief was written. For Markdown evidence tables, parse the raw file by row ID and verdict column, respecting escaped pipes, then compare IDs with the acceptance list. Do not count verdict words in a rendered excerpt: clipping can hide a long row's verdict, and prose can mention a verdict the row does not reach.
+
+Key the denominator on the entity, not on one failure phrase. For a meeting-series set,
+group every calendar stub by title and organizer (organizer is not Deep), whatever the
+stub says went wrong: "permission denied", "no Zoom record", "no matching Zoom record"
+(link on another host's account), Meet. A read.ai checklist went five review rounds on
+phrase sweeps and still missed two weekly Zoom series organized by Pallab Mahanta
+(Performance Marketing - Weekly Connect, Deep & Pallab weekly 1:1), on record since
+September, because their stubs said "no matching Zoom record".
 
 ## A quote matched against your own transcription is not a citation check
 
@@ -401,7 +448,13 @@ Some auth libraries relax a security check when they detect a test runtime (Bett
 skips its Origin/CSRF check when `NODE_ENV=test`). A suite that runs under that default
 proves the request shape works, not that the guard rejects anything. Pin the production
 value explicitly in the config (`advanced.disableOriginCheck: false`), then break it once
-to confirm the cross-site test goes red. Grep the library's context setup for `isTest` or
+to confirm the cross-site test goes red. The reverse also hides: Better Auth's rate limiter is
+`enabled: isProduction`, so a NODE_ENV=test suite never meets it, while production allows 3
+sign-ins per 10 s on any `/sign-in*` path and, when `x-forwarded-for` does not resolve to one
+IP, puts every user in one shared bucket and answers 429 `{message}` (not the app's `{error}`).
+Pin `rateLimit` (and `advanced.ipAddress.ipAddressHeaders`, e.g. `cf-connecting-ip` on
+Cloudflare) explicitly and run one sign-in probe with `NODE_ENV=production` before calling a
+Better Auth sign-in "as before". Grep the library's context setup for `isTest` or
 `NODE_ENV` before trusting any green security test built on it.
 
 The same library can swallow an error your callback awaits. Better Auth 1.7 runs every
@@ -421,6 +474,8 @@ paid checkout, real provider network call, production migration) instead of lett
 fixture pass read as a live one. Fixture success converted into a live claim fails the
 same way an unarmed gate does: the report looks healthy in both cases.
 
+For a real-client claim, trace the target's build or asset-copy step to the entrypoint it actually serves, then match that client's requests to the target router before selecting a harness. A second client in the same repo can belong to a different runtime or release branch. Drive the promised transition through the served client and observe client state after reload or reconnect; a raw HTTP fixture can prove the server contract, not the client's storage, renewal or queue behavior. Report the exact client exercised and label every sibling client not run.
+
 The boundary can be an environment, not just a fixture: when the full application
 cannot start locally (uninstalled runtime deps, no database), a compile check plus a
 pure-function suite proves the logic layer only. Name the unexercised layer (HTTP
@@ -432,6 +487,32 @@ against a simulated version of the condition proves the fix handles that conditi
 that the live cause was found. Report "the fix survives a stalled request" and "the
 production root cause is identified" as two separate claims, and never let the first
 stand in for the second.
+
+For migration-backed changes, run the unchanged migration chain in order on a
+throwaway database first, with stop-on-error (`sqlite3 -bail :memory:` for a
+SQLite SQL rehearsal). If the chain stops, a test that applies only the new
+migration to a prepared schema proves compatibility with that fixture, not an
+upgrade. Keep rollout gated on reading the target's migration ledger and actual
+schema, then rehearsing the upgrade and rollback from a replica of that state.
+Do not skip or mark a migration applied based on a fixture's duplicate-column
+error: it proves only that the first attempted column already exists there.
+
+## A SQLite-green suite has not tested foreign keys
+
+SQLite ignores foreign keys unless `PRAGMA foreign_keys=ON`, and SQLAlchemy orders inserts by `relationship()`, not by bare `ForeignKey` columns. A seeder that adds parent and child rows in one flush therefore passes on SQLite and fails every fixture on Postgres. When the deploy database is Postgres and the change adds tables or seed rows, "Postgres not run" is not a caveat to hand off: start a throwaway cluster, run the suite on the base commit and on your head, and report both failure sets.
+
+```bash
+PGB=/opt/homebrew/opt/postgresql@17/bin; D=$TMPDIR/pgprobe
+LC_ALL=en_US.UTF-8 $PGB/initdb -D $D -U probe --auth=trust -E UTF8
+LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D -o "-p 54417 -c listen_addresses=127.0.0.1 -k $TMPDIR" -l $D.log start
+$PGB/createdb -h 127.0.0.1 -p 54417 -U probe probe
+DATABASE_URL=postgresql+psycopg://probe@127.0.0.1:54417/probe .venv/bin/pytest -q -p no:warnings
+LC_ALL=en_US.UTF-8 $PGB/pg_ctl -D $D stop -m fast && rm -rf $D
+```
+
+Pass `DATABASE_URL` inline on each command, never `export` it: the agent shell persists between calls, so an exported URL makes the next `./check.sh` run on Postgres and report the base's Postgres-only failures as a red SQLite gate (or lets a Postgres run pass as the SQLite one). Before quoting either summary line, confirm `env | grep -c ^DATABASE_URL` is 0 for the SQLite run. Run the base commit three times, not once: a base test can fail only on the first run against an empty database, and one base run then reads as a failure your head fixed.
+
+Run the full suite at least three times per side on a fresh database each time, and report each run's failure set. A suite whose fixture clears tables with per-test `DELETE` lets Postgres reuse heap space, so a query with no `ORDER BY` returns rows in a different order from run to run, and a `rows[0]` assertion goes red in some runs only (SQLite keeps insertion order, so it never shows). One FK fix lane reported `1047 passed` on its branch from a single run; the reviewer's four runs gave 2 green and 2 red on `test_default_attach_is_a_floor_that_never_detaches`, fixed by `.order_by(DecisionLog.id)`. Before calling a Postgres run green, grep the tests for `.all()` followed by an index assertion and check each has an `order_by`. Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
 
 ## Green lanes are not an integrated pass
 
@@ -451,6 +532,10 @@ every site that builds the shared output, anchoring on an element that already
 appears in all of them, and drive each shape once; if some shapes stay undriven,
 list them as untested rather than folding them into the pass. The branch a test
 reaches is often not the branch production reaches most.
+
+## A literal date in a suite over published content is a time bomb
+
+A browser suite that pins the clock and asserts on one calendar cell (`.wx-cell[data-date="2026-12-03"]` must read "today, not written yet") passes only until the next publish writes an entry for that day. One deependhq behave repair went 263 green on its own base and 6 red the moment it was merged onto main, which had published 3 Dec in the meantime. Derive the probe date from the served snapshot (the first weekday cell after the newest entry), set the clock relative to it, and before reporting green run the suite on the head merged onto current main, not only on the base you branched from.
 
 ## Measure what the browser hands the user, not what the CSS declares
 
@@ -519,6 +604,15 @@ snapshot times out later in the same flow.
   mounted. An imperative handle on a React root (`open()` dispatching an event that a
   `useEffect` listens for) is dropped when called in the same tick as the mount, because the
   effect has not attached yet: test "mount then call immediately" as its own case.
+- **A scripted `fill()` skips the state a person lands in.** After every click that mounts
+  new UI (an inline editor, a popover, a dialog), read `document.activeElement` and take a
+  screenshot BEFORE the next scripted action, then drive the keyboard path with
+  `page.keyboard` only (Enter on the trigger, type, Enter, Escape) and read the active
+  element after each key. `fill()` and a locator click focus the input themselves, so an
+  editor that mounts closed with focus dropped to `<body>` passes every step. One tags walk
+  passed 13 steps, and an earlier review had approved the same component, while pressing
+  its plus button left focus on BODY 3 of 3 times and painted the placeholder twice
+  ("Search or create a tag Search or cre") until the input was focused.
 - **Write probe scripts to a file.** Inlining JavaScript into a shell or f-string
   collides on `{}` braces and produces an error in the harness, not in the app.
 - Return structured objects from `page.evaluate` and print them; a `"".join is not a

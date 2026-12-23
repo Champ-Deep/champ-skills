@@ -28,6 +28,8 @@ The skill is self-contained: the page engine, the showcase kit it runs on and a 
 
 House rules for every build: never invent a number. Never name an outside delivery partner: it is "our team". No prices unless the owner asks for them. No em or en dashes anywhere, including the PDF. The real logo from the kit, never a drawn one. Look at the built page before calling it done.
 
+Opening rule for every report, update or newsletter: line 1 what changed, line 2 why it matters to this reader, line 3 one recommended action; details below. The three lines together stay within 60 words, carry no figure without its denominator, and presuppose nothing the client has not seen. Background (who the client is, what they wanted) moves under the opening. Count the words with a script, not by eye.
+
 This repo is public. Nothing client-specific goes into this skill: no client name, figure, lead list or copy. Client builds live with the client's material (for Deep: the vault).
 
 ## Order of work
@@ -42,6 +44,19 @@ This repo is public. Nothing client-specific goes into this skill: no client nam
 8. After the call, and the weekly or monthly cadence.
 
 Steps 1 to 3 finish before any design work. A beautiful draft creates pressure to ship numbers nobody confirmed.
+
+### Route multi-output reviews before intake
+
+Name the audience, decision and acceptance test for each requested artifact before reusing copy or a template. Use the review engine below for a client-facing programme report, not as a common slide sequence for a year-end pack.
+
+| Output | Audience and job | Include |
+|---|---|---|
+| Wrapped | Client leadership: celebrate the year | A short, sourced story. Use `data-wrapped`; keep disputes and rep-only signals out. |
+| Internal account review | Account owners: resolve open decisions | One decision sheet when possible. For each row, state the evidence, the unresolved question and the owner’s next check. Do not repeat Wrapped charts or metrics unless they change a decision. Separate programmes or scopes before reconciling totals; a delivered row is not proof of client acceptance. |
+| Year-end growth strategy | Business leadership: decide where to invest | For each sourced client initiative, identify the seller’s opportunity, target buyers or markets, quarterly actions, measures and the condition for scaling. Separate public signals from unconfirmed budget, timing or priorities. |
+| Campaign storyboard | Marketing and production: decide what to make or test | Show a concrete buyer problem as timed scenes. For each beat specify what viewers see and hear, then show how the problem leads to the CTA. Label fictional scenarios and unapproved offers. |
+
+Keep internal decisions in a separate file from client-facing assets. If testing a shared exporter, verify that strategy and storyboard produce different content structures, not just different headers, and rerun existing-format regressions. Keep raw exporter outputs and separately polished files labelled so the handoff does not imply polish shipped in the exporter.
 
 ## 1. Intake
 

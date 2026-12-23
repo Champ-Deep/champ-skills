@@ -140,6 +140,9 @@ itself a defect.
 - **Reusing pre-mutation indices.** Re-derive by text after any structural edit.
 - **A summary line that counts or ranks items goes stale when you add one.** "Of the four lines, the first two are true today" was right until a fix pass inserted a fifth line (true) in fourth place, and the reviewer had asked for that summary line in the prior round. After adding or removing any list item, grep the page for number words and ordinals ("two", "four", "first", "N of M") and re-derive each from the list itself.
 
+- **A redefined code or category leaves stale uses elsewhere in the page.** When a fix changes what a code, status or category means ("H2 missing" became "H2 present but not evidenced", so missing now meant reject), grep the page for the code and for the old meaning's own words ("missing", "gap", "Hold") and re-check every line against the new definition. A checklist line elsewhere still said a gap was a Hold reason, so the page told the reader to hold what it also said to reject.
+- **A quote you add is cut at the clause that disagrees with your other sources.** When a fix pass adds a newly recovered record, read the sentence after the part you quote. One fix quoted a 48-hour status rule and stopped before "no batching to Friday", which clashed with a weekly batch record cited in the same section.
+
 ## Verification
 
 - [ ] Renumbering ran after all content insertions

@@ -40,6 +40,25 @@ and the fetch you skipped is the one that would have corrected it. Probe the
 endpoint before claiming what exists, and when an earlier claim turns out wrong,
 correct it first and with the evidence rather than burying it mid-answer.
 
+### "Is it live?" spans three tiers when a local preview exists
+
+The same product routinely runs in three places at once: a preview process on
+`127.0.0.1`, a public host, and the archive handed over. Each answers a different
+question and none answers the others, so never reply with one tier's evidence.
+Give a row per tier:
+
+| Tier | Probe |
+|---|---|
+| Local preview | `lsof -nP -iTCP:<port> -sTCP:LISTEN` (is anything listening), its health endpoint, and the hash of the bytes it serves |
+| Public host | HTTP status with redirects followed, then a scan of the response for a literal only the new build contains |
+| Delivered package | hash of the file inside the archive (`unzip -p <zip> <path> \| shasum -a 256`) |
+
+A public host answering 200 while serving the previous generation means the new
+build is not live there; a healthy localhost health endpoint means the preview
+is up, not that anything was deployed. Name the tier explicitly in the answer
+("local preview only, public host still serves the previous generation") instead
+of a bare yes or no.
+
 ## Procedure
 
 1. **Find the real API host from the deployed frontend's own bundle.** The
@@ -91,13 +110,12 @@ still running the last successful one, and fixing the build must come first.
      on rather than dev-bypassed.
 2b. **Isolate a user-reported broken feature before touching code.** Split the
    path at the network boundary, cheapest evidence first:
-   - Hit the backend endpoint directly with a synthetic input (a curl POST with a
-     generated fixture file, an auth token from a throwaway registered user).
-     Registering one throwaway account on prod is the cheapest way to get past
-     auth; never report the API as untestable because you had no credentials.
-     A correct response proves the API, the API key, and the model provider all
-     work, so the break is upstream in the client. This answers "is it an API key
-     issue?" with a measurement instead of a guess.
+   - Test the backend directly with synthetic input in staging, using an
+     approved test identity if auth is required. For a read-only production
+     audit, stop at permitted read probes and record any unexercised path.
+     Creating accounts or sending write requests requires explicit scope.
+     A correct response verifies the backend path exercised and lets you test
+     the client separately rather than guessing which side failed.
    - Then drive the deployed frontend headlessly (Python Playwright, mobile
      viewport): log in, open the feature, exercise it through the real UI, and
      capture console plus every response status. Screenshots at each step are
@@ -106,12 +124,14 @@ still running the last successful one, and fixing the build must come first.
      build, denied permission, cold-start timeout). Name the candidates rather
      than shipping a speculative code fix.
 2c. **Rule out a stale deployment by comparing bytes, not by trusting the
-dashboard.** Hash the served HTML and its chunks against the local branch:
-identical hashes mean the deployed build is the branch you are reading, so the
-bug is not "an old deploy" and no redeploy will fix it. When several hosts serve
-the same product (apex, www, workers.dev, staging), hash each one's index HTML
-and asset filenames against each other too: three different bundle hashes mean
-three different live builds, so "the link works" may be pointing at a stale one.
+dashboard.** Compare the served HTML and chunks against known build outputs.
+Matching hashes identify the served assets, not the source commit or the
+backend revision: different revisions can emit identical frontend bytes.
+Confirm the backend separately using its own runtime build marker or correlated
+deployment record, or label its revision unmapped. When several hosts serve the
+same product (apex, www, workers.dev, staging), compare their index HTML and
+asset filenames too. Different hashes identify different served assets, not
+which host is stale without a known release to compare against.
 2d. **For an SPA behind an auth provider, an HTTP 200 that renders a loading
 message is a failed login config, not a working deploy.** Confirm it with a
 headless browser (the stuck loading text is the evidence), then corroborate at
@@ -212,18 +232,39 @@ switch the pin.
 - Cross-check the deployed head against the **served bundle**, not the repo:
   fetch `/`, extract `src="(/assets/*.js)"`, grep that file for a literal that
   exists only on one branch (an auth-provider key prefix, a feature string).
-  Bundle hashes never match a local build, so a branch-specific literal is the
-  only cheap "is my code the running code" probe. If the string you are chasing
-  appears in neither the repo nor the served bundle, say so and label the cause
-  an inference rather than presenting it as verified.
-- A Worker name is not a product identity: several repos can carry the same
-  `name` in wrangler config, and the last upload wins. Before calling a Worker
-  "the deployed build of X", fetch its root and read the `<title>`, then list
-  every repo whose config names it (`gh repo list <org> --limit 300` for each
-  owner in the team's remotes, grep the config) and match the upload time to a
-  push within minutes. One December plan called the live `queryable-chatbot`
-  Worker the HR chatbot of "unproven commit" while it served an unrelated
-  Agent-to-Agent demo pushed from another org repo two minutes before upload.
+  If a comparable build output is unavailable, use a distinctive literal as
+  evidence that the served bundle contains the feature, not as a commit ID.
+  If neither the repo nor the served bundle contains it, report that absence
+  and keep the revision unmapped unless the platform identifies it.
+- **Attribute the served build separately from the product.** Several repos can
+  declare the same Worker name, and one product can have multiple repos. List
+  candidates with `gh repo list <org> --limit 300` and inspect matching deploy
+  configs. Corroborate the root title with a distinctive served asset, route or
+  build marker and compare the platform upload with candidate pushes. Prefer a
+  deployed commit or build ID; matching titles and close timestamps alone are
+  clues. Record separately whether the repos belong to the same product, which
+  build is serving, and whether a maintainer is only an owner candidate.
+- **Wrangler OAuth carries no Access scope**, so an empty Access app, policy or
+  IdP list (or error 10000) read through its token is not evidence. Read Zero
+  Trust through the Cloudflare MCP (`zeroTrust_organization_get`,
+  `zeroTrust_access_applications_list`) and match the redirect's `kid` query
+  parameter to an app's `aud`: that names the exact app and tenant serving a
+  `*.cloudflareaccess.com` redirect.
+- **Classify request and error counts by trigger before calling them people.**
+  Group observability by `$metadata.trigger` (`o11y_telemetry_query`, `dry:
+  true`): a `* * * * *` cron alone is 10,080 invocations a week, and an hourly
+  cron failing every run is 168 errors with no browser involved. Keep windows
+  apart: a count read today does not itemise a register's figure from an earlier
+  7-day window, so write "consistent with" for the older number, never "all".
+- **Verify the data gate, not the public shell.** Inspect the served HTML for a
+  passcode field or auth headers, then trace the server-side check for each
+  relevant route and method. Use only in-scope anonymous reads without following
+  redirects; prefer a safe account-status endpoint that returns no private data.
+  Record a `401` as evidence for that route and method only. Do not probe write
+  methods in a read-only audit, even with an empty body. If source is not pinned
+  to the deployed build, say so. Distinguish a shared passcode with no per-person
+  identity from an open route. A frontend auth stub proves only that the served
+  client does not complete sign-in, not that the production store has no users.
 - An auth provider's **publishable/frontend key is origin-bound** while its
   secret key is not: a live key refuses to initialize on a host outside the
   provider's allowed origins (an `*.workers.dev` URL), and a test key usually
@@ -240,7 +281,12 @@ switch the pin.
 - A committed deploy config (`wrangler.jsonc`, a `deploy.sh`, a DEPLOY doc that
   prints a URL) is intent, not state. Confirm with `wrangler deployments list
   --name <worker>`: an error that the Worker does not exist means the config was
-  never run, and the documented URL is aspirational.
+  never run, and the documented URL is aspirational. Then read what that version
+  actually carries: take its version id from the same list and run `npx wrangler
+  versions view <version-id>`, which prints the deployed bindings and vars. A
+  binding or env var present in the repo but missing there is the whole diagnosis
+  for a feature that is wired in code and dead in production, and it is invisible
+  to both the local config and the HTTP probe.
 - On big platform JSON (`railway status --json` can exceed 50 KB), parse and
   print a reduced projection inside `execute_code` instead of letting the raw
   dump hit the terminal: service name, status, sha, domains only.
@@ -369,6 +415,14 @@ Five rules that decide whether that audit comes out right:
 
 ## Reporting honestly
 
+For a fleet inventory, derive counts from the saved evidence rows. Use one row
+per scoped repo or deployment, and compare exact row membership against the
+source list, not just the total. Record the host, method, status, evidence time
+and where you looked. Distinguish a confirmed live match, no matching deployment
+found in checked sources, and an unread control plane. Keep unread leads in
+verification only: an old deployment note is not current proof for migration.
+Check existing rollout, hold and retirement cards before proposing another.
+
 State what you found before what you plan. A user asking for a key to be added
 frequently does not know the key is already there, and telling them so is more
 useful than adding it again. When your discovery contradicts the request, lead
@@ -426,6 +480,14 @@ env var) for each pending one.
   partial progress to repeat the same transfer.
 - Do not run post-deploy checks before the build reports its new identity. Checks
   issued during the window measure the old code and read as a failed fix.
+- Do not write "repo not found" or "nothing deployed" for a teammate's app after
+  searching only your own orgs by topic words. Interns push to personal accounts
+  under a product nickname. Run `gh search repos <spoken name and variants>`
+  globally, search the builder's mailbox and the board (`tasks.body`, comments)
+  for the app's deploy name, then curl `<name>.<subdomain>.workers.dev/healthz`.
+  One walkthrough called a benchmark dashboard unfound and undeployed while
+  `developer00777/Champ_Mark` (public) was live on Deep's own workers.dev and an
+  Access DECISION card already named it.
 - Do not quote the `LIVE` line without reading the log tail after it. A deploy
   script can report a failed post-deploy smoke test after the container is already
   live, and the first line alone then reports success for a build that just failed.

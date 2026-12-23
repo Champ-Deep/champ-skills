@@ -250,8 +250,14 @@ Standing rule for the home hero: one full-bleed scene with the copy on top of it
 - **Fish are written in Deep's words**, one phrase per fish, picked by grid cell with odd rows started half a phrase on, like brickwork (`word[(c + (r & 1) * (word.length >> 1)) % word.length]`; a five-letter row offset read as scrambled), so the text stays put and a fish reveals it. Picking by body position makes the words read backwards whenever a fish turns.
 - **The schooling minnows are `>_` prompts.** The lone drifters stay `>=<`.
 - **No creature without choreography.** A seahorse built as a bobbing tile sprite was rejected the same night: next to fish that bend and turn on measured keyframes, anything that only translates reads as dead. Add a creature only when it comes with its own motion data, and never claim motion quality from still frames.
-- **The source never goes to a public repo.** `Champ-Deep/deependhq-site` is public, and the upstream licence allows changing and bundling the component but forbids publishing its source, changed or not; its top comment stays byte-identical, so notes about our changes go below the import. Run `gh repo view --json isPrivate` before any push that carries a pasted component, and remember every branch push starts a Cloudflare Workers build.
+- **The source never goes to a public repo.** `Champ-Deep/deependhq-site` has been public (its visibility has changed since, so read it before every push and never assume), and the upstream licence allows changing and bundling the component but forbids publishing its source, changed or not; its top comment stays byte-identical, so notes about our changes go below the import. Run `gh repo view --json isPrivate` before any push that carries a pasted component, and remember every branch push starts a Cloudflare Workers build.
 - **New words must be Deep's own published lines** (headline, tagline, the one offer). Nothing invented goes on a fish.
+
+## Fan-in output reviews
+
+Before assembling before and after sheets for branches cut from a pinned base, run `gh api repos/Champ-Deep/deependhq-site/compare/<base>...main` and `git merge-tree --write-tree main <branch>` in a scratch clone. When main has moved, "before from live" no longer shows the base: render the base locally from `git archive <base>` and label it with its sha, and name in the review which branch changes main already ships and which files conflict. W50 found main 115 commits ahead on review day, the 44px chips and a regular-weight gold nav CTA already live, and system.css conflicting.
+
+`[data-reveal]` cards animate on `animation-timeline: view()` (system.css), so a full-page capture shows them at opacity 0 even after scrolling: inject `[data-reveal]{animation:none!important}` on both sides of a comparison and assert zero `[data-reveal]` with opacity under 1 before the shutter. The W50 /now before shot otherwise showed the 13 focus and lane cards as an empty gap.
 
 ## The home page is short and ends once
 

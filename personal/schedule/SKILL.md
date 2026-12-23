@@ -67,7 +67,13 @@ Decide whether the task is recurring or one-off:
 
 **IMPORTANT: Cron expressions run in the user's local machine timezone, NOT UTC.** Use local times directly in the cron expression. For example, if the user asks for "8am every Friday", use `0 8 * * 5` — do NOT convert to UTC.
 
-Finally, create the job with the platform's scheduling tool: `create_scheduled_task` in Claude Cowork, or the `cronjob` tool (`action: create`) in Hermes. Hermes cron fields follow the same local-timezone rule as above.
+Create the job with the platform's scheduling tool: `create_scheduled_task` in Claude Cowork, or the `cronjob` tool (`action: create`) in Hermes. Hermes cron fields follow the same local-timezone rule as above.
+
+## 5. Verify the trigger, output, and delivery separately
+
+1. Read back the exact job ID, enabled or paused state, cadence, next fire, and destination in the owning profile. For Hermes, use `hermes cron list` and inspect only the relevant job fields in `~/.hermes/cron/jobs.json` if the list omits them.
+2. For Telegram delivery, confirm the intended `telegram:<chat_id>` against successful jobs for the same recipient in that profile. Do not rely on bare `telegram` when `origin` is null: a CLI or Kanban-created job can run its script and archive stdout without resolving a recipient. If found, scan the same profile for enabled jobs with that exact configuration and `last_status: delivery_failed`. Check existing ownership and scope before routing sibling repairs. Repair an authorized job in place with `hermes cron edit <job_id> --deliver telegram:<chat_id>`; read back the same ID, destination and unchanged cadence.
+3. Verify the archive from a fresh run of that exact job and read `last_status` and `last_error` for that run. A correct archived payload proves generation, not delivery. For authorized delivery, confirm `last_status` is `ok` with no delivery error and verify receipt when accessible. Only manually trigger a deterministic job when its effects, including sending the test notification, are authorized. For agent jobs or unapproved test sends, use the first authorized scheduled fire. Until then, report the configuration and output proof separately from unverified delivery.
 
 ## Migrating an existing schedule into Hermes
 
@@ -96,8 +102,8 @@ hermes cron create "<cron or 30m>" --name <kebab-name> --script <file.py> \
 
 - `--script` takes the file name under `~/.hermes/scripts/`, not a path.
 - `--deliver local` keeps stdout out of chat and `--failure-deliver local` keeps a broken
-  job from nagging; report the job by the `hermes cron create` row itself (name, schedule,
-  next run), which is the only proof the schedule took.
+  job from nagging. Use the create response to identify the job, then read back the live
+  record and verify the intended output path as in step 5.
 - A shadow job writes its proposals to a dated file in the vault instead of delivering
   anything. Promotion from shadow to acting is a decision for Deep, recorded in
   `factory-decision-gate`, not a flag you flip while editing the job.
@@ -106,6 +112,11 @@ hermes cron create "<cron or 30m>" --name <kebab-name> --script <file.py> \
   visibly in `hermes cron list` and promotes with one `hermes cron resume <id>` named
   in the decision card, instead of pinging the user with output nobody has judged.
   Use it for message-producing jobs (briefs, digests); shadow (above) is for jobs that write.
+- **A job that relays a script's stdout to Deep must be true for every future fire.** Label
+  each delivered line with the period it covers (two months on one fire otherwise read as one),
+  and drop or replace any figure the script takes from a default baked in from a one-off study
+  (a baseline count such as "vs 381 notifications"): it is false for every later period. A brief
+  that quotes the script's output format ("total N vs ...") names the line, not every number in it.
 - Read the script's flags from its own `--help` before wiring it; a `--no-agent` job runs
   the script exactly as declared, so a flag that does not exist fails on the first fire.
 - **Pin the interpreter and every CLI by absolute path.** A cron job's PATH is not the shell's:

@@ -26,6 +26,12 @@ published study, run each through the credibility gate in Phase 5, and return a 
 READY / HOLD / NEEDS EVIDENCE verdict per study. NEEDS EVIDENCE studies go to Mode B
 with their gaps as the intake.
 
+Inventory a live page from its raw HTML, not a markdown extract: `curl -sL -A "Mozilla/5.0" <url>`,
+then list every testimonial attribution line and every `alt="..."` on the page. Extractors drop
+carousel slides, so one Ampliz audit saw only the Cytiva quote while the page also named
+RegenQuest and Biovigil attributions and an eight-name customer logo strip. Every named
+client use (quote, title, logo) gets its own row and goes into one owner ask.
+
 ---
 
 ## Step 0: Mode and Brand Selection
@@ -243,7 +249,11 @@ attributed quotes and no dates reads as invented at a glance. "Verified" in a ha
 always names what it was verified against, because an internal record proves the number
 exists on your side, not that the client agrees with it. A study whose naming consent,
 hold release or contract status is still open is built but carries a visible HOLD marker
-and does not leave the building.
+and does not leave the building. For anonymous copy, run the re-identification check on
+every file the copy points to (deck paths, hashes, attachments, document metadata), not
+just the text: a clean share copy that names its source deck still identifies the client.
+A sales deck figure is "internal record, not verified" until the delivery record is read,
+and client price or deal value is denied in external copy unless written approval names it.
 
 ---
 

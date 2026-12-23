@@ -394,6 +394,20 @@ Every report follows this structure:
 - `max-width: 1600px` on the shell container, so the report uses the full width on wide screens (Deep dislikes a narrow centered column with dead space either side). Generous horizontal padding
   via `clamp(16px, 4vw, 40px)`.
 
+**Sibling card alignment and the mobile topbar:**
+- **A row of sibling cards with variable-length headers aligns only if each card is a
+  flex column.** `display: flex; flex-direction: column` on the card plus `flex: 1` on
+  the body block (`<pre>`, a content div) so the bottoms flush when one header takes two
+  lines. Grid stretch alone equalises the cards, not the blocks inside them, so one
+  wrapped header leaves every sibling's body starting a line lower and the row reads as
+  broken. Shrink the header's mono font-size until the longest header holds one line at
+  the track's narrowest width instead of letting it wrap.
+- **An eyebrow or topbar line that wraps on 390 strands its separator.** Keep it short
+  enough to hold one line on mobile: drop the trailing colon, move the date into its own
+  element, and make a run of nav pills a single horizontally scrollable strip rather than
+  three wrapped rows that push the hero and stat strip below the fold. A colon left alone
+  at the end of line one reads as a typo.
+
 **Accessibility:**
 - `prefers-reduced-motion` media query to disable animations.
 - All text meets WCAG AA contrast against its background.

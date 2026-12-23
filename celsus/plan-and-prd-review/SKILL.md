@@ -55,6 +55,15 @@ threshold anywhere, so nothing was ever at risk.
 The test: could you measure a bad number and still honestly report success?
 If yes, the plan is not falsifiable and needs thresholds before anything else.
 
+The mirror defect is a threshold nobody can read. For every stop rule, name the
+file or report that will hold its number and check that the field exists there
+(read the evidence annex's own coverage table). If the data waits on an access
+decision, name that decision card and give the rule a dated default for when the
+data never lands. One Q1 sector note gated three stop rules on lead-level
+industry and three comparable years, while the sibling annex written two minutes
+earlier said no lead report carries industry and three years are not comparable,
+so every rule would read CANNOT READ forever.
+
 ## Map the requirements to code you already own, first
 
 Before judging the plan's gaps, build the plan's own requirement list against the
@@ -93,6 +102,16 @@ can be a stub that reports success without doing the work, and the plan built on
 it is wrong in a way no amount of gap-filling will fix. The code claim, not the
 doc claim, is the one that survives.
 
+**Audit where a response's fields get attached, not only where access is
+checked.** A route or service gate can deny the deep read while the row
+serializer still appends the sensitive fields (source quotes, meeting topics,
+member names) to the view object it builds, so the data ships in API payloads,
+notifications and search while every handler-level test passes. Grep the
+serializer/view mapper for the field, not just the handler, and require a
+per-audience safe representation at serialization time rather than hiding a
+control in the UI. Same mechanism applies to outbound notices built from rows
+the sender never re-reads.
+
 
 Every acceptance criterion is one of two kinds:
 
@@ -107,6 +126,31 @@ sessions" are different products.
 
 Prioritise the threshold that decides whether the effort ships at all. The rest
 are instrumentation.
+
+Ship and kill must cover the whole range. The band between them (ship 80%, kill
+under 50%) needs its own written disposition, such as hold the dependency,
+investigate by error code, retest on a fresh window, plus what happens when the
+sample is too small. A band with no disposition passes silently.
+
+A no-escalation rule ("an admin cannot grant what they do not hold") is checked
+against the role matrix's own grantor row. If the grantor holds none of the
+capabilities a story step asks them to grant, the rule makes the story impossible.
+The fix ("grantors compose any capability inside their scope") opens proxy
+escalation for a team-scoped grantor, who can hand capabilities they lack to a
+colleague or a freelancer. So replay the positive and negative grant cases against the rewritten rule and role
+matrix. Check assigned-role edits as well as new grants: an edit can confer the
+same capability without a new assignment. Mark which member-kind columns are
+ceilings, and test any self-only access separately from delegated access to others.
+Call this a specification check until executable authorization tests pass.
+
+A fallback path must not depend on the gated probe it falls back from. Parse the
+child dependency table into prerequisites, mark the integration probe and live
+branch unavailable, then resolve tasks whose prerequisites are met until no more
+can be added. Name any independent rulings assumed resolved, and leave all other
+optional decisions on Hold. Require the fallback, its fixtures and the end-to-end
+harness to be reachable without the live branch. If they are not, split the child
+into fallback and live work and make the harness depend on the fallback path,
+not the live probe. This proves plan reachability, not that the harness ran.
 
 ### Ranking and personalization plans need a fair test
 
@@ -199,6 +243,7 @@ path. Summarise what landed and what is still the user's to rule on. Propose
 numbers as **proposals until ruled**, not as decisions taken.
 
 ## Pitfalls
+- A page limit ("PRD under 3 pages") is checked by rendering, not by word count. Pandoc's default template sets `@media print { font-size: 12pt }` and `max-width: 36em`, so a print CSS without `!important` silently loses and the count reads high. Either print with `!important` overrides (A4, 10pt, 15mm margins) and read `/Count` from the PDF, or open the HTML and measure `document.body.scrollHeight` at 680px width against 1009px per A4 page. Reuse-matrix and decision tables are what overflow; compress their cells and turn the card roster into one paragraph before cutting content.
 - An "availability: not found" or "no current service list" row is an absence claim. Before writing it, grep the product's own Atlas note and dossier (`grep -rn -i "<practice>\|<umbrella term>" Atlas/Products Efforts/Active/<effort>`), using umbrella words as well as the practice name (yoga: breathwork, relaxation, lounge, recovery). Report what the inventory says with its date and status, then reconcile it with newer sources. A 100X adjunct brief said no service list held yoga while Atlas/Products/Longevity Wellness Platform.md listed a Recovery Lounge with Breathwork/Yoga among its 11 therapy categories.
 - A response measure must be computable from the copy it measures. Check every counted action (link, reply option, format choice) against the sample copy line by line, and define how every reply option is counted, including "maybe".
 - A Wispr share link returns 422 (login wall) to web_extract. The meeting watcher's full read survives in the default session store: `sqlite3 -readonly ~/.hermes/state.db "select id from messages where role='tool' and content like '%<distinctive word>%'"`, then slice the matching row around the topic. Cite the message id as the source and copy no personal health detail.
@@ -206,12 +251,28 @@ numbers as **proposals until ruled**, not as decisions taken.
 - Linear private uploads (`uploads.linear.app/...` links in issue or comment markdown) return 401 to curl and web_extract. Fetch them with the Linear connector `GET_ATTACHMENT` using `upload_url` plus a `file_name` with the right extension; it saves a local file that read_file can extract. Do not label such attachments unreadable before trying it.
 - An evidence note handed to you is a snapshot. Re-query the tracker for issues and comments created after its date before writing; a two-day-old note missed a whole new milestone of 15 issues.
 - Before writing a PRD from a card, grep the live board for cards whose body names this card's id (`sqlite3 -readonly ~/.hermes/kanban.db "select id,status,title from tasks where body like '%<card id>%'"`). A sibling card may already absorb part of the scope, own a hotspot folder until a date, or fix a contract you must consume; plan the remainder in a new folder and parent the build cards on it instead of redefining it.
+- **A card's train list is a snapshot: list every open PR before picking.** Run `gh pr list --state open` plus `git merge-base --is-ancestor <approved branch head> <each open head>`, not only the PRs the card names. A W50 deependhq card named drafts #36 and #38, while an unnamed draft #39 already carried the approved hero, the footer and 259 lines of Home.jsx; picking home work from the card alone would have collided with it. Pick surfaces no open head touches (`git diff --name-only origin/main...<head>` per head) and flag the shared files as hotspots.
+- **When the 21st MCP is not connected in the planner session, read Deep's bookmark lists from the last cached tool results** (`sqlite3 -readonly ~/.hermes/state.db "select id from messages where role='tool' and content like '%source=\"mcp__twentyfirst__get_bookmark_list%'"`), say the cache date in the brief (search every profile db, since the newest copies usually sit in `~/.hermes/profiles/frontend/state.db`, and `https://21st.dev/community/components/s/<tag>.md` lists candidates with no key), verify licences on the public `21st.dev/@author/components/<slug>.md` page, and make the frontend card's step 0 re-read the lists live. Never read the lane's `.env` to call the MCP yourself.
 - **Fan-out cards inherit a priority, not 0.** Create the Deep decision card at the live desk floor plus 1 (read the floor with `sqlite3 ~/.hermes/kanban.db "select min(priority) from (select priority from tasks where status='blocked' order by priority desc limit 15)"`; a fixed 95 was shelved under a floor of 101 on 21 Nov) and each build child at the root's priority or the assignee's current ready-queue top (`select max(priority) from tasks where assignee='<lane>' and status='ready'`). `kanban_wip.py` shelves every needs-Deep card below the top 15, so a p0 decision sits `scheduled` unseen and every child parented on it waits forever; a p0 child in a lane with 40 ready cards is `skipped_nonspawnable` on every tick. An RFP Engine decision card at p0 was shelved 6 minutes after creation, holding 3 build cards behind it.
+- **Read the gate chain before you date a step or parent a child on an existing card.** For every existing card a sequence row dates, or a new child waits on, walk its `task_links` parents to the root and read each one's status, priority and run count. A `scheduled` DECISION whose default already fired, or a `ready` p0 card with `skipped_nonspawnable` events, means the row cannot move: undate it, name the stalled gate in the exceptions, and put the unblock ask on an open main-lane card. One auth sequence dated a ChampBeam importer step for "Thu 17 Dec" while its card waited on a decision whose hold default fired 20 Nov. It also hung the whole production-proof card off one tool's child, which in turn waited on a p0 UI card with 0 runs.
 - Ground every recommendation in the repo before writing it: cite `file:line` for the mechanism you are changing, and mark each system as already-built / partially-built / not-built so the plan never claims work that does not exist.
 
 - **A child brief never settles a decision the plan leaves to Deep.** When the plan lists a ruling as "Decision N for Deep", the child card carries it as "PROPOSED, pending Deep's Decision N" plus what the child does if he rules the other way, never "decisions already made, do not reopen". Workers treat a card body as ground truth, so one 100X analysis card pre-ruled the scope and the pilot market that the plan itself held open. The same plan's decision list also needs a home a reply can land in (one stacked blocked needs_input card at desk floor+1, or the agenda of a booked meeting), because "Default if silent" with no card and no date never fires and never gets answered.
+  A decision card whose options touch a sensitive capability (monitoring,
+  capture, sending, money) additionally gets a short follow-up comment on the
+  card stating what the ruling does NOT authorize (deployment, real data,
+  production sends, HR delivery), scoped as a proposal not an approval; an
+  answered A/B/C with no such comment is later read as green-lit shipping.
+- **A note the card calls "v0 brief only" is not the human's ask.** Read Deep's own message that triggered the card (`sqlite3 "file:$HOME/.hermes/state.db?mode=ro" "select timestamp, content from messages where role='user' and content like '%<product words>%'"`) before keeping anything the old note decided. One Freelance Workspace PRD kept the 14 Dec visual direction for its UI child while Deep's message said "the UI on this desperately needs improvements".
 - **Check an auto-decomposed card's premise against the source quote before writing.** The decomposer paraphrases the TASKS.md row and can turn "first iteration of their app, for feedback" into "build a feedback app". Read the linked desk note and the original transcript; if the product differs or the brief lives somewhere you cannot read, block with one decision instead of writing a PRD for an invented product.
 - **A card's "reuse this" table can name the wrong host.** Before planning private endpoints into a named server, check the repo's visibility (`gh repo view <owner>/<repo> --json visibility`) and what its write path actually mutates. A Celsus OS Mobile card named the public `celsus-os` serve.ts (vault-entity labels) as the host, while the Kanban decision desk was the private `swipe_triage.py` plus `celsus-os-ui`. Run every named source script once too: `fleet_dashboard.py --json` returned 0 chats because it reads only the root state.db, and `decision_scan.py --decisions-only` crashed.
+- **A permission row quotes the sub-item for the plan's own category, not the general row.** Rules schedules split hours and conditions by category (entry fee charged, berthing vs event, guest tier), so read every sub-item that matches the format you compare and quote its wording. One Island New Year brief gave liquor hours as "09:00 to 23:00, or to 01:00" for every format, while Goa excise item 6(iii), the entry-fee category its ticket option fell into, reads "for consumption upto 11.00 p.m."; the same brief cited a 12-month vessel berthing NOC as the jetty permission for a one-night event and built a filing deadline on it.
+- **Re-read sibling card status and the repo's branches and PRs in the minute before the final write.** A long planning run outlives its first probe: one v2 PRD called the v1 backend "running, no branches, no PRs" while that card had finished and opened PR 1 mid-run, and named the wrong card as the desk's lowest. Rerun the status query and `gh pr list` last, then fix the sentences.
+- **A cron in an "exists today" row is proven by its output folder, not by `last_status`.** A `no_agent` job that prints nothing logs `ok` with "Status: silent (empty output)", so `ok` only means the script exited 0. For every job id the table names, read `last_status` and `last_error` in `~/.hermes/cron/jobs.json` and count real versus silent files in `~/.hermes/cron/output/<job id>/`. One v2 PRD said two crons send the check-in brief while the 14:45 job had sent 0 of 26 on-time runs (its run sits inside the engine's quiet window, which ends at 15:00), and it named a ruling cron that had returned HTTP 403 on every run for 30 hours. Map every cron the card lists by id, including the ones that turn out broken.
+- **One label on a page gets one source, and a fixture where the sources differ.** When two routes can feed the same on-page word ("3 need you" from a sheet total and from a desk list), rule which one prints, say the other is carried and never shown, and add a harness case that forces them apart. Fixtures that give both the same value pass every test while the live page shows two numbers: one Duet brief took the count from `totals.blocked` (all blocked cards) and the guide took it from `counts.desk` (top 15, no transient), both 3 in the fixture.
+- **Never write back text that came from `read_file`.** It cuts any line over 2000 characters and ends it with `... [truncated]`, so a read, replace, `write_file` round trip silently deletes the tail of a long table row (one v2 PRD lost the gap cell of its first row this way). Edit long rows with `patch`, and after any scripted rewrite run `grep -c '\[truncated\]' <file>` plus a pipe count per table row.
+- **UI copy and child briefs never quote a cron's clock time.** A string like "the 14:45 check-in writes it" breaks the day another card moves the job. Write the event ("the next check-in"), and grep the brief and every child card body for `[0-9]{2}:[0-9]{2}` before handoff.
+- **A state word about another card is read from its runs.** "Staged", "sent" or "decided" about a card you cite comes from `select profile,outcome from task_runs where task_id='<id>'` and its comments, not from its title. A card titled "Stage artist options ask" with 0 runs was reported as "ask staged, not sent".
 - **Do not invent what is missing from a skim.** Read all of it first, then
   name gaps by quoting the section that has the gap.
 - **Do not treat a plan with a clear goal as a finished review.** A strong goal

@@ -1,0 +1,116 @@
+<!--{"title":"Counterparty prep v2","brand":"cg","hero":"beam","heroes":true,"desc":"Template preview of a meeting prep page written for the other side of a call. A switchable hero, flip cards with figures, a bento brief on a dusk gradient band with cards that flip or open, a sticky agenda rail, what each side brings, a plan timeline and open questions. Also called a pre-read or call brief.","idea":"a printed run of show handed across the table, in a folder with tabs","picture":"the hero and the dusk bento brief","voice":"warm, direct, written to the counterparty"}-->
+<style>
+.agbar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:3px;margin:22px 0 10px}
+.agbar i{display:block;height:100%;background:color-mix(in oklab,var(--a) calc(var(--o)*1%),var(--line2));transition:filter .3s}
+.agbar i.on{filter:brightness(.82)}
+.agleg{display:flex;justify-content:space-between;font:500 12.5px var(--f-m);color:var(--mute)}
+.quote{font:700 clamp(22px,2.1vw,30px)/1.25 var(--f-d);letter-spacing:-.02em;margin-top:14px}
+.tick{display:grid;gap:4px;margin-top:12px}
+.tick label{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:8px;cursor:pointer;transition:background .2s}
+.tick label:hover{background:rgba(255,255,255,.06)}
+.tick input{appearance:none;flex:none;width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.35);margin:1px 0 0;display:grid;place-items:center;transition:background .2s,border-color .2s;cursor:pointer}
+.tick input:checked{background:var(--a);border-color:var(--a)}
+.tick input:checked::after{content:"";width:10px;height:6px;border-left:2px solid var(--a-on);border-bottom:2px solid var(--a-on);transform:rotate(-45deg) translate(1px,-1px)}
+.tick input:checked+span{opacity:.55;text-decoration:line-through}
+.tick small{display:block;opacity:.7;font-size:13px}
+.callw{font:800 clamp(26px,2.4vw,36px)/1.1 var(--f-d);letter-spacing:-.02em;margin:10px 0 6px}
+.ppl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ppl span{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:6px 10px 6px 6px;border-radius:8px;background:rgba(255,255,255,.1)}
+.ppl b{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--a);color:var(--a-on);font:600 12px var(--f-b)}
+.ppl .them b{background:#fff;color:var(--ink)}
+.bento .hbars .hb .t{background:rgba(255,255,255,.12)}
+.bento .flip,.bento [data-x]{min-height:100%}
+.bento .flip .fin>*{padding:clamp(20px,2vw,28px);border-radius:14px}
+.fc .label{display:block;margin-bottom:6px}
+.fc b.n{font:800 34px/1 var(--f-d);letter-spacing:-.03em}
+.side h3 .who-tag{font:500 12.5px var(--f-b);color:var(--mute);margin-left:8px}
+.flip .spot{height:100%}
+</style>
+<header class="nav"><div class="wrap">{{LOGO}}<span class="occ">Prep for our call on Thursday 17 December</span><nav class="links"><a href="#brief" data-ls>Brief</a><a href="#agenda" data-ls>Agenda</a><a href="#plan" data-ls>Plan</a><a href="#qs" data-ls>Questions</a></nav><a class="btn btn-pri sm" href="#qs"><span class="sw"><span>Add a question</span><span>Add a question</span></span></a></div></header>
+
+<section class="hero" data-hv><div class="wrap hgrid">
+ <div class="htext"><div class="meta"><span class="chip dark">Champions Group and Northwind Retail</span><span class="chip dark">Discovery call, 45 minutes</span></div>
+  <h1 data-words>Three ways we can help Northwind fill its <span class="hl">2027 pipeline</span>.</h1>
+  <p class="lead">A short read before Thursday so we spend the call on your questions: the agenda, what each side brings, and the plan we would propose if the fit is right.</p>
+  <div class="ctas"><a class="btn btn-pri" href="#brief"><span class="sw"><span>Read the brief</span><span>Read the brief</span></span></a><a class="btn btn-ghost" href="#qs">Questions for you <span class="ar"></span></a></div></div>
+ <div class="hvis">
+  <div class="orbit" data-center="4,820|of your accounts we reach" data-orbit='[{"t": "Grocery", "d": "92% of your grocery accounts matched.", "i": "cart"}, {"t": "Apparel", "d": "84% matched, strongest reply rates in 2026.", "i": "tag"}, {"t": "Home and garden", "d": "71% matched.", "i": "home"}, {"t": "Specialty", "d": "54% matched, the gap we would fill first.", "i": "target"}, {"t": "Email", "d": "Sequences of four touches over three weeks.", "i": "mail"}, {"t": "Calls", "d": "Booked straight into your seller&#39;s calendar.", "i": "phone"}]'></div>
+  <div class="fan"><div class="fc"><span class="label">Accounts we reach</span><b class="n">4,820</b><p class="mute">of the 6,100 on your list</p></div><div class="fc"><span class="label">The call</span><b class="n">Thu, 7 PM</b><p class="mute">17 December, 45 minutes on Zoom</p></div><div class="fc"><span class="label">Pilot length</span><b class="n">12 weeks</b><p class="mute">with a go or stop point at week 6</p></div></div>
+ </div>
+</div></section>
+
+<div class="wrap floaters"><div class="grid g3">
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Your target accounts we already cover</span><span class="pill">79%</span></div><span class="num cu" data-to="4820"></span><div class="cmp">of 6,100 accounts on your list</div><div class="goal"><div class="gl"><span><b>79%</b> matched</span><span>6,100</span></div><div class="track"><i style="--w:79%"></i></div></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">How we matched your list</span></div><div class="bk"><div><span>Matched on domain</span><b>4,310</b></div><div><span>Matched on name and address</span><b>510</b></div><div><span>Not found yet</span><b>1,280</b></div></div><span class="fhint">Flip back</span></article></div></div>
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Reply rate on similar retail programs</span><span class="pill">+2.1 pts</span></div><span class="num cu" data-to="6.4" data-f="dec1" data-suf="%"></span><div class="cmp">vs 4.3% industry median</div><div class="spark" data-v="3.9,4.2,4.6,4.4,5.1,5.6,5.9,6.4" data-labels="Q1,Q2,Q3,Q4,Q1,Q2,Q3,Q4" data-f="dec1"></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">Where the replies came from</span></div><div class="bk"><div><span>Email</span><b>58%</b></div><div><span>Calls</span><b>29%</b></div><div><span>LinkedIn</span><b>13%</b></div></div><span class="fhint">Flip back</span></article></div></div>
+ <div class="flip"><div class="fin"><article class="kpi ff"><div class="top"><span class="k-l">Weeks to first booked meetings</span><span class="pill">pilot</span></div><span class="num cu" data-to="3"></span><div class="cmp">from signed scope to first meetings</div><div class="goal"><div class="gl"><span><b>3</b> of a 12 week pilot</span><span>12</span></div><div class="track"><i style="--w:25%"></i></div></div><span class="fhint">Flip</span></article>
+  <article class="kpi fb"><div class="top"><span class="k-l">What happens in those 3 weeks</span></div><div class="bk"><div><span>Week 1</span><b>Match and offer</b></div><div><span>Week 2</span><b>First sends</b></div><div><span>Week 3</span><b>First meetings</b></div></div><span class="fhint">Flip back</span></article></div></div>
+</div>{{SAMPLE}}</div>
+
+<section class="band dusk-band" id="brief"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">The brief</span><h2>What we heard, and what we would try first.</h2><p class="lead">Flip a card for the detail behind it, or open one with the plus.</p></div>
+ <div class="bento">
+  <div class="flip b-4"><div class="fin"><div class="spot glass ff"><span class="label">Your goal, as we understood it</span><p class="quote" style="color:#fff!important">“Fill the second half of 2027 with mid market buyers we have never sold to.”</p><span class="fhint">Flip</span></div>
+   <div class="spot glass fb"><span class="label">Where this came from</span><p style="margin-top:10px">Paraphrased from your email of 2 December. If we have it wrong, correct us first thing on the call and we will rework the plan around it.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="spot glass grad b-2" style="color:#fff"><span class="label" style="color:rgba(255,255,255,.85)!important">The call</span><div class="callw">Thursday 17 December, 7 PM IST</div><p>45 minutes on Zoom, link in the invite</p><div class="ppl"><span><b>CG</b>2 of us</span><span class="them"><b>NR</b>3 of you</span></div></div>
+  <div class="spot glass b-3" data-x="Coverage by segment"><span class="label">Coverage by segment</span>
+   <div class="hbars" style="margin-top:18px"><div class="hb"><span>Grocery chains</span><span class="t"><i style="--w:92%"></i></span><span class="v">92%</span></div><div class="hb"><span>Apparel</span><span class="t"><i style="--w:84%"></i></span><span class="v">84%</span></div><div class="hb"><span>Home and garden</span><span class="t"><i style="--w:71%"></i></span><span class="v">71%</span></div><div class="hb"><span>Specialty</span><span class="t"><i class="alt" style="--w:54%"></i></span><span class="v">54%</span></div></div>
+   <div class="xmore"><p class="lead">Share of the accounts on your list that we can reach with a verified decision maker today.</p>
+    <div class="tw"><table class="data"><thead><tr><th>Segment</th><th class="n">Accounts</th><th class="n">Matched</th><th class="n">Decision makers</th></tr></thead><tbody><tr><td>Grocery chains</td><td class="n">1,400</td><td class="n">1,288</td><td class="n">3,920</td></tr><tr><td>Apparel</td><td class="n">1,900</td><td class="n">1,596</td><td class="n">4,410</td></tr><tr><td>Home and garden</td><td class="n">1,600</td><td class="n">1,136</td><td class="n">2,870</td></tr><tr><td>Specialty</td><td class="n">1,200</td><td class="n">648</td><td class="n">1,490</td></tr></tbody></table></div></div></div>
+  <div class="flip b-3"><div class="fin"><article class="kpi glass ff"><div class="top"><span class="k-l">Meetings a month on a similar retail program</span><span class="pill">+38%</span></div><span class="num cu" data-to="31"></span><div class="cmp">vs 22.5 in its first quarter</div><div class="spark" data-v="14,18,21,22,24,27,29,31" data-labels="Jan,Feb,Mar,Apr,May,Jun,Jul,Aug"></div><span class="fhint">Flip</span></article>
+   <article class="kpi glass fb"><div class="top"><span class="k-l">The program behind this number</span></div><p style="margin-top:12px">A home goods retailer of similar size, four segments, eight months. Shared with their permission as an anonymous example.</p><span class="fhint">Flip back</span></article></div></div>
+  <div class="spot glass b-6"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span class="label">Next steps, tick the ones you agree with</span><span class="label" id="tcount">0 of 4 agreed</span></div>
+   <div class="tick grid g2" id="tick"><label><input type="checkbox"><span>Share the top two segments<small>Northwind, before the call</small></span></label><label><input type="checkbox"><span>Match your list and send the coverage file<small>Champions Group, within 3 days of the call</small></span></label><label><input type="checkbox"><span>Agree one offer per segment<small>Both sides, week 1 of a pilot</small></span></label><label><input type="checkbox"><span>Name the seller who takes the meetings<small>Northwind, week 1 of a pilot</small></span></label></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="agenda"><div class="wrap split">
+ <div class="stick"><div class="sec-head"><span class="eyebrow">The agenda</span><h2>Forty five minutes, and half of it is yours.</h2><p class="lead">We open with your goals and close with a decision on whether a pilot makes sense.</p></div>
+  <div class="agbar" id="agbar"><i style="flex:5;--o:35"></i><i style="flex:10;--o:100"></i><i style="flex:12;--o:60"></i><i style="flex:12;--o:100"></i><i style="flex:6;--o:35"></i></div><div class="agleg"><span>0 min</span><span>45 min</span></div></div>
+ <div class="steps" id="steps">
+  <div class="step"><h3>Introductions and what each of us wants from the call</h3><p>Two minutes each, so nobody is guessing at the goal.</p><div class="who">5 minutes, both sides</div></div>
+  <div class="step"><h3>Your 2027 pipeline targets and where they are tight</h3><p>The segments, regions and deal sizes that matter most next year.</p><div class="who">10 minutes, Northwind leads</div></div>
+  <div class="step"><h3>How we would reach those accounts</h3><p>Coverage on your list, the channels we would run, and two retail results.</p><div class="who">12 minutes, Champions Group leads</div></div>
+  <div class="step"><h3>Your questions</h3><p>Pricing, data sources, compliance, anything else on your list.</p><div class="who">12 minutes, open</div></div>
+  <div class="step"><h3>Decide the next step</h3><p>A scoped pilot, a second call with your sales lead, or a clean no.</p><div class="who">6 minutes, both sides</div></div>
+ </div>
+</div></section>
+
+<section class="band sand"><div class="wrap">
+ <div class="sec-head"><span class="eyebrow">What each side brings</span><h2>We bring reach and the team to run it. You bring the list and the offer.</h2></div>
+ <div class="grid g4">
+  <div class="flip"><div class="fin"><div class="spot ff"><span class="label">Champions Group</span><h3 style="margin-top:10px">Verified contacts on your accounts</h3><p>Checked before we quote a count.</p><span class="fhint">Flip</span></div><div class="spot fb"><h3>What it means for you</h3><p>You only pay for contacts that pass our checks, and we replace any that bounce.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="spot ff"><span class="label">Champions Group</span><h3 style="margin-top:10px">A team that runs the outreach</h3><p>Email, calls and LinkedIn in one sequence.</p><span class="fhint">Flip</span></div><div class="spot fb"><h3>What it means for you</h3><p>A weekly page with replies and meetings, no reports to request.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="spot ff"><span class="label">Northwind Retail</span><h3 style="margin-top:10px">Your target account list</h3><p>Ranked by priority if you have that.</p><span class="fhint">Flip</span></div><div class="spot fb"><h3>What we need</h3><p>The 6,100 accounts as a spreadsheet, and any accounts to leave out.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="spot ff"><span class="label">Northwind Retail</span><h3 style="margin-top:10px">The offer and a sales contact</h3><p>One offer per segment.</p><span class="fhint">Flip</span></div><div class="spot fb"><h3>What we need</h3><p>A named seller with calendar access, so meetings land straight in their week.</p><span class="fhint">Flip back</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap split">
+ <div class="stick"><div class="sec-head"><span class="eyebrow">If the fit is right</span><h2>A twelve week pilot, with a go or stop point at week six.</h2><p class="lead">Every phase ends with something you can check.</p></div></div>
+ <div class="tl">
+  <div class="it"><div class="when">Weeks 1 to 2</div><h3>Match your list and agree the offer</h3><p>We show the coverage gaps and agree one message per segment.</p></div>
+  <div class="it"><div class="when">Weeks 3 to 6</div><h3>Run the first sequences</h3><p>Outreach goes live on the top two segments, with a weekly page.</p></div>
+  <div class="it"><div class="when">Week 6</div><h3>Go or stop</h3><p>Meetings booked against the target we set in week one.</p></div>
+  <div class="it"><div class="when">Weeks 7 to 12</div><h3>Widen to all segments</h3><p>What worked rolls out to the rest of the list.</p></div>
+ </div>
+</div></section>
+
+<section class="band sand" id="qs"><div class="wrap split">
+ <div class="stick"><div class="sec-head"><span class="eyebrow">Questions for you</span><h2>Four answers would let us scope the pilot on the call.</h2></div></div>
+ <div><details class="acc" open><summary>Which segments matter most in the first half of 2027? <span class="pm">+</span></summary><div class="body">If we know the top two, the pilot starts there.</div></details>
+  <details class="acc"><summary>Who takes the meetings we book? <span class="pm">+</span></summary><div class="body">A named seller with calendar access lets us book straight into their week.</div></details>
+  <details class="acc"><summary>What does a good meeting look like for you? <span class="pm">+</span></summary><div class="body">Title, company size and buying stage, so we only count meetings you want.</div></details>
+  <details class="acc"><summary>Are there accounts we should not contact? <span class="pm">+</span></summary><div class="body">Current customers, open deals and accounts under another agency.</div></details></div>
+</div></section>
+<section class="band"><div class="wrap grid" style="gap:40px">
+ <p class="closing" data-r>Your list covers 6,100 accounts and we already reach 4,820 of them, <span class="g">so the pilot can start the week we agree it.</span></p>
+ <div class="cta" data-r><div><h3>See you Thursday at 7 PM IST.</h3><p class="mute" style="margin-top:6px">Send a question ahead and we will answer it first.</p></div><a class="btn btn-ink btn-mag" href="#qs">Send a question <span class="ar"></span></a></div>
+</div></section>
+<footer class="foot"><div class="wrap">{{LOGO_FOOT}}<span>Prepared for Northwind Retail, December 2026</span></div></footer>
+<script>
+const st=K.$('#steps'),bars=K.$$('#agbar i');st.addEventListener('step',e=>bars.forEach((b,i)=>b.classList.toggle('on',i===e.detail)));
+const boxes=K.$$('#tick input'),tc=K.$('#tcount');let saved=[];try{saved=JSON.parse(localStorage.getItem('p1-ticks')||'[]')}catch(e){}
+const upd=()=>{const v=boxes.map(b=>b.checked);tc.textContent=v.filter(Boolean).length+' of '+v.length+' agreed';try{localStorage.setItem('p1-ticks',JSON.stringify(v))}catch(e){}};boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',upd)});upd();
+</script>

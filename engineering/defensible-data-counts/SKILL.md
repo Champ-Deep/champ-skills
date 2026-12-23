@@ -105,6 +105,26 @@ See `references/supplied-and-demo-data.md` for the ingest contract: preview then
 commit, normalisation of supplied headers and codes, and the real-file test that
 guards the field mapping.
 
+## A disclosure that no longer matches the code is a false claim
+
+A build can change while a paragraph about it does not. A footer saying records are
+saved when the code stopped saving them, or a headline saying "no login required" on a
+build that now requires one, is read as a promise and is wrong in the direction a
+reader acts on. Nothing greps prose against behaviour: the page renders, every count
+gate passes, and the stale sentence is the only untrue thing shipped.
+
+- **Re-read every disclosure in the artifact after the code changes**, and treat a
+  mismatch as a failed gate, not a nit: the text is part of the deliverable, so it gets
+  the same read-back the figures get.
+- **Put the disclosure where a check can reach it**, in the served bytes rather than
+  only in a rendered component, and assert the exact string you will quote.
+- **Name the removal in the handoff.** A user who has read the old sentence keeps the
+  old belief, so say which claim was withdrawn and what the current behaviour is.
+- **The disclosure must describe what the code does, not what was decided.** When a
+  retention or privacy choice is still open, the shipped text says nothing rather than
+  asserting a choice nobody has made; an undecided setting stated as a fact is the same
+  lie with a longer half-life.
+
 ## Gate the prose, not just the figure
 
 A figure can pass the predicate and still ship wrong, because the sentence
@@ -159,6 +179,32 @@ itself. A sheet of placeholders that looks filled is more dangerous than an
 empty one. When only some sources were checked, label each source's status on
 its own (checked live, quoted as reported, not reachable) rather than one
 blanket disclaimer over the whole artifact.
+
+## Email validation counts: one vocabulary, one denominator each
+
+A validation figure is only defensible when every status names its denominator, so a
+pass rate cannot quietly borrow a bigger base. Use these statuses verbatim:
+
+| Status | Definition | Denominator |
+|---|---|---|
+| records | rows in the delivered or audited segment | itself |
+| address_present | rows with a non-empty email field | records |
+| checked | address_present rows submitted to a validator in the named run | address_present |
+| valid | validator label deliverable, valid or ok | checked |
+| unknown_or_catch_all | validator label accept-all, catch-all, unknown or risky | checked |
+| invalid | validator label invalid, undeliverable, bounce, disposable or spamtrap | checked |
+| unchecked | address_present minus checked | address_present |
+| observed_delivery | send logs only: sent, delivered, hard_bounce, soft_bounce | sent |
+
+Assert the identities before quoting anything: `checked = valid + unknown_or_catch_all + invalid`
+(any other vendor label keeps its own name and is added), `address_present = checked + unchecked`,
+`sent = delivered + hard_bounce + soft_bounce + other`. A summary that cannot reconcile them is
+not a validation run, however official it looks.
+
+Write every rate as "N of D (definition, run date, method)" and never quote it without all
+four parts. A pass rate never uses records or address_present as its denominator: a share of
+input rows labelled deliverable is a yield, and address coverage is not validation. A
+summary email's date is not the run date; mark the run date not stated.
 
 ## Published numbers must agree with each other
 

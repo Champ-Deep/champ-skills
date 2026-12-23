@@ -25,7 +25,7 @@ One run gives the client deck in three forms, plus one internal file:
 | `<account>-<year>-wrapped.pdf` | the client | the same stills as one PDF, the format LinkedIn takes for a document carousel |
 | `<account>-<year>-wrapped.rep-signals.md` | the rep only | spend, the idle lists by name, the gaps, and every row with its source. The rep writes the plays |
 
-The client files never carry a price.
+The client files never carry a price. Keep the carousel a celebration, not a delivery reconciliation, growth plan or campaign pitch. When the brief requests those too, use `client-programme-review` (Route multi-output reviews before intake) and deliver them separately.
 
 ## The rule that makes it safe: code counts, you write
 

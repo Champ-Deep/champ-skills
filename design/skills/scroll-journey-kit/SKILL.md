@@ -7,9 +7,14 @@ description: "Builds landing pages that feel alive: glow-horizon opening scrolli
 
 Pages that only fade in on scroll and highlight one button read as flat. This skill is the default motion layer for every LakeB2B landing page: a scroll journey (opening scene that scrubs into the interactive hero), interactive sections, and a wide set of micro-interactions. It was proven on the Living Data Globe page (Oct 2026), where a glow horizon rises into a WebGL globe the visitor can hover, pin and filter, then scrolls on into content sections.
 
+For a landing page about a place or experience (Champions Club yachts, Champions Island, the Ranch, a retreat, a cruise), load `film-journey-page` instead. It holds the approved film journey template: a scroll-driven film or depth-glide hero, die-cut postcards, a painted postcard board, a ticket that is the enquiry form and a sticker footer.
+
 Source of the micro-interactions: MicroKit (github.com/henriquegpb/microkit, microkit.co, MIT, 49 shadcn registry items). Deep's note that triggered this skill: "the scroll effects, the beautiful interactive sections, ideally even more micro interactions and not just the one you use to highlight a button." Use a broad set, not one.
 
 The working kit is in the Celsus vault at `Other/Skills/lakekit/`: `lakekit.css`, `lakekit.js`, `lakekit-demo.html` (every effect on one page), `README.md`, and `LakeB2B_Living_Data_Globe_reference.html` (the full pinned journey into a WebGL globe). Copy `lakekit.css` and `lakekit.js` into the page; do not retype them. When the vault is not mounted, build the same attributes from the table below and the rules in this file.
+
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
 
 ## Workflow
 
@@ -69,6 +74,15 @@ Always keep a plain-HTML twin of the data (table or list) for crawlers and scree
 - IntersectionObserver reveals never fire for content inside a hidden container. Items in a `display:none` tab or accordion panel stay hidden forever if only the observer reveals them; reveal them by replaying the stagger when the panel becomes visible (on tab select), or leave panel rows out of `.rv` and animate them at panel open. A `.rv:not(.in)` count over hidden panels is expected to be nonzero; do not chase it as a bug.
 - When a pinned scene scales its image up to full size, scale from center (`transform-origin: 50% 50%`), not the bottom edge. A bottom origin pushes the settled scene down and the frame reads bottom-heavy at p=1.
 - **Anything riding a scrubbed stroke must share the curve's subpath.** `stroke-dasharray` restarts at every SVG subpath, so an arrowhead placed after a `moveto`, or drawn as its own `<path>`, finishes drawing on the first frame and floats detached while the line is still arriving. Build the whole graphic as one continuous path of `lineto` commands, then screenshot a mid-draw frame next to the complete frame: the finished state looks perfect and hides this, so the settled shot alone cannot clear it.
+
+## Motion signature and restraint
+
+Learned from pikvita.com (Dec 2026), which feels more expensive than most of our pages with far fewer effects:
+- One easing curve and two durations for the whole page, set as tokens: `--ease: cubic-bezier(0.25, 1, 0.5, 1)`, `--t-ui: .45s` for hovers and state changes, `--t-reveal: 1.2s` for scroll reveals. Effects vary by element role (the micro-interaction table above still applies), timing does not.
+- Richness goes into one or two signature moments: the scene 1 to 2 journey, or a signature diagram such as a route map that draws in on scroll. Every other section uses only `.rv` reveals and the quiet card effects. If more than three sections perform, cut back.
+- Highlighter marks: a pale brand-tinted highlight behind key nouns in body copy and testimonials can sweep in left to right once when revealed (background-size from 0 to 100%, `--t-reveal`, `--ease`). Static under reduced motion.
+- Handwritten note: at most two per page, a handwritten font plus an SVG arrow whose path draws in once (stroke-dashoffset). Never on body copy.
+- A slow ambient loop (marquee of real logos or store names, a slowly turning badge) is fine once per page. It pauses under reduced motion.
 
 ## Rules
 

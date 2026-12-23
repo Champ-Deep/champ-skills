@@ -57,7 +57,9 @@ Everything gathered here can end up in a public video. Never carry secrets, API 
 
 ## 2. Plan
 
-Write `brag-plan.md`: the angle, the hook, 2-3 highlights, the punchline, tone, visual identity, and a scene-by-scene storyboard with durations that sum to the target.
+Start from references, never from a blank page: pick 2 or 3 launch videos the user likes (or find them on X, Pinterest or Cosmos), name in the plan what to take from each (pacing, a transition, a type treatment), and copy the move, not the content.
+
+Write `brag-plan.md`: the angle, the hook, 2-3 highlights, the punchline, tone, visual identity, the references, and a scene-by-scene storyboard with durations that sum to the target.
 
 If the user points at one part, a new version, a new feature, one angle, make this the focus of the video.
 
@@ -99,8 +101,16 @@ Build it with whatever works on this machine. If you draw the video in a browser
 
 Before the full render, look at stills from every scene *and* from mid-transition, and fix overflow, collisions, and low contrast. A plain crossfade between two busy layouts makes a muddy double exposure; stagger it (old content out, then new content in) or dip through the background. Then render `brag.mp4`.
 
+### Watch and listen to the render
+
+1. Review the encoded MP4, not just the source preview. Play it through with sound when sound is intended. Open every sampled contact sheet and inspect the opening, cuts and ending. Samples can miss one-frame defects, so use playback and scrub any flagged time.
+2. Confirm the intended audio stream is present before running audio checks. Missing planned audio fails the gate; an intentionally silent cut skips audio checks. Treat near-duplicate frames, unexpected silence, peaks above the chosen headroom target, and a stream length mismatch over one frame as leads, not diagnoses. Inspect motion, listen through the gap, or compare a visible action with its cue near the start and end. A sample peak above -1 dBFS is a headroom warning, not proof of clipping; unequal stream lengths alone do not prove progressive drift.
+3. Fix confirmed defects, re-render, and review the exact file that will ship. Recheck after any poster or mux edit because it changes the deliverable. If playback or listening was unavailable, state what was actually checked rather than labeling the export watched or listened to.
+
+Use [Encoded render checks](references/encoded-render-checks.md) for FFmpeg commands that also work with timestamped output folders and other renderers.
+
 ## 4. Deliver
 
-- **Poster:** pull the strongest *settled* frame (text fully in, not mid-transition) to `brag.jpg`, and bake it in as frame 0 of `brag.mp4` so every platform's thumbnail shows it. Replace frame 0 rather than adding a frame, so the duration and audio sync stay the same.
+- **Poster:** pull the strongest *settled* frame (text fully in, not mid-transition) to `brag.jpg`. Use it as a separate cover where supported. If the destination needs frame 0 to be the cover, make it part of the opening beat rather than flashing an unrelated frame; preserve the planned duration and recheck the exported opening. Do not promise a platform will choose frame 0 as its thumbnail.
 - **`share-copy.txt`:** 1-3 sentences, postable as-is, specific, matching the tone. No "excited to share."
 - **Tell the user** where the video and copy are, give one sentence on the creative angle, and offer to re-roll a scene or try another tone.

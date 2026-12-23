@@ -266,6 +266,14 @@ PROBE = r"""
         add('WARN', 'side-stripe',
           'coloured side-border stripe: the most recognisable AI-dashboard tell', el);
     }
+    // the same stripe drawn as `box-shadow: inset 3px 0 <colour>` slips past the border check
+    for (const m of (s.boxShadow || '').matchAll(/(rgba?\([^)]*\)|color\([^)]*\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px(?:\s+[\d.-]+px)?\s+inset/g)) {
+      const c = parse(m[1]);
+      if (Math.abs(parseFloat(m[2])) >= 3 && parseFloat(m[3]) === 0 && parseFloat(m[4]) === 0 &&
+          c && c.a > 0.3 && !(c.r === c.g && c.g === c.b))
+        add('WARN', 'side-stripe',
+          'coloured side stripe drawn with an inset box-shadow: the most recognisable AI-dashboard tell', el);
+    }
     if (s.webkitBackgroundClip === 'text' || s.backgroundClip === 'text')
       add('WARN', 'gradient-text', 'gradient clipped to text; use weight and size for emphasis', el);
     if (s.backdropFilter && s.backdropFilter !== 'none') {

@@ -53,12 +53,17 @@ Following up on a discussion means, in priority order:
   the transcript body (grep its `Speaker` lines for the topic's words) before writing that a role, duty or
   figure "was not said". One role-evidence readout said nothing past "for data selling" was said, while the
   stored result held the business line, the KRA basis and the multi-channel condition verbatim.
+  Grep the claim's plain words (month, place, "booth"), not the proper noun: speech-to-text garbles event
+  and product names (GITEX came back as "JITEX", "Arjatex" and "Architex" in one tape), so a search on the
+  official name reads 0 hits. One readiness brief called a summary's "end of March booth in India" summary-only
+  while Speaker 1 said "end of March is when we're looking to showcase in Arjatex India. It'll be a small booth".
+  Quote garbled names as transcribed and put the reading in brackets.
 - Sweep the mailbox for the same evening (Outlook `$search="keyword AND received>=YYYY-MM-DD"`): follow-ups
   get emailed after the call, and final pricing, attached decks, and internal decisions live in mail bodies
   and attachments. A ledger built from the transcript alone misses commitments that were sent rather than said.
 - Scheduled sweep: recover the latest state-bearing response from the same watcher before pulling. A `[SILENT]` response has no state; look past quiet runs in the cron outputs and then the watcher's recorded assistant turns. In the session store, match `source='cron'` and the watcher title as well as any legacy job ID in `sessions.id`: newer cron runs use opaque session IDs. First-run fallback applies only when neither source has a watermark. Calculate the 48-hour overlap from that watermark, page through Wispr, and compare exact meeting IDs in code before fetching transcripts. Require a successful outer cron header and its actual response section before parsing state. A failed wrapper can contain an embedded `## Response` from the previous-output prompt, so a last-heading split alone is not a valid recovery check. If the newest non-silent response has a clipped or malformed processed line, carry forward the latest intact response line and add any missing intervening meeting IDs only after corroborating each exact ID against the source-linked task rows and board cards. Never infer a UUID from a clipped token. A malformed ID can coincide with valid-looking changes elsewhere in the same line. Keep the earlier intact ordering and validate genuinely new IDs against the current result or a source-linked recap; do not union all syntactically valid differences. For an intentional skip with no task or recap by design, corroborate the exact live ID, title and end time against the successful response that recorded the skip. Keep the prior watermark on quiet runs and honor the exact suppression token.
 - A calendar-linked recording can have the full invite duration in `start` and `end` even when the transcript is only a few seconds and the guest declined. Open the transcript when the duration is suspect, treat a declined invite with no substantive discussion as processed without follow-up, and check for a separate rescheduled invite before acting. Do not attach the old capture or its action items to the new invite just because the titles match.
-- **A thin external transcript is not proof of a no-show.** When a finalized external meeting comes back with a handful of fragment lines, or its external attendees are marked as never speaking, do not file it as skipped: a dead recording looks exactly like an empty room. Report one `MISSING TRANSCRIPT` line carrying the meeting title and the external attendees' addresses, so Deep can give the two-line outcome only he has; card it `needs_input` in the DECISION / A recommended / B / C shape (supply outcome and owner, light check-in, or hold); and build whatever pack the invite and related mail support meanwhile. Only an invite that actually shows a decline is a skip.
+- **A thin external transcript is not proof of a no-show.** When a finalized external meeting comes back with a handful of fragment lines, or its external attendees are marked as never speaking, do not file it as skipped: a dead recording looks exactly like an empty room. Report one `MISSING TRANSCRIPT` line carrying the meeting title and the external attendees' addresses, so Deep can give the two-line outcome only he has; card it `needs_input` in the DECISION / A recommended / B / C shape (supply outcome and owner, light check-in, or hold); and build whatever pack the invite and related mail support meanwhile. Only an invite that actually shows a decline is a skip. Reconcile speaker-only aliases with calendar attendee rows before applying the spoke flag: the invite row can say `spoke: false` while a separate same-name speaker row carries the guest's full conversation. Check the transcript and attendee address together; do not flag a substantive guest conversation as missing.
 - get_meeting_assets returns a huge payload; save to file and extract with jq (transcript_items, content_markdown), never read raw into context.
 - For the scheduled meeting watcher, missing attribution or a missing team input is not a decision for Deep. Put the speaker assumption on the work card. If a promised update lacks its substance, give the inbox lane an explicit fallback: check existing mail, then draft a narrow internal ask to the verified functional owner for the existing input or who holds it. Do not stage a blank forward, invent the unnamed listener, or block on Deep to confirm ownership. Keep the original update open until the input arrives.
 - Speaker resolution: "my notes" transcripts label people Speaker 1/2/etc. Identify Deep by voice: he is the
@@ -86,7 +91,7 @@ A table with: owner, commitment (verbatim where possible), due date (absolute, n
 ### Step 3: Draft every DEEP OWES deliverable
 
 For each commitment, produce the actual artifact: the plan, the document, the reviewed script, the email.
-Drafts only, never send anything externally. Ground every claim in the transcript or vault; mark assumptions
+Drafts by default. When Champ asks for the mails to go out, send them instead of leaving drafts: informational content only, never a decision made on his behalf, then follow `mail-send-and-agent-handoff` (format check, Sent Items check, tell Hermes so it deletes its matching draft). Ground every claim in the transcript or vault; mark assumptions
 with CONFIRM flags rather than inventing specifics. Before relying on an artifact (deck, doc, spreadsheet)
 pulled from mail or the vault, open it and confirm it is the current version: filenames and subjects get
 reused across rounds, so an attachment that matches by name can be an earlier iteration. Verify by content
@@ -133,11 +138,12 @@ vault note.
 
 ## Edge cases
 
-- Multiple meetings in one day (sweep mode): one ledger per meeting, one consolidated report, commitments
+- Before calling any follow-up unsent, read Sent Items: Champ often sends the drafts himself, and his Hermes agent may already have drafted or sent the same follow-up. Read Drafts too and do not make a second copy.
+- Multiple meetings in one day (sweep mode): sources for each meeting are the calendar, Zoom summaries, Wispr Flow notes, Sent Items and Drafts; one ledger per meeting, one consolidated report, commitments
   merged into a single YOU OWE list sorted by next-touchpoint date.
 - A commitment already satisfied by an existing vault artifact: link it, do not rebuild it.
 - Meeting with no commitments by Deep: run intake, produce the chase list, skip drafting.
-- Sensitive or external-facing drafts (client emails, offers): always drafts, clearly labeled, never sent.
+- Sensitive or external-facing mails that commit Champ (offers, pricing, terms, anything he has not decided): always drafts, clearly labeled, never sent.
 - A "call vs paper" comparison cites the counterparty's newest document per clause, not the first one read.
   List every dated written version first (proposal, draft agreement, MOU), then fill each "in writing"
   cell from the latest one that covers it. A schedule that quoted an 11 Nov "standard or expedited" offer

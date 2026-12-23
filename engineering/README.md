@@ -19,6 +19,7 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `dograh-champvoice-provider` | Use when maintaining the Dograh Champvoice provider. |
 | `domain-modeling` | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. |
 | `factory-decision-gate` | Use when a factory agent is about to act without Deep. |
+| `fake-llm-core-loop-e2e` | Use when an LLM app needs an offline end-to-end test. |
 | `feature-map` | Use when an app needs a FEATURE_MAP.md or a check done the way a user would. |
 | `firecrawl` | Firecrawl is the PRIMARY browser and web access tool for this workspace. Use it for any web interaction, reading, research, or scraping task BEFORE reaching for the Chrom |
 | `fresh-review` | Use before calling a build, page, deck, plan or proposal done. |

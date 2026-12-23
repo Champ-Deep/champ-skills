@@ -8,6 +8,8 @@ Most AI-built landing pages fail before a single pixel is placed, because they s
 
 This skill runs the argument first, the layout second, and the render gate last.
 
+When the page sells a place or an experience (a yacht day, an island, a ranch, a retreat, a cruise), build the layout from `film-journey-page`. The five questions below still decide the copy.
+
 ---
 
 ## Phase 1: The message, before any layout
@@ -144,6 +146,8 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | "Trusted by teams worldwide" with no names | Name three, or say nothing |
 | Copy that hedges: helps you to potentially improve | State the claim |
 | Em-dashes in generated copy | A recognisable tell. Restructure the sentence. |
+| Immediate page-load discount or spin-the-wheel pop-up | Ban door-ambush modals. Trigger on earned engagement and match offer to behavior, traffic source, and intent (`../../references/brand-world-2027.md`). |
+| Endless uniform product grid with fluffy AI copy | Use 4 columns on desktop and 2 on mobile, break rows with editorial cards or short video, and lead with crisp factual bullet specs (`../../references/brand-world-2027.md`). |
 
 ---
 

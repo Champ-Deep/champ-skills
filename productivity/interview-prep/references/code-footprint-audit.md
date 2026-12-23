@@ -98,6 +98,8 @@ report it as unverified rather than as broken. A `200` on a form-driven app only
 proves it renders; do not claim you exercised the app unless you filled a form
 and read the result back.
 
+For a submitted front-end exercise, recover the demo URL, repo, and any written design decisions from the submission thread. Pin the commit you reviewed and state whether the deployment revision is known, since both links can move independently. In a browser, run the brief's primary flow at desktop and phone widths. Record what changed on screen and where the code implements it. Separate working behavior from static mockups and untested claims. Use one verified interaction for a live editor walkthrough: ask the candidate to trace it, explain the tradeoff, and describe or make one small change. Keep polish and implementation depth separate in the scorecard.
+
 ## 6. Signals, and how to write them up
 
 | Evidence | Write it as |

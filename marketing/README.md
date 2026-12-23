@@ -19,7 +19,7 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `champ-brainstorm` | Interactive brainstorming skill using the CHAMP framework, a structured ideation method that adapts its lens depending on context. Use this skill whenever a user wants to |
 | `chatgpt-query-spy` | Reveal the exact web search queries ChatGPT runs behind any prompt (its fan-out sub-queries) by reading the conversation response in browser DevTools, then place that exa |
 | `compact-keywords` | Find compact keywords (short, warm, low difficulty buyer phrases) for SPAN, LakeB2B or any Champions Group site and turn each into a one-page brief routed to the right pa |
-| `content-dispatch` | Activates when a user pastes a bare URL (YouTube, blog, podcast, Twitter/X thread) with little or no text. Extracts content, analyzes business relevance via CLAUDE.md, cr |
+| `content-dispatch` | Use on link drops. Extract, apply, and file the lesson. |
 | `conversion-tracking` | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixe |
 | `cro` | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landi |
 | `customer-research` | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next |
@@ -45,7 +45,8 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `span-answer-page` | Write short, answer-first SPAN pages (users lists, customers lists, comparisons) to the SPAN page standard with audio overview, Ask AI, copy as Markdown, preferred source |
 | `span-blog-builder` | Build a Span Global Services (SGS) blog end to end: research, Word draft, readability rewrite, Span theme design and a WordPress-safe paste-ready code block. |
 | `span-company-profile` | Build a SPAN company profile page (for example Zoho, HubSpot, NetSuite) with firmographics, technographics, install base, switching signals, reviews, sentiment, hiring, c |
+| `span-display-ads` | Create SPAN Google Display ad creatives (responsive display images plus every IAB banner size, horizontal and vertical) from a campaign brief, on brand and policy-safe. |
 | `video-description` | Use when writing or rewriting a YouTube video or Short description. Transcript in, fact-checked, AI-search-ready description out. |
-| `vinh-copywriting` | Writing layer that sharpens persuasive text, emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytell |
+| `vinh-copywriting` | Writing layer that sharpens persuasive text: emails, talking points, slide copy, pitch decks, proposals, LinkedIn posts. Based on Vinh Giang's communication and storytell |
 
 See the master [INDEX.md](../INDEX.md) for every skill.

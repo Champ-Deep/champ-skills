@@ -563,7 +563,7 @@ opening minutes; a timed run whose segments end before Deep's next commitment, w
 named; options as a proposals-only table; probes; a do-not-say list; after-call tickables; and a
 footer naming sources and every figure left unverified. Ship it alongside the existing `notes.md`,
 not instead of it.
-11b. **Visual showcase pages**, When Deep asks for a page as well as the note: variants in one
+11b. **Visual showcase pages.** Every prep for a meeting with an outside party ships a page Deep can show the counterparty, not only internal notes (his standing rule, Dec 2026), built through `design-director` with the live signature blocks in `executive-one-pager/references/systra-blocks.md` where the content has sourced figures. Variants in one
  dated folder under `Calendar/Meetings/`, each file named by its role under the naming rule in
  11c (the one to share first, the one to hold back until the counterparty opens the topic),
  plus the design system they were built from.

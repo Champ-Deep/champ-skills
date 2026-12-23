@@ -5,6 +5,9 @@ description: "Create distinctive, production-grade frontend interfaces with high
 
 This skill creates distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. It combines two systems: the **Impeccable** design language (anti-patterns and principles by Paul Bakaus, Apache 2.0) with a **Design System Generator** (concrete styles, palettes, fonts, and product-type intelligence inspired by UI UX Pro Max).
 
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
+
 ## Standing gate: load before you build
 
 **Public, indexable pages default to SSR or build-time SSG/prerendering** (Next.js App Router, Astro, static HTML, or Worker-rendered HTML), never a client-only CSR SPA (`<div id="root"></div>`). Reserve CSR SPAs for authenticated apps and internal tools (`noindex`). Every public page must avoid vibe-coded SEO pitfalls and pass the raw-HTML `curl` check in `seo-toolkit/references/ssr-seo-hygiene.md`.
@@ -164,7 +167,7 @@ The same rejection a *second* time always means the first diagnosis was wrong: r
 
 For prose-heavy editorial, service or data pages the strongest anti-generic metaphor is the **document**, not the landing page: title block, numbered clauses, a sticky margin index with scroll spy, hairline-ruled dense tables, line-drawn figures labelled Fig. N, one accent color reserved for links and callouts and a second reserved only for defects or warnings, no cards, no shadows, no fade-up entrances. Editorial or technical *object* beats editorial *skin*: a page that reads as a spec sheet, ledger, dossier or field guide passes the swap test where a recolored card grid never does.
 
-**A working page with dead space is not finished.** A build can pass every functional check (zero console errors, correct behaviour, no page scroll) and still read as unfinished: an empty rail, a stretched native input, an orphaned card in an odd-column grid, a start screen anchored to one corner. Judge the screenshot against the direction before reporting done, and treat those layout defects as a required pass, not as notes for later. Functional proof and design proof are separate claims, and only one of them was measured.
+**A working page with dead space is not finished.** A build can pass every functional check (zero console errors, correct behaviour, no page scroll) and still read as unfinished: an empty rail, a stretched native input, an orphaned card in an odd-column grid, a start screen anchored to one corner. Judge the screenshot against the direction before reporting done, and treat those layout defects as a required pass, not as notes for later. Functional proof and design proof are separate claims, and only one of them was measured. Measure the gap in the state the user works in, not only the load state: a form that opens on an action (clock in, edit) can leave 400px of air under the other column at every desktop width while the idle shot looks balanced. Writing that gap into the handoff's `limits` does not finish the pass; fix it or the review returns it.
 
 **Prove the direction on one section before building the site.** An open-ended "what direction do you want" costs a full rejected build; a screenshot of one representative section, headline through tables, costs one turn. Build that single section end to end, screenshot it, and only then extend the grammar to the remaining pages (the homepage as the index sheet of the same document system). Derive every later page from the proved section rather than re-inventing per page, and carry the same tokens, rules and figure style across all of them.
 
@@ -284,6 +287,7 @@ Rings, screenless fitness bands, and camera or audio glasses have no canvas. The
 - NEVER default to Inter, Roboto, Arial, Open Sans, Lato, Montserrat
 - Modular type scale with fluid sizing (`clamp` for display, `rem` for body)
 - Body: 16px minimum, 1.5+ line-height, max 65ch measure
+- No orphan words: set `text-wrap: balance` on headings and display titles so lines wrap evenly, and `text-wrap: pretty` on body paragraphs and leads so no block ends on a single word
 - No monospace as lazy "technical" shorthand
 
 **Color:**
@@ -332,7 +336,9 @@ For an intelligence workspace, make the acceptance unit a changed analytical sta
 
 A stat or footer fed by a second request has three states, not two: loading, loaded-empty, failed. Collapsing loading into the loaded-empty branch (`data ? find(...) ?? null : null`) prints a fabricated 0 or "nothing recorded" until the request lands. Render a loading marker until it settles, and prove it by delaying that endpoint in the browser test and reading the value mid-flight.
 
-A polling loop survives a bad poll. A status page that polls a long job (a run, an export) must keep its timer alive through a non-ok or failed response: show the notice, schedule the next poll, clear the notice when a good poll lands. Returning early on `!res.ok` freezes the page on "running" forever while it tells the user to try again. Prove it with a stub that answers running, then 503, then done, and assert the done state arrives without a reload.
+A polling loop survives a bad poll. A status page that polls a long job (a run, an export) must keep its timer alive through a non-ok or failed response: show the notice, schedule the next poll, clear the notice when a good poll lands. Returning early on `!res.ok` freezes the page on "running" forever while it tells the user to try again. Prove it with a stub that answers running, then 503, then done, and assert the done state arrives without a reload. A failed poll after a good one keeps the last good data on screen with the retry line beside it; swapping the region for its first-load error state blanks content over one transient 503.
+
+A "since you last looked" cursor written when the user opens a feed must not feed the next poll of the same session: the poll then asks for nothing new and the open list empties under the reader. Read the cursor once at mount and poll with that value. A fixture stub that ignores the cursor parameter cannot catch this, so make the stub honour it (return empty at or after the written cursor) and assert the open rows survive one clock-advanced poll.
 
 When an asynchronous response contains scene-specific data, render it only if its scene and source match the current selection. Clearing stale state in an effect alone leaves one render where the new component can receive the old data shape and crash.
 
@@ -424,6 +430,7 @@ The DON'T guidelines above are the fingerprints of AI-generated work. The classi
 | **Svelte / SvelteKit** | Scoped CSS, transitions API, stores for theme. |
 | **Tailwind / shadcn/ui** | Customize aggressively. Override default tokens: radius, grey and font are the AI calling card. Specialists (Sonner, Vaul, cmdk, NumberFlow) come from `ui-library-picker`. |
 | **HTML/CSS** | Vanilla with custom properties. Progressive enhancement. |
+| **Plugin inside a host app (Hermes dashboard tab, widget)** | Use only CSS variables the host actually serves: grep the host's built CSS for each `--color-*` you reference and require a definition. A harness that defines its own copies of host variables hides the gap (the Hermes dashboard's `@theme inline` serves no `--color-foreground` or `--color-background`). Make the harness set exactly the host's variable names, and shoot one set under the host's live theme values. |
 | **React Native** | StyleSheet, Animated API, platform-specific files. |
 | **Flutter** | ThemeData, Material 3, custom painters. |
 | **SwiftUI** | Environment values, ViewModifiers, custom shapes. |

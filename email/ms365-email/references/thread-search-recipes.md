@@ -12,6 +12,12 @@ Recipe for finding what the team or counterparty already said before drafting, u
 - `top`: 25. Follow `@odata.nextLink` for more pages; a result set with `result_has_more: true` is truncated, not exhausted.
 - `orderby: receivedDateTime desc` when the newest items are what matter.
 
+## Verifying a past send when search is inconclusive
+
+1. Confirm the account with `get-current-user`. Use `list_mail_folder_messages` without `search`, with a bounded UTC date filter on `sentDateTime` in Sent Items and `receivedDateTime` in Inbox. Enumerate Drafts and Deleted Items when they bear on the claim. Select IDs, dates, subject, addresses, `conversationId` and `hasAttachments`; follow every `@odata.nextLink` before calling the window exhausted. Compare subject and addresses locally so the Graph search index does not determine the negative.
+2. Read the exact matching messages with `get_mail_message`, including body and `webLink`. Check links in the body and use `list_mail_attachments` with metadata only (`id,name,size,isInline`) when a file is in dispute. Match replies and bounces by conversation and recipient; keep an unrelated same-topic message out of the evidence.
+3. Report the folder, account, search cutoff, sent time in IST, recipient, link to the sent message and actual attachment names. Distinguish an email that mentions the document from an email that supplies it. A mailbox-scoped negative does not establish that recruiting or another sender did not deliver it separately.
+
 ## Reading the threads
 
 - `get_mail_message` with `select: subject,body` for the two or three threads that are actually live. Fetching bodies for every search hit burns context on threads that are closed.

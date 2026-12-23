@@ -18,6 +18,11 @@ Standard `frontend-design` builds the first version of an interface. This skill 
 
 Mode files live in the Celsus vault at `Other/Skills/frontend-design-pro/modes/`. When the vault is not mounted, use the account skills `landing-page`, `page-refresh`, `ui-polish` and `design-trends` for the same jobs.
 
+Place or experience pages (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) start from the `film-journey-page` skill and its template kit. Run the `landing-page` mode for the message order, then this skill's quality gate.
+
+
+**House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
+
 ## Pipeline
 
 For a new page: `landing-page` builds it (with `frontend-design` for the design system), then `ui-polish`, then `design-trends`, then the `visual-verify` skill as the closing gate. For an existing page: `page-refresh` or `ui-polish`, then `design-trends`, then `visual-verify`. Run only the modes the ask needs; say which ones you skipped and why.
@@ -75,9 +80,10 @@ When the request asks for a style (pop art, neon, stained glass, claymation, gli
 7. The Paddle bar. Would Paddle ship this? Editorial numbers on hairlines, real visuals in every section, responsive details under the pointer. If not, fix before delivery.
 8. Deep's design corrections pass as a check: `visual-verify`'s `scripts/proof.py check <file>` prints 0 findings (rectangular CTAs, regular-weight CTA text, no logos on white boxes, full width, no short line before an eyebrow, varied button motion, no section signs or dashes, no slop words).
 9. Public/indexable pages ship SSR or build-time SSG/prerendered HTML (never a bare CSR SPA) and pass the raw-HTML `curl` SSR/SEO gate in `seo-toolkit/references/ssr-seo-hygiene.md` (first-byte copy, single `<h1>`, unique title/description/canonical, valid JSON-LD, real 404 on unknown slugs, real `<a href>` nav, no accidental `noindex`).
+10. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
 
 ## References
 
 - `ui-library-picker` (skill): task-to-library lookup, three-layer rule, install findings. Run it before step 3 and again inside the UI polish mode.
 
-`references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/art-styles.md`. When they are not in the account copy, read them from the vault at `Other/Skills/frontend-design-pro/references/`.
+`references/components.md`, `references/charts-tables.md`, `references/motion.md`, `references/micro-interactions.md`, `references/templates.md`, `references/art-styles.md`, `references/brand-world-2027.md` (editorial brand-world levers, 4/2 spec grids, earned behavior-triggered prompts). When they are not in the account copy, read them from the vault at `Other/Skills/frontend-design-pro/references/`.

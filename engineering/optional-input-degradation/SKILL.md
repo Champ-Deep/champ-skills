@@ -29,9 +29,15 @@ The same bug wears six costumes. Check each call site against all of them:
 | Related record (client, campaign, rep) | degraded response, not a 500 |
 | Unconfigured credential | the local fallback path, chosen by a real check |
 | Inherited environment variable | unset it, so one declared source of truth remains |
+| Sender / origin config on an outbound action | the action reports itself not done, never done |
 
 The tenant row hides best: a hardcoded slug, or a "first org in the database" fallback,
 returns another customer's answers and looks like it works.
+
+For an action rather than a read, the honest degradation belongs in the response:
+when the absent input is what would have performed the side effect, the endpoint
+must say the action did not happen. A success message for a send that never
+occurred has the user waiting for mail that will not arrive.
 
 ## Guard the boundary, not the type
 

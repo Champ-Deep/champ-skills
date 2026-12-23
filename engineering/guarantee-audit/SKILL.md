@@ -83,6 +83,8 @@ The probe must exercise the real dependency, not a double (step 4).
 | The claim | The probe |
 |---|---|
 | "atomically consume" | N concurrent workers against a cap of 1, injected clock |
+| "one X per Y, asking again returns it" | two HTTP requests behind a `threading.Barrier`, on Postgres too; count rows, vendor calls, 500s, and which row the read route now returns (a check-then-insert left a 0-arm eval that GET served) |
+| "once per pack" via a fixed idempotency key | fail step 2 pre-send, then retry: a key constant per step replays step 1 as `reused` and refuses forever, though pre-send failures are safe to retry |
 | "never exceeds the daily cap" | 10 simulated days, assert the running sum |
 | "fails closed" when a secret is unset | boot it with the variable absent |
 | "always within active hours" | tick the scheduler at the last hour of the window |
@@ -235,6 +237,7 @@ the author. Run the visual verification gate and open the screenshots.
 - **A healthcheck that discards its return value always passes.** Assert on the
   exit code and prove it red with the dependency absent.
 - **A gate that reuses a fetch helper inherits its content filters.** When a compliance read (robots.txt, a manifest, a policy file) goes through a page fetcher, read that fetcher's reject rules (content-type allowlist, block-page or captcha regex, size cap) and feed the gate a body that trips each one. A robots gate that caught every fetch error as "allowed" silently ignored any robots.txt containing `Disallow: /captcha/`, because the page fetcher's challenge regex rejected the file.
+- **An upload gate keyed by normalized header has three holes to probe.** When code claims "conflicts are never auto-picked" or "no write on an unresolved required field", feed it three cases. First, two headers that normalize to one name (`Product` and `product `): a dict keyed by the normalized name keeps only the last column, and the write goes through. Second, a confirmation that names a source column missing from the file: it passes a field-only check, then raises KeyError. Third, a whitespace-only constant for a required field, which stores `' '`. One ingestion reference passed all 8 of its own scenarios with all three holes open. When a spec says it mirrors an importer's rule, diff that importer's whole header pipeline, dedupe suffixes included.
 - **A path match in front of a catch-all router is a denylist.** When the handler
   sends every unmatched POST path to the same action function, a guard that refuses
   `path == "/api/act"` lets `/api/act/`, `//api/act` and `/x` through to it. Read

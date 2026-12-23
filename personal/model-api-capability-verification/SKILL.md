@@ -48,7 +48,17 @@ in hand.
      routing, nothing else.
    - *Does a model exist behind it?* A `model does not exist` error on a real
      call refutes capability, and a 400 on a **wrong method** refutes nothing.
-   - *Does it work end to end?* Only a successful call with real input proves it.
+   - *Does it work end to end?* Run the requested feature through the target
+     client with representative input and confirm the expected result on the
+     requested provider, with fallback ruled out. For a local server, first run
+     `lsof -nP -iTCP:<port> -sTCP:LISTEN`, identify the PID with
+     `ps -p <pid> -o comm=`, and verify the app's expected protocol with its own
+     client. An open port can belong to another service; inspect the executable,
+     not the full argv, which can contain credentials. After resolving a port
+     conflict, start the app session and recheck ownership and a real result.
+     Report provider-only, app dry-run, and live capture or action as separate
+     checks: a text ping verifies only text inference, and an injected fixture
+     does not verify microphone, screen capture, or action execution.
    - *Does it work through the auth path in use?* A model reachable on the
      platform's own subscription SDK is not reachable on the key-based HTTP API,
      and vice versa: an auth failure says nothing about the model. Decide first
@@ -103,9 +113,11 @@ human).
 - **Do not assume per-model parameters are uniform.** `response_format` and
   required fields such as `voice` are per model, and the error messages are the
   only reliable way to discover the valid set short of reading each model page.
-- **Hash or mask credentials when comparing them.** To prove two processes hold
-  different keys, compare `sha256` prefixes from `ps eww -p <pid>`, never print
-  the values.
+- **Compare credential status without reading secrets.** Use each client's
+  own presence-only diagnostics and non-secret account or project identifiers.
+  A shell probe and a signed-in app can have different credential contexts, so
+  scope the finding to the process tested. If the diagnostics cannot establish
+  which credential is active, report it as unverified.
 - **Entitlement tables describe the product line, not the account in front of
   you.** A plan matrix saying a model needs a higher tier is written for all
   subscribers and lags staged, account-level rollouts, so it overstates gating.

@@ -296,6 +296,35 @@ Build three views:
 
 ---
 
+## Diagnosing a period-over-period drop
+
+When volume fell but revenue held, or a team asks why leads dropped:
+
+1. **Compare complete periods only.** A partial quarter or month measured against a full one understates the drop silently; label a partial period directional and keep it out of the headline table.
+2. **Decompose the delta per unit before naming a cause.** For each team or segment, compute its share of the volume decline and its share of the value decline. The largest volume loser and the largest value loser are frequently different units, and the mismatch is the finding: it says where to investigate, not which product or channel caused the drop.
+3. **Assert the aggregates in code before quoting any share.** Pasted pivot exports carry subtotal rows that already sum the parts, and paired columns where a record count sits beside a sum of value. Dedupe subtotals and check total = sum of parts first; a share computed over double-counted rows is wrong in a way no eyeball catches.
+4. **Answer "is it repeat business or better conversion?" by what the cut can discriminate.** One aggregate cut cannot separate the two explanations. State which hypothesis the cut supports, what it cannot rule out, and the exact missing cut (matched lead-to-payment histories with a new-vs-repeat flag on one date basis). Keep new vs repeat and brand/source splits intact through every later aggregation, and never attribute the decline to a source you have not split.
+
+---
+
+## Shared Marketing and Sales Scorecard
+
+When the ask is to stop Marketing being measured on leads and Sales on revenue with nothing connecting the two, add a joint layer instead of replacing the individual metrics:
+
+- **Pair every efficiency ratio with its total.** Contribution per selling hour improves when you turn away good work, and total contribution grows when you pour in capacity. Show both, with new logos split from repeat revenue so renewals cannot mask a weakening acquisition motion.
+- **An empty denominator is unavailable, not zero.** No wins in a period means acquisition spend bought no customers, not CAC = 0. Print "no wins" rather than a number.
+- **Charge acquisition cost once per customer.** Expansion and renewal carry incremental selling and delivery cost only; never re-apply the original CAC to a second order. Aggregate payments to the order before joining, so installments against one order never read as repeat demand.
+- **Name the revenue basis on every figure**: booked by close date, recognized by service period, cash by payment date. Three teams can each be right on different bases and still contradict each other.
+- **Keep unworked, rejected, and lost as three different states.** Unworked is a coverage failure owned by Sales, rejected needs a reason code that routes to an owner (targeting, qualification, proof, price), and lost needs stage plus reason with "no decision" as a first-class value. Collapsing them leads to buying targeting fixes for a routing bug.
+- **Keep pending in the acceptance denominator** so handoff quality cannot be improved by not reviewing handoffs.
+- **Count duplicates as workload, not as rejections.** Acceptance is per distinct account need; a duplicate routing attempt is a separate workload line that routes to Ops, so one need rejected twice never doubles the rejected count.
+- **A tranche is a payment, not an order type.** Order types are new, repeat, refresh, renewal; a payment row carries its parent order ID, and a correction or replacement is a support record linked to the original order.
+- **Contribution subtracts actual cohort spend once.** Take the group's real acquisition or expansion selling cost, including unsuccessful pursuits, never per-account CAC multiplied back; divide by all selling hours, failed pursuits included.
+- **A named owner with no recorded delivery is "receipt unverified", not "no owner".** Limit every absence claim to the extracts actually inspected.
+- **State the unit before the number.** Accounts, contacts, projects, orders and payments are different units, and a count in one unit never becomes a rate in another without naming the denominator.
+
+---
+
 ## Output Format
 
 When delivering RevOps recommendations, provide:

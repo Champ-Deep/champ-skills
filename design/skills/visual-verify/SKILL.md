@@ -53,7 +53,7 @@ fails on imports it demonstrably has installed. When a package probes clean unde
 `terminal` and still fails to import from `execute_code`, this leak is the first suspect,
 not a missing install.
 
-In sandboxes where Chromium is preinstalled, it is already on the path and no download is needed. When neither script's browser works, the one-shot fallback that still lets you LOOK is a headless Chrome screenshot fed to a vision call: `"<chrome>" --headless=new --disable-gpu --hide-scrollbars --window-size=1200,<full height> --virtual-time-budget=10000 --screenshot=out.png <file>` then `vision_analyze` on the PNG. Keep `--virtual-time-budget` in that line: without it the shutter can fire before webfonts and images finish loading, and the look pass then judges fallback typefaces and empty boxes instead of the build. Size the window tall enough to cover the whole page, or say plainly which sections the shot did not reach: a partial screenshot reported as a full check is the same false pass the gate exists to prevent. If a page must be served rather than opened as a file, start the static server as a background process in one call and run the audit or shoot script in a separate call: chaining `python3 -m http.server` and the Playwright script in one foreground command gets rejected as a long-lived process and runs neither. If a browser genuinely cannot be obtained, say so plainly, fall back to the manual checklist in `reference/critique-protocol.md`, and label the output **unverified**. Never silently skip the gate and imply it passed.
+In sandboxes where Chromium is preinstalled, it is already on the path and no download is needed. When neither script's browser works, the one-shot fallback that still lets you LOOK is a headless Chrome screenshot fed to a vision call: `"<chrome>" --headless=new --disable-gpu --hide-scrollbars --window-size=1200,<full height> --virtual-time-budget=10000 --screenshot=out.png <file>` then `vision_analyze` on the PNG. Keep `--virtual-time-budget` in that line: without it the shutter can fire before webfonts and images finish loading, and the look pass then judges fallback typefaces and empty boxes instead of the build. Size the window tall enough to cover the whole page, or say plainly which sections the shot did not reach: a partial screenshot reported as a full check is the same false pass the gate exists to prevent. If a page must be served rather than opened as a file, start the static server as a background process in one call and run the audit or shoot script in a separate call: chaining `python3 -m http.server` and the Playwright script in one foreground command gets rejected as a long-lived process and runs neither. When you finish, kill that server by its PID and run `lsof -nP -iTCP:<port> -sTCP:LISTEN` before a handoff says "server stopped": an empty result is the only proof, because a background server outlives the call that started it, and one lane's "server stopped" left `http.server` listening for days. If a browser genuinely cannot be obtained, say so plainly, fall back to the manual checklist in `reference/critique-protocol.md`, and label the output **unverified**. Never silently skip the gate and imply it passed.
 
 ---
 
@@ -96,7 +96,16 @@ is absent, run the other steps and then write "timing unverified, no test hook"
 in the report rather than letting a clean interaction probe stand as proof the
 clock works.
 
-## Step 1: Audit — the machine pass
+A scene-by-scene story (stepper, "one scene per decision") gets a copy-to-control
+check, because a probe that exercises every `<select>` it finds passes a scene that
+has none. For each scene, assert in the DOM that a headline worded as a choice
+("Choose", "Decide", "Select") has a control with at least two real options, that
+every control or label the copy names ("choose 'Run it for me'") exists by that
+text, and that every state the copy promises (a hold, an exit) is reachable. One
+buyer journey passed its own gate with a dead "Run it for me" reference and a
+"Choose which plants to watch" scene that offered no choice.
+
+## Step 1: Audit: the machine pass
 
 ```bash
 python3 scripts/audit.py <url-or-file> --width 1440
@@ -151,7 +160,7 @@ A headline cut by the header, a body font that reads all-caps and a value touchi
 wrong. Probe its factual claims, not just its geometric ones.** An art-directed
 read of a panel will assert "white text on the orange background, low contrast"
 on a panel that ships ink text, name the wrong logo, or report an overlap that
-rect coordinates show is clear. Probe them instead of re-reading the frame: colour claims against `getComputedStyle`, asset claims against the element's `src`, text claims (a chip's label, a status word, a column heading) against `textContent`, because at small rendered sizes a downsampled shot makes label text unreadable and the pass then reports plausible labels the page never prints, and overlap, clipping and alignment claims against bounding boxes (`getBoundingClientRect().right > innerWidth + 1`, `scrollHeight` vs `clientHeight`, both columns' `top`). Theme-identity claims go to the root, `document.documentElement.getAttribute('data-theme')` plus one computed var on the body: an intentionally dark hero card inside a light page reads to the pass as a broken toggle or unapplied tokens when the page is behaving exactly as designed, and a reported typo or misspelling belongs to `textContent` for the same reason — a downsampled shot invents letter errors the source does not contain, so grep the string before spending a fix round on a misspelling that is not there. Ask the next pass about the region the element actually lives in rather than re-reading the same crop; the crop's own edge is the usual culprit when a vision claim names a clipped or missing element.
+rect coordinates show is clear. Probe them instead of re-reading the frame: colour claims against `getComputedStyle`, asset claims against the element's `src`, text claims (a chip's label, a status word, a column heading) against `textContent`, because at small rendered sizes a downsampled shot makes label text unreadable and the pass then reports plausible labels the page never prints, and overlap, clipping and alignment claims against bounding boxes (`getBoundingClientRect().right > innerWidth + 1`, `scrollHeight` vs `clientHeight`, both columns' `top`). Theme-identity claims go to the root, `document.documentElement.getAttribute('data-theme')` plus one computed var on the body: an intentionally dark hero card inside a light page reads to the pass as a broken toggle or unapplied tokens when the page is behaving exactly as designed, and a reported typo or misspelling belongs to `textContent` for the same reason: a downsampled shot invents letter errors the source does not contain, so grep the string before spending a fix round on a misspelling that is not there. Ask the next pass about the region the element actually lives in rather than re-reading the same crop; the crop's own edge is the usual culprit when a vision claim names a clipped or missing element.
 Keep only what the probe confirms, and name the disproved claims in the
 report. Geometric claims from a downsampled full-page capture are the weak case;
 a colour or identity claim is weaker still, because the model reads the design
@@ -246,7 +255,7 @@ isolation and pass while the page's grid stretches the same element into a diffe
 
 **Disambiguate same-tag elements before scripting an interaction.** Once a page ships two `<canvas>` elements (a search orb and a globe) or several buttons sharing a class, a bare selector drives whichever one DOM order puts first, and the focus, keyboard or click test silently exercises the wrong element while reporting green. Select on a distinguishing attribute (`canvas[tabindex]`), and assert an observable consequence (caption text changed, route opened) rather than the focus move alone, since a page can hold focus somewhere other than the element you asked for.
 
-**A zero-match selector is a wrong selector, not a missing control, until the rendered DOM says otherwise.** Controls the page's script builds exist only after load, and an attribute remembered from the source may never reach the DOM, so a probe driven by a guessed selector (`[data-score]` against buttons that ship as `.seg-btn` created in JS) returns 0 matches and reads as "this page ships no interactive controls" — a false negative that lets a dead or untested feature pass the gate. Before concluding a control is absent, enumerate what the loaded page actually has (`document.querySelectorAll('button, [role=button]')` and print the class/attr list), then re-drive with a selector taken from that listing, and require a non-zero count in the assertion output so a guess can never masquerade as a clean result.
+**A zero-match selector is a wrong selector, not a missing control, until the rendered DOM says otherwise.** Controls the page's script builds exist only after load, and an attribute remembered from the source may never reach the DOM, so a probe driven by a guessed selector (`[data-score]` against buttons that ship as `.seg-btn` created in JS) returns 0 matches and reads as "this page ships no interactive controls": a false negative that lets a dead or untested feature pass the gate. Before concluding a control is absent, enumerate what the loaded page actually has (`document.querySelectorAll('button, [role=button]')` and print the class/attr list), then re-drive with a selector taken from that listing, and require a non-zero count in the assertion output so a guess can never masquerade as a clean result.
 
 **An observer on the animated element itself can be the reason it never reveals.** A reveal whose start state is `transform: scaleX(0)` or `translateX(-100%)` collapses to zero width at the very moment the observer is set up, and a zero-area target reports a ratio of 0 forever, so the class that completes it never lands and the bar stays a stub while the scroll pass, the console and the audit all read green. Observe a wrapper that has real size (`el.parentElement`) and have the callback add the class to the animated children instead of observing them directly. Count the stuck elements after a full scroll pass (`.anim:not(.in)`) and require zero: the count is what proves the reveal driver ran, where a screenshot of one section cannot.
 
@@ -274,7 +283,7 @@ A clean audit is **necessary, not sufficient.** It cannot tell you the page is u
 
 ---
 
-## Step 2: Shoot — render at real sizes
+## Step 2: Shoot: render at real sizes
 
 ```bash
 python3 scripts/shoot.py <url-or-file> --out .verify --widths 390,834,1440 --themes light,dark
@@ -317,7 +326,7 @@ reads clean in the grid can still carry text touching its trim.
 
 ---
 
-## Step 3: Look — the part that gets skipped
+## Step 3: Look: the part that gets skipped
 
 **Read every PNG with the Read tool.** You have vision. Use it. Then critique against the protocol.
 

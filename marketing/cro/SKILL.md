@@ -182,10 +182,15 @@ When recommending experiments, consider tests for:
 
 ---
 
+## Pop-Ups and Behavioral Prompts
+
+Never fire a generic "10% off" or "spin the wheel" modal on page load: door-ambush pop-ups cheapen brand equity before the visitor has engaged. Trigger prompts only at an earned intent moment (scroll depth, section dwell, multi-page browse, return visit, or exit intent) and match the offer to behavior, traffic source, and buying intent. Full brand-world and catalog-grid rules (4-col desktop / 2-col mobile, factual bullet specs, editorial row breaks): `frontend-design-pro/references/brand-world-2027.md`. Privacy, consent, and non-creepy tone guards: `visitor-tracking-and-proactive-engagement`.
+
 ## Related Skills
 
 - **signup**: If the issue is in the signup process itself
-- **popups**: If considering popups as part of the strategy
+- **visitor-tracking-and-proactive-engagement**: For behavior-triggered, consent-gated prompts
+- **frontend-design-pro**: See `references/brand-world-2027.md` for editorial conversion layouts and earned prompt triggers
 - **copywriting**: If the page needs a complete copy rewrite
 - **ab-testing**: To properly test recommended changes
 

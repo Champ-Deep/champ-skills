@@ -85,6 +85,9 @@ agents (Hermes) one shared context:
 - Apply the walkout and crossover tests subtree by subtree before the first
   upload. Client-named `Efforts/` goes up only when the Google side genuinely
   needs it.
+- Read `references/drive-agent-handoffs.md` before publishing or verifying Drive
+  handoff copies: it covers account and folder contracts, dry-run caveats, and
+  read-back verification.
 
 ## Pitfalls
 

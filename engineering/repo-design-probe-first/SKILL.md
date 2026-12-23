@@ -37,9 +37,14 @@ doc that asserts "the gate has no parameter X" is worth nothing unless checked.
    Note: alembic `env.py` is async, so the URL needs an async driver
    (`sqlite+aiosqlite://`) even for a sync inspection client.
 
-5. **Run the full suite and explain every failure.** Distinguish pre-existing
+5. **Run the suite and explain every failure.** Distinguish pre-existing
    from introduced. Check for wall-clock / env dependencies rather than
-   assuming your change caused it.
+   assuming your change caused it. When the repo is not yours to modify
+   (a read-only reuse audit), run the narrow subset that covers only the
+   modules you intend to cite (e.g. `vitest run <the test files for those
+   modules>`) and report the test-file and test counts as your evidence;
+   name the repo's dirty state so the counts are reproducible, and never
+   claim a reuse candidate is verified on the strength of a read alone.
 
 6. **Correct your own probe's printed claims.** A probe that prints a wrong
    arithmetic result or a mislabelled conclusion is worse than no probe. When
@@ -80,6 +85,7 @@ doc that asserts "the gate has no parameter X" is worth nothing unless checked.
   unlogged, while `api/payroll/export` already logged every download.
 
 - "Shipped today" is read at the newest head of every local clone of the repo, not the one checkout you opened. A worktree's `origin/main` is its last fetch: list sibling clones (`find ~/Celsus/Projects -maxdepth 3 -name .git` then `git -C <d> remote -v` for the same URL), run `git for-each-ref --sort=-committerdate refs/remotes` in each, and read at the newest, naming the head and its date in the note. An ESS mobile-flow note read plane-value's `origin/main` (1bb8dc6, 26 Oct) as current, while another worktree held developer00777/ESS main at bc18628 (16 Nov, 11 commits that changed balances, login delivery and added a Today tour overlay). Also grep the effort's sibling notes and same-meeting cards for facts the note marks unverified (live auth provider, implementation owner) before writing "not read".
+- "No report or fix commit exists" is checked on every remote and every branch, not the default branch of one org: `gh repo list <owner>` for each owner in the clone's remotes, then `gh api "repos/O/R/commits?sha=<branch>&since=<date>"` per branch plus `docs/` on the newest one. ESS ships from developer00777/ESS `feat/cloudflare-migration`; Champ-Deep/ESS is a stale fork. One Harbinger audit called the developer's 15 Dec ESS report missing and the demo app "probably ESS, inferred", while that branch held `docs/performance-database-trips.md` and the fix commit c7786e1 dated 20:55 IST, 3 minutes before the 20:58 IST ESS upload.
 - A protection the design leans on (Postgres RLS, auth middleware, a route
   disable list, a "denial never falls back" rule) is traced to the code that
   runs under the default config, not taken from a docstring or migration

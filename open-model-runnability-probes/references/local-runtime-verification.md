@@ -21,6 +21,38 @@ before anything is wired to it.
      every latency claim about the model.
    - Measure on the target hardware. A T4 figure from the model card says nothing
      about this laptop.
+   - For desktop vision, run the installed app's provider adapter with a synthetic
+     screenshot and the app's expected output format. Warm up each candidate,
+     then replay the same sequence of distinct frames for each model, varying
+     harmless pixels outside the target while holding resolution, JPEG settings,
+     prompt, and target constant. A repeated identical screenshot can hit the
+     inference cache and hide the cost of processing a changed screen. Time a
+     static cached screen separately if it represents a real workload.
+   - Validate the expected answer with the installed parser before timing. In
+     Freefall, compare the app's saved model and the CLI provider separately
+     with Ollama's local tags. Use the bundled Python, planner prompt and
+     `commands.parse_all` in the provider's coordinate space. A label such as
+     `click @"Submit"` can look right but parse to no command. Move the target
+     between trials and score one parsed click inside its actual bounds, with
+     no extra actions. Include absent targets and count abstention separately from
+     misclicks. Keep execution in dry-run or parser-only mode. Retry empty
+     replies at the app's real token budget.
+   - Isolate coordinate mismatches before scoring model quality. Use an off-center
+     target on a non-square frame and compare the raw output against the app's
+     pixel and normalized-grid interpretations. In Freefall, inspect
+     `commands.coordinate_space(provider)` and replay the same output with
+     `commands.parse_all(raw, width=w, height=h, space=...)` in `pixels` and
+     `norm1000`. Check both against the known target bounds; in-range does not
+     mean on-target. If the provider and upstream model use different conventions,
+     verify a matched prompt and parser in dry-run before rejecting the checkpoint.
+     Score the shipped adapter as shipped, and label alternate decoding separately.
+   - Record first nonempty text delta and stream completion separately using a
+     monotonic clock. Report valid outputs over attempts alongside median timings
+     and run count. An empty response or a response the app cannot parse is not a
+     fast step; inspect the stop reason and output budget before scoring it.
+     Label this adapter latency, not app latency. To compare against a live
+     product, time the same user-visible event through both apps, from input to a
+     correct dry-run action. Do not infer live-mode speed from the adapter probe.
 4. **Prove it is offline.** Rerun the same script with
    `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`, ideally with networking down. A local
    model that silently phones home is not a local model, and a missing tokenizer or

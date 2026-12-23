@@ -25,6 +25,7 @@ When buying domains or mailboxes on an inbox provider, wiring them into the send
 - No cold or marketing domain may link, redirect or point its website at the root brand domain once that root is on a blocklist: URI blocklists score the redirect target, so the clean domain inherits the listing.
 - Treat every domain name arriving in a transcript, Wispr note or meeting note as unverified. Speech-to-text inserts dashes and swaps brand words, and planning or buying on the corrupted string wastes a round trip.
 - Report mailbox existence from live DNS, never from a note, plan or prior card. A plan claiming "5 mailboxes live" while the apex shows only the registrar's forwarding MX and its SPF means nothing is hosted there.
+- One lane, one credential scope: provision a new person's or team's mailboxes under their own account and API key, never a provider-wide key, because their connection test can then change another lane's sender or default.
 
 ## Procedure
 
@@ -34,7 +35,7 @@ When buying domains or mailboxes on an inbox provider, wiring them into the send
 4. Deliver the CSV with the file-upload column present so avatars can be dragged in directly; no separate hosting step.
 5. If the test made a new connection the default sender, pin the previous default back when done.
 
-When money or an access grant is involved (domain order, plan purchase, vendor key), that step is a `needs_input` kanban block, not a chat paragraph: DECISION with A recommended, B, C, a `Default if silent by <absolute IST time>: hold`, and the exact reply form. The DNS work you can do yourself starts when the order id comes back.
+When money or an access grant is involved (domain order, plan purchase, vendor key), that step is a `needs_input` kanban block, not a chat paragraph: DECISION with A recommended, B, C, a `Default if silent by <absolute IST time>: hold`, and the exact reply form. Ground the cap before writing it: in the same session read the provider's live per-mailbox price, its warm-up price and its ramp length, then put an explicit maximum initial charge (fees and the first month of warm-up included) plus the recurring monthly figure inside option A. Warm-up traffic is recurring spend, so a cap that covers registration only under-approves the lane. The DNS work you can do yourself starts when the order id comes back.
 
 ## Pitfalls
 
@@ -45,4 +46,4 @@ When money or an access grant is involved (domain order, plan purchase, vendor k
 - Comparing a long TXT (DKIM) for idempotency: Cloudflare stores content over 255 bytes as quoted strings (`"part1" "part2"`). Join the strings before comparing, or every re-run posts a duplicate record.
 - Verify availability through the provider's own check (live API call in the same session), never from a registration-page screenshot or an availability aggregator. An RDAP 404 reads as "unregistered" only when that RDAP server serves the TLD, and even then it is a race: unregistered means buyable now, not held, so re-check at checkout and treat registrar and price as unconfirmed until an order id returns.
 - Assuming a domain sits in the registrar the rest of the brand's zone uses. Check NS first: a domain bought as an inbox-provider test lives on that provider's nameservers, and moving it to the usual dashboard costs a transfer lock, while staying put drops whatever bundled mailboxes came with it.
-- Phrasing a colleague's or vendor's estimate ("ready Monday or Tuesday") as verified readiness. Estimate, warm-up start and inbox placement are three different states; DNS and one delivered test message are the proof, and where they are missing the plan says so instead of promising a date.
+- Phrasing a colleague's or vendor's estimate ("ready Monday or Tuesday") as verified readiness. Estimate, warm-up start and inbox placement are three different states; a published N-day ramp puts earliest readiness at activation + ramp days, and even that date is not inbox-placement proof. DNS and one delivered test message are the proof, and where they are missing the plan says so instead of promising a date.

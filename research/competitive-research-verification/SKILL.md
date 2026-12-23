@@ -269,6 +269,30 @@ See `references/adoption-diligence.md` for two decision-critical checks: which l
 gated self-host tier), and how competitor shutdowns, acquisitions and free regulatory
 tools change the build case.
 
+## Buyer-facing comparisons: classify every source before a sentence uses it
+
+When the deliverable is public comparison copy (a vs page, a battlecard, an ad), keep a
+source register with these columns: source URL, date published, date accessed, HTTP status,
+brand, exact claim supported (quoted), publisher and relationship, class, reuse rights.
+Classes: `earned` (independent third party, no payment, no affiliation), `company` (published
+by any vendor about itself or its own list, including a competitor's own vs article or a
+ranking where the publisher lists itself first), `sponsored` (paid or affiliate placement),
+`unverified` (relationship unknown, including an anonymous forum post). Nothing reaches
+`earned` on the strength of looking neutral; "none established" is a valid earned list.
+
+Rules for the copy:
+
+- No implied exclusivity or accuracy superiority. "Only", "exclusive", "unlike any", "most
+  accurate" and "more accurate than <rival>" are banned, as is any accuracy or deliverability
+  percentage without a register row. Grep the drafts for them before review.
+- One brand's customer outcomes, counts, clients and quotes are never attributed to a sister
+  brand, even inside one group. A testimonial is usable only with a named speaker and written
+  reuse permission on file; otherwise leave a visible placeholder.
+- Replace an accuracy claim with a fair head-to-head sample test: freeze the target and
+  scoring rule before either pull, same operator and day, blind and shuffle before scoring,
+  score against a public registry, report counts with denominators, and commit to publishing
+  the aggregate whichever tool wins. Label it proposed until it has run.
+
 ## Phase 4: ecosystems and replacements
 
 When hunting a replacement:
@@ -346,3 +370,13 @@ with `MEDIA:` plus an absolute path, never a bare path.
 - **Do not treat a competitor's shutdown as trivia.** A dead incumbent plus a free
   regulatory substitute is the pricing story; report it as a market signal, not a
   footnote in the candidate table.
+- **"Vendor states" carries only the vendor's own words.** A brief's paraphrase of a
+  competitor page is not the source: before writing "Apollo states ... [S1]", check each
+  descriptive word against the register quote or the live page. One comparison brief said
+  "its own cross-industry database"; the Apollo page and register never used
+  "cross-industry", and the draft attributed it to Apollo in two files.
+- **A do-not-say list cannot sit under the same banned-string gate.** When a brief asks for
+  a battlecard "do not say" list and also a clean banned-string grep on that file, the lane
+  paraphrases the list into categories. Brief writers: exempt the list's own section from
+  the grep, or ask for categories a rep can act on without the task card (never "the
+  protected names on the task card").
