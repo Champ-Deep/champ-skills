@@ -401,7 +401,11 @@ components:
               reason: { type: [string, "null"], enum: [hard_bounce, do_not_contact, null] }
     HandoffStatus:
       type: string
-      enum: [created, updated, unchanged, suppressed, held]
+      enum: [created, updated, unchanged, held]
+    HandoffPersonStatus:
+      type: string
+      enum: [created, updated, unchanged, held, suppressed, no_consent, unreadable]
+      description: For the last three nothing about the person was stored, and person_uid is null.
     SetHandoffResponse:
       type: object
       required: [handoff_id, set_id, results]
@@ -424,5 +428,5 @@ components:
                   required: [ref, status, person_uid]
                   properties:
                     ref: { type: string }
-                    status: { $ref: "#/components/schemas/HandoffStatus" }
+                    status: { $ref: "#/components/schemas/HandoffPersonStatus" }
                     person_uid: { $ref: "#/components/schemas/PersonUid" }

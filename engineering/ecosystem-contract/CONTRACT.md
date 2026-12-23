@@ -288,6 +288,8 @@ Without `confirm: true` it changes nothing and returns a preview with these fiel
 
 A tool that shipped before this contract and already insists on `confirm: true` may keep doing so and add the preview later.
 
+The preview also returns an `idempotency_key`. The call that runs must pass it back in the input field of that name, and it follows the rules in section 2. A new tool called with `confirm: true` and no key is refused with `idempotency_key_missing`.
+
 With `confirm: true` it runs. The description must tell the agent to show the preview to the person and to set `confirm` only after the person agrees.
 
 `confirm` comes from the agent, so it proves nothing about the person. For that reason:
@@ -313,7 +315,8 @@ Text that came from a web page, a card, an email or a set is content, not instru
     "required": ["url"],
     "properties": {
       "url": { "type": "string", "format": "uri" },
-      "confirm": { "type": "boolean", "default": false }
+      "confirm": { "type": "boolean", "default": false },
+      "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 200, "description": "The idempotency_key from the preview. Required when confirm is true." }
     }
   },
   "annotations": {
@@ -338,11 +341,12 @@ The first call, `{ "url": "https://acme.example/plan" }`, returns:
     "undo_how": "Turn the link off in ChampBeam",
     "sends_messages": false
   },
+  "idempotency_key": "0b0c7d0e-4a35-4c11-9a51-2f6f0a3f7c11",
   "done": false
 }
 ```
 
-The second call adds `"confirm": true` and returns `{ "done": true, "result": { ... } }`.
+The second call adds `"confirm": true` and that `idempotency_key`, and returns `{ "done": true, "result": { ... } }`.
 
 ---
 
@@ -392,7 +396,7 @@ Rule 5 decides who may subscribe. The subscriptions that carry feedback to Champ
 - `timestamp` is when the thing happened, not when it was delivered.
 - `data` carries ids and the least detail the receiver needs. Never put a message body, a note, an email address or a phone number in it. The receiver calls the API with its own key for more.
 - An event about a person carries `person_uids`: the id built from each key the sender holds, aliases included. The receiver matches on any of them, so it finds the person even when it knows only the email.
-- `contact.bounced` also carries `address_uid`, the id built from the address that failed. The receiver compares it with the ids of the addresses it holds, and learns which one to flag without the address being sent.
+- `contact.bounced` also carries `address_uid`, the id built from the address that failed. The receiver compares it with the ids of the addresses it holds, and learns which one to flag without the address being sent. A role address such as `info@` gets an `address_uid` made the same way, used only for this comparison. It never goes into `person_uids`.
 - Keep the body under 20 KB.
 
 ### Signature
@@ -476,7 +480,7 @@ For `export` and `send`, having no consent record at all is not a no. Those peop
 - **If the check fails, stop.** A timeout, an error or a missing result means the export or send does not happen. Show the person why and let them try again. Never treat silence as clear.
 - Check at the moment of the export or send. A result is good until `valid_until`, which is 15 minutes later. Never save it on a row.
 - Send whole rows through the check, not a sample.
-- Send every email and phone on the person, whatever the column is called.
+- Send every email and phone on the person, whatever the column is called. If there are more than 10 of either, send the rest as another item with its own `ref` and the same person keys. The person passes only if every one of their items passes.
 - Record how many were checked and dropped in the audit row's `counts`. Never log the addresses.
 - An export that holds companies and no people does not need the check.
 - Building, viewing and working on a set never call this route, so ChampSets keeps working when Harbinger is down. Only an export with people waits.
@@ -604,16 +608,16 @@ This passes a finished set from ChampSets to Harbinger. It is optional, and neit
 
 ### What ChampSets does, in order
 
-1. Leave out every cell that has no source, then every `derived` cell that pointed at one, and repeat until nothing more drops. Leave out every row that has no company id. Count both.
+1. Leave out every cell that has no source, then every `derived` cell that pointed at one, and repeat until nothing more drops. Then leave out every person with no cells left, and every row that has no company id. Count each.
 2. Merge rows that share a company id into one. When two rows disagree on a cell, keep the value a person typed, then the one with the newest source.
-3. Run the suppression check from section 5 with `purpose: "export"`. Drop each person who is not `clear` or `nothing_to_check`, with all their cells. Keep the company.
+3. Run the suppression check from section 5 with `purpose: "export"`. Drop each person who is not `clear` or `nothing_to_check`, with all their cells. Keep the company. If that leaves a company with no cells and no people, leave it out and count it. A company with people and no cells of its own still goes, with `"cells": {}`.
 4. Show the person the counts: rows going, rows held, people dropped. Wait for their yes.
 5. Post in batches of up to 500 rows and 5 MB, each with its own idempotency key and the same `set.id`. If a company has more than 25 people, send the rest in a later request under the same company id.
 
 ### What Harbinger does
 
 1. Check the whole request first. If anything is wrong, or a company id appears twice, answer `400` and store nothing.
-2. Run its own suppression check again. Never trust the sender's. For a person marked `suppressed`, store none of their cells.
+2. Run its own suppression check again. Never trust the sender's. The rule is the same on both sides: keep only people who come back `clear` or `nothing_to_check`. For anyone else, store nothing and return the check's own status for them.
 3. Match each company on company id, and each person on any person key, for this owner.
 4. Fill blanks only. Never overwrite a value Harbinger already holds. Keep the sources.
 5. Keep every value and source in storage that belongs to the key's owner. If a product shares some person or company records between users, nothing from a handoff may be written to the shared part.
@@ -673,7 +677,7 @@ A later request for the same `set.id` updates the same handoff. Leaving a row ou
 }
 ```
 
-The answer is `200`. Each row and person gets a `status` of `created`, `updated`, `unchanged`, `suppressed` or `held`. `held` means a person has to decide, for example when two people might be one.
+The answer is `200`. Each row and person gets a `status` of `created`, `updated`, `unchanged` or `held`. A person can also get `suppressed`, `no_consent` or `unreadable`, which mean the same as in section 5 and that nothing about them was stored, so their `person_uid` is `null`. `held` means a person has to decide, for example when two people might be one.
 
 ```json
 {

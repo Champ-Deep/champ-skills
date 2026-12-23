@@ -99,8 +99,7 @@
           "$ref": "#/$defs/company_id"
         },
         "cells": {
-          "$ref": "#/$defs/cells",
-          "description": "Facts about the company. Never a person's email or phone. Those go in people."
+          "$ref": "#/$defs/company_cells"
         },
         "people": {
           "type": "array",
@@ -109,7 +108,26 @@
             "$ref": "#/$defs/person"
           }
         }
-      }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "cells": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "people"
+          ],
+          "properties": {
+            "people": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
     },
     "person": {
       "type": "object",
@@ -345,6 +363,18 @@
           }
         }
       ]
+    },
+    "company_cells": {
+      "type": "object",
+      "minProperties": 0,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/cell"
+      },
+      "description": "Facts about the company. Never a person's email or phone. Those go in people. May be empty only when the row has people."
     }
   }
 }
