@@ -258,6 +258,8 @@ tracks the shell rather than your change. Re-run with the variable explicitly
 unset before calling such a failure pre-existing: the unset run restores the
 state the test assumes, which makes it the discriminating probe.
 
+Unsetting the variable is not enough when the code calls `load_dotenv()` with no path: `find_dotenv` walks up from the module's folder and loads the first `.env` it meets, and a checkout under `~/.hermes/` finds the profile or Hermes secrets `.env`. Put an empty `.env` at the checkout root (gitignored) before any run, and check the parent chain with `[ -e <dir>/.env ]` per level, never by printing it. One reviewer run loaded a real model key this way, so an env-dependent census passed and a mocked-LLM test failed, and that failure had been approved as "pre-existing on main" from the same leaky setup.
+
 Read that output before you paste it anywhere. An assertion comparing a real
 credential prints the credential, so capture the run, scrub it, and name the
 exposed token for rotation instead of letting it ride into a report or a
