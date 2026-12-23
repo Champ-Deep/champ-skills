@@ -55,6 +55,15 @@ threshold anywhere, so nothing was ever at risk.
 The test: could you measure a bad number and still honestly report success?
 If yes, the plan is not falsifiable and needs thresholds before anything else.
 
+The mirror defect is a threshold nobody can read. For every stop rule, name the
+file or report that will hold its number and check that the field exists there
+(read the evidence annex's own coverage table). If the data waits on an access
+decision, name that decision card and give the rule a dated default for when the
+data never lands. One Q1 sector note gated three stop rules on lead-level
+industry and three comparable years, while the sibling annex written two minutes
+earlier said no lead report carries industry and three years are not comparable,
+so every rule would read CANNOT READ forever.
+
 ## Map the requirements to code you already own, first
 
 Before judging the plan's gaps, build the plan's own requirement list against the
