@@ -1,0 +1,428 @@
+# Starter OpenAPI file for the ecosystem contract, v1.
+#
+# How to use it:
+#   1. Copy this file to the root of the product's repo as openapi.yaml.
+#   2. Replace the title, the server address and the key prefix.
+#   3. Replace the two /examples paths with the product's real routes.
+#   4. Delete the suppression check and the set handoff, unless the product is
+#      Harbinger, which serves both. Harbinger also copies
+#      set-handoff.v1.schema.json next to openapi.yaml.
+#   5. Add the coverage test from CONTRACT.md section 8.
+openapi: 3.1.0
+info:
+  title: PRODUCT API
+  version: 1.0.0
+  description: Follows the ecosystem contract, v1.
+servers:
+  - url: https://product.example
+    description: Placeholder. Set the product's real address.
+security:
+  - apiKey: []
+tags:
+  - name: Examples
+    description: Templates to replace.
+  - name: Suppression
+    description: Harbinger only.
+  - name: Set handoff
+    description: Harbinger only.
+
+paths:
+  /api/v1/examples:
+    get:
+      operationId: listExamples
+      tags: [Examples]
+      summary: List examples
+      description: Template for a list route. MCP tool list_examples.
+      x-scope: examples:read
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: One page, newest first.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Example" }
+                  next_cursor: { $ref: "#/components/schemas/NextCursor" }
+              example:
+                data:
+                  - { id: ex_1, name: First example, created_at: "2026-12-22T09:30:00Z" }
+                next_cursor: null
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+    post:
+      operationId: createExample
+      tags: [Examples]
+      summary: Create an example
+      description: Template for a write route. Writes one audit row. MCP tool create_example.
+      x-scope: examples:write
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 200 }
+            example: { name: First example }
+      responses:
+        "201":
+          description: Created.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Idempotent-Replayed: { $ref: "#/components/headers/IdempotentReplayed" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Example" }
+              example: { id: ex_1, name: First example, created_at: "2026-12-22T09:30:00Z" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/IdempotencyKeyReused" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/v1/suppressions/check:
+    post:
+      operationId: checkSuppressions
+      tags: [Suppression]
+      summary: Check people against the do-not-contact list
+      description: >-
+        Changes nothing, so it needs no Idempotency-Key. If this call fails for
+        any reason, the caller must stop the export or send. Use the key of the
+        person who is exporting, never one shared key.
+      x-scope: suppressions:check
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SuppressionCheckRequest" }
+            example:
+              purpose: export
+              items:
+                - { ref: row_1, emails: [asha@acme.example], phones: [], person_keys: ["em:asha@acme.example"] }
+      responses:
+        "200":
+          description: One result for each item, in the same order.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SuppressionCheckResponse" }
+              example:
+                purpose: export
+                checked_at: "2026-12-23T10:15:02Z"
+                valid_until: "2026-12-23T10:30:02Z"
+                results:
+                  - { ref: row_1, status: clear, reason: null }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+  /api/v1/set-handoffs:
+    post:
+      operationId: createSetHandoff
+      tags: [Set handoff]
+      summary: Hand a finished set to Harbinger
+      description: >-
+        Up to 500 companies and 5 MB in a request. Nothing is drafted or sent. A later
+        request for the same set id updates the same handoff.
+      x-scope: set_handoffs:write
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./set-handoff.v1.schema.json" }
+            example:
+              contract_version: 1
+              set:
+                id: set_104
+                name: Hospital groups in Karnataka
+                finished_at: "2026-12-22T18:00:00Z"
+                row_total: 1
+              rows:
+                - ref: row_1
+                  company_id: acme.example
+                  cells:
+                    company_name:
+                      value: Acme Health
+                      sources:
+                        - { kind: web, url: "https://acme.example/about", fetched_at: "2026-12-22T17:10:00Z" }
+      responses:
+        "200":
+          description: Stored. One result for each row, in the same order.
+          headers:
+            X-Request-Id: { $ref: "#/components/headers/RequestId" }
+            Idempotent-Replayed: { $ref: "#/components/headers/IdempotentReplayed" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SetHandoffResponse" }
+              example:
+                handoff_id: sho_example_12
+                set_id: set_104
+                results:
+                  - { ref: row_1, status: created, company_id: acme.example, people: [] }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "422": { $ref: "#/components/responses/IdempotencyKeyReused" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+
+webhooks:
+  example.created:
+    post:
+      operationId: onExampleCreated
+      tags: [Examples]
+      summary: Template for a webhook the product sends
+      description: Signed with Standard Webhooks. Off until a person switches it on.
+      security: []
+      parameters:
+        - { name: webhook-id, in: header, required: true, schema: { type: string } }
+        - { name: webhook-timestamp, in: header, required: true, schema: { type: string, pattern: "^[0-9]+$" } }
+        - { name: webhook-signature, in: header, required: true, schema: { type: string, pattern: "^v1," } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebhookEvent" }
+            example:
+              id: evt_01JFV8Q4ZT
+              type: example.created
+              timestamp: "2026-12-23T10:15:02Z"
+              api_version: v1
+              source: harbinger
+              data: { example_id: ex_1 }
+      responses:
+        "2XX":
+          description: Stored. Any other answer is tried again.
+
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: An API key made in the product's settings. Shown once. The scope each route needs is in x-scope.
+
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+    Cursor:
+      name: cursor
+      in: query
+      description: The next_cursor of the page before. Opaque.
+      schema: { type: string, maxLength: 1000 }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Unique for each action. A retry with the same key and body returns the first response.
+      schema: { type: string, minLength: 1, maxLength: 200 }
+      example: 0b0c7d0e-4a35-4c11-9a51-2f6f0a3f7c11
+
+  headers:
+    RequestId:
+      description: Quote this when you report a problem.
+      schema: { type: string, maxLength: 100 }
+    IdempotentReplayed:
+      description: Present and true when the response is a stored one.
+      schema: { type: string, const: "true" }
+    RetryAfter:
+      description: Seconds to wait.
+      schema: { type: integer, minimum: 0 }
+
+  responses:
+    BadRequest:
+      description: The body, a parameter or a header is wrong. Nothing was stored.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "rows[3].company_id: must be a normalised domain", code: invalid_request, field: "rows[3].company_id", request_id: req_01JFV7M2Q8 }
+    Unauthorized:
+      description: No key, or a key that is unknown, expired or revoked.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: Unauthorized, code: unauthorized, field: null, request_id: req_01JFV7M2Q8 }
+    Forbidden:
+      description: The key lacks the scope, or the action needs a signed-in person.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "This key needs the examples:write scope", code: missing_scope, field: null, request_id: req_01JFV7M2Q8 }
+    Conflict:
+      description: The record changed, or the first request with this idempotency key is still running.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "A request with this Idempotency-Key is still running", code: request_in_progress, field: null, request_id: req_01JFV7M2Q8 }
+    TooLarge:
+      description: The body is over the limit.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "The body is over the limit", code: too_large, field: null, request_id: req_01JFV7M2Q8 }
+    IdempotencyKeyReused:
+      description: The same idempotency key came with a different body.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "This Idempotency-Key was used with a different body", code: idempotency_key_reused, field: null, request_id: req_01JFV7M2Q8 }
+    RateLimited:
+      description: Too many requests.
+      headers:
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "Over 120 requests a minute", code: rate_limited, field: null, request_id: req_01JFV7M2Q8 }
+    Unavailable:
+      description: A dependency is down.
+      headers:
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example: { error: "The list cannot be read right now", code: unavailable, field: null, request_id: req_01JFV7M2Q8 }
+
+  schemas:
+    Error:
+      type: object
+      required: [error, code, field, request_id]
+      properties:
+        error: { type: string, description: A sentence a person can read. }
+        code:
+          type: string
+          enum:
+            - invalid_request
+            - idempotency_key_missing
+            - unauthorized
+            - spend_cap_reached
+            - missing_scope
+            - person_required
+            - not_found
+            - conflict
+            - request_in_progress
+            - too_large
+            - idempotency_key_reused
+            - rate_limited
+            - internal
+            - unavailable
+        field: { type: [string, "null"] }
+        request_id: { type: string }
+    NextCursor:
+      type: [string, "null"]
+      description: Null on the last page.
+    Timestamp:
+      type: string
+      format: date-time
+      pattern: "Z$"
+    PersonUid:
+      type: [string, "null"]
+      pattern: "^per_[0-9a-f]{32}$"
+      description: Null when no strong identifier is known. Personal data.
+    CompanyId:
+      type: string
+      maxLength: 253
+      description: The normalised domain.
+    Example:
+      type: object
+      required: [id, name, created_at]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        created_at: { $ref: "#/components/schemas/Timestamp" }
+    WebhookEvent:
+      type: object
+      required: [id, type, timestamp, api_version, source, data]
+      properties:
+        id: { type: string }
+        type: { type: string, pattern: "^[a-z_]+\\.[a-z_]+$" }
+        timestamp: { $ref: "#/components/schemas/Timestamp" }
+        api_version: { const: v1 }
+        source: { type: string, enum: [harbinger, champsets, champbeam, event_scout, data_layer] }
+        data: { type: object, description: Ids and the least detail needed. No message text or addresses. }
+    SuppressionCheckRequest:
+      type: object
+      additionalProperties: false
+      required: [purpose, items]
+      properties:
+        purpose: { type: string, enum: [export, send, ads, whatsapp] }
+        items:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items:
+            type: object
+            additionalProperties: false
+            required: [ref, emails, phones, person_keys]
+            properties:
+              ref: { type: string, minLength: 1, maxLength: 200, description: Unique in the request. }
+              emails: { type: array, maxItems: 10, items: { type: string, maxLength: 320 } }
+              phones: { type: array, maxItems: 10, items: { type: string, maxLength: 50 } }
+              person_keys: { type: array, maxItems: 10, items: { type: string, maxLength: 330 } }
+    SuppressionCheckResponse:
+      type: object
+      required: [purpose, checked_at, valid_until, results]
+      properties:
+        purpose: { type: string, enum: [export, send, ads, whatsapp] }
+        checked_at: { $ref: "#/components/schemas/Timestamp" }
+        valid_until: { $ref: "#/components/schemas/Timestamp" }
+        results:
+          type: array
+          items:
+            type: object
+            required: [ref, status, reason]
+            properties:
+              ref: { type: string }
+              status: { type: string, enum: [clear, suppressed, no_consent, unreadable, nothing_to_check] }
+              reason: { type: [string, "null"], enum: [hard_bounce, do_not_contact, null] }
+    HandoffStatus:
+      type: string
+      enum: [created, updated, unchanged, suppressed, held]
+    SetHandoffResponse:
+      type: object
+      required: [handoff_id, set_id, results]
+      properties:
+        handoff_id: { type: string }
+        set_id: { type: string }
+        results:
+          type: array
+          items:
+            type: object
+            required: [ref, status, company_id, people]
+            properties:
+              ref: { type: string }
+              status: { $ref: "#/components/schemas/HandoffStatus" }
+              company_id: { $ref: "#/components/schemas/CompanyId" }
+              people:
+                type: array
+                items:
+                  type: object
+                  required: [ref, status, person_uid]
+                  properties:
+                    ref: { type: string }
+                    status: { $ref: "#/components/schemas/HandoffStatus" }
+                    person_uid: { $ref: "#/components/schemas/PersonUid" }
