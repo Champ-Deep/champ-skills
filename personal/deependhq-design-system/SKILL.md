@@ -5,6 +5,8 @@ description: "The locked design system for deependhq.com (Deep's personal build-
 
 # deependhq.com Design System
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 The locked design language for deependhq.com, Sreedeep Surapaneni's ("Deep") public build-in-public site. Apply this to every surface of that site, and to any personal-brand surface built in the same language.
 
 ## Before anything else

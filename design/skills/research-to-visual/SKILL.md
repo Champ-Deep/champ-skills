@@ -5,6 +5,8 @@ description: "Entry point for any visual page built from text; routes to one-pag
 
 # Research to Visual
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 Input is text we already researched. Output is ONE self-contained `.html` file a busy reader understands in ninety seconds, on a phone, in light or dark. You do not add research. You find the answer in the text, find the numbers, decide what the reader must do, and give each piece of evidence a visual.
 
 Start from `assets/starter.html` (tokens, verdict block, bars, tick strip, table, option cards, details, motion). Copy it, swap the brand tokens, delete what you do not need. Check your result with `scripts/verify.py` when a browser is available.

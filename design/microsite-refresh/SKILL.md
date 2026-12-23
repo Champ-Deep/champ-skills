@@ -12,6 +12,8 @@ metadata:
 
 # Microsite Refresh
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 Use this for any of Deep's marketing microsites (SellerLedger and the other Champ site properties) built or refreshed through the Champ-Deep `microsite-refresh` plugin: "use the microsite refresh plugin", a site refresh with intake contracts and a handoff build.
 
 ## When to Use

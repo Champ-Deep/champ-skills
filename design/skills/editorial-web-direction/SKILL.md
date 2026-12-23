@@ -5,6 +5,8 @@ description: "Art-direct personal sites, portfolios and hero sections like a mag
 
 # Editorial Web Direction
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 Make a personal site or portfolio look art-directed. The reference point is the editorial portfolio: the name set huge and spaced across a twelve-column grid, thin guide lines you can see, small notes in the margins, one strong image treatment, and a page that reads like a magazine spread instead of a SaaS template.
 
 Use this skill for the composition. Use the brand skill for colours and type (brand locks are absolute), `identity-kit` for marks, `text-art-eggs` for ASCII and braille art, and run `design-trends` as the last pass.

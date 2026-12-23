@@ -59,6 +59,18 @@ not to spend.
 
 ## Step 2: Start from the template library
 
+### First, check the Design Reference Library
+
+Champ's references live in one Notion page, **Design Reference Library**, under Mission Control. Search Notion for that title. It holds the heroes, effects, components, repos, UI libraries and styles Champ has shared, with Champ's verdict, licence limits and a prompt for each named effect.
+
+1. Read the house rules on the page. A newer correction from Champ wins over the copy in this skill.
+2. Query the "Design references" database by **Suits** (product or format), **Type** and **Champ's verdict**. Start with Picked, then Liked, then Wants to try. Leave Turned down alone.
+3. Check **Code reuse** and **Licence** before you copy anything. "Check first" means open the source and read its licence.
+4. Use one showpiece effect per screen.
+5. When Champ shares a new reference, add it there the same day, with Champ's own words. Do not start a second list.
+
+If your Notion connection cannot open the page, carry on with the rules below and say the library was not checked.
+
 The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
 
 | Template | Use for | Default hero |

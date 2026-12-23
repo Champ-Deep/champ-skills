@@ -16,6 +16,8 @@ The working kit is in the Celsus vault at `Other/Skills/lakekit/`: `lakekit.css`
 
 **House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 ## Workflow
 
 1. **Plan the journey before layout.** Pick the scenes: (1) opening, (2) the hero object the visitor can interact with (globe, map, product, dashboard, calculator), (3) content sections, (4) finale. Name the interactive thing in scene 2. A page with no interactive scene still gets scene 1 plus interactive sections.
