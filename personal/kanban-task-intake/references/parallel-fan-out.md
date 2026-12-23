@@ -18,7 +18,10 @@ Deep can make. Steps in the order they run:
    means the fifth one drifts.
 4. **Create with idempotency keys.** `--idempotency-key <family>-<slug>` makes a re-run
    return the existing card instead of duplicating the fan-out, which matters because
-   fan-out is the kind of step that gets repeated after an interruption.
+   fan-out is the kind of step that gets repeated after an interruption. Read the
+   task id field from JSON. If parsing fails, query the board read-only for the
+   exact idempotency key before retrying. Do not extract an id by regex from the
+   whole output: echoed bodies can contain unrelated card ids.
 5. **Gate the review card with `parents` on every build card.** It sits in `todo` and
    promotes itself the moment the last build lands, so nothing waits on a human to start
    the check. Its brief says to re-run each build's proof itself: worker completions are
