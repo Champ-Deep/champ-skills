@@ -23,6 +23,8 @@ Place or experience pages (Champions Club yachts, Champions Island, the Ranch, r
 
 **House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 ## Pipeline
 
 For a new page: `landing-page` builds it (with `frontend-design` for the design system), then `ui-polish`, then `design-trends`, then the `visual-verify` skill as the closing gate. For an existing page: `page-refresh` or `ui-polish`, then `design-trends`, then `visual-verify`. Run only the modes the ask needs; say which ones you skipped and why.
