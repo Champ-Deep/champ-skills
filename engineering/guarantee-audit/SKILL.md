@@ -243,6 +243,8 @@ the author. Run the visual verification gate and open the screenshots.
   `path == "/api/act"` lets `/api/act/`, `//api/act` and `/x` through to it. Read
   the router's fallthrough, allowlist the exact paths the untrusted channel may
   use, and probe a trailing slash and an unknown path with the refused action.
+- **A role-denial claim is proved by a route census as that role, not by the routes the brief named.** Walk every `APIRoute` in the app, call each one as the least-privileged role with real ids filled in (a seeded dataset name), and read every 2xx body. Twin routes serve the same data under two prefixes: one six-role branch gated `GET /api/agent/opportunities` while `GET /api/opportunities` and both `/match` routes still returned up to 200 account records to a buyer, and its own admin-route walk covered only `/api/admin`.
+- **A role migration is also judged against the build you would roll back to.** Read the previous build's legacy-role map and its unknown-role default: if it migrates at start too, a rollback and a re-deploy can ping-pong names into higher roles (viewer to user to analyst). List every such path in the handoff, not only the first one found.
 - **A guard in the route is not a guard in the service.** Any non-HTTP caller
   bypasses it. Check where the refusal actually lives.
 - **Local green is not the deployed system.** A container that boots healthy
