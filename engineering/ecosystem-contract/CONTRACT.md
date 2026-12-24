@@ -14,7 +14,7 @@ Files in this folder:
 
 ## How to read it
 
-- **[Ruled]** means it is one of the rules Deep set on 23 Dec 2026, listed below. Do not change it without him.
+- **[Ruled]** means it is one of the rules Deep set on 23 Dec 2026, listed below, or his ruling of 24 Dec on [starting work on a set](#when-the-owner-starts-work-on-a-set-ruled). Do not change it without him.
 - **[Plan]** means the build plan asked for it in those words. Deep has not ruled on it one by one.
 - **[Proposed Pn]** means this document chose it and Deep has not ruled on it. All of them are listed in section 9. Build to them, and expect that a few may change.
 - "Must" is a requirement. "Should" can be skipped with a reason written in the pull request.
@@ -31,7 +31,7 @@ Files in this folder:
 7. Only Harbinger sends, and only after a person approves.
 8. Scraping runs on the group's own servers.
 
-Account information stays private to its owner. Nothing in this contract may show one user another user's records.
+Account information stays private to its owner. Nothing in this contract may show one user another user's records, with one exception: contact and company details from a list its owner starts work on, as described in [section 7](#when-the-owner-starts-work-on-a-set-ruled).
 
 ### What happens to routes that already exist [Proposed P1]
 
@@ -620,10 +620,24 @@ This passes a finished set from ChampSets to Harbinger. It is optional, and neit
 2. Run its own suppression check again. Never trust the sender's. The rule is the same on both sides: keep only people who come back `clear` or `nothing_to_check`. For anyone else, store nothing and return the check's own status for them.
 3. Match each company on company id, and each person on any person key, for this owner.
 4. Fill blanks only. Never overwrite a value Harbinger already holds. Keep the sources.
-5. Keep every value and source in storage that belongs to the key's owner. If a product shares some person or company records between users, nothing from a handoff may be written to the shared part.
+5. Keep every value and source in storage that belongs to the key's owner. If a product shares some person or company records between users, nothing from a handoff may be written to the shared part when a set is received. What may happen later is in [When the owner starts work on a set](#when-the-owner-starts-work-on-a-set-ruled).
 6. Draft nothing and send nothing. The rows wait until a person starts work on them.
 
 A later request for the same `set.id` updates the same handoff. Leaving a row out does not remove it.
+
+### When the owner starts work on a set [Ruled]
+
+Harbinger keeps one record for each person and company, and its users share those records. When the owner of a set from ChampSets starts a task from it in Harbinger, the people and companies in it may fill those records, exactly as an uploaded list does.
+
+This is how it works. [Proposed P25]
+
+- It happens only when the owner presses the button that starts the task, or the one that adds the set's new people to it. Receiving a set still writes nothing to shared records.
+- Only the details an uploaded list would write: for a person, name, title, email, phone, LinkedIn address and country; for a company, name, domain, industry and place. Fill blanks only, but a phone number from a more certain source may replace a less certain one, as with an uploaded list.
+- Run the suppression check again at that moment, on the details in the set and on the record each person matches. Do this before anything is written about that person. Nobody who is not `clear` or `nothing_to_check` joins the task, and their record does not change.
+- Every other cell, every cell's source, the set itself, tasks, drafts and replies stay with their owner. A new shared record may carry the name of the product it came from.
+- It covers no other handoff and no other product.
+
+Once a detail is in a shared record, other users can see it, and it cannot easily be taken back.
 
 ### Worked example
 
@@ -784,6 +798,7 @@ Everything here is a proposal. The first six matter most, because changing them 
 | P20 | The audit fields, with field names and no values | Store old and new values |
 | P23 | An API key can never approve a draft, only a connection the person signed in to | Let a key approve for its owner |
 | P24 | MCP servers accept 2026-07-28 and 2025-11-25 | Accept only the current version |
+| P25 | What a set may fill in shared records when its owner starts a task, and what stays private | Fill only names and companies |
 | P22 | `openapi.yaml` at the repo root, tested in both directions | |
 
 Questions with no proposal, because they are Deep's to decide:
