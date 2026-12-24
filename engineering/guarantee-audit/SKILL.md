@@ -86,6 +86,7 @@ The probe must exercise the real dependency, not a double (step 4).
 | "one X per Y, asking again returns it" | two HTTP requests behind a `threading.Barrier`, on Postgres too; count rows, vendor calls, 500s, and which row the read route now returns (a check-then-insert left a 0-arm eval that GET served) |
 | "once per pack" via a fixed idempotency key | fail step 2 pre-send, then retry: a key constant per step replays step 1 as `reused` and refuses forever, though pre-send failures are safe to retry |
 | "never exceeds the daily cap" | 10 simulated days, assert the running sum |
+| "restart-safe", "alarm reconciles", "never stuck in working" | halt the instance after every transaction boundary of each operation (1 to N-1, not only the one the brief names), build a fresh instance on the same storage, fire the alarm twice; assert the run left the in-progress state, ledger totals equal, 0 provider calls. One DO ledger passed its after-reserve test while a crash after the final settle (before the run write) stayed `working` forever with no alarm re-armed |
 | "fails closed" when a secret is unset | boot it with the variable absent |
 | "always within active hours" | tick the scheduler at the last hour of the window |
 | "one process per account" | count the processes, not the config |
