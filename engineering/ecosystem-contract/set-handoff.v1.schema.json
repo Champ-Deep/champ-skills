@@ -1,0 +1,380 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Set handoff v1",
+  "description": "One request that passes finished rows from ChampSets to Harbinger. See CONTRACT.md section 7. Two rules cannot be expressed here and must be checked in code: company_id is unique within a request, and a derived source names cells that exist on the same record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "set",
+    "rows"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 1
+    },
+    "set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "finished_at",
+        "row_total"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "The set id in ChampSets. Stable across every request for the set."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Where a person opens the set in ChampSets."
+        },
+        "finished_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "row_total": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Rows being handed over across all requests, after held rows are left out."
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC, ISO 8601, ending in Z."
+    },
+    "company_id": {
+      "type": "string",
+      "maxLength": 253,
+      "pattern": "^(?!www\\.)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$",
+      "description": "The normalised domain. The pattern checks the shape only. Free mail and registrable-domain rules are in CONTRACT.md section 1."
+    },
+    "person_key": {
+      "type": "string",
+      "maxLength": 330,
+      "pattern": "^(li:[^\\sA-Z/?#]+|em:[^\\sA-Z@]+@[^\\sA-Z@]+)$"
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The sender's own row id, echoed back in the response."
+    },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "company_id",
+        "cells"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "company_id": {
+          "$ref": "#/$defs/company_id"
+        },
+        "cells": {
+          "$ref": "#/$defs/company_cells"
+        },
+        "people": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "$ref": "#/$defs/person"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "cells": {
+              "minProperties": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "people"
+          ],
+          "properties": {
+            "people": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "person_keys",
+        "cells"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "person_keys": {
+          "type": "array",
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/person_key"
+          },
+          "description": "Every key known for the person. Empty when only a name is known."
+        },
+        "cells": {
+          "$ref": "#/$defs/cells"
+        }
+      }
+    },
+    "cells": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/cell"
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "sources"
+      ],
+      "properties": {
+        "value": {
+          "description": "Never null and never an empty string. Leave out a cell that has no value.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "url",
+            "fetched_at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "web"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null when the time was never recorded. Never invent one."
+            },
+            "quote": {
+              "type": "string",
+              "maxLength": 500,
+              "description": "The words on the page that support the value."
+            },
+            "level": {
+              "enum": [
+                "cell",
+                "row"
+              ],
+              "default": "cell",
+              "description": "row: the page supports the row, and it is not known to support this exact cell."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name",
+            "fetched_at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "provider"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "fetched_at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null when the time was never recorded. Never invent one."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "name",
+            "at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "upload"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "The uploaded file's name. Null when it was not recorded."
+            },
+            "at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null when the time was never recorded. Never invent one."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "at"
+          ],
+          "properties": {
+            "kind": {
+              "const": "person"
+            },
+            "at": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/timestamp"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null when the time was never recorded. Never invent one."
+            }
+          },
+          "description": "A person typed or corrected the value."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "from"
+          ],
+          "properties": {
+            "kind": {
+              "const": "derived"
+            },
+            "from": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "description": "The cells on the same record that the value was worked out from."
+            }
+          }
+        }
+      ]
+    },
+    "company_cells": {
+      "type": "object",
+      "minProperties": 0,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/cell"
+      },
+      "description": "Facts about the company. Never a person's email or phone. Those go in people. May be empty only when the row has people."
+    }
+  }
+}
