@@ -87,6 +87,13 @@ Each item gets: what I would change, a picture of it (the component sheet crop, 
 
 Approved items only. Branch off `origin/main`, one preview deploy, run the site's release gates (`npm run check`, brand guard, link check, the selftests), run `visual-verify` on the preview at 375 and 1440 in both looks, re-run `audit.mjs` against the preview URL and confirm the finding is gone. Send the preview URL. Production only on his word, through `publish.sh`, then verify live `data.js`.
 
+Brief-writing rules learned on held weeks (W51, W52):
+
+- Write the dash gate with perl, not `grep -nP`: macOS grep has no `-P`, so that scan prints a usage error and an agent reads it as "nothing found". Use `git diff <base>..HEAD | perl -CSD -ne 'print "$.: $_" if /[\x{2013}\x{2014}]/'`.
+- Do not pre-create a separate OUTPUT REVIEW card as a child of a frontend card: the worker protocol then makes the lane `kanban_complete` its own card unreviewed (both W51 builds closed that way). With one frontend card, end it in `kanban_request_review(reviewer="reviewer")` and put the reviewer's OUTPUT REVIEW steps (sheet path, needs_input DECISION) in the same body. With two, pre-create one reviewer card parented on both and say in each body that it is their review.
+- Give the build card a surface Deep reads when its OUTPUT REVIEW blocks: `kanban_wip.py` shelves any blocked card under the desk floor (`sqlite3 ~/.hermes/kanban.db "select min(priority) from (select priority from tasks where status='blocked' order by priority desc limit 15)"`), and a pointer on another shelved card is no surface. Create the card at floor+1, or tell the reviewer to add a TASKS.md row stamped `[kanban:<build card id>]`, never stamped with this planning card: the done-card reconcile ticks the week row as soon as the plan closes. W52's p70 build sat `scheduled` with its pointer on a p186 card that was also shelved under a 196 floor.
+- While a release is held at a pinned head, prove each pick exists at the pin before carding it: render `git archive <pin>` locally next to live and compare the target element's geometry and colours, and prefer a CSS-only change in a hunk no open draft or sibling branch touches.
+
 ## Step 6: log and sync (never skipped)
 
 1. Write `Efforts/Active/DeependHQ Site/Weekly Reviews/YYYY-Www Review.md`: findings, the card with his answers, what shipped with preview and live URLs, what was learned (a port that failed, a component that lied about its licence).
