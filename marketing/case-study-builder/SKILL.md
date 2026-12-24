@@ -137,7 +137,12 @@ publish a MISSING claim or an unverified Tier 1 number. When the user asks you t
 anyway, build around the gap: omit that component from the client-facing piece entirely,
 with no placeholder and no stand-in figure, and move it into an internal
 EVIDENCE-AND-CONSENT-CHECKLIST carrying the questions in the order the people who can
-answer them will be asked: delivery record, account owner, then client contact. Come
+answer them will be asked: delivery record, account owner, then client contact.
+Key that checklist on claims, one row per claim the study would make, stated as the
+source states it (competitor, value and the losing or cancelling account included,
+marked internal and release HOLD), with the named owner a record gives. Generic rows
+("Delivery", "Acceptance") and "omit competitor claims" leave the headline claim
+unverified; omission rules govern the client-facing piece, not the internal checklist. Come
 back to the user with the specific request, for example: "To confirm the open rate
 figure, can Sean pull the delivery report for this campaign?"
 
