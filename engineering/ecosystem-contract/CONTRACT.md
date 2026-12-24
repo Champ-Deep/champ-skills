@@ -440,7 +440,7 @@ webhook-signature: v1,N7tben8Urn/gwlhINA9SqIaJIIoWS2+a46MAdi4MBVQ=
 
 ## 5. Suppression check
 
-Harbinger owns one list of who must not be contacted and what each person agreed to. [Ruled] It serves one route. Every other product calls it before an export that contains people, and Harbinger runs the same check before every send. [Plan] A product that sends campaigns, when it is connected to Harbinger, calls it with purpose `send` for each address just before that email goes out, and also obeys its own opt-outs. [Proposed P26]
+Harbinger owns one list of who must not be contacted and what each person agreed to. [Ruled] It serves a check and a way to [pass on opt-outs](#passing-on-opt-outs-proposed-p27). Every other product calls the check before an export that contains people, and Harbinger runs the same check before every send. [Plan] A product that sends campaigns, when it is connected to Harbinger, calls it with purpose `send` for each address just before that email goes out, and also obeys its own opt-outs. [Proposed P26]
 
 `POST /api/v1/suppressions/check` with the scope `suppressions:check`. It changes nothing.
 
@@ -519,6 +519,59 @@ Content-Type: application/json
 ```
 
 ChampSets exports rows 1 and 4, and tells the person that two rows were left out and why.
+
+### Passing on opt-outs [Proposed P27]
+
+A product that lets people opt out keeps and obeys its own list, and passes each opt-out on to Harbinger. This is what makes rule 4's one list complete.
+
+`POST /api/v1/suppressions` with the scope `suppressions:write` and an `Idempotency-Key`. A key that may only check gets `403`.
+
+| Field | Meaning |
+| --- | --- |
+| `items` | 1 to 100 people |
+| `items[].ref` | The caller's own id for this opt-out, unique in the request |
+| `items[].emails`, `phones`, `person_keys` | As in the check. At least one in total. |
+| `items[].reason` | `unsubscribed` or `complained`. A dead address is not an opt-out, so do not send it here. |
+| `items[].at` | When the person opted out. Send the same time on every retry. |
+
+One result for each item, in the same order:
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `added`: at least one address is newly stopped. `already`: nothing new, or a person at Harbinger corrected this opt-out. `unreadable`: nothing in the item could be read. |
+| `unread` | How many addresses in the item could not be read |
+| `still_in` | Other sending services that already hold this person and that Harbinger cannot stop. Someone must stop the person there. Usually `[]`. |
+
+The rules are:
+
+- It counts for the key's owner and their team, never for other customers. One company must not be able to block a person for all.
+- It covers the person, not only the address, on every channel Harbinger sends on. An address that several people share, or a role address, stops only that address.
+- If the call fails, keep the opt-out and try again until it is accepted. Obey it in your own product from the first moment.
+- Nothing in the API takes an opt-out back. A signed-in person can correct a mistaken one inside Harbinger, and the row and who changed it are kept.
+- Sending the same opt-out again does not undo a correction. One with a later `at` counts as new.
+- The audit row holds a count, never an address.
+
+```http
+POST /api/v1/suppressions HTTP/1.1
+Authorization: Bearer chh_EXAMPLE
+Idempotency-Key: 5d1f6c1e-2f0b-4b0a-9d55-6a1f6b0f3c21
+Content-Type: application/json
+
+{
+  "items": [
+    { "ref": "optout_1", "emails": ["asha@acme.example"], "phones": [], "person_keys": [], "reason": "unsubscribed", "at": "2026-12-24T10:00:00Z" }
+  ]
+}
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "results": [
+    { "ref": "optout_1", "status": "added", "unread": 0, "still_in": [] }
+  ]
+}
+```
 
 ---
 
@@ -800,6 +853,7 @@ Everything here is a proposal. The first six matter most, because changing them 
 | P24 | MCP servers accept 2026-07-28 and 2025-11-25 | Accept only the current version |
 | P25 | What a set may fill in shared records when its owner starts a task, and what stays private | Fill only names and companies |
 | P26 | A connected campaign product checks each address just before its email goes out | Check the whole list once, when the campaign is approved |
+| P27 | An opt-out passed on from another product covers the whole person, for the key owner's team | Stop only that address, or only for the brand they opted out of |
 | P22 | `openapi.yaml` at the repo root, tested in both directions | |
 
 Questions with no proposal, because they are Deep's to decide:
