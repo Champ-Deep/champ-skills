@@ -37,18 +37,15 @@ first; mixing lanes is how advice becomes wrong.
 - **Check both entitlement and capacity on the signed-in account.** Read the live Antigravity catalog for exact model and effort IDs, then read `agy -p /usage --output-format json` for available allowance and reset by pool. A pool label such as `Claude and GPT models` is not a model roster. Count only models that the live catalog lists, and distinguish listed but exhausted from not listed. Recheck both before recommending a fallback after reset. For claims about included billing and permitted invocation, corroborate account evidence against current provider terms and the billing gate in `model-routing`.
 - **Verify Antigravity in the executing profile.** Check `hermes -p <profile> plugins list`, the exact model ID and effective fallback chain before any invocation. Adapters using the same signed-in account do not create separate quota pools. If an adapter comparison is needed and the billing gate passes, use the same live model ID with no fallback and verify the actual route and allowance evidence. Login, discovery and a successful completion alone do not establish included billing.
 - **Treat Antigravity re-sign-in as an account action, not a quota or picker fix.** Check `agy login --status`, then `agy usage` for the signed-in account's allowance and reset. If Deep requests a clean sign-in or account switch, hand him `agy logout && agy login` to run in his own Terminal and have him choose the entitled account in the browser. Logout clears the CLI session used by adapters that rely on `agy`; do not run it on his behalf. Recheck `agy login --status && agy usage` afterward, then verify the exact model in the affected Hermes profile. Re-signing into the same account does not reset its quota. For models missing despite a healthy login, use the picker catalog workflow in `hermes-agent` instead.
+- **When Antigravity works but Hermes falls back, separate account evidence from route evidence.** Check `agy login --status`, `agy models`, and the model's usage pool before asking Deep to sign in again. A listed model with allowance establishes native eligibility, not adapter health, included billing, or permission for third-party inference. Check the failing Desktop profile and thread's saved provider before probing a permitted route. Do not send Deep through another sign-in for a quota, transport, or routing failure; verify that the prompt stays gone after idle and refocus in the affected chat. Use `references/antigravity-hermes-adapter.md`.
+- **Never use a pasted OAuth code or token.** An authorization code such as one starting with `4/0` is a single-use credential for the window that requested it. Do not run it or retry with it. Tell Deep to paste it only into the prompt that asked for it.
 - **Account topology decides visibility.** The consumer Google account holds
   the AI plan, personal Drive, AI Studio, and Antigravity. The Workspace
   account (Deep admins `championsmail.com`) is what Ask Gemini in Chat and
   Workspace agent features search. A folder or file must live on the account
   the agent reads; see `knowledge-tier-boundaries` before syncing anything up.
 
-- **Verify access in the actual client.** Identify the selected provider and
-  exact model before testing. Use the client's own credential status check;
-  a missing credential in a shell does not establish whether the GUI has one.
-  Report the specific client and scope checked, not machine-wide absence. Use
-  `model-api-capability-verification` to distinguish provider reachability
-  from a working feature.
+- **Verify the action Deep can actually take.** Identify the selected provider and exact model and use the client's own credential status check. A native CLI reply, subagent success, or isolated plugin test does not prove that Deep can invoke the same model in his Desktop chat. Report results per exact model and surface, with fallback ruled out. If a quota or credit check stopped the task before submission, report it as untested, not unavailable. Mark staged commands as inactive until the running Desktop gateway registers them and a real invocation returns the expected result.
 
 ## Pitfalls
 
@@ -66,6 +63,10 @@ first; mixing lanes is how advice becomes wrong.
 
 - `references/desktop-gemini-api.md`: scoped credential checks and dry-run
   provider and vision verification for desktop clients, with Freefall CLI usage.
+
+- `references/antigravity-hermes-adapter.md`: layer map when Antigravity
+  models work in the app but fail in Hermes (token filename drift, local
+  subscription gate, attributing repeated sign-in prompts).
 
 - `references/ask-gemini-in-chat.md` — setup gates, entry points, what Ask
   Gemini in Chat can and cannot reach.
