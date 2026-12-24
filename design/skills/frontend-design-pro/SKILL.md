@@ -79,7 +79,8 @@ When the request asks for a style (pop art, neon, stained glass, claymation, gli
 6. Full width on wide screens: no narrow centered column with dead space either side.
 7. The Paddle bar. Would Paddle ship this? Editorial numbers on hairlines, real visuals in every section, responsive details under the pointer. If not, fix before delivery.
 8. Public/indexable pages ship SSR or build-time SSG/prerendered HTML (never a bare CSR SPA) and pass the raw-HTML `curl` SSR/SEO gate in `seo-toolkit/references/ssr-seo-hygiene.md` (first-byte copy, single `<h1>`, unique title/description/canonical, valid JSON-LD, real 404 on unknown slugs, real `<a href>` nav, no accidental `noindex`).
-9. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
+9. No-restyle briefs: a new control that sits beside or replaces an existing one copies that control's full class list and its inline `style` too, not only the classes the brief names. Before handoff, put the old and new screens side by side at one width and check label alignment, width and height, then say "labels centered, same width" (or the difference) in the handoff. A sign-in swap reused `.btn btn-accent` but dropped the legacy button's inline `width: 100%; justifyContent: center`, so the new labels sat left-aligned at every width, the lane's own comparison montage showed it, and it reached Deep as a visual sign-off item.
+10. Brand-world bar (`references/brand-world-2027.md`): art-directed product/offer visuals as branded UI, 4-col desktop / 2-col mobile grids with factual bullet specs where comparing items, and zero door-ambush page-load pop-ups (earned behavioral triggers and context-matched offers only).
 
 ## References
 

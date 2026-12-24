@@ -265,6 +265,10 @@ credential prints the credential, so capture the run, scrub it, and name the
 exposed token for rotation instead of letting it ride into a report or a
 transcript.
 
+## Visual proof is of the shipped bytes and outlives the handoff
+
+A screenshot, page render or bundle comparison proves only the bytes it was taken from. Render the final deliverable itself (the vault DOCX, the final bundle), record its sha256 next to each image, and pass the images in the handoff's `artifacts` parameter, not as paths in metadata. Delete nothing the handoff names until the review is done: a `rm -f p*.png` clean-up before handoff left a document review with three named renders that no longer existed, and a legacy-identity screenshot set taken on one bundle hash had to be re-proved by the reviewer on the different hash that shipped.
+
 ## The printout is not the artifact
 
 Output reaches you through a display layer that can mask PII-shaped tokens
