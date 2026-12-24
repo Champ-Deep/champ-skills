@@ -142,7 +142,11 @@ Key that checklist on claims, one row per claim the study would make, stated as 
 source states it (competitor, value and the losing or cancelling account included,
 marked internal and release HOLD), with the named owner a record gives. Generic rows
 ("Delivery", "Acceptance") and "omit competitor claims" leave the headline claim
-unverified; omission rules govern the client-facing piece, not the internal checklist. Come
+unverified; omission rules govern the client-facing piece, not the internal checklist. For
+the existing-study row, grep the transcript for every "case stud" hit and quote the one
+about this client first, plus any line saying the study is still to be written. State a
+count change as the source gives it: "10 to 7" is a net decline of 3, not "3 lost out of
+10", so gross lost, reduced and new accounts stay open questions. Come
 back to the user with the specific request, for example: "To confirm the open rate
 figure, can Sean pull the delivery report for this campaign?"
 
