@@ -134,6 +134,10 @@ focused suite, restore, record the delta), and push one unmutated control throug
 same harness first: the control proves your harness reproduces green, so a red under
 mutation is the mutation and not a broken copy. One mutation per guard, never a combined
 patch, because a suite red on a combined mutation does not say which guard is unarmed.
+Report every mutation attempted, including ones that stayed green. Name what the fixture
+could not distinguish, and bind the counts to the tested revision. If a later round reruns
+only the targeted control, label the earlier batch as prior-revision evidence rather than
+rolling both runs into a current-head total.
 
 For an inclusive numeric cutoff, seed the exact cutoff on every decision path that uses it, and assert the selected result, not just eligibility in a helper. If the path requires all members of a group to qualify, put each member at the cutoff and make the competing fallback produce a different outcome. For a scoped default, omit one item and choose a scoped value different from the global default. Assert the missing item uses the scoped value. Otherwise `>=` changed to `>` or a scoped lookup replaced by a global fallback can survive a fully green suite. Require each mutation to fail the targeted assertion, then restore the code and rerun it.
 
@@ -521,6 +525,8 @@ Pass `DATABASE_URL` inline on each command, never `export` it: the agent shell p
 Run the full suite at least three times per side on a fresh database each time, and report each run's failure set. A suite whose fixture clears tables with per-test `DELETE` lets Postgres reuse heap space, so a query with no `ORDER BY` returns rows in a different order from run to run, and a `rows[0]` assertion goes red in some runs only (SQLite keeps insertion order, so it never shows). One FK fix lane reported `1047 passed` on its branch from a single run; the reviewer's four runs gave 2 green and 2 red on `test_default_attach_is_a_floor_that_never_detaches`, fixed by `.order_by(DecisionLog.id)`. Before calling a Postgres run green, grep the tests for `.all()` followed by an index assertion and check each has an `order_by`. Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
 
 ## Green lanes are not an integrated pass
+
+A merge's conflict evidence needs every conflicted file, not `git show --cc`. The combined diff hides any file resolved wholly to one side, so a "merge-resolution.diff" built that way left out 3 of 7 conflicted files, and those were the files where main's changes were dropped. For each conflicted file, print `git diff --numstat <main-parent> <merge> -- <f>` and `git diff --numstat <lane-parent> <merge> -- <f>`. If either is empty, that side won outright, so list the other side's hunks from the merge base (`git diff <base> <other-parent> -- <f>`) and say why each one was dropped. Bind every pass count to a sha that was committed when the test ran: `git rev-parse HEAD` plus an empty `git status --short` in the log. Tests run on a dirty tree and committed afterwards are reported as "uncommitted tree, committed as <sha>", never as "at <sha>".
 
 When the work is split across branches, worktrees or parallel workers, each lane goes
 green against its own slice and proves nothing about the seams: a duplicated shared
