@@ -14,7 +14,7 @@ Files in this folder:
 
 ## How to read it
 
-- **[Ruled]** means it is one of the rules Deep set on 23 Dec 2026, listed below, or his ruling of 24 Dec on [starting work on a set](#when-the-owner-starts-work-on-a-set-ruled). Do not change it without him.
+- **[Ruled]** means it is one of the rules Deep set on 23 Dec 2026, listed below, or one of his two rulings of 24 Dec: the campaign part of rule 7, and [starting work on a set](#when-the-owner-starts-work-on-a-set-ruled). Do not change it without him.
 - **[Plan]** means the build plan asked for it in those words. Deep has not ruled on it one by one.
 - **[Proposed Pn]** means this document chose it and Deep has not ruled on it. All of them are listed in section 9. Build to them, and expect that a few may change.
 - "Must" is a requirement. "Should" can be skipped with a reason written in the pull request.
@@ -28,7 +28,7 @@ Files in this folder:
 4. One suppression and consent list, owned by Harbinger. ChampSets checks it at export.
 5. Feedback between products carries data quality only.
 6. Paid lookups go through one gate with one spend cap.
-7. Only Harbinger sends, and only after a person approves.
+7. Harbinger sends personal email, and a person approves each one. A campaign may be sent outside Harbinger only by a product Deep has cleared for it, and only after a signed-in person approves the whole campaign.
 8. Scraping runs on the group's own servers.
 
 Account information stays private to its owner. Nothing in this contract may show one user another user's records, with one exception: contact and company details from a list its owner starts work on, as described in [section 7](#when-the-owner-starts-work-on-a-set-ruled).
@@ -142,7 +142,7 @@ A key is sent as `Authorization: Bearer <key>`. It is shown once and stored as a
 - After the prefix come at least 32 random bytes. Store the SHA-256 of the whole key, the first 12 characters for display, the owner, the scopes, and the created, last used, expiry and revoked times.
 - A key acts as its owner. It sees what the owner sees and nothing more.
 - A scope is `<resource>:read` or `<resource>:write`, such as `sets:read`. The one exception in v1 is `suppressions:check`. A new key has no scopes until a person picks them. [Proposed P6]
-- No scope lets a key send a message, approve a draft or manage keys. Those need a signed-in person. [Ruled that a person approves every send. Keeping API keys out of approving and key management is P23 and P6.]
+- No scope lets a key send a message, approve a draft or a campaign, or manage keys. Those need a signed-in person. [Ruled that a person approves each personal email, and each campaign as a whole. Keeping API keys out of approving and key management is P23 and P6.]
 - Revoking a key takes effect on the next request.
 - An unknown, expired or revoked key gets `401`. Never fall back to a guest view.
 
@@ -294,7 +294,7 @@ With `confirm: true` it runs. The description must tell the agent to show the pr
 
 `confirm` comes from the agent, so it proves nothing about the person. For that reason:
 
-- Sending needs a person's approval inside Harbinger. [Ruled] A tool may approve a draft only when the connection was signed in by that person, never with an API key, and only for one exact version of the draft. [Proposed P23] If the draft changed, the tool refuses.
+- A personal email needs a person's approval inside Harbinger. A campaign needs a signed-in person's approval of the whole campaign, in the product that sends it. [Ruled] A tool may approve a draft only when the connection was signed in by that person, never with an API key, and only for one exact version of the draft. [Proposed P23] If the draft changed, the tool refuses.
 - A tool that spends money also needs a cap in its input, and the spend gate checks it.
 - No tool deletes. Offer `archive` instead.
 
@@ -440,7 +440,7 @@ webhook-signature: v1,N7tben8Urn/gwlhINA9SqIaJIIoWS2+a46MAdi4MBVQ=
 
 ## 5. Suppression check
 
-Harbinger owns one list of who must not be contacted and what each person agreed to. [Ruled] It serves one route. Every other product calls it before an export that contains people, and Harbinger runs the same check before every send. [Plan]
+Harbinger owns one list of who must not be contacted and what each person agreed to. [Ruled] It serves one route. Every other product calls it before an export that contains people, and Harbinger runs the same check before every send. [Plan] A product that sends campaigns, when it is connected to Harbinger, calls it with purpose `send` for each address just before that email goes out, and also obeys its own opt-outs. [Proposed P26]
 
 `POST /api/v1/suppressions/check` with the scope `suppressions:check`. It changes nothing.
 
@@ -799,6 +799,7 @@ Everything here is a proposal. The first six matter most, because changing them 
 | P23 | An API key can never approve a draft, only a connection the person signed in to | Let a key approve for its owner |
 | P24 | MCP servers accept 2026-07-28 and 2025-11-25 | Accept only the current version |
 | P25 | What a set may fill in shared records when its owner starts a task, and what stays private | Fill only names and companies |
+| P26 | A connected campaign product checks each address just before its email goes out | Check the whole list once, when the campaign is approved |
 | P22 | `openapi.yaml` at the repo root, tested in both directions | |
 
 Questions with no proposal, because they are Deep's to decide:
