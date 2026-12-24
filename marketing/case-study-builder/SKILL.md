@@ -144,7 +144,11 @@ marked internal and release HOLD), with the named owner a record gives. Generic 
 ("Delivery", "Acceptance") and "omit competitor claims" leave the headline claim
 unverified; omission rules govern the client-facing piece, not the internal checklist. For
 the existing-study row, grep the transcript for every "case stud" hit and quote the one
-about this client first, plus any line saying the study is still to be written. State a
+about this client first, plus any line saying the study is still to be written. Grep every
+stored transcript page (a long Wispr transcript is split at about 40000 characters), and count
+distinct utterances, not raw hits. Competitor names and deal values stay in the local-only
+note. An ask you route to another lane, card or draft names the case by its restricted
+case ID or its meeting date. State a
 count change as the source gives it: "10 to 7" is a net decline of 3, not "3 lost out of
 10", so gross lost, reduced and new accounts stay open questions. Come
 back to the user with the specific request, for example: "To confirm the open rate
