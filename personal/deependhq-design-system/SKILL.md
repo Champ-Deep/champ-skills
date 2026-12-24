@@ -274,4 +274,6 @@ A heading-only fix leaves hybrids: a Fraunces headline over a green mono kicker 
 
 **A variant switch on a mode-classed wrapper can lose to the scheme rule.** `:root[data-scheme="light"] .mode-editorial { --accent: ... }` in `system.css` has specificity 0,3,0, so a component rule such as `.ea-hero[data-p=b] { --accent: ... }` (0,2,0) silently does nothing in the light scheme while dark looks right. Prove every accent or palette switch by computed colour in both schemes, and treat two variant screenshots with the same sha256 as a failed switch, not a match.
 
+**A scroll-drawn stroke binds to its host's timeline, not its own.** `animation-timeline: view()` on a 12px `::after` tracks only that pseudo, so on a long pull quote (W50, 328 characters) the stroke was still 4.22% clipped with the quote at viewport centre. Name the host's timeline (`.ep-pull { view-timeline-name: --ep-pull }`, then `animation-timeline: --ep-pull` on the pseudo) and keep the range; prove it by reading the pseudo's computed `clip-path` at centre on the longest record, not the shortest.
+
 **Unmounting an island unmounts every effect it ran.** The aquarium island also ran the Encrypted Text decrypt on `[data-v3-encrypted]`. Before you swap an island out of a page, grep it for `querySelector` and carry each page-level effect into the replacement, so Deep's picks keep moving.
