@@ -4,6 +4,8 @@ Shared agent skills for the Champions Group teams. Published for collaborators t
 
 **274 skills** across 10 categories. Start at **[`INDEX.md`](INDEX.md)** for the full searchable list.
 
+New to how Champions works with these skills? **[`KNOWLEDGE-BASE.md`](KNOWLEDGE-BASE.md)** is the team knowledge base as one plain text file: house rules, policies in force, glossary, workflows and tools by job. Hand it to any agent as context. It is shared openly on purpose. Use what helps.
+
 ## Categories
 
 | Category | Folder | What's inside | Count |
