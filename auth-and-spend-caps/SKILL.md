@@ -50,6 +50,7 @@ Decide and write down, in this order:
    explicit company, entity or channel grant. Test the same scope on lists, direct IDs,
    downloads and background jobs. Return the same 404 for missing and out-of-scope
    records so another caller cannot learn which IDs exist.
+6. **Delegated scope.** Keep the current server-owned account grant separate from the allowlist a user selects for their agent. Missing or empty grants authorize no live accounts. On credential issue, reject any requested scope outside the current grant. On every submission and both delegated and manual execution paths, check the target against the current grant before writing records or dispatching. Revoking an account must take effect on the next request without waiting for a credential to expire. Keep fixture-only restrictions separate from live authorization.
 
 ## 2. Auth plumbing
 
@@ -104,6 +105,7 @@ Before freezing the brief, exercise each screen's endpoints over HTTP as the lea
    non-admin on an admin route, a person at a $0 cap, another person's job id, a
    self-service cap raise. For a sign-in migration, use a local verified but uninvited fixture and confirm denial on the identity endpoint, private reads and privileged writes with all unrelated request checks satisfied. Assert no membership or identity-link rows were created. Pair it with an invited fixture that receives the intended role and consumes the invite. A signed-out 401 or an Origin rejection does not verify the admission gate.
    For a flag-based migration, start on the unchanged base, then test the flag unset, each explicit mode, and the switch back on the same disposable database. Assert that an active session survives each transition if promised, expired sessions stay expired regardless of issuer, sign-out revokes sessions on either side of the switch, and users created under the new provider can sign in after rollback with the same app ID. Use the actual admin and browser or mobile clients for the journeys they own (`verification-gate-integrity`, "Name the fixture boundary of every pass"); include a queued write across the switch if the client supports offline work. Raw HTTP checks do not verify persistence or replay in the client.
+   For delegated account scope, pair an authorized control with missing and empty grants, out-of-scope issuance, and a request that was allowed before an account was removed. Reuse the same credential after removal and test submission plus both start paths. Assert denial leaves no new draft, run, charge or outbound call. A fixture refusal based only on the user's selected allowlist does not prove the server grant check exists.
    Check provider readiness before creating records that depend on it. If missing configuration or session issuance can refuse registration, assert the refused attempt leaves no partial account or identity link and the same identity can retry after configuration is restored. A protected-route refusal or a healthy public endpoint cannot prove registration is atomic.
 3. On the deployed URL, signed-out checks only unless Deep approves a paid probe:
    health, sign-in route present, public sign-up refused, signed-out API 401.
