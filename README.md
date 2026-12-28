@@ -2,7 +2,7 @@
 
 Shared agent skills for the Champions Group teams. Published for collaborators to clone and drop into any Claude Code / Cursor / Gemini / agent-skill runtime.
 
-**275 skills** across 10 categories. Start at **[`INDEX.md`](INDEX.md)** for the full searchable list.
+**280 skills** across 10 categories. Start at **[`INDEX.md`](INDEX.md)** for the full searchable list.
 
 New to how Champions works with these skills? **[`KNOWLEDGE-BASE.md`](KNOWLEDGE-BASE.md)** is the team knowledge base as one plain text file: house rules, policies in force, glossary, workflows and tools by job. Hand it to any agent as context. It is shared openly on purpose. Use what helps.
 
@@ -16,7 +16,7 @@ New to how Champions works with these skills? **[`KNOWLEDGE-BASE.md`](KNOWLEDGE-
 | Marketing & Content | `marketing/` | Blog, campaign, SEO, copywriting, social, thought leadership | 42 |
 | Sales & Outreach | `sales/` | REACH, growth showcase, prospecting, negotiation, lead gen, outreach | 15 |
 | Documents & Contracts | `documents/` | NDAs, docs co-authoring, one-pagers, writing quality | 9 |
-| Engineering & Dev | `engineering/` | MCP, testing, frontend build, auth, scraping, codebase tools | 88 |
+| Engineering & Dev | `engineering/` | MCP, testing, frontend build, auth, scraping, codebase tools | 93 |
 | Productivity & Meetings | `productivity/` | Meetings, quizzes, onboarding, interviews, leaderboards | 12 |
 | Science & Research (champ-science plugin) | `science/` | Bio models, literature, figures, Claude Science platform skills | 28 |
 | Personal Ops (champ-science plugin) | `personal/` | Champ's vault, daily start, site ops, agent runtime and workspace skills | 29 |
