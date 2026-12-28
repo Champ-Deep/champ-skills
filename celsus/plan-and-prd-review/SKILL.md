@@ -76,7 +76,11 @@ needs a metric row with a command and an existing source (span name, log field).
 When a band subtracts one timing from another, both ends must be the same event
 (grep the emitter: a stream's first event is often a run-started marker sent
 before any work, so "browser first text minus server first event" books all
-server work as frontend time). And trace the harness's launch path to a 200
+server work as frontend time). Both timers must also start at the same point:
+a browser timer started at submit includes every request the page sends before
+the API call (a new chat's `threads/create` round trip, about 13 ms direct on
+Intent Bot), so list those requests and either time them or name them as
+backend time inside "frontend" F. And trace the harness's launch path to a 200
 before accepting it: a served stack that skips the auth service or the test
 suite's auth stand-in reads "not evaluable" on every run. When a harness reuses
 a test fixture's stubs outside pytest, read what each stub returns: a query stub
