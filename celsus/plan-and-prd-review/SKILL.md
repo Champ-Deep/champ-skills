@@ -66,6 +66,14 @@ industry and three comparable years, while the sibling annex written two minutes
 earlier said no lead report carries industry and three years are not comparable,
 so every rule would read CANNOT READ forever.
 
+Then run each band against the plan's own workload. A ratio whose numerator and
+denominator come from the same measurement, or a share measured with a component
+stubbed out, can decide the band by construction. One speed plan killed a
+frontend rewrite when "backend spans reach 70% of the backend request time" with
+the model mocked (near 100% always), and gated eligibility on a "frontend share
+of time to first answer" that none of its metrics measured. Every term in a band
+needs a metric row with a command and an existing source (span name, log field).
+
 ## Map the requirements to code you already own, first
 
 Before judging the plan's gaps, build the plan's own requirement list against the
