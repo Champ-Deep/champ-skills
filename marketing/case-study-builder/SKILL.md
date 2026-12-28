@@ -137,7 +137,20 @@ publish a MISSING claim or an unverified Tier 1 number. When the user asks you t
 anyway, build around the gap: omit that component from the client-facing piece entirely,
 with no placeholder and no stand-in figure, and move it into an internal
 EVIDENCE-AND-CONSENT-CHECKLIST carrying the questions in the order the people who can
-answer them will be asked: delivery record, account owner, then client contact. Come
+answer them will be asked: delivery record, account owner, then client contact.
+Key that checklist on claims, one row per claim the study would make, stated as the
+source states it (competitor, value and the losing or cancelling account included,
+marked internal and release HOLD), with the named owner a record gives. Generic rows
+("Delivery", "Acceptance") and "omit competitor claims" leave the headline claim
+unverified; omission rules govern the client-facing piece, not the internal checklist. For
+the existing-study row, grep the transcript for every "case stud" hit and quote the one
+about this client first, plus any line saying the study is still to be written. Grep every
+stored transcript page (a long Wispr transcript is split at about 40000 characters), and count
+distinct utterances, not raw hits. Competitor names and deal values stay in the local-only
+note. An ask you route to another lane, card or draft names the case by its restricted
+case ID or its meeting date. State a
+count change as the source gives it: "10 to 7" is a net decline of 3, not "3 lost out of
+10", so gross lost, reduced and new accounts stay open questions. Come
 back to the user with the specific request, for example: "To confirm the open rate
 figure, can Sean pull the delivery report for this campaign?"
 

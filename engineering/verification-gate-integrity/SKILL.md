@@ -134,6 +134,10 @@ focused suite, restore, record the delta), and push one unmutated control throug
 same harness first: the control proves your harness reproduces green, so a red under
 mutation is the mutation and not a broken copy. One mutation per guard, never a combined
 patch, because a suite red on a combined mutation does not say which guard is unarmed.
+Report every mutation attempted, including ones that stayed green. Name what the fixture
+could not distinguish, and bind the counts to the tested revision. If a later round reruns
+only the targeted control, label the earlier batch as prior-revision evidence rather than
+rolling both runs into a current-head total.
 
 For an inclusive numeric cutoff, seed the exact cutoff on every decision path that uses it, and assert the selected result, not just eligibility in a helper. If the path requires all members of a group to qualify, put each member at the cutoff and make the competing fallback produce a different outcome. For a scoped default, omit one item and choose a scoped value different from the global default. Assert the missing item uses the scoped value. Otherwise `>=` changed to `>` or a scoped lookup replaced by a global fallback can survive a fully green suite. Require each mutation to fail the targeted assertion, then restore the code and rerun it.
 
@@ -258,10 +262,16 @@ tracks the shell rather than your change. Re-run with the variable explicitly
 unset before calling such a failure pre-existing: the unset run restores the
 state the test assumes, which makes it the discriminating probe.
 
+Unsetting the variable is not enough when the code calls `load_dotenv()` with no path: `find_dotenv` walks up from the module's folder and loads the first `.env` it meets, and a checkout under `~/.hermes/` finds the profile or Hermes secrets `.env`. Put an empty `.env` at the checkout root (gitignored) before any run, and check the parent chain with `[ -e <dir>/.env ]` per level, never by printing it. One reviewer run loaded a real model key this way, so an env-dependent census passed and a mocked-LLM test failed, and that failure had been approved as "pre-existing on main" from the same leaky setup.
+
 Read that output before you paste it anywhere. An assertion comparing a real
 credential prints the credential, so capture the run, scrub it, and name the
 exposed token for rotation instead of letting it ride into a report or a
 transcript.
+
+## Visual proof is of the shipped bytes and outlives the handoff
+
+A screenshot, page render or bundle comparison proves only the bytes it was taken from. Render the final deliverable itself (the vault DOCX, the final bundle), record its sha256 next to each image, and pass the images in the handoff's `artifacts` parameter, not as paths in metadata. Delete nothing the handoff names until the review is done: a `rm -f p*.png` clean-up before handoff left a document review with three named renders that no longer existed, and a legacy-identity screenshot set taken on one bundle hash had to be re-proved by the reviewer on the different hash that shipped.
 
 ## The printout is not the artifact
 
@@ -476,6 +486,8 @@ same way an unarmed gate does: the report looks healthy in both cases.
 
 For a real-client claim, trace the target's build or asset-copy step to the entrypoint it actually serves, then match that client's requests to the target router before selecting a harness. A second client in the same repo can belong to a different runtime or release branch. Drive the promised transition through the served client and observe client state after reload or reconnect; a raw HTTP fixture can prove the server contract, not the client's storage, renewal or queue behavior. Report the exact client exercised and label every sibling client not run.
 
+For a zero-outbound claim, run the fixture suite with a network guard that records attempted connections as well as refusing them. In Node, preload it with `node --import ./<guard>.mjs --test` so modules cannot capture real transport references first. Cover both `fetch` and the underlying connection path used by HTTP clients. Fail the test process if the attempt count is nonzero, even when application code catches the error. Prove the guard separately with a caught `fetch` and a caught HTTPS attempt to a non-provider target, then require both control processes to exit nonzero. A mocked provider-call log proves which stub was invoked, not that the process made no outbound attempt.
+
 The boundary can be an environment, not just a fixture: when the full application
 cannot start locally (uninstalled runtime deps, no database), a compile check plus a
 pure-function suite proves the logic layer only. Name the unexercised layer (HTTP
@@ -515,6 +527,8 @@ Pass `DATABASE_URL` inline on each command, never `export` it: the agent shell p
 Run the full suite at least three times per side on a fresh database each time, and report each run's failure set. A suite whose fixture clears tables with per-test `DELETE` lets Postgres reuse heap space, so a query with no `ORDER BY` returns rows in a different order from run to run, and a `rows[0]` assertion goes red in some runs only (SQLite keeps insertion order, so it never shows). One FK fix lane reported `1047 passed` on its branch from a single run; the reviewer's four runs gave 2 green and 2 red on `test_default_attach_is_a_floor_that_never_detaches`, fixed by `.order_by(DecisionLog.id)`. Before calling a Postgres run green, grep the tests for `.all()` followed by an index assertion and check each has an `order_by`. Without `LC_ALL` the Homebrew postmaster exits with "became multithreaded during startup". Never point the run at the Postgres already listening on 5432: it holds real data. A reviewer who reads "Postgres not run" in a handoff runs this before the verdict instead of repeating the caveat.
 
 ## Green lanes are not an integrated pass
+
+A merge's conflict evidence needs every conflicted file, not `git show --cc`. The combined diff hides any file resolved wholly to one side, so a "merge-resolution.diff" built that way left out 3 of 7 conflicted files, and those were the files where main's changes were dropped. For each conflicted file, print `git diff --numstat <main-parent> <merge> -- <f>` and `git diff --numstat <lane-parent> <merge> -- <f>`. If either is empty, that side won outright, so list the other side's hunks from the merge base (`git diff <base> <other-parent> -- <f>`) and say why each one was dropped. Bind every pass count to a sha that was committed when the test ran: `git rev-parse HEAD` plus an empty `git status --short` in the log. Tests run on a dirty tree and committed afterwards are reported as "uncommitted tree, committed as <sha>", never as "at <sha>".
 
 When the work is split across branches, worktrees or parallel workers, each lane goes
 green against its own slice and proves nothing about the seams: a duplicated shared

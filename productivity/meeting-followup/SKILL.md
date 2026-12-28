@@ -74,6 +74,7 @@ Following up on a discussion means, in priority order:
   change identity mid-transcript when participants drop off or diarization drifts. Attribute each commitment
   by content (who would plausibly owe it: client side vs ours, which role), cross-check against invite
   attendees, and mark the attribution CONFIRM whenever it changes who owes what.
+- A feature demo is not a commitment to grant access, connect an account, import data, or publish. If a parallel Zoom summary turns the demo into action items and the full transcript does not, annotate the source record and effort entry point with the narrower reading. Before drafting an internal announcement workflow, search by both policy and case-list terms for the existing private plan. A later open HR/title check holds the named announcement, not the reusable communications draft.
 - If the full transcript is about a different meeting than the attached calendar title, retain the recording ID
   and share link, file under the recorded subject, and document the mismatch. Do not infer client attendance,
   commitments, recipients or invitees from the unrelated event. Corroborate internal names independently.

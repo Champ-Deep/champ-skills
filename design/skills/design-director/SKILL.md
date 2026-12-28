@@ -38,7 +38,7 @@ not to spend.
 | Team showcase or summit session (teams prefer slides) | `weekly-team-showcase` | `power-design`, template `decks` (visual deck), `deck-doctor` for review |
 | Deck that ships as one self-contained PDF with drawn diagrams (flows, timelines, dot grids) and no later edits | the brand skill | `references/pdf-deck-as-code.md` for build and gate, `visual-verify` for the look pass |
 | Report people will study | `visual-report-builder` | `viz-kit` |
-| Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
+| Landing page or microsite | `landing-page` or the `microsite-refresh` plugin (`refresh-site`) | `reference-first-landing` (one finished reference, one screenshot round, count hero template), `frontend-design-pro`, `scroll-journey-kit`, `signature-hero`, the Pikvita pattern set below |
 | Landing page for a place or experience (Champions Club yachts, Champions Island, the Ranch, retreats, cruises, clinics) | `film-journey-page` | `landing-page` for the message order, the brand skill |
 | Refresh of an existing page | `page-refresh` | `ui-polish`, `ten-out-of-ten` to score before and after |
 | Product UI, dashboard, internal tool | `frontend-design` | `impeccable`, `dembrandt-ux`, `ui-library-picker`, `apple-design` for motion |

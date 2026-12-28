@@ -5,7 +5,13 @@ description: "Use when driving a browser with a model, not selectors."
 
 # Browser agent automation
 
-A browser agent picks its own actions from what is on the page. That is a different job from scripting selectors against an app you control, and it fails in different ways. This covers the class: stealth engines, decision-model loops, and the verification that makes the results trustworthy.
+A browser agent picks its own actions from what is on the page. That is a different job from scripting selectors against an app you control, and it fails in different ways. This covers decision-model loops, browser and desktop agent setup, and the verification that makes the results trustworthy.
+
+## Private voice control on the Mac
+
+When Deep asks to speak to an agent and have it act locally, treat privacy as a requirement, not a speed tradeoff you can choose for him. Keep speech, screen interpretation, action planning, and any requested spoken reply on-device. Do not silently turn on a cloud Live mode or auto-execution. Check the installed build's actual modes rather than assuming Live, Guide, Dry Run, and Drive use the same providers.
+
+Prove the user path in order: loaded providers, known-audio transcript, real push-to-talk transcript, screen observation, one consented reversible action, and spoken playback if requested. A fixture pass or a listening process is not working voice control. Report what was tested, the unverified steps, and whether the setup survives a new login. Use [local voice control](references/local-voice-control.md) for the native-app checks and the Freefall and whisper.cpp recipe; use the browser build workflow below when implementing an agent, not when configuring an existing app.
 
 For hand-written Playwright against a local webapp you own, use `webapp-testing` instead. For fetching a page that returns 403 or sits behind a bot wall, use `blocked-page-recovery`.
 

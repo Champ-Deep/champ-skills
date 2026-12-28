@@ -20,12 +20,12 @@ Turn recorded audio into text on this machine: a single call, a batch of recordi
 - A client delivery ships call recordings and the work needs what the prospect said: fields, rows, a summary.
 - A meeting recording or upload must become text outside a HyperFrames project.
 
-Don't use for: YouTube URLs (`youtube-content`), a meeting that needs follow-up deliverables (`meeting-followup`), or transcription inside a HyperFrames project (use the `hyperframes` CLI, see below).
+Don't use for: YouTube URLs (`youtube-content`), a meeting that needs follow-up deliverables (`meeting-followup`), transcription inside a HyperFrames project (use the `hyperframes` CLI, see below), or configuring live local speech input for a desktop browsing agent (use `browser-agent-automation`, section Private voice control on the Mac).
 
 ## Which engine
 
 1. **`hyperframes` CLI (`transcribe`, Parakeet, whisper.cpp fallback)** when working inside a HyperFrames project. See the `media-use` skill and its `audio.md` reference file. It is the fastest and most accurate path available here.
-2. **`faster-whisper` under `uv`** for anything outside a HyperFrames project: client call recordings, uploaded voice notes, a folder of mp3s. This is the recipe below.
+2. **`faster-whisper` under `uv`** for batch transcription of recorded files outside a HyperFrames project: client call recordings, uploaded voice notes, a folder of mp3s. This is the recipe below.
 
 ## Recipe
 

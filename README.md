@@ -2,13 +2,15 @@
 
 Shared agent skills for the Champions Group teams. Published for collaborators to clone and drop into any Claude Code / Cursor / Gemini / agent-skill runtime.
 
-**279 skills** across 10 categories. Start at **[`INDEX.md`](INDEX.md)** for the full searchable list.
+**280 skills** across 10 categories. Start at **[`INDEX.md`](INDEX.md)** for the full searchable list.
+
+New to how Champions works with these skills? **[`KNOWLEDGE-BASE.md`](KNOWLEDGE-BASE.md)** is the team knowledge base as one plain text file: house rules, policies in force, glossary, workflows and tools by job. Hand it to any agent as context. It is shared openly on purpose. Use what helps.
 
 ## Categories
 
 | Category | Folder | What's inside | Count |
 |---|---|---|---|
-| Design & Creative | `design/skills/` | UI/UX, frontend design and design pro, decks, visuals, infographics, art | 43 |
+| Design & Creative | `design/skills/` | UI/UX, frontend design and design pro, decks, visuals, infographics, art | 44 |
 | Brand Guidelines | `design/brand-guidelines/` | Official brand systems for Champions Group companies, one skill per brand | 6 |
 | Branded Documents | `branded-docs/` | Print-ready branded PDF documents per company (LakeB2B, Champions Ranch) | 2 |
 | Marketing & Content | `marketing/` | Blog, campaign, SEO, copywriting, social, thought leadership | 42 |

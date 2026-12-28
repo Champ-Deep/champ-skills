@@ -247,6 +247,12 @@ Two economics rules belong in the same change:
   leave it out of the first version. Unclaimed is a decision you can point at and
   switch on later; silently claimed is a budget bug the first batch discovers.
 
+## Separate approval, quote and dispatch for composed operations
+
+1. Read the approved brief and trace the real input parser, preflight quote and adapter dispatch. List the approvals each supported selection requires separately from the provider calls and charges it actually incurs. A prerequisite can apply to an output even when that output never calls or pays for the prerequisite's provider.
+2. Check approvals before quoting, reserving or dispatching. Calculate the quote and receipts from the actual work, not the approval list. Do not put a shared approval inside the branch for an optional companion output: requests that omit that output would skip the check.
+3. Test the smallest valid selection and a mixed selection without the companion output. Omit one approval at a time, keep the others valid, and assert the exact refusal with no reservation or dispatch where applicable. Then grant every approval, assert the quote and exact receipt types, and use a recording transport to prove the companion provider was not called. Keep documentation consistent with that distinction.
+
 ## The deploy lineage is its own reading pass
 
 A repo that ships from a second lineage (an integration branch, a

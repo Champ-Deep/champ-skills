@@ -61,6 +61,17 @@ Also: a stale lease survives. `20260908_193251_2438ec` still held a lease row
 24 days after its process died. Always compare `expires_at > now`, never just
 "a row exists."
 
+## Deep's Claude projects are a second fleet, check them too
+
+Hermes chats are not the only thing running. Deep runs Claude projects (cloud threads plus Claude Code on this Mac over Remote Control) that open and merge pull requests on the same repos, under the same `Champ-Deep` login, so authorship does not tell the two apart. Check before a board reset, before releasing any build card on a product repo, and before trusting a PR or security sheet built earlier in the day. Why: on one day they merged 73 pull requests across seven repos while the board released 27 day old Harbinger UI briefs and held a PR sheet that was already stale.
+
+- Volume and recency: `gh search prs --owner Champ-Deep --created '>=YYYY-MM-DD' --limit 100 --json repository,number,title,state,createdAt`. Branches named `claude/project-thread-*` and a `claude-projects-attribution` comment in the PR body are the project's.
+- What the local sessions are doing: newest files in `~/.claude/projects/*/*.jsonl`. Read the last "This session is being continued" summary (Primary Request, Pending Tasks, Current Work) and the last assistant lines, not the whole log. Redact token-shaped strings before printing.
+- Is one live: `ps` for `Claude.app/Contents/MacOS/Claude` and `claude --args-from-env`. Never print full command lines of desktop apps (`pgrep -lf` dumps thousands of characters of flags).
+- Project threads that only run in the cloud (strategy, planning) leave nothing on disk. Say they were not read rather than guessing their content.
+- Both systems draw on one Claude allowance, so the guard's weekly figure includes the projects' use.
+- A collision is Deep's call: card one ownership decision and park the overlapping build cards under it. Do not pause his projects or the crons yourself.
+
 ## Scan
 
 `~/.hermes/scripts/decision_scan.py` is the scanner (read-only on `state.db`).

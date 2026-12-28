@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-look="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Deep End: hero mockup, the window opens</title>
+<style>
+html,body{background:#10132f;color:#f6eedd;margin:0}
+@font-face{font-family:"Fraunces";font-weight:700 900;font-display:swap;src:url(data:font/woff2;base64,__FRAUNCES__) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,__INTER__) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(data:font/woff2;base64,__MONO__) format("woff2")}
+:root{--bg:#10132f;--bg2:#1c2157;--ink:#f6eedd;--mute:rgba(246,238,221,.72);--acc:#f6b73c;--acc-ink:#1a1405;--w1:#f6eedd;--w2:#f6b73c;--line:rgba(246,238,221,.2);--scene:none;
+  --fs:min(23vh,10.6vw);--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(18px,3.4vw,56px)}
+html[data-look=terminal]{--bg:#080b09;--bg2:#0d1a12;--ink:#e4efe6;--mute:rgba(228,239,230,.7);--acc:#3df07a;--acc-ink:#04140a;--w1:#3df07a;--w2:#e4efe6;--line:rgba(228,239,230,.18);--scene:grayscale(1) sepia(1) hue-rotate(82deg) saturate(2.4) brightness(.85)}
+*{box-sizing:border-box}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+
+.fall{height:240vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 38%,var(--bg2) 0%,var(--bg) 70%);transition:background .5s}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:4px;height:4px;background:var(--acc);opacity:.0;animation:drift var(--d,14s) linear infinite;animation-delay:var(--dl,0s)}
+.dust i:nth-child(3n){background:var(--ink);width:3px;height:3px}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}12%{opacity:.7}88%{opacity:.5}100%{opacity:0;transform:translate(var(--dx,30px),-140px)}}
+
+.nav{position:absolute;z-index:6;left:var(--pad);right:var(--pad);top:18px;display:flex;align-items:center;gap:26px;padding:10px 12px 10px 16px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav b{font:800 21px/1 "Fraunces",serif;display:flex;align-items:center;gap:10px}
+.nav b img{height:34px;width:auto;image-rendering:pixelated}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--mute)}
+.nav nav a{transition:color .2s}.nav nav a:hover{color:var(--ink)}
+.look{display:flex;border:1px solid var(--line)}
+.look button{font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--mute);border:0;height:34px;padding:0 11px;cursor:pointer}
+.look button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;font:500 15px/1 "Inter",sans-serif;border:1px solid transparent;cursor:pointer}
+.btn-acc{background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 0 var(--acc);transition:box-shadow .3s,transform .3s var(--ease)}
+.btn-acc:hover{box-shadow:5px 5px 0 var(--ink);transform:translate(-2px,-2px)}
+
+/* the word and the window */
+.row{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;gap:.05em;font-size:var(--fs);will-change:transform;z-index:2}
+.w{font:800 1em/.8 "Fraunces",serif;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;letter-spacing:-.035em;color:var(--w1);transition:color .5s}
+.w.r{color:var(--w2)}
+.win{position:relative;flex:none;width:3.3em;height:1.86em;overflow:hidden;background:#2b3357;
+  clip-path:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px))}
+.win img{position:absolute;left:50%;top:50%;width:max(100%,3.5em);height:118%;min-width:3.5em;object-fit:cover;object-position:50% 34%;transform:translate(calc(-50% + var(--px,0px)),calc(-50% + var(--py,0px))) scale(1.06);filter:var(--scene);animation:pan 26s ease-in-out infinite alternate}
+@keyframes pan{from{object-position:38% 30%}to{object-position:66% 40%}}
+.win .glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 110%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 70%);mix-blend-mode:screen;animation:lamp 5s ease-in-out infinite}
+@keyframes lamp{50%{opacity:.55}}
+.win .hair{position:absolute;inset:0;background:var(--ink);opacity:0}
+.host{position:absolute;z-index:3;left:50%;top:44%;height:calc(var(--fs)*2.5);width:auto;transform:translate(calc(-50% + var(--hx,0px)),-41%);image-rendering:pixelated;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45));will-change:transform,opacity}
+.chip{position:absolute;z-index:4;left:calc(50% + var(--fs)*.42);top:calc(44% - var(--fs)*1.02);background:var(--ink);color:var(--bg);padding:7px 10px;white-space:nowrap}
+.chip::after{content:"";position:absolute;left:10px;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:rotate(45deg)}
+.chip i{display:inline-block;width:7px;height:7px;background:#2fbf71;margin-right:7px;vertical-align:1px}
+.chip.off i{background:#c96a4a}
+
+.bar{position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,64px);align-items:end}
+.lede{max-width:48ch;font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5;color:var(--mute)}
+.lede strong{color:var(--ink);font-weight:500}
+.tag{color:var(--acc);margin-bottom:12px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:8px}
+.door{display:block;border:1px solid var(--line);padding:13px 16px 14px;background:color-mix(in srgb,var(--bg) 70%,transparent);position:relative;overflow:hidden;transition:border-color .25s}
+.door span{display:block;color:var(--mute);margin-bottom:7px}
+.door strong{font:500 17px/1.2 "Inter",sans-serif;display:flex;justify-content:space-between;gap:10px}
+.door svg{transition:transform .35s var(--ease)}
+.door:hover{border-color:var(--acc)}
+.door:hover svg{transform:translate(3px,-3px)}
+.door.first{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.door.first span{color:inherit;opacity:.75}
+.door.first::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-110%);transition:transform .7s var(--ease)}
+.door.first:hover::before{transform:translateX(110%)}
+.cue{position:absolute;z-index:5;left:50%;bottom:132px;transform:translateX(-50%);color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:8px}
+.cue i{width:4px;height:4px;background:var(--acc);animation:fall 1.6s steps(5) infinite}
+@keyframes fall{to{transform:translateY(22px);opacity:0}}
+
+.land{position:absolute;z-index:5;left:var(--pad);bottom:clamp(28px,7vh,80px);max-width:min(560px,44vw);opacity:0;transform:translateY(24px);pointer-events:none}
+.land h2{font:800 clamp(40px,5.4vw,92px)/.92 "Fraunces",serif;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;letter-spacing:-.035em;margin:12px 0 16px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.land h2 em{font-style:normal;color:var(--acc)}
+.land p{color:#fff;font-size:17.5px;line-height:1.5;max-width:42ch;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.land .btn{margin-top:20px;pointer-events:auto}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(8,9,30,.82) 0%,rgba(8,9,30,.4) 42%,rgba(8,9,30,0) 68%),linear-gradient(0deg,rgba(8,9,30,.6),rgba(8,9,30,0) 40%);opacity:0;pointer-events:none}
+
+.intro .nav{transform:translateY(-160%)}.intro .bar{transform:translateY(140%)}.intro .host,.intro .chip,.intro .cue{opacity:0}
+.nav,.bar{transition:transform 1s var(--ease)}.host,.chip,.cue{transition:opacity .7s}
+
+.notes{background:var(--bg);border-top:1px solid var(--line);padding:clamp(48px,7vw,96px) var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.notes h3{font:500 19px/1.25 "Inter",sans-serif;margin:10px 0 8px}
+.notes p{color:var(--mute);font-size:15.5px;line-height:1.55}
+
+@media (max-width:760px){
+  :root{--fs:min(31vw,15vh)}
+  .fall{height:auto}.stage{position:relative;height:auto;min-height:100svh;padding:92px 0 28px;display:flex;flex-direction:column}
+  .nav nav{display:none}.nav .look{margin-left:auto}.nav .btn{display:none}
+  .row{position:relative;top:auto;transform:none!important;flex-direction:column;gap:.06em;padding:0 18px}
+  .win{width:100%;height:calc((100vw - 36px)/1.75)}
+  .host{left:auto;right:6px;top:calc(92px + var(--fs)*.55);height:calc(var(--fs)*2.15);transform:none!important}
+  .chip{left:28px;right:auto;top:calc(92px + var(--fs)*.86 + 14px)}.chip::after{display:none}
+  .bar{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:1fr;padding:26px 18px 0;margin-top:auto}
+  .doors{grid-template-columns:1fr}.cue,.land,.shade{display:none}
+  .notes{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.win img,.win .glow,.dust i,.cue i{animation:none}.nav,.bar,.host,.chip,.cue{transition:none}}
+</style>
+</head>
+<body>
+<section class="fall" id="fall">
+  <div class="stage intro" id="stage">
+    <div class="dust" id="dust" aria-hidden="true"></div>
+    <header class="nav">
+      <b><img src="data:image/webp;base64,__HOST__" alt="">Deep</b>
+      <nav aria-label="Primary"><a href="https://deependhq.com/pillars.html">Companies</a><a href="https://deependhq.com/toolkit.html">Tools</a><a href="https://deependhq.com/journey.html">Log</a><a href="https://deependhq.com/writing.html">Writing</a><a href="https://deependhq.com/now.html">About</a></nav>
+      <div class="look" role="group" aria-label="Palette"><button type="button" data-l="dusk" aria-pressed="true">Dusk</button><button type="button" data-l="terminal" aria-pressed="false">Terminal</button></div>
+      <a class="btn btn-acc" href="https://scheduler.zoom.us/sreedeep">Book a call</a>
+    </header>
+
+    <h1 class="sr">Sreedeep Surapaneni, Deep. The Deep End.</h1>
+    <div class="row" id="row" aria-hidden="true">
+      <span class="w">DEEP</span>
+      <span class="win" id="win"><img src="data:image/webp;base64,__SCENE__" alt=""><span class="glow"></span><span class="hair" id="hair"></span></span>
+      <span class="w r">END</span>
+    </div>
+    <div class="shade" id="shade"></div>
+    <img class="host" id="host" src="data:image/webp;base64,__HOST__" alt="Pixel art portrait of Deep in a navy bomber jacket">
+    <p class="chip mono" id="chip"><i></i><span>Window open</span></p>
+    <p class="cue mono" id="cue">Scroll to fall in<i></i></p>
+
+    <footer class="bar" id="bar">
+      <div>
+        <p class="mono tag">Go deep. Stay lit.</p>
+        <p class="lede"><strong>Group CMO across twelve companies.</strong> I build the systems behind the growth, and log every weekday in public. Founders: bring one growth problem, leave with a next move and the first step.</p>
+      </div>
+      <div class="doors">
+        <a class="door first" href="https://scheduler.zoom.us/sreedeep"><span class="mono">For founders</span><strong>Book 30 minutes <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.6"/></svg></strong></a>
+        <a class="door" href="https://deependhq.com/toolkit.html"><span class="mono">For operators</span><strong>Open the tools <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.6"/></svg></strong></a>
+        <a class="door" href="https://deependhq.com/journey.html"><span class="mono">For readers</span><strong>Read the log <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7" stroke="currentColor" stroke-width="1.6"/></svg></strong></a>
+      </div>
+    </footer>
+
+    <div class="land" id="land">
+      <p class="mono" style="color:var(--acc)">You are in</p>
+      <h2>Twelve companies. <em>One room.</em></h2>
+      <p>This is where the systems get built, between meetings, from 3 PM to 2 AM. Every weekday goes in the log, misses included.</p>
+      <a class="btn btn-acc" href="https://deependhq.com/pillars.html">Meet all twelve</a>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <div><p class="mono" style="color:var(--acc)">Mockup note 1</p><h3>What stays from the live site</h3><p>The Fraunces wordmark, the pixel host, your own scene art, the three doors and every line of copy. Nothing here is stock media.</p></div>
+  <div><p class="mono" style="color:var(--acc)">Mockup note 2</p><h3>What the new move is</h3><p>The gap between DEEP and END opens into a window on the room. Scroll and you fall through it. Move the pointer and the room shifts behind the host.</p></div>
+  <div><p class="mono" style="color:var(--acc)">Mockup note 3</p><h3>Two palettes to react to</h3><p>Dusk takes its colours from the scene art, for the lofi and cozy direction. Terminal keeps today's green on black. Switch them in the nav.</p></div>
+</section>
+
+<script>
+(function(){
+var d=document,root=d.documentElement,stage=d.getElementById('stage'),row=d.getElementById('row'),win=d.getElementById('win'),host=d.getElementById('host'),chip=d.getElementById('chip'),bar=d.getElementById('bar'),cue=d.getElementById('cue'),land=d.getElementById('land'),shade=d.getElementById('shade'),hair=d.getElementById('hair'),nav=d.querySelector('.nav');
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,small=function(){return innerWidth<=760};
+
+/* pixel dust */
+var dust=d.getElementById('dust'),h='';for(var i=0;i<34;i++){h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(10+Math.random()*90).toFixed(1)+'%;--d:'+(10+Math.random()*14).toFixed(1)+'s;--dl:-'+(Math.random()*20).toFixed(1)+'s;--dx:'+(Math.random()*80-40).toFixed(0)+'px"></i>'}dust.innerHTML=h;
+
+/* palette switch */
+[].forEach.call(d.querySelectorAll('.look button'),function(b){b.addEventListener('click',function(){root.setAttribute('data-look',b.dataset.l);[].forEach.call(d.querySelectorAll('.look button'),function(x){x.setAttribute('aria-pressed',x===b)})})});
+
+/* the working window, 3 PM to 2 AM India time */
+try{var hr=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date());var open=hr>=15||hr<2;chip.classList.toggle('off',!open);chip.querySelector('span').textContent=open?'Window open, 3 PM to 2 AM IST':'Window shut, back at 3 PM IST'}catch(e){}
+
+/* the reveal: hairline, slit, square, window */
+function reveal(){
+  stage.classList.remove('intro');
+  if(reduce||!win.animate)return;
+  var fs=parseFloat(getComputedStyle(row).fontSize);
+  if(small()){win.animate([{clipPath:'inset(50% 0)'},{clipPath:'inset(0 0)'}],{duration:1500,easing:'cubic-bezier(.4,0,.2,1)'});return}
+  var W=win.getBoundingClientRect().width;
+  win.animate([{width:fs*.014+'px',offset:0},{width:fs*.014+'px',offset:.14},{width:fs*.18+'px',offset:.32},{width:fs*1.86+'px',offset:.6},{width:W+'px',offset:1}],{duration:2100,easing:'cubic-bezier(.45,0,.25,1)'});
+  hair.animate([{opacity:1,offset:0},{opacity:1,offset:.14},{opacity:0,offset:.34},{opacity:0,offset:1}],{duration:2100});
+  row.animate([{gap:'.02em'},{gap:'.05em'}],{duration:2100,easing:'ease-out'});
+}
+stage.classList.add('intro');
+if(reduce){stage.classList.remove('intro')}else{
+  host.style.transitionDelay='1.5s';chip.style.transitionDelay='1.9s';cue.style.transitionDelay='2.1s';nav.style.transitionDelay='.9s';bar.style.transitionDelay='1s';
+  (d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){requestAnimationFrame(reveal)});
+}
+
+/* pointer parallax: the room shifts one way, the host the other */
+if(!reduce){stage.addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;win.style.setProperty('--px',(-x*26).toFixed(1)+'px');win.style.setProperty('--py',(-y*14).toFixed(1)+'px');host.style.setProperty('--hx',(x*14).toFixed(1)+'px')})}
+
+/* scroll: fall through the window */
+var fall=d.getElementById('fall'),K=1,ox=0,oy=0;
+function measure(){if(small())return;row.style.transform='translateY(-50%)';var r=win.getBoundingClientRect(),rr=row.getBoundingClientRect();K=Math.max(innerWidth/r.width,innerHeight/r.height)*1.12;ox=r.left+r.width/2-rr.left;oy=r.top+r.height/2-rr.top;row.style.transformOrigin=ox+'px '+oy+'px'}
+function onScroll(){
+  if(small()||reduce)return;
+  var total=fall.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,scrollY/total)),q=Math.min(1,p/.8),e=q*q*(3-2*q),s=1+(K-1)*Math.pow(e,1.6);
+  var drop=(innerHeight*.5-innerHeight*.44)*e;
+  row.style.transform='translateY(calc(-50% + '+drop+'px)) scale('+s+')';
+  var out=Math.max(0,1-p*3.2);nav.style.opacity=Math.max(.0,1-p*2.2);nav.style.pointerEvents=p>.4?'none':'';bar.style.opacity=out;bar.style.pointerEvents=p>.2?'none':'';cue.style.opacity=out;chip.style.opacity=out;
+  host.style.transform='translate(calc(-50% + var(--hx,0px) + '+(innerWidth*.2*e)+'px),calc(-41% + '+(innerHeight*.13*e)+'px)) scale('+(1+.55*e)+')';
+  var inn=Math.max(0,Math.min(1,(p-.8)/.18));land.style.opacity=inn;land.style.transform='translateY('+(24*(1-inn))+'px)';shade.style.opacity=inn;
+}
+addEventListener('resize',function(){measure();onScroll()});
+setTimeout(function(){[nav,bar,host,chip,cue].forEach(function(el){el.style.transition='none'});measure();onScroll();addEventListener('scroll',onScroll,{passive:true})},reduce?0:2300);
+})();
+</script>
+</body>
+</html>

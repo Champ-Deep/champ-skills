@@ -96,6 +96,12 @@ ls "$VAULT_ROOT/Calendar/Daily Notes" && ls "$VAULT_ROOT/Other/.secrets/"
 | daily notes exist, no journey entries | Part B's "nothing to publish" escape hatch fired. Check whether the note had usable material. |
 | `check-gaps` prints nothing but the site is old | The gap is more than 10 days back and has fallen out of the scan window. Widen the window before it becomes permanent. |
 
+### When the daily log is current but essays are stale
+
+1. Fetch live `data.js` and inspect the newest date in `posts` separately from `brand.today_date`. Compare the post date and slug with `content.json` in the vault publisher copy and remote `main` (`gh api repos/Champ-Deep/deependhq-site/contents/content.json?ref=main`). Check active worktrees and draft locations before saying there is nothing waiting for review. A fresh journey proves only the journey path works.
+2. Read the effective `Scheduled/daily-note-recap/SKILL.md` and match its essay trigger to the actual job in `hermes cron list`. Read the archived runs from the first missed due date. Classify each eligible attempt as skipped, failed, authored but held, published, or unknown when evidence is missing. A successful job exit does not prove an optional authoring step ran, and a security hold does not prove a draft exists.
+3. If a weekday-only trigger is dropping missed attempts, propose an elapsed-time check against the newest post so the next eligible run can catch up. Keep the weekly improvement loop as a cadence check, not a second writer. Verify whether the existing publisher carries essay changes before proposing a cron or code change. It does as of Dec 2026: the week 51 essay publish (`1fab636e`, 8 Nov) touched only paths on the `publish-preflight.sh` content allowlist (content.json, data.js, feeds, txt manifests, `*.html`, a new `post/<slug>/index.html`), and every `post/*/index.html` shares one script/link fingerprint, so a new essay passes the content-only path unless code lands in the same publish. Re-check both if the allowlist or the post shell changes. When a restart proposal estimates miss rates from nightly failure counts, check for clustering first: failures run in streaks (4 to 6 Dec, 18 to 20 Dec), so squaring a per-night rate overstates a retry window. Separate approval of the cadence fix, permission to publish under Deep's name, and clearance of any deploy hold. Verify the next approved publication by checking the new slug and date in live data and opening the rendered post.
+
 ## The failure that has already happened once, so check it first
 
 The scheduled task's sandbox stopped mounting the whole vault as one folder. Three things broke at once and none of them errored:
@@ -395,9 +401,17 @@ fields worth adding to the journey-entry schema, live in
 `references/analytics-and-schema.md`. Read it before touching `/api/collect`,
 `analytics.js` or `query-analytics.mjs`, or before proposing a schema change.
 
-The standing rules from those sections: PostHog stays out (the footer says no
-trackers), and new entry fields are always optional so existing entries never
-need migrating.
+The standing rules from those sections: no third-party script tag ever loads
+(PostHog and GA4 exist only as server-side forwarders in `worker/posthog.js` and
+`worker/ga4.js`, off until their secrets are set; /privacy says Google Analytics
+is absent, so GA4 cannot be switched on without rewriting that page), and new
+entry fields are always optional so existing entries never need migrating.
+
+The deploy gate fingerprints file names (auth, token, billing, admin), not
+`worker/` or `wrangler.jsonc`, and it runs only inside `publish.sh`. A clean
+gate or a short AUDIT-REQUIRED list says nothing about Worker changes merged by
+PR: diff `worker/` and `wrangler.jsonc` against the last stamp's `source_ref`
+yourself before calling a release audited.
 
 ## A property and a method with the same name blanked the whole site
 
@@ -489,7 +503,7 @@ because the feature stays silently off until the third one exists.
 | `ingest-shoutouts.mjs` | Orphaned. Nothing calls it. It writes a review queue that is never auto-published, by design. Wire it into a weekly cadence or delete it. |
 | rsync copies `deependhq-next/node_modules` nightly | Hundreds of MB for nothing. `publish.sh` now excludes `node_modules`, `deependhq-next/node_modules`, `**/.next`, `scripts/.prerender-cache`, `scripts/.shots` and `.wrangler`. The excludes are load-bearing: without them the deploy repo gains hundreds of MB every night. |
 | Vault publisher copy far behind main (12 Dec: 196 files, the whole V2 redesign) | Before publish.sh run `gh api repos/Champ-Deep/deependhq-site/commits?sha=main&per_page=6`; a lane-authored commit newer than the last nightly means the rsync --delete would revert it. Fetch main with `gh api repos/.../tarball/main` into scratch (never into the repo dir: an `err.txt` redirect got rsynced in), `diff -rq` it, then `rsync -a --exclude audio/ --exclude .git --exclude node_modules` main onto the vault copy, take main's content.json and re-ingest the day's entry. Only content.json, data.js, feeds, llms/agents/humans/sitemap may then differ. |
-| `publish-preflight.sh` on main prints `unexpected EOF` and exits 0 under macOS bash 3.2 (heredoc inside `$(...)`) | That is not a pass. Run it with `zsh scripts/publish-preflight.sh` and `PUBLISH_SRC=$PWD PREFLIGHT_BASE=<`gh repo clone ... --depth 1` of main, a real git checkout so check-ignore works>`; only a printed PREFLIGHT-OK counts. Without PREFLIGHT_BASE the strict gate holds (AUDIT-REQUIRED on the redesign's workflow files) until a stamp exists. |
+| `publish-preflight.sh` on main prints `unexpected EOF` and exits 0 under macOS bash 3.2 (heredoc inside `$(...)`) | That is not a pass. Never run it under zsh without `PUBLISH_SRC=$PWD`: zsh has no `BASH_SOURCE`, the source path comes out empty and rsync starts copying from `/`. Run it with `zsh scripts/publish-preflight.sh` and `PUBLISH_SRC=$PWD PREFLIGHT_BASE=<`gh repo clone ... --depth 1` of main, a real git checkout so check-ignore works>`; only a printed PREFLIGHT-OK counts. Without PREFLIGHT_BASE the strict gate holds (AUDIT-REQUIRED on the redesign's workflow files) until a stamp exists. |
 | Documentation drift | `PIPELINE.md`, `DEPLOY.md`, the public `Pipeline.jsx`, and two copies of the `daily-note-recap` skill all describe different schedules and deploy targets. Only the vault copy at `Scheduled/daily-note-recap/SKILL.md` is authoritative. Reconcile before debugging by the docs. |
 | Rebuild noise after a deploy | A local `npm run build` regenerates `lastBuildDate` / `Built` stamps across ~40 generated files (feed.xml, every prerendered page). `git checkout -- .` before committing, so the real source diff stays reviewable. |
 
