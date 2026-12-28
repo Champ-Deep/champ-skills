@@ -25,7 +25,7 @@ The current synthesis. Change it only under step 6 of the procedure.
 | 6 | Exercises with a clear start and end, and close on one | The close produces answers he can score next time |
 | 7 | A formula that ends in a number (Oren John, Gustaf Alströmer, David Skok). To teach what drives an outcome, keep the setup fixed and change one input (John Mauriello, Gustaf Alströmer, David Skok) | Gives the room something to repeat and count, and shows which change moved the result |
 | 8 | One short line they can repeat | The line survives the meeting when the slides do not |
-| 9 | End on asks with owners and dates, then invite corrections | Deep's own rule. The model speaker ends on "that is the end of my slides" |
+| 9 | Return to the opening question or contrast (Gustaf Alströmer, Neil Patel, TK Kader), then end on asks with owners and dates and invite corrections | The callback makes the recap answer the opening. The dated asks and invitation to correct are Deep's own rules |
 
 Not copied from any speaker: a pace above about 150 words a minute, political or generation jokes, vendor mentions, a close with no ask.
 
@@ -146,6 +146,38 @@ Append only, newest last. One entry per talk.
   - 5:50 to 6:47 pairs expertise with a check against overconfidence. Share the challenges you see in the industry, ask which one rings true, then tailor the solution to what the buyer confirms.
   - 7:59 to 9:04 defines a clear next step by acting out its convincing lookalike: both sides agree on a day to follow up, but nothing is booked. He then gives a visible pass condition: send the calendar invite and get a positive reply. Leave time in the meeting to do it.
 - Flaws: the claim about seven decision-makers has no named source or denominator in the captions. The advice would be easier to judge with one worked account example. The close sells a training and asks for likes and subscriptions instead of rehearsing the booking move with the audience.
+
+### Alex Hormozi: How I Would Build a Personal Brand in 2027 (If I Had to Start Over)
+
+- Source: YouTube `5rOIS7GHD5Y`, channel Alex Hormozi. Uploaded 2026-10-23. 1,007,454 views when fetched on 2026-12-28. 15 min 56 s.
+- Field: marketing (personal branding).
+- Consumed: full English machine captions. Video not watched.
+- Pace: about 227 words a minute (3,624 caption words).
+- Moves, with timestamps:
+  - 0:00 to 0:21 opens with claimed business and book results, then gives the viewer a three-stage route through what he did and what they can do.
+  - 0:56 to 1:13 flips the same two time spans: six months of content after a decade of experience versus a decade of content after six months of experience. The mirrored sentence makes the order of operations memorable.
+  - 2:40 to 2:56 voices the beginner's objection, then makes the work itself the proof. A documented run of outreach can give the audience something to learn from before there is a trophy to show.
+  - 3:11 to 4:04 varies repetition before defining association in the abstract. A one-off podcast appearance becomes a recurring co-host role, then familiar clothing cues let the audience recognize Steve Jobs before he explains why.
+  - 9:45 to 10:39 runs one decision through three perspectives: a trailer sets a promise, a friend's recommendation reinforces it, and seeing the movie determines whether the promise holds.
+  - 10:48 to 11:30 calls the third stage "defending the belt." The title-holder image makes staying relevant feel like a different job from getting noticed in the first place.
+  - 14:33 to 15:55 asks what to do now, then retells the three stages as a loop with a fresh public goal. The close returns to attention, but gives no small first assignment.
+- Flaws: the revenue and book-launch figures are self-reported. Consumer examples take most of the airtime, and the political example asks the audience to accept a causal claim without evidence in the captions. The lead magnet interrupts stage two. Public stakes are not a substitute for a bounded exercise with an owner and date.
+
+### TK Kader: Go-To-Market Launch Plan For A New SaaS Product
+
+- Source: YouTube `445xxQIT-sQ`, channel TK Kader. Uploaded 2025-03-09. 101,637 views when fetched on 2026-12-28. 30 min 9 s.
+- Field: digital products (SaaS launches and early customer validation).
+- Consumed: full English manual captions. Video not watched.
+- Pace: about 217 words a minute (6,544 caption words).
+- Moves, with timestamps:
+  - 0:00 to 0:44 names Slack and Snowflake, then asks whether winning early users looked like a launch listing and a lifetime deal. The implied answer sets up a contrast before he names the framework.
+  - 3:21 to 6:40 walks through the old plan in founder voice: build, show friends, add another feature, launch. He names the "one more feature trap" after acting it out and describes the spike, drop and flat line it can produce.
+  - 6:49 to 9:24 replaces one sequence with two parallel threads, product building and selling. He narrates one loop from a little code to a customer conversation and back to the build before introducing repeated mini launches.
+  - 12:01 to 14:28 contrasts polite encouragement with a willingness-to-pay question, then gives the first stage an explicit exit condition and tells the audience what to revisit if they miss it.
+  - 17:19 to 20:57 changes the question after the first customers: which buyers and messages recur? A repeatable sales and marketing routine is presented as a way to test that answer before spending to scale it.
+  - 21:33 to 22:18 returns to the big-launch promise and changes its place in the timeline. A splash can still happen, but after there are buyers and proof rather than as a substitute for them.
+  - 26:00 to 27:57 retells the launch from idea to consistent sales to scale, naming the work each stage unlocks before the closing offer.
+- Flaws: the ten-customer benchmark, 3% ready-to-buy estimate and growth claims are not verified targets. The chart of steady growth is an illustration, not a measured comparison. Repeated likes, subscriptions and guide pitches interrupt the lesson, and the closing comment prompt has no owner or date.
 
 ## Watchlist
 
