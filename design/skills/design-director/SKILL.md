@@ -71,7 +71,9 @@ Champ's references live in one Notion page, **Design Reference Library**, under 
 
 If your Notion connection cannot open the page, carry on with the rules below and say the library was not checked.
 
-The library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
+### Then pick a template
+
+The template library holds tested pages with a shared kit of heroes, cards, charts and slides. Gallery: the Template library artifact. Source: `design/template-library/` in champ-skills (shared kit in `src/`, finished pages in `examples/`, see its README).
 
 | Template | Use for | Default hero |
 |---|---|---|
