@@ -78,7 +78,14 @@ When a band subtracts one timing from another, both ends must be the same event
 before any work, so "browser first text minus server first event" books all
 server work as frontend time). And trace the harness's launch path to a 200
 before accepting it: a served stack that skips the auth service or the test
-suite's auth stand-in reads "not evaluable" on every run.
+suite's auth stand-in reads "not evaluable" on every run. When a harness reuses
+a test fixture's stubs outside pytest, read what each stub returns: a query stub
+often targets the suite's own seed collection (not your fixture), a fake stream
+often reads a one-shot iterator that fails on request two, and a module that
+calls `load_dotenv()` reaches a paid model unless every provider key is set
+empty before import. "Fresh clone, no .env" is not that guard: `load_dotenv()`
+walks up parent dirs, and a clone under `~/.hermes/` loads `~/.hermes/.env`,
+which holds a live `OPENROUTER_API_KEY`.
 
 ## Map the requirements to code you already own, first
 
