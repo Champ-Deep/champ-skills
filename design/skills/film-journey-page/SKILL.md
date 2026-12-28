@@ -5,6 +5,8 @@ description: "Builds a landing page for a place or experience (yachts, an island
 
 # Film journey page
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 A place sells on how it feels before anyone reads a word. This template opens with one continuous camera move that the visitor scrolls through, then hands them a postcard, a board of postcards to turn over, a ticket to fill in and a footer of stickers to play with. Champ approved it on the Champions Island page (11 Dec 2026): "this is great now and feels/looks polished". The Champions Club yacht page is the first build of the same pattern.
 
 Build it as one self-contained HTML file with no framework. It works as a private artifact page with its assets beside it, and as a single downloadable .html with every image inlined.

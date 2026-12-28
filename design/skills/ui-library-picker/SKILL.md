@@ -5,6 +5,8 @@ description: Use when a UI needs a component and a library might do it better th
 
 # UI library picker
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 AI builds toasts, drawers, command menus and number animations from scratch, with the same default look every time. The cheapest upgrade to any interface is to stop doing that and use the right library for the job. This skill is the lookup, the order of precedence, and the prompt template.
 
 Sources: Griffin Wooldridge's video on the three types of component library (youtu.be/zsCGS-Yzjnw, 7 Nov 2026), Emil Kowalski's `pick-ui-library` list (MIT, github.com/emilkowalski/skills), and what Champ projects already run. Each row in `registry.json` names its source.

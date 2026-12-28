@@ -6,6 +6,8 @@ license: MIT
 
 # Awwwards Inspiration
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 > **Hermes notes.** The `awwwards` MCP server is already registered in the frontend profile config, so skip any "wire the MCP" step (`claude mcp add ...`). Companion procedures upstream shipped as separate skills; here they are files in this skill. Load one with `skill_view(name="awwwards-inspiration", file_path="references/<name>.md")`:
 > `awwwards-setup` (first-run preferences), `awwwards-motion-study` (record, review and verify motion), `awwwards-section-loop` (rebuild a page section by section with a score gate), `awwwards-doctor` (repair a broken MCP).
 
