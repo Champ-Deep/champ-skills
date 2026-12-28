@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results readout, July to December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Montserrat:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Direction (unslop pass, Dec 2026)
+ Product: a results readout that shows a healthcare SaaS client what six months of outreach booked, and what changes in Q1
+ Character: exact, candid, a little warm
+ World: a filled appointment book, slots on paper that turn into meetings
+ Moments: the booking wall in the hero, one square per meeting; the real email that changed in September
+ Signature: the meeting slot, a small rounded square, and purple means "after the September message" everywhere on the page
+ unslop method by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<style>
+:root{
+ --bg:#f7f4ee;--card:#fdfbf7;--raise:#efe9df;--sunk:#e7e0d4;
+ --ink:#1f1b16;--ink2:#5e554a;--mute:#7b7266;
+ --line:rgba(31,27,22,.08);--line2:rgba(31,27,22,.14);
+ --slot:#d6ccbd;--slot2:#c3b7a5;
+ --a:#6D08BE;--a-ink:#5a06a0;--a-wash:rgba(109,8,190,.07);
+ --pos:#16794a;
+ --e:cubic-bezier(.22,1,.36,1);
+ --f-b:"Montserrat",system-ui,sans-serif;--f-d:"Fraunces",Georgia,serif;--f-m:"IBM Plex Mono",ui-monospace,monospace;
+ --pad:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 15px/22px var(--f-b);-webkit-font-smoothing:antialiased}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.num{font-variant-numeric:tabular-nums}
+.mono{font:400 12px/16px var(--f-m);color:var(--mute)}
+.sec{padding:96px 0}
+.sec h2{font:400 36px/1.15 var(--f-d);letter-spacing:-.01em;max-width:22ch}
+.sec .intro{color:var(--ink2);font-size:16px;line-height:24px;max-width:36rem;margin-top:12px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ic{width:16px;height:16px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.slotmark{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--slot);vertical-align:-1px}
+.slotmark.on{background:var(--a)}
+
+/* Buttons: rectangular, weight 500, one ink fill, one quiet */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:6px;font:500 15px/1 var(--f-b);text-decoration:none;transition:background-color .16s var(--e),color .16s var(--e),transform .12s var(--e),box-shadow .16s var(--e)}
+.btn:active{transform:scale(.98)}
+.btn .ic{transition:transform .16s var(--e)}
+.btn-pri{background:var(--ink);color:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-pri:hover{background:#38312a}
+.btn-pri:hover .ic{transform:translateX(3px)}
+.btn-sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-sec:hover{background:var(--raise)}
+.btn-sec:hover .ic{transform:translateY(2px)}
+.btn.sm{height:36px;padding:0 16px;font-size:14px}
+.tlink{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px var(--f-b);color:var(--ink2);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .2s var(--e),color .16s var(--e)}
+.tlink:hover{color:var(--ink);background-size:100% 1px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:64px;display:flex;align-items:center;gap:32px}
+.nav .logo img{height:28px;width:auto}
+.nav .links{display:flex;gap:24px;margin-left:auto}
+.nav .links a{font-size:14px;color:var(--ink2);text-decoration:none;transition:color .16s var(--e)}
+.nav .links a:hover,.nav .links a[aria-current]{color:var(--ink)}
+
+/* Hero */
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:center;padding:64px 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.hero h1{font:400 clamp(40px,4.4vw,64px)/1.05 var(--f-d);letter-spacing:-.025em;max-width:14ch}
+.hero .sub{font-size:18px;line-height:28px;color:var(--ink2);max-width:34rem;margin-top:24px}
+.hero .who{margin-top:24px}
+.hero .acts{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+
+/* Booking wall, the hero moment */
+.wall{padding:24px;position:relative}
+.wall .wt{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.wall .wt b{font:500 15px/20px var(--f-b)}
+.wall .key{display:flex;gap:16px}
+.wall .key span{display:inline-flex;align-items:center;gap:8px}
+.field{position:relative;margin-top:32px}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--cg,20px);align-items:end;position:relative}
+.col{display:flex;flex-direction:column;align-items:stretch;gap:8px;border-radius:8px;padding:4px;margin:-4px;text-align:left;transition:background-color .16s var(--e)}
+.col .cnt{font:500 12px/16px var(--f-m);color:var(--ink2);transition:color .16s var(--e)}
+.col .grid{display:grid;grid-template-columns:repeat(5,var(--cell,20px));gap:var(--gap,4px);justify-content:start;align-content:end}
+.col .m{font:400 12px/16px var(--f-m);color:var(--mute)}
+.sq{width:var(--cell,20px);height:var(--cell,20px);border-radius:4px;background:var(--slot);opacity:0;transform:translateY(6px) scale(.9);transition:opacity .32s var(--e),transform .32s var(--e),background-color .2s var(--e)}
+.sq.on{background:var(--a)}
+.wall.in .sq{opacity:1;transform:none}
+.cols:hover .col:not(:hover) .sq,.cols.pick .col:not(.sel) .sq{opacity:.35}
+.col:hover,.col.sel{background:var(--a-wash)}
+.col:hover .cnt,.col.sel .cnt{color:var(--ink)}
+.tgt{position:absolute;left:-4px;right:-4px;border-top:1px dashed var(--ink2);pointer-events:none;opacity:.55}
+.tgt span{position:absolute;right:0;top:-20px;background:var(--card);padding:0 4px}
+.mk{position:absolute;top:-8px;bottom:24px;border-left:1px solid var(--line2);pointer-events:none}
+.mk span{position:absolute;left:8px;top:-12px;white-space:nowrap}
+.tip{position:absolute;z-index:5;min-width:184px;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.08);pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .18s var(--e),transform .18s var(--e)}
+.tip.show{opacity:1;transform:none}
+.tip b{display:block;font:500 14px/20px var(--f-b);margin-bottom:4px}
+.tip dl{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:13px;line-height:20px}
+.tip dt{color:var(--ink2)}.tip dd{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Stat cards that turn over */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.st{perspective:1200px;height:212px}
+.st .in{position:relative;height:100%;transition:transform .5s var(--e);transform-style:preserve-3d}
+.st.flip .in{transform:rotateY(180deg)}
+.st .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px;display:flex;flex-direction:column}
+.st .back{transform:rotateY(180deg);background:var(--raise)}
+.st .lab{font-size:14px;line-height:20px;color:var(--ink2);padding-right:40px}
+.st .fig{font:500 40px/1 var(--f-b);letter-spacing:-.02em;margin-top:auto;font-variant-numeric:tabular-nums}
+.st .chg{font-size:13px;line-height:20px;color:var(--ink2);margin-top:12px}
+.st .chg .pos{color:var(--pos)}
+.turn{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--mute);transition:background-color .16s var(--e),color .16s var(--e)}
+.turn:hover{background:var(--raise);color:var(--ink)}
+.back .turn:hover{background:var(--sunk)}
+.rows{margin-top:auto;display:grid;gap:8px}
+.rows>*{display:flex;justify-content:space-between;font-size:14px;line-height:20px;border-top:1px solid var(--line);padding-top:8px}
+.rows>* span{color:var(--ink2)}.rows>* b{font-weight:500;font-variant-numeric:tabular-nums}
+.back p{margin-top:auto;color:var(--ink2);font-size:14px;line-height:22px}
+
+/* Main chart row */
+.duo{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px;margin-top:16px}
+.panel{padding:24px}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ptop .t{font-size:14px;line-height:20px;color:var(--ink2)}
+.ptop .v{font:500 32px/1 var(--f-b);letter-spacing:-.02em;margin-top:12px;font-variant-numeric:tabular-nums}
+.ptop .v small{font:400 13px/20px var(--f-b);color:var(--ink2);letter-spacing:0;margin-left:8px}
+.seg{display:inline-flex;background:var(--raise);border-radius:8px;padding:4px;gap:4px}
+.seg button{height:28px;padding:0 12px;border-radius:6px;font-size:13px;color:var(--ink2);transition:background-color .16s var(--e),color .16s var(--e)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),inset 0 0 0 1px var(--line)}
+.chart{height:320px;margin-top:24px;position:relative}
+.chart svg{width:100%;height:100%;overflow:visible;display:block}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart text{font:400 12px var(--f-m);fill:var(--mute)}
+.chart .ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chart .cx{stroke:var(--line2);stroke-width:1;opacity:0;transition:opacity .16s var(--e)}
+.chart .dt{opacity:0;transition:opacity .16s var(--e)}
+.chart.hov .cx,.chart.hov .dt{opacity:1}
+.chart .tip{min-width:160px}
+.chart path.ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .9s var(--e)}
+.chart.drawn path.ln{stroke-dashoffset:0}
+.ckey{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.ckey span{display:inline-flex;align-items:center;gap:8px}
+.ckey i{width:16px;height:2px;border-radius:1px;background:var(--slot2)}
+.ckey i.on{background:var(--a)}
+.ckey i.dash{background:none;border-top:1px dashed var(--ink2)}
+
+.rank{display:grid;gap:16px;margin-top:24px}
+.rk{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:14px;line-height:20px}
+.rk .b{grid-column:1/-1;height:4px;border-radius:2px;background:var(--raise);overflow:hidden}
+.rk .b i{display:block;height:100%;width:var(--w);background:var(--slot2);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform .7s var(--e)}
+.rk:first-child .b i{background:var(--ink)}
+.rk .v{font-variant-numeric:tabular-nums}
+.vis .rk .b i{transform:scaleX(1)}
+.more{display:grid;grid-template-rows:0fr}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more.open>div>*{animation:rise .32s var(--e)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tog{margin-top:24px;display:inline-flex;align-items:center;gap:8px;font:500 14px/20px var(--f-b);color:var(--ink2);height:32px;padding:0 12px 0 8px;margin-left:-8px;border-radius:6px;transition:background-color .16s var(--e),color .16s var(--e)}
+.tog:hover{background:var(--raise);color:var(--ink)}
+.tog .ic{transition:transform .2s var(--e)}
+.tog[aria-expanded="true"] .ic{transform:rotate(45deg)}
+
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px;margin-top:16px}
+th{font-weight:500;color:var(--ink2);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line)}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th button{display:inline-flex;align-items:center;gap:4px;font-weight:500;color:var(--ink2);transition:color .16s var(--e)}
+th button:hover,th button[data-dir]{color:var(--ink)}
+th button .ic{width:12px;height:12px;opacity:0;transition:opacity .16s var(--e),transform .16s var(--e)}
+th button[data-dir] .ic{opacity:1}
+th button[data-dir="asc"] .ic{transform:rotate(180deg)}
+tbody tr{transition:background-color .16s var(--e)}
+tbody tr:hover{background:var(--raise)}
+
+.chan{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;margin-top:16px;padding:24px;align-items:start}
+.chan .big{font:500 32px/1 var(--f-b);letter-spacing:-.02em;margin-top:12px;font-variant-numeric:tabular-nums}
+.chan .big small{font:400 13px/20px var(--f-b);color:var(--ink2);letter-spacing:0;margin-left:8px}
+.sbar{display:flex;gap:4px;height:12px;margin-top:24px}
+.sbar i{border-radius:3px;background:var(--slot)}
+.sbar i:first-child{background:var(--ink)}
+.sbar i:nth-child(2){background:var(--slot2)}
+.skey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-top:16px;font-size:14px;line-height:20px}
+.skey span{display:flex;align-items:center;gap:8px;color:var(--ink2)}
+.skey span b{margin-left:auto;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.skey i{width:10px;height:10px;border-radius:3px;background:var(--slot)}
+
+/* Story: the email that changed */
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.steps{display:grid;gap:40vh;padding:12vh 0 32vh}
+.step{max-width:30rem;transition:opacity .3s var(--e)}
+.step:not(.cur){opacity:.4}
+.step .n{display:block;margin-bottom:12px}
+.step h3{font:500 20px/28px var(--f-b)}
+.step p{color:var(--ink2);margin-top:8px;font-size:16px;line-height:24px}
+.stick{position:sticky;top:112px;align-self:start}
+.mail{overflow:hidden}
+.mbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--raise)}
+.mbar i{width:10px;height:10px;border-radius:50%;background:var(--sunk)}
+.mbar .mono{margin-left:8px}
+.views{position:relative;min-height:420px}
+.view{position:absolute;inset:0;padding:24px 32px;opacity:0;transform:translateY(8px);transition:opacity .36s var(--e),transform .36s var(--e);pointer-events:none}
+.view.cur{opacity:1;transform:none;pointer-events:auto}
+.hdr{display:grid;grid-template-columns:64px 1fr;gap:8px 16px;font-size:14px;line-height:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.hdr span{color:var(--mute)}
+.subj{font:500 20px/28px var(--f-b);margin-top:24px}
+.body{margin-top:16px;color:var(--ink2);font-size:15px;line-height:24px;display:grid;gap:12px;max-width:52ch}
+.body mark{background:var(--a-wash);color:var(--ink);border-radius:4px;padding:0 4px;box-shadow:inset 0 -2px 0 var(--a)}
+.when{margin-top:24px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.cmp>div{border-radius:12px;padding:20px;background:var(--raise)}
+.cmp>div.on{background:var(--a-wash);box-shadow:inset 0 0 0 1px rgba(109,8,190,.18)}
+.cmp .k{font-size:14px;color:var(--ink2)}
+.cmp .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.cmp .row b{font:500 24px/1 var(--f-b);font-variant-numeric:tabular-nums}
+.cmp .on .row b{color:var(--a-ink)}
+.strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:16px}
+.strip i{width:8px;height:8px;border-radius:2px;background:var(--slot)}
+.strip i.on{background:var(--a)}
+
+/* Plan cards */
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan .st{height:196px}
+.plan .front h3{font:500 20px/28px var(--f-b);margin-top:auto;max-width:18ch}
+.plan .n{display:block}
+
+/* Other programs */
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.pg{padding:24px;text-align:left;width:100%;display:block;transition:background-color .16s var(--e),box-shadow .16s var(--e)}
+.pg:hover{box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.pg .t{display:flex;justify-content:space-between;gap:16px}
+.pg .h3{display:block;font:500 18px/24px var(--f-b)}
+.pg .s{font-size:14px;line-height:20px;color:var(--ink2);margin-top:4px}
+.pg .mini{display:flex;gap:8px;align-items:end;height:64px;margin-top:24px}
+.pg .mini div{flex:1;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:2px}
+.pg .mini i{width:6px;height:6px;border-radius:2px;background:var(--slot)}
+.pg .kv{display:flex;gap:32px;margin-top:24px}
+.pg .kv b{display:block;font:500 24px/1 var(--f-b);font-variant-numeric:tabular-nums}
+.pg .kv span{font-size:13px;line-height:20px;color:var(--ink2)}
+.pg .ex{color:var(--mute);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;transition:background-color .16s var(--e)}
+.pg:hover .ex{background:var(--raise);color:var(--ink)}
+.pg .ex .ic{transition:transform .2s var(--e)}
+.pg[aria-expanded="true"] .ex .ic{transform:rotate(45deg)}
+.pg .more p{color:var(--ink2);font-size:14px;line-height:22px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.pg .more .rows{margin-top:12px}
+
+/* Ask */
+.ask{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding:48px}
+.ask h2{font:400 36px/1.15 var(--f-d);letter-spacing:-.01em}
+.ask p{color:var(--ink2);font-size:16px;line-height:24px;margin-top:12px;max-width:34rem}
+.ask .acts{display:flex;gap:16px;justify-content:flex-end;flex-wrap:wrap}
+.foot{border-top:1px solid var(--line);padding:32px 0 48px;margin-top:96px}
+.foot .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.foot img{height:24px;width:auto}
+.foot .mono:last-child{margin-left:auto}
+
+[data-r]{opacity:0;transform:translateY(8px);transition:opacity .45s var(--e),transform .45s var(--e)}
+[data-r].vis{opacity:1;transform:none}
+
+@media (max-width:1100px){
+ .hero .wrap{grid-template-columns:1fr;gap:48px}
+ .hero{min-height:auto}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .duo,.chan,.story,.ask{grid-template-columns:1fr}
+ .ask .acts{justify-content:flex-start}
+ .plan,.progs{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+ :root{--pad:20px}
+ .nav .links{display:none}
+ .nav .btn{margin-left:auto}
+ .hero{padding:48px 0}
+ .hero h1{font-size:40px}
+ .sec{padding:64px 0}
+ .sec h2,.ask h2{font-size:28px}
+ .wall{padding:16px}
+ .stats{grid-template-columns:1fr}
+ .steps{gap:24px;padding:0}
+ .step:not(.cur){opacity:1}
+ .stick{position:relative;top:0;order:-1}
+ .views{min-height:600px}
+ .view{padding:20px}
+ .cmp{grid-template-columns:1fr}
+ .ask{padding:24px}
+ .chart{height:260px}
+ .skey{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+ <symbol id="i-turn" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-sort" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="LakeB2B">{{LOGO}}</a>
+ <nav class="links" aria-label="Sections"><a href="#results">Results</a><a href="#story">What changed</a><a href="#plan">Q1 plan</a><a href="#other">Other programs</a></nav>
+ <a class="btn btn-pri sm" href="#ask">Book the Q1 review</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <h1>412 meetings with hospital leaders in six months</h1>
+  <p class="sub">The target we set in July was 315. Most of the gain came after September, when the message started with denial rates instead of features.</p>
+  <p class="mono who">US healthcare SaaS client, July to December 2026</p>
+  <div class="acts">
+   <a class="btn btn-pri" href="#ask">Book the Q1 review <svg class="ic"><use href="#i-arrow"/></svg></a>
+   <a class="tlink" href="#results">See the full results</a>
+  </div>
+ </div>
+ <div class="card wall" id="wall">
+  <div class="wt"><b>Meetings booked, one square each</b>
+   <div class="key mono"><span><i class="slotmark"></i>First message</span><span><i class="slotmark on"></i>After 4 September</span></div></div>
+  <div class="field" id="field">
+   <div class="cols" id="cols" role="img" aria-label="Meetings booked per month: July 38, August 44, September 61, October 82, November 90, December 97. Monthly target 53."></div>
+   <div class="tgt mono" id="tgt"><span>Monthly target 53</span></div>
+   <div class="mk mono" id="mk"><span>New message live</span></div>
+   <div class="tip" id="wtip" role="status"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="results" style="padding-top:48px"><div class="wrap">
+ <div class="head" data-r><div><h2>Where the six months landed</h2><p class="intro">Turn any card over for the breakdown behind its number</p></div></div>
+ <div class="stats">
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="lab">Meetings booked</span><span class="fig" data-to="412">412</span><span class="chg"><span class="pos">131%</span> of the 315 target</span><button class="turn" aria-label="Show the breakdown for meetings booked"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="lab">Meetings by quarter</span><div class="rows"><div><span>Q3</span><b>143</b></div><div><span>Q4</span><b>269</b></div><div><span>Took place</span><b>81%</b></div></div><button class="turn" aria-label="Show the number again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="lab">Pipeline created</span><span class="fig" data-to="3.8" data-pre="$" data-suf="M" data-d="1">$3.8M</span><span class="chg">$820K of it in December</span><button class="turn" aria-label="Show the breakdown for pipeline created"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="lab">Pipeline by stage</span><div class="rows"><div><span>Qualified</span><b>$2.1M</b></div><div><span>Proposal</span><b>$1.2M</b></div><div><span>Negotiation</span><b>$0.5M</b></div></div><button class="turn" aria-label="Show the number again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="lab">Reply rate in December</span><span class="fig" data-to="7.2" data-suf="%" data-d="1">7.2%</span><span class="chg"><span class="pos">+1.9 pts</span> vs July</span><button class="turn" aria-label="Show what moved the reply rate"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="lab">What moved it</span><p>The September message led with denial rates, the question most replies had asked about.</p><button class="turn" aria-label="Show the number again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="lab">Cost per meeting in December</span><span class="fig" data-to="184" data-pre="$">$184</span><span class="chg"><span class="pos">$52 less</span> than July</span><button class="turn" aria-label="Show cost per meeting by channel"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="lab">Cost per meeting by channel</span><div class="rows"><div><span>Email</span><b>$142</b></div><div><span>LinkedIn</span><b>$198</b></div><div><span>Calls</span><b>$236</b></div></div><button class="turn" aria-label="Show the number again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+ </div>
+
+ <div class="duo">
+  <div class="card panel" data-r>
+   <div class="ptop"><div><span class="t" id="ct">Pipeline created per month</span><div class="v" id="cv">$820K<small>in December</small></div></div>
+    <div class="seg" role="group" aria-label="Choose the measure"><button aria-pressed="true" data-k="p">Pipeline</button><button aria-pressed="false" data-k="m">Meetings</button><button aria-pressed="false" data-k="r">Reply rate</button></div></div>
+   <div class="chart" id="chart"></div>
+   <div class="ckey mono"><span><i></i>First message</span><span><i class="on"></i>After 4 September</span><span id="tkey" hidden><i class="dash"></i>Monthly target</span></div>
+  </div>
+  <div class="card panel" data-r id="segs">
+   <span class="t" style="font-size:14px;color:var(--ink2)">Booking rate by segment</span>
+   <div class="rank">
+    <div class="rk"><span>Revenue cycle</span><span class="v">11.4%</span><span class="b"><i style="--w:100%"></i></span></div>
+    <div class="rk"><span>Clinical operations</span><span class="v">8.7%</span><span class="b"><i style="--w:76%"></i></span></div>
+    <div class="rk"><span>Hospital IT</span><span class="v">5.7%</span><span class="b"><i style="--w:50%"></i></span></div>
+    <div class="rk"><span>Finance</span><span class="v">3.8%</span><span class="b"><i style="--w:33%"></i></span></div>
+   </div>
+   <button class="tog" aria-expanded="false" aria-controls="segmore"><svg class="ic"><use href="#i-plus"/></svg>Show the table</button>
+   <div class="more" id="segmore"><div><table><thead><tr><th>Segment</th><th class="n">Accounts</th><th class="n">Meetings</th></tr></thead><tbody><tr><td>Revenue cycle</td><td class="n">1,520</td><td class="n">173</td></tr><tr><td>Clinical operations</td><td class="n">1,310</td><td class="n">114</td></tr><tr><td>Hospital IT</td><td class="n">1,480</td><td class="n">84</td></tr><tr><td>Finance</td><td class="n">1,080</td><td class="n">41</td></tr></tbody></table></div></div>
+  </div>
+ </div>
+
+ <div class="card chan" data-r>
+  <div><span class="t" style="font-size:14px;color:var(--ink2)">Meetings by channel</span><div class="big">196<small>from email, the largest share</small></div>
+   <div class="sbar" aria-hidden="true"><i style="flex:196"></i><i style="flex:121"></i><i style="flex:64"></i><i style="flex:31"></i></div>
+   <div class="skey"><span><i style="background:var(--ink)"></i>Email<b>196</b></span><span><i style="background:var(--slot2)"></i>Calls<b>121</b></span><span><i></i>LinkedIn<b>64</b></span><span><i></i>Event follow up<b>31</b></span></div>
+  </div>
+  <div><table id="ctable"><thead><tr><th><button data-c="0">Channel<svg class="ic"><use href="#i-sort"/></svg></button></th><th class="n"><button data-c="1">Meetings<svg class="ic"><use href="#i-sort"/></svg></button></th><th class="n"><button data-c="2">Took place<svg class="ic"><use href="#i-sort"/></svg></button></th><th class="n"><button data-c="3">Cost each<svg class="ic"><use href="#i-sort"/></svg></button></th></tr></thead>
+   <tbody><tr><td>Email</td><td class="n" data-s="196">196</td><td class="n" data-s="78">78%</td><td class="n" data-s="142">$142</td></tr><tr><td>Calls</td><td class="n" data-s="121">121</td><td class="n" data-s="91">91%</td><td class="n" data-s="236">$236</td></tr><tr><td>LinkedIn</td><td class="n" data-s="64">64</td><td class="n" data-s="72">72%</td><td class="n" data-s="198">$198</td></tr><tr><td>Event follow up</td><td class="n" data-s="31">31</td><td class="n" data-s="84">84%</td><td class="n" data-s="210">$210</td></tr></tbody></table>
+   <p class="mono" style="margin-top:12px">Sort by any column</p></div>
+ </div>
+</div></section>
+
+<section class="sec" id="story" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <div class="head" data-r><div><h2>What changed in September</h2><p class="intro">Same account list, same team. The first lines of the email changed.</p></div></div>
+ <div class="story">
+  <div class="steps" id="steps">
+   <div class="step cur"><span class="mono n">July</span><h3>The first message led with features</h3><p>It listed what the platform automates. People replied, but few of them booked a call.</p></div>
+   <div class="step"><span class="mono n">August</span><h3>The replies kept asking one thing</h3><p>Before agreeing to a call, most people who wrote back asked what the product would do for their denial rate.</p></div>
+   <div class="step"><span class="mono n">4 September</span><h3>The new message opened with that question</h3><p>Meetings went from 44 in August to 61 in September, then kept climbing.</p></div>
+   <div class="step"><span class="mono n">December</span><h3>The pace held to the end</h3><p>97 meetings in December, against a monthly target of 53.</p></div>
+  </div>
+  <div class="stick">
+   <div class="card mail">
+    <div class="mbar"><i></i><i></i><i></i><span class="mono" id="mlab">Sent, July sequence, step 1</span></div>
+    <div class="views">
+     <div class="view cur">
+      <div class="hdr"><span>From</span><div>Priya Raman, LakeB2B</div><span>To</span><div>Dana Whitfield, Director of Revenue Cycle</div></div>
+      <p class="subj">Cutting manual work in your billing team</p>
+      <div class="body"><p>Hi Dana,</p><p>Our platform automates claim scrubbing, eligibility checks and payment posting, so your billing team spends less time on manual work.</p><p>Would you be open to a 30 minute demo next week?</p></div>
+      <div class="when"><span class="mono">July and August</span><div class="strip" data-n="82"></div></div>
+     </div>
+     <div class="view">
+      <div class="hdr"><span>From</span><div>Dana Whitfield</div><span>To</span><div>Priya Raman, LakeB2B</div></div>
+      <p class="subj">Re: Cutting manual work in your billing team</p>
+      <div class="body"><p>Hi Priya,</p><p>Before a demo, <mark>what does this actually do for our denial rate?</mark> That is the number my CFO asks me about every month.</p><p>Dana</p></div>
+      <p class="mono when">One reply of many that asked the same question</p>
+     </div>
+     <div class="view">
+      <div class="hdr"><span>From</span><div>Priya Raman, LakeB2B</div><span>To</span><div>Dana Whitfield, Director of Revenue Cycle</div></div>
+      <p class="subj">Denials at Northside last quarter</p>
+      <div class="body"><p>Hi Dana,</p><p><mark>How many claims did Northside see denied on the first pass last quarter?</mark> Most revenue cycle leaders we speak with want that number down before anything else.</p><p>If it is on your list too, I can show you where the biggest causes usually sit, in 20 minutes.</p></div>
+      <div class="when"><span class="mono">September to December</span><div class="strip on" data-n="330"></div></div>
+     </div>
+     <div class="view">
+      <p class="subj" style="margin-top:0">Two messages, same accounts</p>
+      <div class="cmp">
+       <div><span class="k">First message, July and August</span><div class="row"><span>Reply rate</span><b>5.5%</b></div><div class="row"><span>Meetings</span><b>82</b></div><div class="row"><span>Per month</span><b>41</b></div></div>
+       <div class="on"><span class="k">New message, September to December</span><div class="row"><span>Reply rate</span><b>6.9%</b></div><div class="row"><span>Meetings</span><b>330</b></div><div class="row"><span>Per month</span><b>83</b></div></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" id="plan"><div class="wrap">
+ <div class="head" data-r><div><h2>Three changes we would make in Q1</h2><p class="intro">Turn a card over for the reason behind it</p></div></div>
+ <div class="plan">
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="mono n">1</span><h3>Rewrite the finance message</h3><button class="turn" aria-label="Show the reason for rewriting the finance message"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="mono n">Why</span><p>Finance books at 3.8%, a third of the best segment, and still gets the first message.</p><button class="turn" aria-label="Show the change again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="mono n">2</span><h3>Move budget from LinkedIn to calls</h3><button class="turn" aria-label="Show the reason for moving budget to calls"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="mono n">Why</span><p>91% of meetings booked by phone took place, against 72% for LinkedIn.</p><button class="turn" aria-label="Show the change again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+  <div class="st" data-r><div class="in">
+   <div class="face card front"><span class="mono n">3</span><h3>Add Texas and Ohio</h3><button class="turn" aria-label="Show the reason for adding Texas and Ohio"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+   <div class="face card back"><span class="mono n">Why</span><p>Both states are thin on today&#39;s target list, and both have large hospital networks.</p><button class="turn" aria-label="Show the change again"><svg class="ic"><use href="#i-turn"/></svg></button></div>
+  </div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="other" style="padding-top:0"><div class="wrap">
+ <div class="head" data-r><div><h2>Three programs like this one</h2><p class="intro">Open a program for what drove it</p></div></div>
+ <div class="progs">
+  <button class="card pg" aria-expanded="false" data-r data-m="38,44,61,82,90,97" data-from="2">
+   <span class="t"><span><span class="h3">US healthcare SaaS</span><span class="s">Revenue cycle software, six months</span></span><span class="ex"><svg class="ic"><use href="#i-plus"/></svg></span></span>
+   <span class="mini"></span>
+   <span class="kv"><span><b>412</b><span>Meetings</span></span><span><b>$3.8M</b><span>Pipeline</span></span></span>
+   <span class="more"><span><p>A second message built around denial rates took meetings from 38 to 97 a month on the same account list.</p><span class="rows"><span><span>Reply rate</span><b>7.2%</b></span><span><span>Cost per meeting</span><b>$184</b></span></span></span></span>
+  </button>
+  <button class="card pg" aria-expanded="false" data-r data-m="30,41,52,63" data-from="1">
+   <span class="t"><span><span class="h3">APAC fintech</span><span class="s">Payments platform, four months</span></span><span class="ex"><svg class="ic"><use href="#i-plus"/></svg></span></span>
+   <span class="mini"></span>
+   <span class="kv"><span><b>186</b><span>Meetings</span></span><span><b>$1.4M</b><span>Pipeline</span></span></span>
+   <span class="more"><span><p>Local language sequences in three markets doubled reply rates against the English only start.</p><span class="rows"><span><span>Reply rate</span><b>9.1%</b></span><span><span>Markets</span><b>3</b></span></span></span></span>
+  </button>
+  <button class="card pg" aria-expanded="false" data-r data-m="32,41,50,56,62" data-from="2">
+   <span class="t"><span><span class="h3">EU manufacturing</span><span class="s">Industrial software, five months</span></span><span class="ex"><svg class="ic"><use href="#i-plus"/></svg></span></span>
+   <span class="mini"></span>
+   <span class="kv"><span><b>241</b><span>Meetings</span></span><span><b>$2.2M</b><span>Pipeline</span></span></span>
+   <span class="more"><span><p>Calls into plant managers booked a third of all meetings at the lowest cost per meeting of the program.</p><span class="rows"><span><span>Reply rate</span><b>6.0%</b></span><span><span>Countries</span><b>5</b></span></span></span></span>
+  </button>
+ </div>
+ <p class="mono" style="margin-top:16px">Purple squares in each program mark the months after its main change</p>
+</div></section>
+
+<section id="ask"><div class="wrap">
+ <div class="card ask" data-r>
+  <div><h2>Review the Q1 plan together</h2><p>Thirty minutes, with the three changes above as the agenda. We bring the finance message draft.</p></div>
+  <div class="acts"><a class="btn btn-sec" href="#plan">See the plan again <svg class="ic"><use href="#i-down"/></svg></a><a class="btn btn-pri" href="#ask">Book the Q1 review <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+ </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">{{LOGO_FOOT}}<span class="mono">Results readout, December 2026</span><span class="mono">Template with sample figures</span></div></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const M=['Jul','Aug','Sep','Oct','Nov','Dec'],MF=['July','August','September','October','November','December'];
+const meet=[38,44,61,82,90,97],pipe=[380000,520000,610000,690000,780000,820000],rr=[5.3,5.6,6.4,6.9,7.0,7.2],TARGET=53,FROM=2;
+const money=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'K';
+
+/* Booking wall */
+const wall=$('#wall'),cols=$('#cols'),field=$('#field'),tip=$('#wtip');
+const PER=5;
+function buildWall(){
+ const w=cols.clientWidth||700, cg=w<520?10:20, colW=(w-cg*5)/6, gap=w<520?2:4;
+ let cell=Math.floor((colW-gap*(PER-1))/PER); cell=Math.max(6,Math.min(cell,22));
+ cols.style.setProperty('--cg',cg+'px');cols.style.setProperty('--cell',cell+'px');cols.style.setProperty('--gap',gap+'px');
+ cols.innerHTML='';
+ meet.forEach((n,i)=>{
+  const b=document.createElement('button');b.className='col';b.type='button';b.dataset.i=i;
+  b.setAttribute('aria-label',`${MF[i]}: ${n} meetings`);
+  let sq='';for(let k=0;k<n;k++){sq+=`<i class="sq${i>=FROM?' on':''}" style="transition-delay:${RM?0:Math.min(900,i*120+Math.floor(k/PER)*28)}ms"></i>`}
+  b.innerHTML=`<span class="cnt">${n}</span><span class="grid">${sq}</span><span class="m">${M[i]}</span>`;
+  // fill from the bottom: reverse visual order with flex
+  const g=$('.grid',b);g.style.display='flex';g.style.flexWrap='wrap-reverse';g.style.width=(cell*PER+gap*(PER-1))+'px';g.style.gap=gap+'px';
+  cols.appendChild(b);
+ });
+ const unit=cell+gap, base=$('.grid',cols).getBoundingClientRect().bottom, top=field.getBoundingClientRect().top;
+ const rows=Math.ceil(TARGET/PER);
+ const tgtY=base-top-(TARGET/PER)*unit+gap;
+ $('#tgt').style.top=tgtY+'px';
+ const c1=cols.children[1].getBoundingClientRect(),c2=cols.children[2].getBoundingClientRect(),fl=field.getBoundingClientRect();
+ $('#mk').style.left=((c1.right+c2.left)/2-fl.left)+'px';
+ void rows;
+}
+function showTip(i){
+ const c=cols.children[i];if(!c)return;
+ tip.innerHTML=`<b>${MF[i]} 2026</b><dl><dt>Meetings</dt><dd>${meet[i]}</dd><dt>Pipeline</dt><dd>${money(pipe[i])}</dd><dt>Reply rate</dt><dd>${rr[i].toFixed(1)}%</dd><dt>Message</dt><dd>${i>=FROM?'New':'First'}</dd></dl>`;
+ const r=c.getBoundingClientRect(),f=field.getBoundingClientRect(),tw=200;
+ let x=r.left-f.left+r.width/2-tw/2;x=Math.max(0,Math.min(x,f.width-tw));
+ tip.style.left=x+'px';tip.style.width=tw+'px';
+ const g=$('.grid',c).getBoundingClientRect();
+ tip.style.top=Math.max(-8,(g.top-f.top)-150)+'px';
+ tip.classList.add('show');
+}
+function hideTip(){tip.classList.remove('show')}
+cols.addEventListener('mouseover',e=>{const c=e.target.closest('.col');if(c)showTip(+c.dataset.i)});
+cols.addEventListener('mouseleave',()=>{if(!cols.classList.contains('pick'))hideTip()});
+cols.addEventListener('focusin',e=>{const c=e.target.closest('.col');if(c)showTip(+c.dataset.i)});
+cols.addEventListener('focusout',()=>{if(!cols.classList.contains('pick'))hideTip()});
+cols.addEventListener('click',e=>{const c=e.target.closest('.col');if(!c)return;const was=c.classList.contains('sel');$$('.col',cols).forEach(x=>x.classList.remove('sel'));if(was){cols.classList.remove('pick');hideTip()}else{c.classList.add('sel');cols.classList.add('pick');showTip(+c.dataset.i)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cols.classList.remove('pick');$$('.col',cols).forEach(x=>x.classList.remove('sel'));hideTip()}});
+buildWall();
+requestAnimationFrame(()=>requestAnimationFrame(()=>wall.classList.add('in')));
+
+/* Reveal on scroll, and number tweens */
+const tween=el=>{const to=+el.dataset.to,d=+(el.dataset.d||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM||!to)return;const t0=performance.now(),D=900;const f=n=>{const p=Math.min(1,(n-t0)/D),e=1-Math.pow(1-p,3);el.textContent=pre+(to*e).toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('vis');$$('.fig[data-to]',el).forEach(tween);if(el.id==='segs')el.classList.add('vis');io.unobserve(el)}),{threshold:.2});
+$$('[data-r]').forEach((el,i)=>{el.style.transitionDelay=RM?'0ms':((i%4)*50)+'ms';io.observe(el)});
+
+/* Cards that turn over */
+$$('.turn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const st=b.closest('.st');const on=st.classList.toggle('flip');const faces=$$('.face',st);faces[0].setAttribute('aria-hidden',on);faces[1].setAttribute('aria-hidden',!on);$$('.turn',st).forEach(t=>t.tabIndex=-1);const tgt=$('.turn',faces[on?1:0]);tgt.tabIndex=0;setTimeout(()=>tgt.focus({preventScroll:true}),RM?0:250)}));
+$$('.st').forEach(st=>{const f=$$('.face',st);f[1].setAttribute('aria-hidden','true');$('.turn',f[1]).tabIndex=-1});
+
+/* Main chart */
+const chart=$('#chart');const DS={
+ p:{v:pipe,f:money,title:'Pipeline created per month',big:'$820K',small:'in December',ticks:[0,250000,500000,750000,1000000]},
+ m:{v:meet,f:v=>String(v),title:'Meetings booked per month',big:'97',small:'in December, target 53',ticks:[0,25,50,75,100],target:TARGET},
+ r:{v:rr,f:v=>v.toFixed(1)+'%',title:'Reply rate per month',big:'7.2%',small:'in December, 5.3% in July',ticks:[0,2,4,6,8]}};
+let cur='p';
+function mono(xs,ys){const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){const t=3/Math.sqrt(s);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}let p=`M${xs[0]},${ys[0]}`;for(let i=0;i<n-1;i++){const h=(xs[i+1]-xs[i])/3;p+=` C${xs[i]+h},${ys[i]+m[i]*h} ${xs[i+1]-h},${ys[i+1]-m[i+1]*h} ${xs[i+1]},${ys[i+1]}`}return p}
+function drawChart(k,anim){
+ const D=DS[k],W=chart.clientWidth||700,H=chart.clientHeight||320,L=56,R=16,T=12,B=32,iw=W-L-R,ih=H-T-B,mx=D.ticks[D.ticks.length-1];
+ const X=i=>L+iw*i/5,Y=v=>T+ih*(1-v/mx);
+ const xs=D.v.map((_,i)=>X(i)),ys=D.v.map(Y),path=mono(xs,ys);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${D.title}: ${D.v.map((v,i)=>MF[i]+' '+D.f(v)).join(', ')}"><defs><clipPath id="after"><rect x="${X(FROM-1)}" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
+ D.ticks.forEach(t=>{s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L-12}" y="${Y(t)+4}" text-anchor="end">${D.f(t)}</text>`});
+ M.forEach((m,i)=>{s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${m}</text>`});
+ if(D.target)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(D.target)}" y2="${Y(D.target)}" stroke="var(--ink2)" stroke-dasharray="4 4" opacity=".55"/>`;
+ s+=`<path class="ln" d="${path}" style="stroke:var(--slot2)"/><path class="ln" d="${path}" clip-path="url(#after)" style="stroke:var(--a)"/>`;
+ s+=`<line class="cx" id="cx" x1="0" x2="0" y1="${T}" y2="${T+ih}"/>`;
+ D.v.forEach((v,i)=>{s+=`<circle class="dt" data-i="${i}" cx="${xs[i]}" cy="${ys[i]}" r="4" style="fill:${i>=FROM?'var(--a)':'var(--slot2)'};stroke:var(--card);stroke-width:2"/>`});
+ s+=`<circle cx="${xs[5]}" cy="${ys[5]}" r="4" style="fill:var(--a);stroke:var(--card);stroke-width:2"/>`;
+ s+=`<rect id="hit" x="${L}" y="0" width="${iw}" height="${H}" fill="transparent"/></svg><div class="tip" id="ctip"></div>`;
+ chart.innerHTML=s;
+ const lns=$$('path.ln',chart);lns.forEach(p=>{let len=2000;try{len=p.getTotalLength()||2000}catch(e){}p.style.setProperty('--len',len)});
+ chart.classList.remove('drawn');
+ if(anim&&!RM){void chart.offsetWidth;requestAnimationFrame(()=>chart.classList.add('drawn'))}else chart.classList.add('drawn');
+ $('#ct').textContent=D.title;$('#cv').innerHTML=`${D.big}<small>${D.small}</small>`;$('#tkey').hidden=!D.target;
+ const hit=$('#hit',chart),ct=$('#ctip',chart),cx=$('#cx',chart);
+ const move=e=>{const r=chart.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width);const i=Math.max(0,Math.min(5,Math.round((x-L)/(iw/5))));cx.setAttribute('x1',xs[i]);cx.setAttribute('x2',xs[i]);$$('.dt',chart).forEach(d=>d.style.opacity=+d.dataset.i===i?1:0);chart.classList.add('hov');ct.innerHTML=`<b>${MF[i]}</b><dl><dt>${k==='p'?'Pipeline':k==='m'?'Meetings':'Reply rate'}</dt><dd>${D.f(D.v[i])}</dd><dt>Message</dt><dd>${i>=FROM?'New':'First'}</dd></dl>`;const px=xs[i]*(r.width/W);ct.style.left=Math.max(0,Math.min(px-80,r.width-170))+'px';ct.style.top=Math.max(0,ys[i]*(r.height/H)-110)+'px';ct.classList.add('show')};
+ hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);
+ hit.addEventListener('pointerleave',()=>{chart.classList.remove('hov');ct.classList.remove('show')});
+}
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));cur=b.dataset.k;drawChart(cur,true)}));
+let chartShown=false;
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!chartShown){chartShown=true;drawChart(cur,true);o.disconnect()}}),{threshold:.3}).observe(chart);
+drawChart(cur,false);
+
+/* Toggle for the segment table */
+$$('.tog').forEach(t=>t.addEventListener('click',()=>{const m=$('#'+t.getAttribute('aria-controls'));const on=m.classList.toggle('open');t.setAttribute('aria-expanded',on);t.lastChild.textContent=on?'Hide the table':'Show the table'}));
+
+/* Sortable channel table */
+$$('#ctable th button').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c,tb=$('#ctable tbody'),rows=[...tb.rows];const dir=b.dataset.dir==='desc'?'asc':'desc';$$('#ctable th button').forEach(x=>delete x.dataset.dir);b.dataset.dir=dir;rows.sort((a,z)=>{const A=a.cells[c].dataset.s??a.cells[c].textContent,Z=z.cells[c].dataset.s??z.cells[c].textContent;const r=isNaN(A)?A.localeCompare(Z):A-Z;return dir==='asc'?r:-r});rows.forEach(r=>tb.appendChild(r))}));
+
+/* Story: the email changes as you read */
+$$('.strip').forEach(s=>{const n=+s.dataset.n,on=s.classList.contains('on');s.innerHTML=Array.from({length:n},()=>`<i class="${on?'on':''}"></i>`).join('')});
+const steps=$$('.step'),views=$$('.view'),labs=['Sent, July sequence, step 1','Reply received, August','Sent, new sequence from 4 September','Results by message'];
+const setStep=i=>{steps.forEach((s,j)=>s.classList.toggle('cur',j===i));views.forEach((v,j)=>v.classList.toggle('cur',j===i));$('#mlab').textContent=labs[i]};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setStep(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+steps.forEach((s,i)=>s.addEventListener('click',()=>setStep(i)));
+
+/* Other programs */
+$$('.pg').forEach(p=>{const m=p.dataset.m.split(',').map(Number),from=+p.dataset.from,mini=$('.mini',p),mx=Math.max(...m);mini.innerHTML=m.map((n,i)=>`<span style="display:flex;flex:1;flex-wrap:wrap-reverse;gap:2px;align-content:flex-start;height:${Math.round(56*n/mx)}px;overflow:hidden">${Array.from({length:Math.round(n/4)},()=>`<i style="background:${i>=from?'var(--a)':'var(--slot)'}"></i>`).join('')}</span>`).join('');
+ p.addEventListener('click',()=>{const on=p.getAttribute('aria-expanded')!=='true';p.setAttribute('aria-expanded',on);$('.more',p).classList.toggle('open',on)})});
+
+/* Nav: mark the section in view */
+const links=$$('.nav .links a');const no=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['results','story','plan','other'].forEach(id=>no.observe($('#'+id)));
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{buildWall();wall.classList.add('in');drawChart(cur,false)},150)});
+})();
+</script>
+</body>
+</html>
