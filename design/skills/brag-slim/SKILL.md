@@ -59,6 +59,8 @@ Everything gathered here can end up in a public video. Never carry secrets, API 
 
 Start from references, never from a blank page: pick 2 or 3 launch videos the user likes (or find them on X, Pinterest or Cosmos), name in the plan what to take from each (pacing, a transition, a type treatment), and copy the move, not the content.
 
+If the plan reads like slides (headline, screen, headline, screen), use [Let the words do the work](references/words-do-the-work.md) before you build.
+
 Write `brag-plan.md`: the angle, the hook, 2-3 highlights, the punchline, tone, visual identity, the references, and a scene-by-scene storyboard with durations that sum to the target.
 
 If the user points at one part, a new version, a new feature, one angle, make this the focus of the video.
@@ -107,7 +109,7 @@ Before the full render, look at stills from every scene *and* from mid-transitio
 2. Confirm the intended audio stream is present before running audio checks. Missing planned audio fails the gate; an intentionally silent cut skips audio checks. Treat near-duplicate frames, unexpected silence, peaks above the chosen headroom target, and a stream length mismatch over one frame as leads, not diagnoses. Inspect motion, listen through the gap, or compare a visible action with its cue near the start and end. A sample peak above -1 dBFS is a headroom warning, not proof of clipping; unequal stream lengths alone do not prove progressive drift.
 3. Fix confirmed defects, re-render, and review the exact file that will ship. Recheck after any poster or mux edit because it changes the deliverable. If playback or listening was unavailable, state what was actually checked rather than labeling the export watched or listened to.
 
-Use [Encoded render checks](references/encoded-render-checks.md) for FFmpeg commands that also work with timestamped output folders and other renderers.
+Run `scripts/review.py` on the encoded file first (command in [Let the words do the work](references/words-do-the-work.md#check-the-export)) and fix every item under `errors`. Use [Encoded render checks](references/encoded-render-checks.md) for FFmpeg commands that also work with timestamped output folders and other renderers.
 
 ## 4. Deliver
 
