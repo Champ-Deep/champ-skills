@@ -486,6 +486,8 @@ same way an unarmed gate does: the report looks healthy in both cases.
 
 For a real-client claim, trace the target's build or asset-copy step to the entrypoint it actually serves, then match that client's requests to the target router before selecting a harness. A second client in the same repo can belong to a different runtime or release branch. Drive the promised transition through the served client and observe client state after reload or reconnect; a raw HTTP fixture can prove the server contract, not the client's storage, renewal or queue behavior. Report the exact client exercised and label every sibling client not run.
 
+For a zero-outbound claim, run the fixture suite with a network guard that records attempted connections as well as refusing them. In Node, preload it with `node --import ./<guard>.mjs --test` so modules cannot capture real transport references first. Cover both `fetch` and the underlying connection path used by HTTP clients. Fail the test process if the attempt count is nonzero, even when application code catches the error. Prove the guard separately with a caught `fetch` and a caught HTTPS attempt to a non-provider target, then require both control processes to exit nonzero. A mocked provider-call log proves which stub was invoked, not that the process made no outbound attempt.
+
 The boundary can be an environment, not just a fixture: when the full application
 cannot start locally (uninstalled runtime deps, no database), a compile check plus a
 pure-function suite proves the logic layer only. Name the unexercised layer (HTTP
