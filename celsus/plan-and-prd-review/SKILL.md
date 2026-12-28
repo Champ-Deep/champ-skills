@@ -73,6 +73,12 @@ frontend rewrite when "backend spans reach 70% of the backend request time" with
 the model mocked (near 100% always), and gated eligibility on a "frontend share
 of time to first answer" that none of its metrics measured. Every term in a band
 needs a metric row with a command and an existing source (span name, log field).
+When a band subtracts one timing from another, both ends must be the same event
+(grep the emitter: a stream's first event is often a run-started marker sent
+before any work, so "browser first text minus server first event" books all
+server work as frontend time). And trace the harness's launch path to a 200
+before accepting it: a served stack that skips the auth service or the test
+suite's auth stand-in reads "not evaluable" on every run.
 
 ## Map the requirements to code you already own, first
 
