@@ -8,7 +8,7 @@ Tested page templates with one shared kit of heroes, cards, charts and slides. B
 |---|---|
 | `src/kit.css`, `src/kit.js` | The kit. No dependencies, every behaviour is opt in by class or data attribute |
 | `src/pages/*.html` | Page sources. Each starts with a JSON comment: title, brand, hero, heroes, desc |
-| `src/build.py` | Builds `examples/` from `src/`: inlines the kit and logos, adds the preview bar, fails on any em dash, en dash, section sign or sign of AI slop that `proof.py` can catch |
+| `src/build.py` | Builds `examples/` from `src/`: inlines the kit and logos, adds the preview bar, fails on any em dash, en dash or section sign |
 | `src/logo/` | Transparent Champions Group and LakeB2B logos, light and reversed |
 | `examples/` | Built pages. Open `index.html` for the gallery with every hero on every page |
 
@@ -46,7 +46,7 @@ Write JSON in single quoted attributes and escape apostrophes as `&#39;`. An une
 
 ## The 21 signs
 
-Every page here passes `python3 .proof/proof.py check design/template-library/src design/template-library/examples`. Keep it that way: flat colour, solid line, white or true grey behind the content, no glow, no blur, nothing scattered by code. The list and the way out for each sign are in `design/skills/design-director/references/ai-slop-signs.md`. The sample company names were taken out too, so put a real name in or leave the plain description.
+Every page here passes `python3 .proof/proof.py check design/template-library/src design/template-library/examples`. `build.py` runs that check after every build and stops on a finding. Keep it that way: flat colour, solid line, white or true grey behind the content, no glow, no blur, nothing scattered by code. The list and the way out for each sign are in `design/skills/design-director/references/ai-slop-signs.md`. The sample company names were taken out too, so put a real name in or leave the plain description.
 
 ## Cards and sections
 
