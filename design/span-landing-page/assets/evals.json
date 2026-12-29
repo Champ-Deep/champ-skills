@@ -21,7 +21,7 @@
       "id": 2,
       "name": "peo-eor-count-backed-regression",
       "prompt": "Rebuild the bundled PEO and EOR example with the SPAN landing-page skill without changing its counts or merging its adjustable boards.",
-      "expected_output": "A generated count-backed preview with the white stat break and separate PEO and EOR bento boards, with no production send behavior.",
+      "expected_output": "A generated count-backed preview with the white stat break and separate PEO and EOR ranked boards, with no production send behavior.",
       "assertions": [
         "Counts reconcile to PEO 223488, EOR 108328 and total 331816.",
         "The stat band has a white background and SPAN Green figures.",

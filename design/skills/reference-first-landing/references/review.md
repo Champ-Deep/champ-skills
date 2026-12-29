@@ -1,5 +1,7 @@
 # Look-and-fix review
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You cannot judge a page you have not seen. After every build, run:
 
 ```bash
@@ -19,13 +21,14 @@ Any of these makes the page fail, whatever else is good:
 - Fonts not loaded (`fontsLoaded` missing the display font) or the H1 falling back to a system font.
 - Layout broken at either size: overlapping elements that shouldn't overlap, a nav wrapping onto two lines, a hero taller than the viewport hiding the CTA on desktop.
 - Placeholder or filler copy ("Lorem", "Your tagline here", "Feature 1").
+- Any of the 21 signs of AI slop. Run `proof.py check` on the page, then look for the ones a script cannot see.
 
 ## Score 1 to 10 on each
 1. **First glance (the 3-second test).** One clear focal point. You know what it is and where to look. It feels intentional, like a studio made it, not a template.
 2. **Signature.** Is there one memorable thing (the media, an interaction, a type moment) that someone would screenshot and share? Average pages have none.
 3. **Typography.** Display type is big, confident and tightly tracked; body is calm and readable; at most 2 families; consistent scale; nothing default-looking.
 4. **Composition and space.** Generous, deliberate negative space; aligned edges; the eye travels hero → message → CTA. No clutter, no orphaned elements, no equal-weight everything.
-5. **Colour and light.** A small palette with one accent used with intent; text protected over media (gradients/scrims); depth from light, blur or grain rather than random decoration.
+5. **Colour and light.** A small palette with one accent used with intent; text protected over media (gradients/scrims); depth from overlap, scale and solid colour rather than blur, grain or random decoration.
 6. **Media integration.** The image/video/3D feels like part of the design (cropped, positioned and layered on purpose), not a rectangle dropped in.
 7. **Motion (judge from code + early/late frames).** Entrance is choreographed (staggered, 0.6 to 1.2s total, ease-out), interactions feel physical, nothing loops distractingly, reduced motion respected.
 8. **Mobile.** Not just "stacked": type rescaled, media re-cropped, tap targets ≥ 44px, still has the signature.
@@ -42,6 +45,6 @@ Any of these makes the page fail, whatever else is good:
 Common high-impact fixes:
 - **It looks generic.** Make the type bigger, cut words, strengthen the signature, remove a section or element.
 - **It looks busy.** Remove decorative elements, unify radii, increase spacing by one step, reduce the colours to bg/ink/muted/accent.
-- **It looks flat.** Add depth with a media layer, gradient scrim, subtle grain, glass surfaces, or light falloff.
+- **It looks flat.** Add depth with a real photo, a solid colour block that overlaps it, or a bigger change in type size. No grain, glass or glow.
 - **The text fights the video.** Reposition the text over the calm area, add a scrim, or choose a calmer clip.
 - **Mobile looks broken.** Re-crop media with `object-position`, scale display type with `clamp()`, hide secondary nav behind a menu.

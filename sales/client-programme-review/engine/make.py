@@ -81,7 +81,7 @@ def blocks(C, sections):
     for i, c in enumerate(C["floaters"]):
         cnt = f'data-count="{c["count"]}" data-delay="{delay[i]}" data-dur="{dur[i]}"'
         v = (f'<div class="v"><span {cnt}>{c["text"]}</span><small>{c["small"]}</small></div>' if c.get("small") else f'<div class="v" {cnt}>{c["text"]}</div>')
-        gold = ";background:linear-gradient(90deg,#FFB703,#FF6903)" if c.get("gold") else ""
+        gold = ";background:var(--gold)" if c.get("gold") else ""
         extra = ('<div class="flags">' + "".join(f"<span>{f}</span>" for f in c["flags"]) + "</div>" if c.get("flags")
                  else f'<div class="mini" aria-hidden="true"><i style="--w:{c["bar"]:g}%{gold}"></i></div>' if c.get("bar") is not None else "")
         fl.append(f'<article class="fcard" style="--tilt:{tilt[i]};--lift:{lift[i]};--i:{i}">\n<div class="k">{c["k"]}</div>\n{v}\n<span class="cmp">{c["cmp"]}</span>\n{extra}\n</article>')

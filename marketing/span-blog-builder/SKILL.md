@@ -5,6 +5,8 @@ description: "Build a Span Global Services (SGS) blog end to end: research, Word
 
 # Span Blog Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Turns a blog topic for Span Global Services into four deliverables, in this order, pausing for review between stages:
 
 1. Word draft for writers (no design)
@@ -64,11 +66,11 @@ Rules:
 - **No H1 and no Sources section in the design.** The code starts at the first body paragraph; the theme renders title, byline and featured image.
 - Generous breathing space: 56 to 88px between sections, 24 to 36px card padding (about 22px horizontal so text is not cramped on phones).
 - Use full width: main column plus a 380px sticky sidebar (TOC and CTA card). No narrow centered column.
-- Components: dark green gradient section banners, white cards with a 5px green left border and a number badge, rounded tag chips, two-box row (white facts box plus mint box), mint CTA strips mid-article, big green gradient CTA block, FAQ cards with green left border. Vary one visual per card (stat tiles, quote, before and after route, amber buying-signal note) so cards do not read as a template.
+- Components: dark green gradient section banners, white cards with a 5px green left border (a plain number only when the cards are steps in order), rounded tag chips, two-box row (white facts box plus mint box), mint CTA strips mid-article, big green gradient CTA block, FAQ cards with green left border. Vary one visual per card (stat tiles, quote, before and after route, amber buying-signal note) so cards do not read as a template.
 - CTA buttons are rectangular (4px radius, never pills) and the label is not bold (weight 500).
 - Mobile: 16px side padding, single column, hide low-value table columns or wrap the table in an `overflow-x:auto` box with a "swipe sideways" hint, no horizontal page scroll (check `document.documentElement.scrollWidth` equals viewport width at 390px).
 - **Logos on dark grounds:** never invert the Span logo with a CSS filter (it flattens the two tone diamonds into a white shape). Use the reversed logo: grey lettering turned white, the dark green diamond lifted to a light mint (#8ee59f), the other greens unchanged. On light grounds use the original transparent logo. Never place a logo in a white box.
-- **Buttons: no single hover behaviour for everything.** Do not use the magnetic move plus click ripple on every button. Pick a different behaviour per role from this set: Wipe (outline fills left to right), Roll (label rolls up), Orbit (arrow disc floods the button, main action), Shine (glint crosses), Trace (light runs round the border), Press (tactile key), Glow (cursor edge glow), Letters (letters hop), Link (gradient underline plus arrow, for card links), Expand (icon grows to a pill). Typical mix: Orbit for the main CTA, Wipe for secondary, Glow for book a call, Link for card links, Press for copy and submit, Roll for header buttons.
+- **Buttons: no single hover behaviour for everything.** Do not use the magnetic move plus click ripple on every button. Pick a different behaviour per role from this set: Wipe (outline fills left to right), Roll (label rolls up), Orbit (arrow disc floods the button, main action), Shine (glint crosses), Trace (light runs round the border), Press (tactile key), Fill (a solid colour spreads from the cursor), Letters (letters hop), Link (gradient underline plus arrow, for card links), Expand (icon grows to a pill). Typical mix: Orbit for the main CTA, Wipe for secondary, Fill for book a call, Link for card links, Press for copy and submit, Roll for header buttons.
 - **Video first.** Video is the easiest converter for Span. Put a watch section (featured player plus playlist) high on thank you pages and landing pages. Use a lite facade player: thumbnail and play button, with the YouTube player created only on click using youtube-nocookie.com, rel=0, title, allow, allowfullscreen and a 16:9 wrapper. Never use bare fixed size iframes (the live gallery does and is slow and 4:3).
 
 ### Present Options, Then Combine

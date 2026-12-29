@@ -7,6 +7,8 @@ license: Apache-2.0
 
 # Publication-Grade Figure Rules
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. In a science figure this mostly means no decoration, no glow and no invented data.
+
 *A checklist for correct, legible, internally-consistent scientific figures. This
 skill does not impose a visual house style — frame, font, and palette are
 parameters. Once loaded, call `apply_figure_style()` before plotting.*

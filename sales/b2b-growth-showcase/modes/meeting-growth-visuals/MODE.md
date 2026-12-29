@@ -2,6 +2,8 @@
 
 # Meeting Growth Visuals: client website to 12 meeting-ready visuals
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 When the user provides a client website URL and a meeting (a date, a name, or "we are seeing them on Thursday"), research the client and create 12 separate, client-specific visuals that show how the chosen Champions Group brand supports the client's actual commercial objective. Ship them with a showing order for the meeting.
 
 > Overlap note: `b2b-growth-showcase` also produces 12 images and a deck and is the default when no meeting is named. Use this skill when the user asks for it by name (including "VK visuals"), names a meeting, or wants standalone images with a showing order. If both would apply, ask once which one.

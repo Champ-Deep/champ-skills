@@ -1,5 +1,7 @@
 # Type & text motion
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Entrance choreography, headline effects, display type as image, and animated numbers.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens and helpers (paste once):
@@ -25,7 +27,7 @@ Golden rule for every entrance: the **rest state is visible**. Hide only through
 - Plain rise (no blur) for paragraphs: `y 20 to 24px`, 0.8 to 1 s. `filter: blur()` on huge text is costly, so keep blur for headline lines and a few chips.
 - Media settle: `scale(1.12 → 1)` 1.8 s expo (images); `scale(1.05 → 1)` + fade 1.8 s (video).
 - Proven timelines (start delays):
-  - Cinematic glass hero: badge .4 → headline words (stagger .1) → sub .8 → CTAs 1.1 → stat cards 1.3 → partner strip 1.4.
+  - Cinematic video hero: badge .4 → headline words (stagger .1) → sub .8 → CTAs 1.1 → stat cards 1.3 → partner strip 1.4.
   - Minimal centred: headline 0 → sub .2 → CTA .4 (0.8 s, y 24).
   - Bold left-aligned: tagline 0 → heading .2 → sub .4 → CTA row .6 → stats .8 (y 30).
   - Editorial light page: nav down (0.8 s) · video settle 1.8 s · badge/eyebrow .2-.6 → heading .4-.8 → paragraph .7 → buttons .9 to 1.0.
@@ -147,13 +149,13 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 
 ## 3. Word-by-word blur-in headline
 
-**What / when:** Headline words arrive one after another, each rising from below, overshooting slightly upward and coming into focus. It feels like an exhale. Best with large italic serif display type over video. Trigger on load for heroes and on scroll-into-view for section headings.
+**What / when:** Headline words arrive one after another, each rising from below, overshooting slightly upward and coming into focus. It feels like an exhale. Best with large upright serif display type over video. Trigger on load for heroes and on scroll-into-view for section headings.
 
 **Premium parameters**
 - Per word: `blur(10px), opacity 0, y 50px` → at 50 %: `blur(5px), opacity .5, y -5px` → `blur(0), opacity 1, y 0`. 0.7 s per word, ease-out, stagger 100 ms.
 - Words are `inline-block` with `margin-right: .28em` (non-breaking spaces get eaten by tight negative tracking).
 - Container `display:flex; flex-wrap:wrap; justify-content:center; row-gap:.1em`. IntersectionObserver threshold 0.1, once.
-- Pairs with italic serif display ~`clamp(56px,7vw,88px)`, `line-height:.8`, `letter-spacing:-.045em`.
+- Pairs with upright serif display ~`clamp(56px,7vw,88px)`, `line-height:.9`, `letter-spacing:-.045em`.
 
 **Implementation**
 ```html
@@ -161,7 +163,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 ```
 ```css
 .blur-text{display:flex;flex-wrap:wrap;justify-content:center;row-gap:.1em;
-  font:italic 400 clamp(56px,7vw,88px)/.8 'Instrument Serif',serif;letter-spacing:-.045em;color:#fff}
+  font:400 clamp(56px,7vw,88px)/.9 'Instrument Serif',serif;letter-spacing:-.045em;color:#fff}
 .bt-word{display:inline-block;margin-right:.28em;opacity:0;filter:blur(10px);transform:translateY(50px);will-change:transform,filter,opacity}
 .bt-word:last-child{margin-right:0}
 .blur-text.is-in .bt-word{animation:bt-in .7s ease-out both;animation-delay:calc(var(--i) * var(--stagger,100ms) + var(--base,0ms))}
@@ -215,7 +217,7 @@ The word spans are created by the script, so without JS the headline simply show
 - Soft rise (no mask): `y 20px + opacity`, stagger 80 ms, ~0.8 s.
 - Character cascade: `translateX(-18px) + opacity 0` → rest, 500 ms per char, **30 ms** step, starts at 200 ms; subhead at 800 ms, CTAs 1200 ms.
 - The mask needs breathing room: pad the clip box `.06em .15em .14em` with an equal negative margin, or descenders and italic overhangs get cut.
-- Words stay unbreakable (`white-space:nowrap` on the word wrapper); italic serif words inside `<em>` keep their styling after splitting.
+- Words stay unbreakable (`white-space:nowrap` on the word wrapper); an accent phrase inside `<em>` keeps its colour after splitting.
 
 **Implementation (hand-written masked lines, CSS only)**
 ```html
@@ -297,7 +299,7 @@ document.querySelectorAll('[data-split-text]').forEach((el) => {
 ```
 ```html
 <h1 data-split-text="words" style="font-size:clamp(4rem,20vw,18rem);line-height:.85;letter-spacing:-.07em">Wordmark</h1>
-<h2 data-split-text="words" class="split-soft">I make <em>quiet, cinematic</em> work.</h2>
+<h2 data-split-text="words" class="split-soft">I make short films about <em>working farms.</em></h2>
 <h1 data-split-text="chars">Shaping tomorrow<br>with vision and action.</h1>
 ```
 
@@ -305,27 +307,23 @@ document.querySelectorAll('[data-split-text]').forEach((el) => {
 
 ---
 
-## 5. Serif-italic accent words inside a headline
+## 5. One accent-coloured phrase inside a headline (was serif italic)
 
-**What / when:** One to three words of a headline switch to an italic display serif, a touch larger and in a muted tone. The headline gains a spoken emphasis and an editorial voice. One of the most reliable premium signals; use it whenever a headline has a natural key phrase.
+**What / when:** One phrase of a headline takes the accent colour, in the same face, size and slant as the rest. Use it when the headline has a natural key phrase, or move that phrase to the end of the line. Switching one word to italic serif is sign 15 on Champ's list and does not ship.
 
 **Premium parameters**
-- Sans base: Inter 500, `letter-spacing:-.045em`, `line-height:1.12`. Accent: Instrument Serif italic 400 at `1.08em` (serif x-height is smaller), `letter-spacing:-.03em`.
-- Accent colour is **muted, not brighter**: `#9a9a9a` on black, `#6F6F6F` on white, or `rgba(255,255,255,.6-.8)`. A contrasting hue also works (deep green `#336443` with sage `#85AB8B`).
-- Inverse version: an all-serif headline (`line-height:.95`, `letter-spacing ≈ -.025em`) with the italic words greyed out.
-- Tone-only variant: no italics, just `<em class="not-italic">` in the muted foreground.
-- Optional sharpen-in: the accent starts at `opacity .35, blur(4px)` and focuses over 1.2 s after its line lands (.72 s).
-- Pairings: Inter + Instrument Serif; Poppins + Source Serif 4 italic; Barlow body with an all-italic Instrument Serif display; Playfair Display italic as the accent.
+- One type style for the whole headline: Inter 500, `letter-spacing:-.045em`, `line-height:1.12`, or one upright serif throughout.
+- Accent colour: one brand colour that clears 3:1 against the background at display size. A softer alternative is a muted tone: `#9a9a9a` on black, `#6F6F6F` on white.
+- Optional sharpen-in: the phrase starts at `opacity .35, blur(4px)` and focuses over 1.2 s after its line lands (.72 s).
 
 **Implementation**
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <h1 class="mixed">Ship <em>calmer software</em><br>in half the time.</h1>
 ```
 ```css
 .mixed{font:500 clamp(36px,4.4vw,76px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-.045em;color:#fff;text-align:center}
-.mixed em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.08em;
-  letter-spacing:-.03em;color:#9a9a9a;animation:em-sharpen 1.2s cubic-bezier(.16,1,.3,1) .72s both}
+.mixed em{font-style:normal;color:var(--accent,#9a9a9a);animation:em-sharpen 1.2s cubic-bezier(.16,1,.3,1) .72s both}
 @keyframes em-sharpen{from{opacity:.35;filter:blur(4px)}}
 @media (prefers-reduced-motion:reduce){.mixed em{animation:none}}
 ```
@@ -334,13 +332,12 @@ document.querySelectorAll('[data-split-text]').forEach((el) => {
 
 ## 6. Gradient-clipped text: static metallic and animated shine sweep
 
-**What / when:** **Metallic:** a vertical two-stop gradient clipped to giant type, reading as brushed steel lit from below; use it for name-as-hero portfolios and section titles. **Shine sweep:** a multi-stop gradient whose highlight travels endlessly through one key word; use it for the single "magic" word of a SaaS headline. Gradient text is rare by design: one element per page.
+**What / when:** **Metallic:** a vertical two-stop gradient clipped to giant type, reading as brushed steel lit from below; use it for name-as-hero portfolios and section titles. **Shine sweep:** a multi-stop gradient whose highlight travels endlessly through one key word; use it for the single "magic" word of a SaaS headline. Gradient text is rare by design: one element per page, never purple, and never on a single "magic" word when flat colour would do.
 
 **Premium parameters**
 - Metallic: `linear-gradient(180deg, #646973 0%, #BBCCD7 100%)` (dark top → cool light bottom) on weight 900, uppercase, `line-height:1`, tight tracking.
 - Sweep stops `dark 0 % → brand-dark 12.5 % → highlight 32.5 % → brand 50 % → brand-dark 67.5 % → dark 87.5 to 100 %`. First and last stops must match so the tile repeats seamlessly. `background-size:200% auto`, position `-200% → 200%`, 6 s linear infinite.
 - Choose base stops for contrast with what's behind: on black use mid-greys or blues, not near-black.
-- Optional grain inside the glyphs (surfaces-and-buttons.md, technique 8) makes the gradient feel printed; drop it ≤1024 px.
 
 **Implementation**
 ```css
@@ -353,7 +350,7 @@ document.querySelectorAll('[data-split-text]').forEach((el) => {
 @media (prefers-reduced-motion:reduce){.text-shine{animation:none;background-position:30% center}}
 ```
 ```html
-<h1 style="font:600 clamp(40px,7vw,72px)/.9 Inter,sans-serif;letter-spacing:-.025em">Your workflow.<br><span class="text-shine">Reimagined</span></h1>
+<h1 style="font:600 clamp(40px,7vw,72px)/.9 Inter,sans-serif;letter-spacing:-.025em">Your weekly report,<br><span class="text-shine">written by Monday morning</span></h1>
 ```
 Keep `color:transparent` together with `-webkit-text-fill-color` (engines differ). Theme `::selection` so selected gradient text stays readable.
 
@@ -505,7 +502,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 
 ## 9. Rotating word slot (zero-reflow)
 
-**What / when:** One word inside a sentence cycles through alternatives ("A ___ based in …"), set in an italic serif accent. Also used for the cycling word in a preloader. Adds personality without extra copy.
+**What / when:** One word inside a sentence cycles through alternatives ("A ___ based in …"), set in the accent colour. Also used for the cycling word in a preloader. Adds personality without extra copy.
 
 **Premium parameters:** interval **2 s** (sentence) / **900 ms** (preloader); enter `opacity 0, translateY(8px)` → rest in **0.4 s ease-out**, exit upward (preloader travels ±20 px). All words are stacked in one grid cell, so the slot is as wide as the longest word and the sentence never reflows.
 
@@ -516,7 +513,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('clic
 </span><span class="sr-only">designer, developer, founder and writer</span> based somewhere nice.</p>
 ```
 ```css
-.rotator{display:inline-grid;vertical-align:bottom;font-family:'Instrument Serif',serif;font-style:italic}
+.rotator{display:inline-grid;vertical-align:bottom;color:var(--accent,currentColor)}
 .rotator>span{grid-area:1/1;justify-self:center;opacity:0;transform:translateY(8px);transition:opacity .4s ease-out,transform .4s ease-out}
 .rotator>span.is-active{opacity:1;transform:none}
 .rotator>span.is-leaving{opacity:0;transform:translateY(-8px)}
@@ -599,8 +596,8 @@ document.querySelectorAll('.scroll-reveal').forEach((el) => scrollReveal(el));
 - **Scattered words:** a 3-word headline broken across the viewport (left / right / indented), with tiny stats tucked into the gaps.
 
 **Premium parameters**
-- Ghost word: condensed heavy face (Anton-style), uppercase, `clamp(90px, 28vw, 380px)`, lh 1, `letter-spacing:-.02em`, nowrap, solid white on a saturated background, `top:18%`. The subject PNG is anchored at the bottom (`object-fit:contain; object-position:bottom center`) and scaled up (×1.68 desktop, ×1.25 mobile) so it covers the lower half of the letters. Z-order: background → word (2) → subject (3) → grain (50) → UI (60).
-- Photographic variant: serif title `clamp(4.5rem,14vw,14rem)` / lh .78, width `min(94vw,1780px)`, `top: clamp(122px,19vh,205px)`, cream `#fdf1e1` over a landscape, with the subject cut-out at `bottom:5vh`.
+- Ghost word: condensed heavy face (Anton-style), uppercase, `clamp(90px, 28vw, 380px)`, lh 1, `letter-spacing:-.02em`, nowrap, solid white on a saturated background, `top:18%`. The subject PNG is anchored at the bottom (`object-fit:contain; object-position:bottom center`) and scaled up (×1.68 desktop, ×1.25 mobile) so it covers the lower half of the letters. Z-order: background → word (2) → subject (3) → UI (60).
+- Photographic variant: serif title `clamp(4.5rem,14vw,14rem)` / lh .78, width `min(94vw,1780px)`, `top: clamp(122px,19vh,205px)`, white over a real landscape photo, with the subject cut-out at `bottom:5vh`.
 - Wordmark: `19 to 26vw` (stepping 26 → 24 → 22 → 20 → 19vw by breakpoint), lh .85, `letter-spacing:-.07em`, weight 500; superscript mark `position:absolute; top:.65em; right:-.3em; font-size:.31em`. Name-as-hero: `14vw → 17.5vw`, weight 900, uppercase, with a portrait (280 → 520 px) centred at the bottom overlapping the name.
 - Ghost watermark: `clamp(120px, 30vw, 521px)`, uppercase condensed, `letter-spacing:-4px`, `opacity .10`, fill `radial-gradient(circle, rgba(c,0) 0%, c 70%)` via `background-clip:text`, centred +50 px below middle. Echo title alternative: ~9rem / 800 / `-.05em` / lh .9, dropping to 3.5rem solid colour ≤1024 px.
 - Scattered: words `14vw` (mobile) / `13vw`, lh .95, `-.04em`, all lowercase; at `top 18 % left` · `top 38 % right` · `top 58 % left 18 to 28 %`; a note `max-width 240px; 15px` at `top 46 %`; stats 36 to 48 px with rotated hairlines (`96×1 px`, `rgba(255,255,255,.4)`, `rotate(±20deg)`) and 12 to 14 px labels at 70 %; a bottom gradient to black.
@@ -723,7 +720,7 @@ CSS `px` on SVG children equals user units, so 120 px is more than the 100-unit 
 
 ## 13. Count-up statistics & counter preloader
 
-**What / when:** Stat values roll up from zero when the row becomes visible, each slightly later and longer than the previous one (hero footers, proof bars, orbit centres). And a full-screen intro loader: a 000 → 100 counter in huge display numerals, a cycling word in italic serif and a hairline gradient progress bar, after which the hero entrance plays.
+**What / when:** Stat values roll up from zero when the row becomes visible, each slightly later and longer than the previous one (hero footers, proof bars, orbit centres). And a full-screen intro loader: a 000 → 100 counter in huge display numerals, a cycling word in serif and a hairline progress bar, after which the hero entrance plays.
 
 **Premium parameters**
 - easeOutCubic `1 − (1 − t)³`. In a row: duration `1500 + i × 80` ms, delay `480 + i × 90` ms, so counting starts as the row's entrance lands. Single big metric: 2 s.
@@ -731,7 +728,7 @@ CSS `px` on SVG children equals user units, so 120 px is more than the 100-unit 
 - The **final value is in the HTML**, so no-JS users, crawlers and reduced-motion users see real numbers; JS resets to 0 just before animating.
 - Compact proof bar: icon glyph → value `clamp(18px, 2.2vw, 26px)` `-.025em` → muted label `clamp(11px, 1.2vw, 12.5px)` `#8e8e8e`; 4 columns → 2×2 at ≤720 px.
 - Big metric: `clamp(48px, 10vw, 96px)`, weight 300, `-.04em`, lh 1; label 13 to 15 px at 40 % white, `margin-top:16px`; columns stagger 0.15 s.
-- Loader: **2.7 s** rAF counter, `padStart(3,'0')`; numerals 60 → 128 px display serif bottom-right; words cycle every **900 ms** (y 20 → 0 → −20); eyebrow 12 px uppercase `.3em` top-left; bar **3 px**, gradient `scaleX(p)`, glow `0 0 8px rgba(accent,.35)`; hold **400 ms** at 100, fade out 0.6 s, then start the hero timeline. Skip it on repeat visits in the same session.
+- Loader: **2.7 s** rAF counter, `padStart(3,'0')`; numerals 60 → 128 px display serif bottom-right; words cycle every **900 ms** (y 20 → 0 → −20); eyebrow 12 px uppercase `.3em` top-left; bar **3 px**, flat accent, `scaleX(p)`, no glow; hold **400 ms** at 100, fade out 0.6 s, then start the hero timeline. Skip it on repeat visits in the same session.
 
 **Implementation**
 ```html
@@ -787,7 +784,7 @@ Counter preloader:
 .loader{position:fixed;inset:0;z-index:9999;background:#0a0a0a;color:#f5f5f5;transition:opacity .6s ease,visibility .6s}
 .loader.is-done{opacity:0;visibility:hidden}
 .loader__eyebrow{position:absolute;top:32px;left:32px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#888}
-.loader__word{position:absolute;inset:0;display:grid;place-items:center;opacity:.8;font:italic 400 clamp(2.25rem,6vw,4.5rem)/1 'Instrument Serif',serif}
+.loader__word{position:absolute;inset:0;display:grid;place-items:center;opacity:.8;font:400 clamp(2.25rem,6vw,4.5rem)/1 'Instrument Serif',serif}
 .loader__count{position:absolute;right:32px;bottom:40px;font:400 clamp(3.75rem,10vw,8rem)/1 'Instrument Serif',serif;font-variant-numeric:tabular-nums}
 .loader__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(31,31,31,.5)}
 .loader__bar i{display:block;height:100%;transform-origin:left;transform:scaleX(0);

@@ -42,7 +42,7 @@ def write_link(cell, url, label):
 
 
 def base_cell(cell, value, *, wrap=True, center=False, caution=False):
-    cell.value = value if value not in ("", None) else "—"
+    cell.value = value if value not in ("", None) else "n/a"
     cell.font = Font(
         name="Arial", size=10, color=CAUTION_RED if caution else "000000"
     )
@@ -90,7 +90,7 @@ def build(data, cfg, out_path):
 
     ws.merge_cells(f"A1:{last}1")
     t = ws["A1"]
-    t.value = cfg.get("title", "Signal Scout — Prospect List")
+    t.value = cfg.get("title", "Signal Scout: Prospect List")
     t.font = Font(name="Arial", size=14, bold=True, color="FFFFFF")
     t.fill = PatternFill("solid", fgColor=brand)
     t.alignment = Alignment(horizontal="left", vertical="center")
@@ -100,8 +100,8 @@ def build(data, cfg, out_path):
     m = ws["A2"]
     m.value = (
         f"Signal criteria: {cfg.get('signal_criteria', '')} | Compiled: "
-        f"{cfg.get('compiled_date', '')} | Pitch context: {cfg.get('pitch_context', '—')}. "
-        f"{cfg.get('disclaimer', 'Public sources only — no guessed emails, phones, or LinkedIn profiles.')}"
+        f"{cfg.get('compiled_date', '')} | Pitch context: {cfg.get('pitch_context', 'n/a')}. "
+        f"{cfg.get('disclaimer', 'Public sources only, no guessed emails, phones, or LinkedIn profiles.')}"
     )
     m.font = Font(name="Arial", size=9, italic=True, color=GREY)
     m.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
@@ -140,8 +140,8 @@ def build(data, cfg, out_path):
             by_role = {c.get("role"): c for c in comp.get("contacts", [])}
             for r in roles:
                 c = by_role.get(r, {})
-                nm = f"{c.get('name', '—')}" + (f" — {c['title']}" if c.get("title") else "")
-                base_cell(ws.cell(row=row, column=col), nm if c else "—")
+                nm = f"{c.get('name', 'n/a')}" + (f", {c['title']}" if c.get("title") else "")
+                base_cell(ws.cell(row=row, column=col), nm if c else "n/a")
                 write_link(ws.cell(row=row, column=col + 1), c.get("linkedin"), "LinkedIn ↗")
                 base_cell(ws.cell(row=row, column=col + 2), c.get("pitch", ""))
                 col += 3
@@ -165,9 +165,9 @@ def build(data, cfg, out_path):
                 base_cell(ws.cell(row=row, column=6), sig.get("date"), center=True)
                 write_link(ws.cell(row=row, column=7), sig.get("source_url"), "Source ↗")
                 base_cell(ws.cell(row=row, column=8), c.get("role"), center=True)
-                nm = c.get("name", "—")
+                nm = c.get("name", "n/a")
                 if c.get("title"):
-                    nm = f"{nm} — {c['title']}"
+                    nm = f"{nm}, {c['title']}"
                 base_cell(ws.cell(row=row, column=9), nm)
                 write_link(ws.cell(row=row, column=10), c.get("linkedin"), "LinkedIn ↗")
                 base_cell(ws.cell(row=row, column=11), "; ".join(c.get("person_findings", []) or []))
@@ -200,7 +200,7 @@ def build(data, cfg, out_path):
         (f"Signal criteria: {cfg.get('signal_criteria', '')}. Compiled {cfg.get('compiled_date', '')}.", False),
         ("Leadership names verified against company-owned pages (leadership / board / IR) and "
          "recent press wherever possible. LinkedIn URLs included only where the profile slug "
-         "surfaced verbatim in public sources — none guessed. 'Not found' means exactly that.", False),
+         "surfaced verbatim in public sources, none guessed. 'Not found' means exactly that.", False),
         ("No personal emails or mobile numbers included; only company-published channels. "
          "Enrich blanks via your data platform.", False),
         ("", False),

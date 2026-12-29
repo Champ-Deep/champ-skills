@@ -9,7 +9,7 @@
  *
  * Palette lives in the PALETTES block below. Only "lakeb2b" and "champions" are
  * confirmed brand colors (from the org's brand-guideline skills). If config.brand
- * is anything else, this falls back to lakeb2b and prints a warning — don't invent
+ * is anything else, this falls back to lakeb2b and prints a warning, don't invent
  * a palette for a brand you haven't confirmed.
  */
 const fs = require("fs");
@@ -28,7 +28,7 @@ const PALETTES = {
 };
 let brandKey = (cfg.brand || "lakeb2b").toLowerCase();
 if (!PALETTES[brandKey]) {
-  console.warn(`Unrecognized brand "${cfg.brand}" — falling back to lakeb2b palette. Confirm the real brand colors before shipping.`);
+  console.warn(`Unrecognized brand "${cfg.brand}", falling back to lakeb2b palette. Confirm the real brand colors before shipping.`);
   brandKey = "lakeb2b";
 }
 const PAL = PALETTES[brandKey];
@@ -46,7 +46,7 @@ const PGW = 13.333, PGH = 7.5;
 
 function slide(bg = WHITE) { let s = pres.addSlide(); s.background = { color: bg }; return s; }
 function pageNum(s, n, total) {
-  s.addText(`${String(n).padStart(2, "0")} / ${total}`, { x: PGW - 1.3, y: PGH - 0.45, w: 1.0, h: 0.3, fontFace: "Montserrat", fontSize: 9, color: GRAY, align: "right", margin: 0 });
+  s.addText(`${n} / ${total}`, { x: PGW - 1.3, y: PGH - 0.45, w: 1.0, h: 0.3, fontFace: "Montserrat", fontSize: 9, color: GRAY, align: "right", margin: 0 });
 }
 function footer(s) {
   s.addText(PAL.brandLabel, { x: 0.6, y: PGH - 0.45, w: 5, h: 0.3, fontFace: "Montserrat", fontSize: 9, color: GRAY, margin: 0 });
@@ -71,7 +71,7 @@ const TOTAL_SLIDES = INCLUDE_EVENT_SLIDE ? 13 : 12;
 function useCaseSlide(n, title, oneLiner, fillRight) {
   let s = slide(WHITE);
   s.addShape(pres.ShapeType.rect, { x: 0, y: 0, w: 4.5, h: PGH, fill: { color: LIGHTBG } });
-  s.addText(String(n).padStart(2, "0"), { x: 0.5, y: 0.55, w: 2.2, h: 1.1, fontFace: "Montserrat", fontSize: 54, bold: true, color: ACCENT, margin: 0 });
+  s.addText(`Idea ${n} of ${TOTAL_SLIDES - 2}`, { x: 0.5, y: 1.15, w: 3.7, h: 0.5, fontFace: "Montserrat", fontSize: 18, bold: true, color: PRIMARY, margin: 0 });
   s.addShape(pres.ShapeType.line, { x: 0.55, y: 1.75, w: 1.0, h: 0, line: { color: PRIMARY, width: 2.5 } });
   s.addText(title, { x: 0.5, y: 2.0, w: 3.7, h: 1.5, fontFace: "Montserrat", fontSize: 21, bold: true, color: INK, margin: 0, lineSpacingMultiple: 1.05 });
   s.addText(oneLiner, { x: 0.5, y: 3.55, w: 3.7, h: 2.5, fontFace: "Montserrat", fontSize: 12.5, color: GRAY, margin: 0, lineSpacingMultiple: 1.35, valign: "top" });
@@ -96,7 +96,7 @@ function useCaseSlide(n, title, oneLiner, fillRight) {
 
 // ---------- Slide 2: Email ----------
 useCaseSlide(1, "Email Campaigns",
-  `A ready-to-send, personalized outreach template built from our contact and firmographic layers — targeting ${cfg.icp?.title || "your priority buyers"} at ${cfg.icp?.industry_descriptor || "your target segment"}.`,
+  `A ready-to-send, personalized outreach template built from our contact and firmographic layers, targeting ${cfg.icp?.title || "your priority buyers"} at ${cfg.icp?.industry_descriptor || "your target segment"}.`,
   (s) => {
     appFrame(s, 4.9, 0.95, 7.7, 3.2, DEEP, "New Message");
     s.addText([
@@ -107,10 +107,10 @@ useCaseSlide(1, "Email Campaigns",
     ], { x: 5.15, y: 1.55, w: 7.2, h: 2.5, fontFace: "Calibri", fontSize: 11, color: INK, margin: 0, lineSpacingMultiple: 1.25, valign: "top" });
 
     const audienceLine = cfg.audience_count_illustrative
-      ? `We identified an estimated ${Number(cfg.audience_count_contacts || 0).toLocaleString()} decision-makers matching this ICP (illustrative — confirm against live counts).`
+      ? `We identified an estimated ${Number(cfg.audience_count_contacts || 0).toLocaleString()} decision-makers matching this ICP (illustrative; confirm against live counts).`
       : `We identified ${Number(cfg.audience_count_contacts || 0).toLocaleString()} decision-makers who match this ICP.`;
     bulletBox(s, 4.9, 4.35, 7.7, 2.35, "Why it works", [
-      "Built from verified, role-matched contact records — not scraped lists",
+      "Built from verified, role-matched contact records, not scraped lists",
       "Trigger events pulled straight into the opening line",
       audienceLine
     ]);
@@ -118,7 +118,7 @@ useCaseSlide(1, "Email Campaigns",
 
 // ---------- Slide 3: Social ----------
 useCaseSlide(2, "Social Campaign Outreach",
-  "LinkedIn and Meta creative built around lookalike audiences drawn from our firmographic and intent data — not platform guesswork.",
+  "LinkedIn and Meta creative built around lookalike audiences drawn from our firmographic and intent data, not platform guesswork.",
   (s) => {
     appFrame(s, 4.9, 0.95, 3.7, 3.1, "0A66C2", "LinkedIn Ad");
     s.addShape(pres.ShapeType.rect, { x: 5.05, y: 1.55, w: 3.4, h: 1.15, fill: { color: LIGHTBG }, line: { color: CARDLINE, width: 1 } });
@@ -136,16 +136,16 @@ useCaseSlide(2, "Social Campaign Outreach",
 
     bulletBox(s, 4.9, 4.35, 7.7, 2.35, "Why it works", [
       "Custom & lookalike audiences seeded from the verified account universe, not platform defaults",
-      "Buyer-committee targeting — not just one title",
+      "Buyer-committee targeting, not just one title",
       "Meta only where the ICP is consumer-adjacent (SMB owners, clinicians, retail, hospitality, education)"
     ]);
   });
 
 // ---------- Slide 4: Telemarketing / AI Agent ----------
-useCaseSlide(3, "Customer Acquisition — Telemarketing",
+useCaseSlide(3, "Customer Acquisition: Telemarketing",
   "An AI voice agent script generated from verified contact and firmographic data, so every call opens with real context.",
   (s) => {
-    appFrame(s, 4.9, 0.95, 7.7, 3.4, DEEP, "AI Agent Call — Live Transcript");
+    appFrame(s, 4.9, 0.95, 7.7, 3.4, DEEP, "AI Agent Call: Live Transcript");
     const lines = [
       { spk: "AI Agent", t: `Hello, may I speak with {{First Name}}? This is Ava calling on behalf of ${CLIENT}. We work with organizations to help them ${cfg.primary_outcome || "solve a specific challenge"}.` },
       { spk: "Prospect", t: "Sure, go ahead." },
@@ -160,36 +160,36 @@ useCaseSlide(3, "Customer Acquisition — Telemarketing",
     bulletBox(s, 4.9, 4.55, 7.7, 2.15, "Why it works", [
       "Script auto-populates trigger events, title, and company detail per call",
       "Outcome taxonomy (interested / qualified / meeting booked / referred) feeds straight back into the CRM",
-      "Scales outbound without scaling headcount — treat funnel numbers as illustrative until validated"
+      "Scales outbound without scaling headcount; treat funnel numbers as illustrative until validated"
     ]);
   });
 
 // ---------- Slide 5: SEO / AEO ----------
 useCaseSlide(4, "SEO Optimization / AEO",
-  "A snapshot of how AI answer engines and search already talk about this category — with competitors showing up, and the client absent.",
+  "A snapshot of how AI answer engines and search already talk about this category, with competitors showing up, and the client absent.",
   (s) => {
-    appFrame(s, 4.9, 0.95, 7.7, 3.6, INK, `Search — "${cfg.seo_search_query || "best providers in this category"}"`);
+    appFrame(s, 4.9, 0.95, 7.7, 3.6, INK, `Search: "${cfg.seo_search_query || "best providers in this category"}"`);
     s.addShape(pres.ShapeType.rect, { x: 5.1, y: 1.55, w: 7.3, h: 0.55, fill: { color: LIGHTBG }, line: { color: CARDLINE, width: 1 } });
     s.addText(`"${cfg.seo_search_query || "best providers in this category"}"`, { x: 5.25, y: 1.55, w: 7.0, h: 0.55, fontFace: "Calibri", fontSize: 12, italic: true, color: INK, valign: "middle", margin: 0 });
     const comps = (cfg.competitors && cfg.competitors.length ? cfg.competitors : ["Competitor A", "Competitor B", "Competitor C"]).slice(0, 3);
     let ry = 2.3;
     comps.forEach((c, i) => {
       s.addShape(pres.ShapeType.ellipse, { x: 5.15, y: ry + 0.03, w: 0.16, h: 0.16, fill: { color: INFO }, line: { type: "none" } });
-      s.addText(`${c} — ranked #${i + 1}`, { x: 5.4, y: ry, w: 6.8, h: 0.3, fontFace: "Montserrat", fontSize: 11, color: INK, margin: 0 });
+      s.addText(`${c}, ranked #${i + 1}`, { x: 5.4, y: ry, w: 6.8, h: 0.3, fontFace: "Montserrat", fontSize: 11, color: INK, margin: 0 });
       ry += 0.42;
     });
     s.addShape(pres.ShapeType.roundRect, { x: 5.15, y: ry + 0.05, w: 7.05, h: 0.5, rectRadius: 0.06, fill: { color: "FDECEF" }, line: { color: ALT, width: 1 } });
-    s.addText(`✕  ${CLIENT} — not mentioned`, { x: 5.3, y: ry + 0.05, w: 6.8, h: 0.5, fontFace: "Montserrat", fontSize: 11, bold: true, color: ALT, valign: "middle", margin: 0 });
+    s.addText(`✕  ${CLIENT}, not mentioned`, { x: 5.3, y: ry + 0.05, w: 6.8, h: 0.5, fontFace: "Montserrat", fontSize: 11, bold: true, color: ALT, valign: "middle", margin: 0 });
 
     bulletBox(s, 4.9, 4.75, 7.7, 1.95, "Why it matters", [
-      "Confirm this is a live, dated search before presenting it — never a fabricated screenshot",
-      `Buyers now ask AI engines before Google — if competitors are cited and ${CLIENT} isn't, that's lost pipeline before a rep ever calls`
+      "Confirm this is a live, dated search before presenting it, never a fabricated screenshot",
+      `Buyers now ask AI engines before Google: if competitors are cited and ${CLIENT} isn't, that's lost pipeline before a rep ever calls`
     ]);
   });
 
 // ---------- Slide 6: Talent Acquisition ----------
 useCaseSlide(5, "Talent Acquisition / Recruitment",
-  "A passive-candidate pitch built from our professional database — reaching great candidates who aren't on job boards at all.",
+  "A passive-candidate pitch built from our professional database, reaching great candidates who aren't on job boards at all.",
   (s) => {
     const total = cfg.candidate_stats?.total || 0, passive = cfg.candidate_stats?.passive || 0;
     const activePct = total ? Math.round(((total - passive) / total) * 100) : 15;
@@ -197,22 +197,22 @@ useCaseSlide(5, "Talent Acquisition / Recruitment",
     s.addShape(pres.ShapeType.roundRect, { x: 4.9, y: 0.95, w: 3.7, h: 3.1, rectRadius: 0.08, fill: { color: LIGHTBG }, line: { color: CARDLINE, width: 1 } });
     s.addText("Job Boards", { x: 5.1, y: 1.1, w: 3.3, h: 0.35, fontFace: "Montserrat", fontSize: 12, bold: true, color: GRAY, margin: 0 });
     s.addText(`~${activePct}%`, { x: 5.1, y: 1.5, w: 3.3, h: 0.9, fontFace: "Montserrat", fontSize: 40, bold: true, color: GRAY, margin: 0 });
-    s.addText("Active applicants only — already being chased by every competitor's recruiter.", { x: 5.1, y: 2.5, w: 3.3, h: 1.4, fontFace: "Montserrat", fontSize: 10.5, color: GRAY, margin: 0, valign: "top" });
+    s.addText("Active applicants only, already being chased by every competitor's recruiter.", { x: 5.1, y: 2.5, w: 3.3, h: 1.4, fontFace: "Montserrat", fontSize: 10.5, color: GRAY, margin: 0, valign: "top" });
 
     s.addShape(pres.ShapeType.roundRect, { x: 8.9, y: 0.95, w: 3.7, h: 3.1, rectRadius: 0.08, fill: { color: DEEP } });
     s.addText(`${brandKey === "champions" ? "Champions" : "LakeB2B"} Reach`, { x: 9.1, y: 1.1, w: 3.3, h: 0.35, fontFace: "Montserrat", fontSize: 12, bold: true, color: ACCENT, margin: 0 });
     s.addText(`~${passivePct}%`, { x: 9.1, y: 1.5, w: 3.3, h: 0.9, fontFace: "Montserrat", fontSize: 40, bold: true, color: WHITE, margin: 0 });
-    s.addText("Passive, currently-employed candidates — reachable directly by title, skill, tenure.", { x: 9.1, y: 2.5, w: 3.3, h: 1.4, fontFace: "Montserrat", fontSize: 10.5, color: "E7DCF7", margin: 0, valign: "top" });
+    s.addText("Passive, currently-employed candidates, reachable directly by title, skill, tenure.", { x: 9.1, y: 2.5, w: 3.3, h: 1.4, fontFace: "Montserrat", fontSize: 10.5, color: "E7DCF7", margin: 0, valign: "top" });
 
     bulletBox(s, 4.9, 4.35, 7.7, 2.35, "Sample pitch opener", [
-      `"Hi {{First Name}} — your background at {{Current Company}} caught our attention for a role ${CLIENT} isn't advertising publicly yet. Not mass recruitment — open to a confidential chat?"`,
+      `"Hi {{First Name}}, your background at {{Current Company}} caught our attention for a role ${CLIENT} isn't advertising publicly yet. Not mass recruitment, open to a confidential chat?"`,
       cfg.candidate_stats?.illustrative ? `${total.toLocaleString()} qualified professionals identified, incl. ${passive.toLocaleString()} passive candidates (illustrative)` : `${total.toLocaleString()} qualified professionals identified, incl. ${passive.toLocaleString()} passive candidates`
     ]);
   });
 
 // ---------- Slide 7: KOL / Buying Committee ----------
 useCaseSlide(6, "KOL & Buyer Committee Identification",
-  "Mapping who actually influences and signs off on a deal — not just the one contact who filled out a form.",
+  "Mapping who actually influences and signs off on a deal, not just the one contact who filled out a form.",
   (s) => {
     const roles = [
       { t: "Economic Buyer", r: "CEO / CFO / BU Head", c: PRIMARY },
@@ -232,16 +232,16 @@ useCaseSlide(6, "KOL & Buyer Committee Identification",
     bulletBox(s, 4.9, 3.9, 7.7, 2.8, "Why it works", [
       "Maps the full buying committee at target accounts, not just one inbound lead",
       "Surfaces industry KOLs/analysts worth briefing before a deal even opens",
-      `Prioritized for ${(cfg.buying_committee_priority_accounts || 100).toLocaleString()} top accounts first — sequencing outreach by role lifts close rates`
+      `Prioritized for ${(cfg.buying_committee_priority_accounts || 100).toLocaleString()} top accounts first, sequencing outreach by role lifts close rates`
     ]);
   });
 
 // ---------- Slide 8: Data & Industry Analysis ----------
 useCaseSlide(7, "Data & Industry Analysis",
-  "The input-file and ICP analysis itself becomes a deliverable — match quality, segment mix, and whitespace mapped before any campaign runs.",
+  "The input-file and ICP analysis itself becomes a deliverable: match quality, segment mix, and whitespace mapped before any campaign runs.",
   (s) => {
     appFrame(s, 4.9, 0.95, 7.7, 3.2, DEEP, "Input File & ICP Snapshot");
-    const bars = [["Match rate", 0.94], ["ICP fit — current file", 0.61], ["Whitespace vs. TAM", 0.38]];
+    const bars = [["Match rate", 0.94], ["ICP fit, current file", 0.61], ["Whitespace vs. TAM", 0.38]];
     let by = 1.65;
     bars.forEach(([lbl, pct]) => {
       s.addText(lbl, { x: 5.15, y: by, w: 3.0, h: 0.3, fontFace: "Montserrat", fontSize: 10.5, color: INK, margin: 0 });
@@ -259,9 +259,9 @@ useCaseSlide(7, "Data & Industry Analysis",
 
 // ---------- Slide 9: Org Chart / Profiles ----------
 useCaseSlide(8, "Company Org Chart / Profiles",
-  "Full account intelligence — org structure, reporting lines, and role profiles — so reps walk in already knowing the map.",
+  "Full account intelligence: org structure, reporting lines, and role profiles, so reps walk in already knowing the map.",
   (s) => {
-    appFrame(s, 4.9, 0.95, 7.7, 3.4, DEEP, `Account Map — ${TARGET}`);
+    appFrame(s, 4.9, 0.95, 7.7, 3.4, DEEP, `Account Map: ${TARGET}`);
     const boxW = 1.9, boxH = 0.55;
     function box(x, y, t, sub) {
       s.addShape(pres.ShapeType.roundRect, { x, y, w: boxW, h: boxH, rectRadius: 0.05, fill: { color: LIGHTBG }, line: { color: PRIMARY, width: 1 } });
@@ -279,13 +279,13 @@ useCaseSlide(8, "Company Org Chart / Profiles",
 
     bulletBox(s, 4.9, 4.55, 7.7, 2.15, "Why it works", [
       "Reps see reporting lines and role profiles before the first call",
-      "De-risks multi-threading into an account — no more guessing who else to loop in"
+      "De-risks multi-threading into an account, no more guessing who else to loop in"
     ]);
   });
 
 // ---------- Slide 10: LLM / API ----------
 useCaseSlide(9, "Powering LLM & API Infrastructure",
-  "The same verified dataset that fuels campaigns also powers structured API and LLM/RAG pipelines — real-time enrichment at the point of use.",
+  "The same verified dataset that fuels campaigns also powers structured API and LLM/RAG pipelines: real-time enrichment at the point of use.",
   (s) => {
     appFrame(s, 4.9, 0.95, 7.7, 3.4, INK, "POST /v1/enrich");
     s.addShape(pres.ShapeType.rect, { x: 5.05, y: 1.55, w: 7.4, h: 2.65, fill: { color: "12101E" } });
@@ -297,21 +297,21 @@ useCaseSlide(9, "Powering LLM & API Infrastructure",
     s.addText(code.join("\n"), { x: 5.25, y: 1.65, w: 7.0, h: 2.5, fontFace: "Consolas", fontSize: 11, color: "9BE38A", margin: 0, lineSpacingMultiple: 1.25 });
 
     bulletBox(s, 4.9, 4.55, 7.7, 2.15, "Why it works", [
-      "One of the largest verified B2B datasets available — confirm the current, verified figure before quoting size externally",
+      "One of the largest verified B2B datasets available; confirm the current, verified figure before quoting size externally",
       "API-first access means enrichment happens inline, not as a batch afterthought"
     ]);
   });
 
 // ---------- Slide 11: Platform ----------
 useCaseSlide(10, "A Platform Connecting You to Your TAM",
-  `A branded, always-on portal — "${cfg.platform_concept_name || CLIENT + " Connect"}" — giving ${CLIENT}'s own team self-serve access to their total addressable market.`,
+  `A branded, always-on portal, "${cfg.platform_concept_name || CLIENT + " Connect"}", giving ${CLIENT}'s own team self-serve access to their total addressable market.`,
   (s) => {
     appFrame(s, 4.9, 0.95, 7.7, 3.4, DEEP, cfg.platform_concept_name || `${CLIENT} Growth Platform`);
     const tam = cfg.tam || {};
     const cells = [
       [Number(tam.companies || 0).toLocaleString(), "Companies in TAM"],
       [Number(tam.contacts || 0).toLocaleString(), "Verified contacts"],
-      [`${tam.current_penetration_pct ?? "—"}%`, "Currently penetrated"],
+      [tam.current_penetration_pct == null ? "n/a" : `${tam.current_penetration_pct}%`, "Currently penetrated"],
       ["Live", "Refresh cadence"]
     ];
     const cw = 1.85, gap = 0.05, x0 = 5.1, y0 = 1.65;
@@ -321,12 +321,12 @@ useCaseSlide(10, "A Platform Connecting You to Your TAM",
       s.addText(c[0], { x, y: y0 + 0.25, w: cw, h: 0.6, fontFace: "Montserrat", fontSize: 18, bold: true, color: DEEP, align: "center", margin: 0 });
       s.addText(c[1], { x: x + 0.1, y: y0 + 0.9, w: cw - 0.2, h: 0.55, fontFace: "Montserrat", fontSize: 9, color: GRAY, align: "center", margin: 0, valign: "top" });
     });
-    s.addText(tam.illustrative ? "TAM figures illustrative — confirm against live platform counts before external use." : "Filter by industry, geo, tech stack, and intent — export or push straight to CRM.",
+    s.addText(tam.illustrative ? "TAM figures illustrative; confirm against live platform counts before external use." : "Filter by industry, geo, tech stack, and intent, export or push straight to CRM.",
       { x: 5.1, y: 3.35, w: 7.3, h: 0.4, fontFace: "Montserrat", fontSize: 10, italic: true, color: GRAY, margin: 0 });
 
     bulletBox(s, 4.9, 4.55, 7.7, 2.15, "Why it works", [
       "Moves the relationship from a periodic data drop to a standing, self-serve platform",
-      "Every login is a renewal touchpoint — the account team sees usage, not just an invoice"
+      "Every login is a renewal touchpoint: the account team sees usage, not just an invoice"
     ]);
   });
 
@@ -334,18 +334,18 @@ useCaseSlide(10, "A Platform Connecting You to Your TAM",
 if (INCLUDE_EVENT_SLIDE) {
   const ev = cfg.event || {};
   const format = ev.format || "executive roundtable lunch";
-  const evTitle = ev.title || `AI-Powered Quality Intelligence — ${format.charAt(0).toUpperCase() + format.slice(1)}`;
+  const evTitle = ev.title || `AI-Powered Quality Intelligence: ${format.charAt(0).toUpperCase() + format.slice(1)}`;
   const evCity = ev.city || "your target region";
   const houseRate = ev.house_rsvp_pct ?? 8;
   const icpRate = ev.icp_rsvp_pct ?? 22;
   useCaseSlide(11, "Event & Webinar Attendee Acceleration",
-    `Turn a webinar, plant-tour lunch, or executive roundtable from a generic invite blast into a targeted, buyer-committee-matched guest list — with a predictable RSVP lift.`,
+    `Turn a webinar, plant-tour lunch, or executive roundtable from a generic invite blast into a targeted, buyer-committee-matched guest list, with a predictable RSVP lift.`,
     (s) => {
       appFrame(s, 4.9, 0.95, 7.7, 2.05, DEEP, "Event Invite");
       s.addText([
         { text: `You're invited: `, options: { bold: true, color: INK } }, { text: `${evTitle}\n`, options: { bold: true, color: PRIMARY } },
         { text: `${format === "webinar" ? "Live webinar" : "In-person · " + evCity} · {{Date}}\n\n`, options: { color: GRAY } },
-        { text: `Hi {{First Name}} — as {{Company Name}} ${cfg.trigger_context || "grows in this space"}, we're hosting a small group of ${cfg.icp?.title || "peers"} to discuss ${cfg.primary_pain || "the challenge your team is facing"}. Seats are limited.` }
+        { text: `Hi {{First Name}}, as {{Company Name}} ${cfg.trigger_context || "grows in this space"}, we're hosting a small group of ${cfg.icp?.title || "peers"} to discuss ${cfg.primary_pain || "the challenge your team is facing"}. Seats are limited.` }
       ], { x: 5.15, y: 1.55, w: 7.2, h: 1.35, fontFace: "Calibri", fontSize: 10.5, color: INK, margin: 0, lineSpacingMultiple: 1.2, valign: "top" });
 
       // RSVP comparison bars
@@ -360,7 +360,7 @@ if (INCLUDE_EVENT_SLIDE) {
       });
 
       bulletBox(s, 4.9, 4.9, 7.7, 1.8, "Why it works", [
-        "Invite list drawn from the same firmographic + intent layer as every other campaign — not a static house list",
+        "Invite list drawn from the same firmographic + intent layer as every other campaign, not a static house list",
         "Personalized by role and trigger event, with a no-show follow-up sequence built in",
         "Post-event engagement (attended / no-show / requested follow-up) feeds straight back into lead scoring"
       ]);

@@ -48,9 +48,8 @@ h1,h2,h3,p{margin:0}
 .nav .btn{height:42px;padding:0 18px;font-size:15px}
 .stage{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.65fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(8px,3vh,40px) var(--pad) clamp(20px,4vh,48px)}
 .eyebrow{color:var(--cyan-2);display:flex;align-items:center;gap:14px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cyan-2);box-shadow:0 0 0 0 rgba(111,211,242,.7);animation:ping 2.4s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 12px rgba(111,211,242,0)}100%{box-shadow:0 0 0 0 rgba(111,211,242,0)}}
-.count{font:600 clamp(92px,17.5vw,300px)/.86 var(--sans);letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin:14px 0 6px -.04em;background:linear-gradient(180deg,#fff 30%,#9fdcf3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cyan-2)}
+.count{font:600 clamp(92px,17.5vw,300px)/.86 var(--sans);letter-spacing:-.065em;font-variant-numeric:tabular-nums;margin:14px 0 6px -.04em;color:#fff;display:block}
 h1{font:500 clamp(26px,2.9vw,46px)/1.08 var(--sans);letter-spacing:-.03em;max-width:21ch}
 h1 em{font-style:normal;color:var(--cyan-2)}
 .lede{margin-top:18px;max-width:52ch;color:rgba(255,255,255,.8);font-size:clamp(16px,1.15vw,18.5px)}
@@ -58,7 +57,7 @@ h1 em{font-style:normal;color:var(--cyan-2)}
 .rise{opacity:0;transform:translateY(22px);filter:blur(8px);animation:rise .9s var(--ease) forwards;animation-delay:calc(var(--i,0)*90ms + 120ms)}
 @keyframes rise{to{opacity:1;transform:none;filter:none}}
 
-.quote{background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:6px;padding:26px;box-shadow:0 30px 80px rgba(2,6,30,.45)}
+.quote{background:var(--navy);border:1px solid rgba(255,255,255,.24);border-radius:6px;padding:26px}
 .quote h2{font:500 22px/1.2 var(--sans);letter-spacing:-.02em}
 .quote p{font-size:14.5px;color:rgba(255,255,255,.72);margin:6px 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -76,7 +75,7 @@ h1 em{font-style:normal;color:var(--cyan-2)}
 .quote.done form{display:none}.quote.done .sent{display:block}
 
 .stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:0 var(--pad) 26px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden}
-.stats div{background:rgba(8,16,51,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 18px;display:flex;align-items:baseline;gap:12px}
+.stats div{background:var(--night);padding:14px 18px;display:flex;align-items:baseline;gap:12px}
 .stats b{font:500 clamp(20px,2vw,30px)/1 var(--sans);letter-spacing:-.03em}
 .stats span{font-size:14px;color:rgba(255,255,255,.72)}
 
@@ -157,7 +156,7 @@ footer.f{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between
 }
 @media (prefers-reduced-motion:reduce){
   .rise{animation:none;opacity:1;transform:none;filter:none}.reveal{opacity:1;transform:none;transition:none}
-  .say span{color:#fff}.say span.hot{color:var(--cyan-2)}.eyebrow i{animation:none}.bar i{transition:none}
+  .say span{color:#fff}.say span.hot{color:var(--cyan-2)}.bar i{transition:none}
 }
 </style>
 </head>
@@ -199,7 +198,7 @@ footer.f{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between
         <button class="btn btn-fill" type="submit">Send me a sample</button>
         <small>{{FORM_NOTE}}</small>
       </form>
-      <div class="sent" role="status"><b>Mockup only.</b> On the live site this posts to the existing free quote form, with the chips you picked added to the message.</div>
+      <div class="sent" role="status"><b>This page is a mockup.</b> On the live site this posts to the existing free quote form, with the chips you picked added to the message.</div>
     </aside>
   </div>
 

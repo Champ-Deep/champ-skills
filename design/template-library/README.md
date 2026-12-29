@@ -1,6 +1,6 @@
 # Champions template library
 
-Tested page templates with one shared kit of heroes, cards, charts and slides. Built from Champ's picks over three rounds (10 and 11 December 2026), using 21st.dev components rebuilt in plain HTML, CSS and JS. The `design-director` skill starts here.
+Tested page templates with one shared kit of heroes, cards, charts and slides. Built from Champ's picks over three rounds (10 and 11 December 2026) and redrawn on 30 December 2026 to clear his 21 signs of AI slop, using 21st.dev components rebuilt in plain HTML, CSS and JS. The `design-director` skill starts here.
 
 ## What is here
 
@@ -8,7 +8,7 @@ Tested page templates with one shared kit of heroes, cards, charts and slides. B
 |---|---|
 | `src/kit.css`, `src/kit.js` | The kit. No dependencies, every behaviour is opt in by class or data attribute |
 | `src/pages/*.html` | Page sources. Each starts with a JSON comment: title, brand, hero, heroes, desc |
-| `src/build.py` | Builds `examples/` from `src/`: inlines the kit and logos, adds the preview bar, fails on any em dash, en dash or section sign |
+| `src/build.py` | Builds `examples/` from `src/`: inlines the kit and logos, adds the preview bar, fails on any em dash, en dash, section sign or sign of AI slop that `proof.py` can catch |
 | `src/logo/` | Transparent Champions Group and LakeB2B logos, light and reversed |
 | `examples/` | Built pages. Open `index.html` for the gallery with every hero on every page |
 
@@ -31,21 +31,26 @@ Switch with `html[data-hero=...]`, a `#hero-name` hash, or the preview bar. One 
 
 | Hero | What it shows | Data it reads |
 |---|---|---|
-| Beam | Grid, light cone, running beams; alive before any scroll | none |
-| Lift | Beam's light plus cards that rise and spread as you scroll (`--lp`) | the `.fan` cards |
-| Radar | A sweep finds icon blips one at a time; each pops a small card | `data-radar` on the hero (else the orbit items), `data-radar-center`, `data-radar-label` |
-| Confluence | Tagged streams merging into one, on canvas (port of 21st.dev Data Confluence Hero) | `data-flow` on the hero: `[["ID","label"], ...]`, up to six |
+| Beam | Ruled grid, one solid wedge of brand colour and a short solid dash that runs along a rule | none |
+| Lift | Ruled grid plus cards that rise and spread as you scroll (`--lp`) | the `.fan` cards |
+| Radar | A solid hand and one flat slice find icon blips one at a time; each pops a small card | `data-radar` on the hero (else the orbit items), `data-radar-center`, `data-radar-label` |
+| Confluence | A transit map: each source is one solid, named line, and the lines join into one trunk (idea from 21st.dev Data Confluence Hero, drawn flat in SVG) | `data-flow` on the hero: `[["ID","label"], ...]`, up to six |
 | Orbit | Icons on tilted orbits that keep moving; hover stops it and opens the icon into a card; tap pins it | `data-orbit` `[{"t":"title","d":"detail","i":"icon"}]`, `data-center="figure|label"` |
 | Stack | Light hero with fanned cards | the `.fan` cards |
-| Dusk, Aurora | Atmospheric colour | none |
+| Dusk | Flat dark field, solid horizon bands and a half disc | none |
+| Aurora | Three solid discs that drift at the edges | none |
 
 Icon keys for `i`: mail, phone, net, chart, users, userplus, building, globe, target, coin, clock, cal, shield, cart, zap, db, file, check, trend, layers, heart, flag, tag, pin, swap, home, screen, video, help, leaf. Without `i`, a keyword in the title picks one.
 
 Write JSON in single quoted attributes and escape apostrophes as `&#39;`. An unescaped apostrophe cuts the attribute and the hero renders empty.
 
+## The 21 signs
+
+Every page here passes `python3 .proof/proof.py check design/template-library/src design/template-library/examples`. Keep it that way: flat colour, solid line, white or true grey behind the content, no glow, no blur, nothing scattered by code. The list and the way out for each sign are in `design/skills/design-director/references/ai-slop-signs.md`. The sample company names were taken out too, so put a real name in or leave the plain description.
+
 ## Cards and sections
 
-Flip cards (`.flip`), cards that open into a full panel (`[data-x]` with `.xmore`), morph cards (`.mc`), bento grids, sliding segment controls (`.seg`), sortable tables (`table[data-sortable]`), comparison tables with a moving highlight (`.ctab`), sticky scroll stories, timelines (`.tl`), sparkline and column charts (`K.spark`, `K.line`, `K.cols`), and a slide deck engine (`main.dk` with `section.ds`, keyboard, slide index on G).
+Flip cards (`.flip`), cards that open into a full panel (`[data-x]` with `.xmore`), morph cards (`.mc`), a full width lead with ruled rows (`.lead-row`, `.ruled`), solid cards for dark bands (`.slab`), sliding segment controls (`.seg`), sortable tables (`table[data-sortable]`), comparison tables with a moving highlight (`.ctab`), sticky scroll stories, timelines (`.tl`), sparkline and column charts (`K.spark`, `K.line`, `K.cols`), and a slide deck engine (`main.dk` with `section.ds`, keyboard, slide index on G).
 
 ## Sources on 21st.dev
 

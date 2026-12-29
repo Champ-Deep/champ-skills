@@ -5,6 +5,8 @@ description: "Art-direct personal sites, portfolios and hero sections like a mag
 
 # Editorial Web Direction
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 Make a personal site or portfolio look art-directed. The reference point is the editorial portfolio: the name set huge and spaced across a twelve-column grid, thin guide lines you can see, small notes in the margins, one strong image treatment, and a page that reads like a magazine spread instead of a SaaS template.
@@ -36,7 +38,7 @@ One dominant device for the hero, at most two supporting devices for the rest of
 | **Object between the words** | A cut-out portrait, a product, or an animal drawn in the gaps, overlapping rows and standing on the ground line | Absolute position inside the grid, so it never stretches the rows |
 | **Scanline smear** | Horizontal streaks dragged off the subject's back edge, dense near the body and thinning out, with a few torn slices | Below |
 | **Ledger** | A track-record table with hairline rules: company, period, role, contribution, impact | Real data only; numbers right-aligned in a mono face |
-| **Numbered services** | 01 to 04 as big light numerals, title and two lines in hairline cells | Max two lines of description per cell |
+| **Named services** | The service name set big and light, with two lines under it in hairline cells. No numerals, except AB7's own 01 to 07 | Max two lines of description per cell |
 | **Bracketed links** | `( contact me )` in spaced caps instead of buttons | 44px tall hit area |
 | **Signature footer** | The name set at full width along the bottom edge, cropped | Size in vw so it always spans |
 | **Visible frame** | Outer vertical hairlines and `+` marks where lines cross | Pseudo-elements, never images |
@@ -75,8 +77,8 @@ Place the object between the words with `position:absolute` (left and width in p
 
 Pick one per page.
 
-- **Scanline smear.** For a raster cut-out: pick bands of 1 to 3 pixel rows; in each band, from the leftmost subject pixel, extend the edge colour leftwards for a random length, keeping about 97 percent of pixels for the first 55 percent of the run, then thinning to nothing; shift a few bands 2 to 5 pixels sideways as torn slices. For text art, the same algorithm runs on the dot grid (see `text-art-eggs`). Fade the far end with a CSS mask: `mask-image: linear-gradient(90deg, transparent 0, #000 34%)`.
-- **Halftone or dot art.** The subject as dots on the brand ground, sized with container units (`font-size: calc(100cqi / (cols * .62))`) so it fills its box at every width.
+- **Scanline smear.** For a raster cut-out: pick bands of 1 to 3 pixel rows; in each band, from the leftmost subject pixel, extend the edge colour leftwards by a length you set by hand for that band (write the list, look, adjust; never a random function), keeping about 97 percent of pixels for the first 55 percent of the run, then thinning to nothing; shift a few bands 2 to 5 pixels sideways as torn slices. For text art, the same algorithm runs on the dot grid (see `text-art-eggs`). Fade the far end with a CSS mask: `mask-image: linear-gradient(90deg, transparent 0, #000 34%)`.
+- **Halftone or dot art.** The subject, from a real photo or drawing, as dots on the brand ground, sized with container units (`font-size: calc(100cqi / (cols * .62))`) so it fills its box at every width.
 - **Duotone.** Grayscale the image, map shadows to the ground colour and highlights to the text colour.
 
 Any image of a real person needs that person's photo and permission. Without a photo, use an object or animal from their world instead of a stock face.

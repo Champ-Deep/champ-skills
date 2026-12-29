@@ -2,6 +2,8 @@
 
 Use for a Boardy-style hero or section globe: a dotted world sphere with great-circle arcs running city to city, drag-to-rotate, in one self-contained HTML file. The reference globe `scroll-journey-kit` points at (LakeKit `LakeB2B_Living_Data_Globe_reference.html`) is WebGL with GSAP pinning; reach for that when the globe is the pinned hero of a scrubbed journey. The recipe below is the 2D canvas path: no WebGL, no animation runtime, no network at view time, so it fits the self-contained single-file gate.
 
+The dots pass Champ's 21 slop signs only because they plot real land. Never add loose stars, dust or a halo around the sphere. Draw every arc as a solid 1.5 to 2px line in one brand colour with no glow, and name both ends of it.
+
 ## Step 1: fetch the land data once
 
 ```bash

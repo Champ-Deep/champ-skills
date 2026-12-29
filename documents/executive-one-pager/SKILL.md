@@ -5,6 +5,8 @@ description: "Distills meetings, transcripts, documents, decks, or a week of wor
 
 # Executive One-Pager
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 Entry point: `research-to-visual` picks the format and writes the verdict brief; load this skill after it for the one-pager craft (length budget, fold test, Artifact publish). Siblings: `visual-report-builder` (Report), `showcase-page` (Showcase).
@@ -23,7 +25,7 @@ Before briefing and at final review, use `references/visual-benchmark.md` to com
 
 - **Too long.** Early outputs ran 6,000 to 9,500px on desktop and up to 17,000px on a phone: ten to twenty screens of editorial prose under a one-pager's name.
 - **Generic look.** The September 2026 readout for Chief shipped as an orange-gradient hero, a four-up stat grid, and eight white rounded cards with a pill in the corner. That is the default every generator produces. It happened because the skill said "pick a style from another skill", and under time pressure the builder picked nothing and fell back to the template.
-- **Plain and bland, again (7 Oct 2026).** The Corporate Marketing Weekly run sheet shipped as hand-rolled CSS: system-feel fonts, flat bordered boxes, a 12px rail, no hero, no motion. No design skill was loaded before writing it. Deep: "this looks so boring... very plain, very bland." The rebuild on the showcase kit (dusk hero in brand orange, floating tilted stat cards, ask cards with rails, drawn charts, waffle of 309 sites, sortable tables) is the bar now. Worked example: `Other/Skills/executive-one-pager/examples/marketing-weekly-showcase-build.py`.
+- **Plain and bland, again (7 Oct 2026).** The Corporate Marketing Weekly run sheet shipped as hand-rolled CSS: system-feel fonts, flat bordered boxes, a 12px rail, no hero, no motion. No design skill was loaded before writing it. Deep: "this looks so boring... very plain, very bland." The rebuild on the showcase kit (hero in brand orange, floating tilted stat cards, ask cards with rails, drawn charts, waffle of 309 sites, sortable tables) is the bar now, with its hero redrawn in flat colour: the original sky used fades, clouds and stars, which are now banned. Worked example: `Other/Skills/executive-one-pager/examples/marketing-weekly-showcase-build.py`.
 - **Numbers with no comparator.** "9 active workstreams" and "5 open P0s" told the reader nothing.
 - **The headline over-counted.** It said three items needed a call; the third item said it needed nothing back.
 - **Topic labels for headings** ("LakeB2B client campaigns"), text cards with one progress bar between eight of them, and no ask with an owner.
@@ -55,7 +57,7 @@ Rules 1, 3, 5, 6, 13 and 17 protect the reader's decision. When the budget force
 13. **No invented specifics.** No dates, durations, effort estimates or causes that the source does not state. "Restore this week" never becomes "by Fri 18 Sep"; "small task" never becomes "a few minutes".
 14. **Full width, never a narrow column.** The page container runs to 1440px with a fluid gutter (`clamp(16px,4vw,64px)`). Deep dislikes pages that sit in a narrow centered column with dead space either side.
 15. **Interaction carries meaning first, polish second.** Before any hover work the page has the interactions that change what the reader knows or does: a reply control on every ask (rule 17), each verdict number one tap from its source line, an option choice that rewrites the consequence line from stated figures, a status mix bar that filters its rows. Then every interactive element gets a hover and focus response from the shared micro-interaction set, and the evidence visuals animate to their values once (transform only, see rule 9). All of it degrades to a readable page at rest and in `?static=1`. A flat page with boxes of numbers fails the "would Paddle ship this?" bar in Phase 6.
-16. **Spotlight cards are standard.** Every card-type block (settled, option, risk, quote and slide cards, boxed number cells) carries `.gc`: a neutral ink spotlight and lit hairline that follow the pointer, from `references/spotlight-card.md`. Neutral only, since the accent belongs to the reader (rule 7). The ask panel, hairline rows and the verdict band do not take it.
+16. **Spotlight cards are standard.** Every card-type block (settled, option, risk, quote and slide cards, boxed number cells) carries `.gc`: the stretch of its border next to the pointer turns solid ink, from `references/spotlight-card.md`. Neutral only, since the accent belongs to the reader (rule 7). The ask panel, hairline rows and the verdict band do not take it.
 17. **The reader can answer from the page.** Every ask carries the exact action as a verb phrase, reply controls with the answer already written (one per real option), and a default line saying what happens with no reply. Where the source states them, add the cost of waiting and the strongest objection with its answer. The default and the cost come from the source or from Deep, never from the builder (rule 13). Urgency argues for deciding, never for one answer: "42 days overdue" is a reason to decide, not a reason to say yes. No invented deadlines, scarcity or social proof. The page ends on the ask (a sticky ask bar on phones), not on a footer of caveats. A sticky bar that covers the reply controls fails the same rule it serves: hide it whenever the ask panel itself is in view (an IntersectionObserver on the ask block), so screen one shows the ask heading and every reply button unobstructed, and bring it back only once the reader has scrolled past the panel. Contract, snippets and the mechanism table: `references/persuasion-and-response.md`.
 18. **Beautiful by default.** Run the Beauty bar below on every page, every mode, before writing any CSS. A page built without the showcase kit and the design passes does not ship, whatever its content.
 19. **Considered, not static.** Every interactive element has a hover and focus response from the shared micro-interaction set, and the evidence visuals animate to their values once (transform only, see rule 9). A flat page with boxes of numbers fails the "would Paddle ship this?" bar in Phase 6.
@@ -65,7 +67,7 @@ Rules 1, 3, 5, 6, 13 and 17 protect the reader's decision. When the budget force
 Load these skills, in this order, before writing a line of CSS. Say in one line which ones ran.
 
 1. **Brand skill** for the reader's entity (`champions-group-brand`, `lakeb2b-brand-guidelines`, `span-brand-guidelines`, `ampliz-brand-guidelines`, `metricfox-brand-guidelines`). Colours, fonts and logo are locked.
-2. **`showcase-page`**: copy its kit from the vault (`Other/Skills/showcase-page/kit/core.css`, `core.js`, and the `stars()` and `clouds()` generators in `build.py`) and build on it. Never hand-roll a flat stylesheet. Retune the kit's tokens, hero sky, cloud colours, glows and shadows to the brand (Champions Group recipe below).
+2. **`showcase-page`**: copy its kit from this repo (`design/skills/showcase-page/kit/`: `core.css`, `core.js`, and the `field()` and `horizon()` pieces in `build.py`) and build on it. A vault copy that still has `stars()` and `clouds()` is out of date. Never hand-roll a bare stylesheet. Retune the kit's tokens, horizon colours and shadows to the brand (Champions Group recipe below).
 3. **`frontend-design-pro`**: run its shared steps (21st.dev components when connected, MicroKit micro-interactions), then the `ui-polish` pass on the built page.
 4. **`design-trends`**: diagnose, at most two trends (executive and internal: hyper-bold type dominant, restrained depth supporting), name a two-behaviour motion signature (default: hero words rise, chart lines draw), logo-cover test.
 5. **`visual-verify`** or the Phase 6 script as the closing gate.
@@ -74,12 +76,12 @@ Every page carries these components unless the content truly lacks the material:
 
 | Component | From | Notes |
 |---|---|---|
-| Sticky nav with wordmark, occasion chip and a glow button | kit `.nav`, `.mk-glow`, `swap()`, `ARR` | wordmark swaps for light once past the hero |
-| Atmospheric hero in brand colours | kit `.hero` with `stars()` and `clouds()` | headline words pre-split into `.w` spans (put highlight classes on the spans; do not use `data-words` with inner HTML) |
+| Sticky nav with wordmark, occasion chip and a colour-fill button | kit `.nav`, `.mk-glow`, `swap()`, `ARR` | wordmark swaps for light once past the hero |
+| Flat-field hero with a solid horizon in brand colours | kit `.hero` with `field()` and `horizon()` | headline words pre-split into `.w` spans (put highlight classes on the spans; do not use `data-words` with inner HTML) |
 | Three floating tilted stat cards bridging hero and page | kit `.floaters .fcard` | count-up ends on the stated value; comparator chip; a mini bar or segment bar from stated numbers |
 | Ask cards (the verdict asks) | `.ask-card` in the worked example | diamond glyph, owner and due line, top rail grows on hover |
 | Sticky split with a spotlight step rail for any sequence | kit `.split`, `.steps` | run of show, process, timeline |
-| One real chart per evidence section | drawn SVG with `pathLength` line draw, area fill, pulsing endpoint, values on marks | two scales when units differ |
+| One real chart per evidence section | drawn SVG with `pathLength` line draw, flat area fill, a still ringed endpoint with its value beside it, values on marks | two scales when units differ |
 | Unit or waffle chart for counts of things | kit `.waffle` or `.sites` in the worked example | one dot per item |
 | Sortable hairline tables with inline bars | kit `table.data[data-sortable]`, `.ibar` | status as shape glyph plus label |
 | One dark callout band | kit `.callout` | the items on the reader, with aging bars |
@@ -90,7 +92,7 @@ Every page carries these components unless the content truly lacks the material:
 | Block | Use it for | Leave it out when |
 |---|---|---|
 | Animated highlight text | One summary paragraph near the top: 3 or 4 key phrases (the target, the rule, the ask with its date, the go-live). Each phrase draws its icon on hover or focus and shows a one-line fact; Enter or click jumps to the section that proves it. One paragraph per page, 4 highlights at most, each 28 characters or fewer. | A phrase has no fact or section behind it. |
-| Floating cluster stat | The page's one headline number. Big number in the centre, claim line under it, source in small type, four photo and card clusters that spread and drift on scroll. Cards show real state: tick only for done, hollow ring for next, breathing dot for waiting on someone. | No sourced number deserves a whole section, or the only number is a projection. Never flip a card's state on a timer. |
+| Floating cluster stat | The page's one headline number. Big number in the centre, claim line under it, source in small type, four photo and card clusters that spread and drift on scroll. Cards show real state: tick only for done, hollow ring for next, the word "Waiting" with the name for waiting on someone. | No sourced number deserves a whole section, or the only number is a projection. Never flip a card's state on a timer. |
 | Photo metric cards | Three numbers that each have a shape over time. Number and unit top left, tag top right, a self-drawing curve, one plain sentence at the foot. | A metric has no series. A plan curve is fine when the sentence says it is the plan. |
 
 Rules for these blocks:
@@ -106,14 +108,15 @@ Hero headline at 1440 wraps in three lines or fewer; at 390 in five or fewer. Re
 **Champions Group retune of the kit** (copy into the override block after `core.css`):
 
 ```css
-:root{--paper:#FFFBF7;--sand:#FBF1E7;--ink:#1A1A1A;--ink-2:#3B3632;--mute:#7A716A;--line:rgba(40,24,12,.13);--line-2:rgba(40,24,12,.07);
+:root{--paper:#FFFFFF;--sand:#F4F4F5;--ink:#1A1A1A;--ink-2:#3B3632;--mute:#6E655E;--line:rgba(40,24,12,.13);--line-2:rgba(40,24,12,.07);
  --night:#140A05;--purple:#B8420A;--magenta:#F26722;--red:#B91C1C;--gold:#FFB36B;--orange:#F26722;
- --brand-grad:linear-gradient(100deg,#D94F0A 0%,#F26722 45%,#FF8544 75%,#FFB36B 100%);
+ --brand-fill:#F26722;--tint:#FFE8D6;--hz-a:#F26722;--hz-b:#FFB36B;--hz-c:#FF8544;
  --f-display:"Inter Tight","Inter",sans-serif;--f-body:"Inter",sans-serif;--f-mono:"JetBrains Mono",monospace}
-.hero{background:linear-gradient(180deg,#0E0704 0%,#1C0D06 20%,#3A1708 36%,#6E250A 50%,#A8380C 62%,#D9521A 73%,#F2793A 84%,#FFAE6E 93%,#FFD4AA 100%)}
+.panel,.gc{--gc-sat:0%;--gc-l:30%}
+.cta{background:#F26722;color:#1A1A1A}.cta h2{color:#1A1A1A}.cta p{color:#1A1A1A}.cta::before{display:none}.cta .btn-ghost{background:transparent;color:#1A1A1A;border-color:#1A1A1A}.cta .mk-shine::after{background:#1A1A1A}
 .hero h1{font-weight:800;letter-spacing:-.035em;line-height:.98}
 ```
-Cloud layers: `('#B8471C','#EE7A3E')`, `('#F08446','#FFBE88')`, `('#FFC59A','#FFEEDD')`. Replace every purple rgba in kit shadows, glows, rails and the CTA gradient with the orange family. Display weight 800, never 900 (letters collide at tight tracking).
+The hero is the flat `--night` ground with a solid orange horizon, a peach line and a lighter orange half disc; the kit draws all three from `--hz-a`, `--hz-b` and `--hz-c`. Replace every purple rgba in kit shadows, tags and hover tints with the orange family, and use `--purple` (#B8420A) for small orange text on white. Display weight 800, never 900 (letters collide at tight tracking).
 
 **Length.** Pages for an outside reader keep the Hard rule 2 budget. A run sheet for Deep's own internal meeting may run longer when the brief asks for many sections, but the verdict, three numbers and asks still sit on screen one, and each section still leads with its visual.
 
@@ -172,14 +175,14 @@ If brand, reader, or the ask is unknown, ask via AskUserQuestion in ONE round. O
 
 | Treatment | Job | Ground and structure | Type (Google Fonts) | The one bold move |
 |---|---|---|---|---|
-| **Showcase Brief** (default) | every one-pager unless Deep names another: readouts, meeting prep, follow-ups | the showcase kit: dusk hero in brand colours, floating stat cards, paper and sand sections, white panels with soft brand shadows | brand family; Inter Tight 800 display for Champions Group | the hero sky and the three floating cards |
+| **Showcase Brief** (default) | every one-pager unless Deep names another: readouts, meeting prep, follow-ups | the showcase kit: flat dark hero with a solid brand horizon, floating stat cards, white and light grey sections, white panels on hairlines | brand family; Inter Tight 800 display for Champions Group | the solid horizon and the three floating cards |
 | **Docket** | internal readouts, chairman and board updates, internal review prep | near-white ground, 1px hairlines, 3 to 4px radii, a mono docket line over a 2px ink rule, rows instead of cards | Inter Tight 800 display, Inter body, JetBrains Mono labels | the ask panel as a solid brand-colour block with ink text |
 | **Deal Room** | client follow-ups, leave-behinds, partnership pitches | white surfaces on a faint brand-tinted ground; one full-bleed verdict band in the brand's deepest colour | Schibsted Grotesk display, Source Sans 3 body, IBM Plex Mono labels (or the brand family) | the verdict numbers set huge inside the verdict band |
-| **Cue Card** | Presenter mode | paper ground; slide cards in deck order grouped by act, sticky slide-jump index | Newsreader for spoken scripts (italic), Inter body, JetBrains Mono slide numbers | script blocks as tinted cue cards the presenter can read aloud |
+| **Cue Card** | Presenter mode | white ground; slide cards in deck order grouped by act, sticky slide-jump index | Newsreader for spoken scripts (upright, larger than the body), Inter body, JetBrains Mono slide numbers | script blocks as tinted cue cards the presenter can read aloud |
 
-Spend boldness in one place and keep the rest quiet. If the source deck has a locked brand system in the workspace, match it so the brief looks like the deck it serves. Do not reuse the previous one-pager's treatment and layout for the next one unless the two are a matched series. If none fits, run `frontend-design` style selection for real and write why.
+Spend boldness in one place and keep the rest plain. If the source deck has a locked brand system in the workspace, match it so the brief looks like the deck it serves. Do not reuse the previous one-pager's treatment and layout for the next one unless the two are a matched series. If none fits, run `frontend-design` style selection for real and write why.
 
-**Looks to avoid unless Deep asks for them by name:** a brand-gradient hero with a four-up stat grid; the same white rounded card with a corner pill repeated down the page; flat bordered boxes on a plain ground with no hero (the 7 Oct failure); cream paper with a serif display and a terracotta or teal accent (the old Warm Editorial default); purple-to-blue gradients; emoji markers; 01/02/03 numbering on things that are not a sequence; coloured side-stripe borders on cards.
+**Looks to avoid:** the 21 signs, always. Also, unless Deep asks for one by name: a brand-gradient hero with a four-up stat grid; the same white rounded card with a corner pill repeated down the page; flat bordered boxes on a plain ground with no hero (the 7 Oct failure); cream paper with a serif display and a terracotta or teal accent (the old Warm Editorial default); purple gradients; stars, clouds, particles or glow; emoji markers; 01/02/03 numbering on things that are not a sequence; coloured side-stripe borders on cards.
 
 **Source the components before building (21st.dev, then MicroKit).** List the 3 to 5 components the page depends on (verdict block, status board, the main evidence visual, the ask panel, a table). If the 21st.dev MCP is connected (`search`, `get_inspiration`, `get_component`), search each with the query in `references/components.md`, read the previews, and pull code for at most the ones you will use (`get_usage` shows the live quota; no fixed cap). Port to the house kit's vanilla CSS and credit the id in a comment. Take hover and focus details from `references/micro-interactions.md` (MicroKit patterns). If the MCP is not connected, say so in one line and build from the house kit. Never write an API key into a file or page.
 
@@ -212,13 +215,13 @@ Docket and Deal Room verdict layout (desktop; on a phone the same pieces stack i
 +-------------------------------------------+------------------------------+
 | DOCKET LINE: brand / occasion / date / to |                              |
 | HEADLINE. The answer, one sentence.       | ON YOUR DESK            2    |
-| Lead: two or three lines, who and why now.| 01 Ask as a verb phrase.     |
+| Lead: two or three lines, who and why now.| ◆ Ask as a verb phrase.      |
 |                                           |    one line of context       |
 | NUM 1        | NUM 2        | NUM 3       |    [micro-visual]            |
 | comparator   | comparator   | comparator  |    OWNER x   DUE y           |
 |                                           |    [Reply A]  [Reply B]      |
 |                                           |    No reply: what happens    |
-|                                           | 02 ...                       |
+|                                           | ◆ ...                        |
 |                                           | FYI, no reply needed: ...    |
 +-------------------------------------------+------------------------------+
 ```
@@ -254,13 +257,13 @@ Build order that keeps the budget honest:
    - Evidence visuals: bars grow, tick strips fill, steppers draw once when they enter view, using transform only so the content is readable at rest (rule 9). Count-ups end on the exact stated value, which is also the value in the HTML.
    - Visible `:focus-visible` outlines, `prefers-reduced-motion` honoured, a `?static=1` mode for PDF and PNG exports.
    - Cards: paste the CSS and JS from `references/spotlight-card.md` once and add `class="gc"` to each card. Touch devices and `?static=1` get the plain card.
-   - Showcase Brief uses the kit's stars, clouds and tilt cards. Docket and Deal Room have no ambient particles, auroras or tilt.
+   - Showcase Brief uses the kit's ruled grid, solid horizon and tilt cards. Docket and Deal Room have no tilt. No treatment has particles, auroras, stars or glow.
 
 **House kit (Docket tokens and core components, only when Docket is chosen; Showcase Brief builds on the showcase kit).** Copy, then swap the brand values:
 
 ```css
 :root{
-  --ground:#FBFAF8; --surface:#FFFFFF; --sunk:#F4F1EE;
+  --ground:#FFFFFF; --surface:#FFFFFF; --sunk:#F4F4F5;
   --ink:#1A1A1A; --ink-2:#3B3632; --muted:#6B645E;
   --line:rgba(40,28,18,.12); --line-2:rgba(40,28,18,.07);
   --accent:#F26722; --accent-ink:#B8420A; --on-accent:#1A1A1A; --accent-soft:#FFF4EC;
@@ -328,7 +331,7 @@ Then look once: open the 390 light, 390 dark, and 1440 full screenshots with the
 2. **Visual ratio.** Every section's visual survives the removal test.
 3. **Claim audit.** Counts in the headline and lead match what renders (rule 6).
 4. **Crowding.** Labels on bars do not collide at 390; key-date text does not wrap awkwardly at 1440. On a date rail with tick labels, probe it rather than eyeball it: give alternating labels a class so they sit on two rows (the .up/.dn pattern), anchor the first label flush left and the last flush right so a centered label does not hang outside the container, then compare label rects pairwise across widths (including the narrowest desktop width where the two grid columns collapse) and reject any pair sharing a row whose boxes intersect. The rail is the one visual whose labels sit at arbitrary x positions, so it is the only place an overlap probe finds what the eye misses.
-5. **The showcase bar.** Put the 1440 hero beside a LakeB2B v2 case study screenshot (`Atlas/Context Docs/Lake B2B/Case Studies/v2/*.png`). If this page looks plainer, it fails: go back to the Beauty bar.
+5. **The showcase bar.** Put the 1440 hero beside a page from the template library (`design/template-library/examples/`). If this page looks plainer, it fails: go back to the Beauty bar. The older LakeB2B v2 case study shots are still a fair bar for structure and charts, but their glowing sky is banned, so do not match it.
 6. **The Paddle bar.** Would Paddle ship this? Numbers sit on hairlines with mono labels, every section has a real visual, every button and row responds to hover and focus. If a section is a text box with a number in it, add its visual or cut it.
 7. **Width.** At 1440 the content spans the page with a gutter, not a narrow column.
 8. **Headline chain.** The h1 and h2s the gate printed read as one argument (Phase 4).
@@ -367,9 +370,9 @@ Run Deep's design corrections as a check on the final file: `visual-verify`'s `s
 | `references/verification-gates.md` | over budget, contrast audit code, trim levers, badge and marker rules |
 | `references/templates.md` | proposing a page template and locking a brand |
 | `references/bilingual.md` | the page ships in two languages: toggle contract, per-language copy payloads, probe order |
-| `references/design-language.md` | the Warm Editorial language, only when it is the right call |
+| `references/design-language.md` | the Editorial language (white ground, serif headlines), only when it is the right call |
 
-When these files are not in the account copy of the skill, read them from the Celsus vault at `Other/Skills/executive-one-pager/references/`, or from the public champ-skills repo on GitHub (`Champ-Deep/champ-skills`, folder `documents/executive-one-pager/references/`, where `systra-blocks.md` lives). The showcase kit lives at `Other/Skills/showcase-page/kit/`.
+When these files are not in the account copy of the skill, read them from the Celsus vault at `Other/Skills/executive-one-pager/references/`, or from the public champ-skills repo on GitHub (`Champ-Deep/champ-skills`, folder `documents/executive-one-pager/references/`, where `systra-blocks.md` lives). The showcase kit lives at `design/skills/showcase-page/kit/` in the same repo.
 
 ## After delivery
 

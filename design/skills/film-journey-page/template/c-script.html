@@ -89,17 +89,12 @@ sndBtn.addEventListener('click',()=>{sound=sound||new IslandSound();
 
 if(reduce){
   const run=document.getElementById('run');
-  run.outerHTML='<section class="still" aria-label="On the machan"><img src="assets/film/poster.jpg" alt="The view from a thatched machan over mangroves to a wide river at golden hour"><div class="copy"><div class="beat"><p class="lbl">Champions Island</p><h1 class="hd hd--cold"><span>The quiet side</span><span>of <span class="accent">Goa.</span></span></h1></div></div></section>'+
+  run.outerHTML='<section class="still" aria-label="On the machan"><img src="assets/film/poster.jpg" alt="The view from a thatched machan over mangroves to a wide river at golden hour"><div class="copy"><div class="beat"><p class="lbl">Champions Island</p><h1 class="hd hd--cold"><span>The green side</span><span>of <span class="accent">Goa.</span></span></h1></div></div></section>'+
     '<section class="still" aria-label="The island from above"><img src="assets/film/final.jpg" alt="A small island of palms and mangroves in a wide river at dusk" loading="lazy"><div class="copy"><div class="beat"><p class="lbl">Champions Island, Goa</p><h2 class="hd hd--big"><span>Stay until the river</span><span>turns <span class="accent">gold.</span></span></h2></div></div></section>';
   sndBtn.hidden=true;
 }else{
-  const run=document.getElementById('run'),cv=document.getElementById('film'),cx=cv.getContext('2d'),grain=document.getElementById('grain'),
+  const run=document.getElementById('run'),cv=document.getElementById('film'),cx=cv.getContext('2d'),
         cue=document.getElementById('cue'),outroEl=document.getElementById('outro'),loadBar=document.getElementById('load');
-  /* grain, once */
-  {const s=128,c=document.createElement('canvas');c.width=c.height=s;const g=c.getContext('2d'),im=g.createImageData(s,s),d=im.data;
-   for(let i=0;i<s*s;i++){const v=Math.random()<.5?0:255;d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=Math.random()*10}g.putImageData(im,0,0);
-   const dpr=Math.min(3,devicePixelRatio||1);grain.style.backgroundImage='url('+c.toDataURL()+')';grain.style.backgroundSize=s/dpr+'px '+s/dpr+'px'}
-
   /* frames arrive as sheets of F.per frames stacked top to bottom */
   const sheets=F.sheets.map(()=>null);let loaded=0;
   const poster=new Image();poster.src=F.poster;poster.onload=()=>wake();
@@ -215,8 +210,6 @@ function wavy(w,h,r,amp,wave){const x0=amp,y0=amp,x1=w-amp,y1=h-amp,sw=x1-x0-2*r
   let p='';for(let i=0;i<steps;i++){const s=i/steps*per,[px,py,nx,ny]=at(s),o=amp*Math.cos(2*Math.PI*s/len);p+=(i?'L':'M')+(px+nx*o).toFixed(2)+' '+(py+ny*o).toFixed(2)}return p+'Z'}
 document.getElementById('clips').innerHTML=[['cp-card',500,700,30,7,36],['cp-land',700,500,30,7,36],['cp-winl',360,400,18,4,26],['cp-win',400,470,22,4.5,28],['cp-stamp',300,380,8,9,34]].map(([id,w,h,r,a,wv])=>
   '<clipPath id="'+id+'" clipPathUnits="objectBoundingBox"><path d="'+wavy(w,h,r,a,wv)+'" transform="scale('+1/w+' '+1/h+')"/></clipPath>').join('');
-{const GR="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.16 0 0 0 0 0.1 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
- document.documentElement.style.setProperty('--grain',GR)}
 {const flip=document.getElementById('flip'),btn=document.getElementById('turn'),tl=document.getElementById('tl'),pc=document.getElementById('postcard');
  const label=on=>{const t=on?'Back to the picture':'Turn the postcard';tl.setAttribute('aria-label',t);tl.innerHTML=[...t].map((c,i)=>'<span class="ch" aria-hidden="true" style="transition-delay:'+i*14+'ms"><i>'+c+'</i><u>'+c+'</u></span>').join('')};
  const toggle=()=>{const on=!flip.classList.contains('on');flip.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);label(on)};

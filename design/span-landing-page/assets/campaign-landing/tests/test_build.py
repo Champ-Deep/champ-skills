@@ -17,16 +17,19 @@ class BuildTests(unittest.TestCase):
     def setUp(self):
         self.site = json.loads((SOURCE / 'site.json').read_text())
 
-    def build(self, site=None):
+    def build(self, site=None, template=None):
         with tempfile.TemporaryDirectory() as td:
             src = Path(td) / 'src'
             src.mkdir()
             (src / 'logo.png').write_bytes((SOURCE / 'logo.png').read_bytes())
             (src / 'site.json').write_text(json.dumps(site or self.site))
-            return module.build(src, Path(td) / 'out.html')
+            return module.build(src, Path(td) / 'out.html', template)
 
     def test_example_builds_with_counts_and_no_placeholders(self):
-        text = self.build()
+        v2 = self.build()
+        self.assertNotIn('{{', v2)
+        self.assertNotIn('id="dither"', v2)
+        text = self.build(template=ROOT / 'template.html')  # retired look, still has to build
         self.assertNotIn('{{', text)
         self.assertNotIn('\u2014', text)
         self.assertNotIn('\u2013', text)
@@ -68,7 +71,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('{{', text)
         for marker in ('class="band"', 'class="clients"', 'id="strip"', 'var TILES', 'class="srcs" id="sources"'):
             self.assertNotIn(marker, text)
-        self.assertIn('id="dither"', text)
+        self.assertNotIn('id="dither"', text)
         self.assertIn('id="sources2"', text)
 
     def test_optional_sections_independent(self):
@@ -152,7 +155,7 @@ class BuildTests(unittest.TestCase):
     def test_sheet_and_market_contract(self):
         source = ROOT / 'examples/span-msp-us'
         site = json.loads((source / 'site.json').read_text())
-        text = module.render(site, source)
+        text = module.render(site, source, ROOT / 'template.html')
         self.assertEqual(text.count('class="sample-record__panel'), 5)
         self.assertEqual(text.count('class="record__row"'), 4)
         self.assertEqual(text.count('<td data-column='), 36)
@@ -161,7 +164,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('sheet__stamp', text)
         site['dossier']['sheet']['fields'][0] = '<script>bad</script>'
         site['orbit']['items'][0]['title'] = '<script>bad</script>'
-        text = module.render(site, source)
+        text = module.render(site, source, ROOT / 'template.html')
         self.assertNotIn('<script>bad', text)
         self.assertIn('&lt;script&gt;bad', text)
         site['orbit']['items'][0]['formValue'] = 'not an option'
@@ -249,8 +252,9 @@ class BuildTests(unittest.TestCase):
             for name in ('span-peo-eor', 'span-msp-us'):
                 src = ROOT / 'examples' / name
                 site = json.loads((src / 'site.json').read_text())
-                v1 = module.build(src, Path(td) / 'v1.html')
-                v2 = module.build(src, Path(td) / 'v2.html', ROOT / 'template-v2.html')
+                v1 = module.build(src, Path(td) / 'v1.html', ROOT / 'template.html')
+                v2 = module.build(src, Path(td) / 'v2.html')
+                self.assertEqual(v2, module.build(src, Path(td) / 'v2b.html', ROOT / 'template-v2.html'), 'v2 is the default')
                 self.assertIn('<h1 id="hl">%s</h1>' % module.E(site['headlines']['default']), v2)
                 self.assertIn('<meta name="robots" content="noindex', v2)
                 self.assertNotIn('{{', v2)

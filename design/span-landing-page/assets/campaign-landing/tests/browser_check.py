@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused real-browser preview and board regression checks. No lead data leaves the page.
 Usage: python browser_check.py --out /absolute/qa-directory
+Covers the retired pixel look (template.html); v2_check.py and v2_live.py cover template-v2.html.
 Builds both examples with the adjacent builder and serves them on loopback port 3100+.
 """
 import argparse
@@ -185,7 +186,7 @@ def main():
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     for name in ('span-msp-us', 'span-peo-eor'):
-        subprocess.run([sys.executable, str(ROOT/'build.py'), str(ROOT/'examples'/name), '--out', str(out/(name+'.html'))], check=True)
+        subprocess.run([sys.executable, str(ROOT/'build.py'), str(ROOT/'examples'/name), '--out', str(out/(name+'.html')), '--template', str(ROOT/'template.html')], check=True)
     fixture = out/'mixed-fixture'
     fixture.mkdir(exist_ok=True)
     mixed = json.loads((ROOT/'examples/span-msp-us/site.json').read_text())
@@ -193,7 +194,7 @@ def main():
     mixed['picker'] = {'title':'Pick your list','hint':'Choose a list','items':[dict(item,size='wide') for item in mixed['orbit']['items']]}
     (fixture/'site.json').write_text(json.dumps(mixed))
     (fixture/'logo.png').write_bytes((ROOT/'examples/span-msp-us/logo.png').read_bytes())
-    subprocess.run([sys.executable,str(ROOT/'build.py'),str(fixture),'--out',str(out/'mixed-fixture.html')],check=True)
+    subprocess.run([sys.executable,str(ROOT/'build.py'),str(fixture),'--out',str(out/'mixed-fixture.html'),'--template',str(ROOT/'template.html')],check=True)
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
     for port in range(3100, 3200):
         try:
@@ -425,7 +426,7 @@ def main():
             page.wait_for_timeout(300)
             check(board_state(page,side)!=before and board_state(page,other)==untouched, side+' independent keyboard reorder')
             check(no_overlap(page), side+' keyboard no overlap')
-            page.locator('#bentoReset').click()
+            page.locator('#bookReset').click()
             page.wait_for_timeout(300)
             check(board_state(page,side)==before, side+' reset')
             tiles=page.locator(f'.board[data-side={side}] .wg')
@@ -439,7 +440,7 @@ def main():
             page.wait_for_timeout(700)
             check(board_state(page,side)!=before and board_state(page,other)==untouched, side+' independent pointer reorder')
             check(no_overlap(page), side+' pointer no overlap')
-            page.locator('#bentoReset').click()
+            page.locator('#bookReset').click()
             page.wait_for_timeout(300)
         tile=page.locator('.board[data-side=peo] .wg').first
         name=tile.locator('.wg__name').inner_text()

@@ -2,6 +2,8 @@
 
 # Page Refresh
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Take an existing page (HTML, Markdown, plain text, pasted copy, a URL) and reskin it in the LakeB2B-style editorial design language. Content stays. Design transforms.
 
 ## Core promise
@@ -45,7 +47,7 @@ Load all source content into context. Do this once, in parallel if multiple file
 |---|---|---|
 | `eyebrow` | Category/section label | Derive from page type |
 | `headline` | The main H1 | Required. If absent, flag. |
-| `accent_phrase` | The 1-3 word phrase inside the H1 to color with the brand gradient | Pick the most outcome-y phrase |
+| `accent_phrase` | The 1-3 word phrase inside the H1 to color in flat brand-primary | Pick the most outcome-y phrase |
 | `deck` | Subhead / one-paragraph summary | Required. If absent, flag. |
 | `hero_visual_data` | Numbers, before/after, chart data | Use placeholder chart if absent |
 | `meta_facts` | Industry, region, duration, etc. | Optional |
@@ -75,7 +77,7 @@ These are baked into the template, but verify each one before output:
 5. **One brand primary, one accent**: Do not introduce a third color family. Brand purple/teal/etc. + one gold or one bright orange. Period.
 6. **CTA pattern**: One primary CTA in hero, one mid-page after proof, one banner. Never more than three placements.
 7. **No em-dashes ANYWHERE in output**. Use periods, commas, colons. (Hard rule across all of Sreedeep's projects.)
-8. **Light text on dark gradients only with explicit white declarations**. Never inherit color from parent.
+8. **Light text on dark brand colours only with explicit white declarations**. Never inherit color from parent.
 
 ### Step 5: Build the page
 
@@ -90,11 +92,11 @@ Order of sections in the final page (omit any without source content):
 3. Hero (eyebrow, H1, deck, meta strip, CTAs, outcome visual)
 4. Result strip (4 big numbers in colored band)
 5. Client/context card
-6. PSO grid (Problem, Solution, Outcome cards)
+6. PSO grid (Problem, Solution, Outcome text cards, no icons)
 7. Playbook (3-phase timeline + numbered steps)
-8. Quote panel (dark gradient)
+8. Quote panel (flat dark brand colour)
 9. Outcomes table
-10. What's included grid (six cards)
+10. What's included list (ruled rows, two columns)
 11. CTA banner
 12. Related grid
 13. Footer
@@ -123,7 +125,7 @@ Before presenting, grep your output for:
 See `design-system.md` for:
 
 - Brand palette presets (LakeB2B, Ampliz, SPAN Global Services, Champions Group, Cirralogix, Recruit Champ)
-- Typography stack (Montserrat primary, Alata accent labels, JetBrains Mono technical, Fraunces editorial italic for some brands)
+- Typography stack (Montserrat primary, Alata accent labels, JetBrains Mono technical, Fraunces upright for some brands)
 - Spacing tokens
 - Every component snippet (nav, hero, result strip, PSO grid, playbook, quote, outcomes table, CTA banner, footer)
 

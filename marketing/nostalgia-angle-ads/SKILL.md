@@ -5,6 +5,8 @@ description: "Turn a campaign theme into ad concepts by borrowing a world the bu
 
 # Nostalgia angle ads
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 This skill teaches the method behind the Q4 2026 LakeB2B and Span ads so the team can reuse it with any theme or brand. Borrow a world the buyer already knows by heart, find the objects in that world that already look like their problem, and let each object carry one headline and one action. A stack of burned CDs labelled `leads_FINAL_v2.csv` explains flat-file chaos faster than any sentence about "data hygiene". A dial-up dialog explains a slow, half-broken CRM. "Your CRM survived Y2K. Did your contacts?" explains data decay with a joke the buyer gets in one second.
 
 When the team can't agree on a world, don't vote. Build the same pain points in two worlds and let a LinkedIn A/B test pick the look that converts (step 4).
@@ -104,7 +106,7 @@ Best Before:
 
 | Object | Pain | Headline | CTA |
 |---|---|---|---|
-| Best-before stamp on a rolodex card | Records expire quietly | Your CRM has a best-before date. | Free freshness check |
+| Best-before stamp on a rolodex card | Records expire with no warning | Your CRM has a best-before date. | Free freshness check |
 | Nutrition label ("Contact Facts") | Buying a list blind | Read the label before you buy a list. | See a sample label |
 | Fridge leftovers labelled leads_2021 | Old event and webinar lists | Some lists don't keep. | Swap 10 for fresh |
 | Deli package, packed to order | Custom, white-glove lists | Custom lists, packed to order. | Get your sample |

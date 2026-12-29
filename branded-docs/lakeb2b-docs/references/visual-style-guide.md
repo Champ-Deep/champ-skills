@@ -2,16 +2,16 @@
 
 The document-facing subset of the [[Lake B2B|LakeB2B]] identity. Use it for proposals,
 capability overviews, one-pagers, case studies, data sheets, pitch documents,
-and reports. Purple leads, gold and red accent, gradients and the data-network
-motif carry the energy. Category: the B2B growth stack. Promise: ENABLING GROWTH.
+and reports. Flat purple leads, gold and red accent, and a drawn lake carries
+the cover. Category: the B2B growth stack. Promise: ENABLING GROWTH.
 
 ## Design intent
 
 [[Lake B2B|LakeB2B]] is enterprise data and growth technology. Documents should feel
 confident, modern, and precise, built for CXOs and revenue leaders. The visual
-system is purple-anchored and gradient-forward, with a dark gradient cover and
-clean white body pages. Lean on the lake metaphor (depth) and the network motif
-(data points connecting). Avoid hype and clutter. Precision over noise.
+system is purple-anchored and flat, with a solid purple cover and
+clean white body pages. Lean on the lake metaphor (depth): the cover shows solid
+bands of deeper purple under a gold waterline. Avoid hype and clutter.
 
 ## Color system
 
@@ -27,18 +27,18 @@ Derived purples used in the template for depth:
 
 | Token | Hex | Use |
 |-------|-----|-----|
-| Purple Deep | `#46067E` | Gradient mid-stop, deep fills |
+| Purple Deep | `#46067E` | Second depth of the cover lake, deep fills |
 | Purple Ink | `#2C0A4A` | Headings on white, table header fill |
-| Navy | `#011A6B` | Gradient end-stop, strong enterprise panels |
+| Navy | `#011A6B` | Strong enterprise panels |
 
 Secondary palette (20% of designs, accents only):
 
 | Token | Hex | Note |
 |-------|-----|------|
-| Magenta | `#DD1286` | Accent words on white, gradient partner to purple |
+| Magenta | `#DD1286` | Accent words on white, MarTech |
 | Teal | `#0095A0` | Vertical color-coding, calm accent |
 | Bright Orange | `#FF6903` | Energy accent, GrowthTech |
-| Lavender | `#7A76DA` | Soft accent, network dots |
+| Lavender | `#7A76DA` | Soft accent |
 | Deep Red | `#C1003C` | Deep emphasis |
 
 Neutrals: Ink `#1C1430` (body text), Muted `#6B6480` (captions), Line `#E7E2F0`
@@ -51,12 +51,16 @@ Contrast rules:
   fills, the promise pill, and accents only.
 - Do not put Red on Purple, it vibrates.
 
-## Gradients (the signature)
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
 
-- Hero / CTA / grand-total: `linear-gradient(135deg,#6D08BE,#46067E 55%,#011A6B)`
-- Accent rule and badges: `linear-gradient(90deg,#6D08BE,#DD1286 60%,#FFB703)`
-- Vertical color-coding (card headers):
-  SalesTech purple, MarTech magenta, RecruitTech teal, GrowthTech orange to red.
+## Fills (flat, no gradients)
+
+- Hero, CTA, grand-total row, accent rule and badges: flat Purple `#6D08BE`
+- Cover lake: `#580699`, `#46067E`, `#2C0A4A`, each a solid band, with a 3px gold waterline
+- The only gradient is the one inside the logo file. Never copy it onto the page.
+- Vertical color-coding (card headers, white text on each):
+  SalesTech Purple, MarTech Magenta, RecruitTech dark Teal `#016E76`, GrowthTech Red with an
+  Orange top line.
 - Promise pill: solid Gold `#FFB703` with near-black text.
 
 ## Typography
@@ -74,30 +78,30 @@ step numbers, and the footer are all mono and uppercase with wide letter-spacing
 ## Layout system
 
 - Page: A4. Margins ~15mm sides, 16mm bottom.
-- Cover: full-bleed dark gradient (purple to navy), no footer. Network motif SVG,
-  white wordmark, gold eyebrow, gold ENABLING GROWTH pill, glass snapshot panel.
-- Body: white pages, purple kicker dot, Montserrat H2 in Purple Ink, gradient
-  rule, generous whitespace. Mono running footer with page numbers.
+- Cover: full-bleed flat purple with the drawn lake SVG, no footer. All-white
+  logo, gold eyebrow, gold ENABLING GROWTH pill, solid Purple Ink snapshot panel.
+- Body: white pages, purple kicker dot, Montserrat H2 in Purple Ink, flat
+  purple rule, generous whitespace. Mono running footer with page numbers.
 - Start each major section on a fresh page (`break-before: page` on `.sheet`).
   Keep cards and tables whole (`break-inside: avoid`).
 
 ## Signature components
 
-The template and `components.md` provide: the gradient cover with network motif,
-section header (gradient dot + mono kicker + H2 + gradient rule), the positioning
+The template and `components.md` provide: the flat purple cover with the drawn lake,
+section header (purple square + mono kicker + H2 + purple rule), the positioning
 ladder, color-coded vertical cards, the process flow, stat chips, the engagement
-or pricing table with a gradient grand-total row, the "what you get" list, the
-numbered next-steps list, the gradient CTA band, and the footer lockup.
+or pricing table with a flat purple grand-total row, the "what you get" list, the
+numbered next-steps list, the flat purple CTA band, and the footer lockup.
 
 ## Do and Don't
 
 Do:
 - Lead with purple. Gold and red accent. Secondary colors only as accents.
-- Use gradients on hero, CTA, rules, and grand-total rows.
+- Use flat purple on hero, CTA, rules, and grand-total rows.
 - Keep mono labels uppercase with wide tracking.
 - Write the category lowercase: "the B2B growth stack".
 - Render the promise uppercase: ENABLING GROWTH.
-- Use white or cream text on purple and navy panels. Test contrast.
+- Use white text on purple and navy panels. Test contrast.
 - Name verticals small-caps no space: SalesTech, MarTech, RecruitTech, GrowthTech.
 
 Don't:

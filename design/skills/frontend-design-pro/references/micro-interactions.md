@@ -5,7 +5,7 @@ Small responses to a hover, focus, tap or scroll that tell the reader the page i
 ## The rules
 
 1. Every interactive element gets a hover state, a `:focus-visible` state that matches it, and a touch equivalent where hover carries meaning.
-2. One micro-interaction per element. A button can swap its label and slide its arrow, which reads as one gesture; it does not also bounce, glow and shake.
+2. One micro-interaction per element. A button can swap its label and slide its arrow, which reads as one gesture; it does not also bounce and shake. Nothing glows, pulses or sparkles.
 3. Durations 200 to 500ms, `cubic-bezier(.16,1,.3,1)`. Loops only while hovered.
 4. Colours come from the brand. MicroKit's orange accents become the brand primary or gold.
 5. Respect `prefers-reduced-motion` and the static export mode; every micro-interaction degrades to a plain colour change.
@@ -18,11 +18,11 @@ Small responses to a hover, focus, tap or scroll that tell the reader the page i
 |---|---|---|---|
 | Primary buttons | label rises out as an identical copy rises in | project-text-swap-button | `.btn .swap > .cur + .inc` (build with `swap()` in build.py) |
 | Arrow squares | arrow slides out right as a second arrow slides in from the left | projects-arrow-button | `.btn .arr > i + i` |
-| Dark and light CTAs | two brand-coloured blurred glows follow the pointer across the button | whats-new-glow-button | `.mk-glow > .gl.a + .gl.b`, JS sets `--gx` |
-| Ghost button on gradient | a conic highlight traces the border while hovered | subscribe-shine-button | `.mk-shine` |
-| Step lists | a glowing brand rail slides to the step nearest the reading line; that step's title takes the brand colour | spotlight-indicator | `.steps` (JS appends `.rail`, toggles `.active`) |
+| Dark and light CTAs | a second flat brand colour wipes across from the left | whats-new-glow-button, without its blur | `.mk-glow` (the name stays; flat fill, no blurred layers) |
+| Ghost button on a brand colour | the border and label change colour while hovered | subscribe-shine-button | `.mk-shine` |
+| Step lists | a solid brand rail slides to the step nearest the reading line; that step's title takes the brand colour | spotlight-indicator | `.steps` (JS appends `.rail`, toggles `.active`) |
 | Pills and chips | lift 2px, brand rail grows across the top edge | social-highlight-cards | `.pill`, `.tag:hover` |
-| Floating stat cards | perspective tilt toward the pointer with a lavender sheen; touch-hold works on phones | 21st.dev Optimized Tilt Card (27139) | `.fcard`, JS sets `--rx`, `--ry`, `--px`, `--py` |
+| Floating stat cards | perspective tilt toward the pointer, no sheen; touch-hold works on phones | 21st.dev Optimized Tilt Card (27139) | `.fcard`, JS sets `--rx`, `--ry`, `--px`, `--py` |
 | Sortable tables | rows glide to their new position, the sort arrow flips | 21st.dev Sortable Data Table (35036) | `table.data[data-sortable]` (FLIP in JS) |
 | Table rows | brand accent bar appears on the first cell | spotlight-indicator, simplified | `table.data tbody tr:hover` |
 | Heat tiles, unit dots | lift and scale on hover, risk outline intensifies | none | `.tile:hover`, `.udots i:hover` |
@@ -37,7 +37,7 @@ Small responses to a hover, focus, tap or scroll that tell the reader the page i
 | Contact or email CTA | contact-details-reveal, contact-underline-button | show the address as selectable text, not only a mailto |
 | Number input | scrub-number-field | calculators and ROI tools |
 | Text link "read more" | read-more-swap, pricing-slide-link | arrow swaps sides |
-| Newsletter or download | aurora-download-button, floating-newsletter-button | one per page at most |
-| Menu | blur-glide-menu | multi-level nav only |
+| Newsletter or download | floating-newsletter-button (skip the aurora button) | one per page at most |
+| Menu | blur-glide-menu | multi-level nav only, on a solid panel with its blur removed |
 
 Install the original with `npx shadcn@latest add @microkit/<name>` in a React project, or copy the CSS variant from microkit.co and port it to the kit's tokens for a single-file page.

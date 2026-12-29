@@ -29,7 +29,7 @@ nav button{background:var(--panel2);color:var(--mut);border:1px solid var(--line
   min-height:44px;transition:background .13s,color .13s,border-color .13s}
 nav button:hover{background:#1f2b47;color:var(--fg)}
 nav button:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-nav button[aria-selected="true"]{background:var(--acc);color:#08111c;border-color:var(--acc);font-weight:650}
+nav button[aria-selected="true"]{background:var(--acc);color:#08111c;border-color:var(--acc)}
 
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:11px;margin-bottom:18px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
@@ -53,8 +53,8 @@ nav button[aria-selected="true"]{background:var(--acc);color:#08111c;border-colo
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;
   vertical-align:-1px}
 .legend .it{display:inline-flex;align-items:center}
-.legend .ramp{display:inline-block;width:96px;height:11px;border-radius:3px;
-  background:linear-gradient(90deg,rgb(96,52,150),rgb(150,42,116),rgb(255,42,96))}
+.legend .ramp{display:inline-flex}
+.legend .ramp i{width:32px;border-radius:0;margin-right:0}
 
 /* Findings are the report's headline, so they lead and sit side by side. Stacked
    full-width banners left most of each card empty and pushed the treemap below the fold. */
@@ -143,7 +143,7 @@ tbody tr:hover{background:#161f36}
 .filters button{background:var(--panel2);color:var(--mut);border:1px solid var(--line);
   border-radius:8px;padding:8px 13px;font:inherit;font-size:12.5px;cursor:pointer;min-height:44px}
 .filters button:hover{background:#1f2b47;color:var(--fg)}
-.filters button[aria-pressed="true"]{background:var(--acc);color:#08111c;border-color:var(--acc);font-weight:650}
+.filters button[aria-pressed="true"]{background:var(--acc);color:#08111c;border-color:var(--acc)}
 .sr{position:absolute;left:-9999px;top:0;width:auto;min-height:44px;padding:12px 18px;
   background:var(--acc);color:#08111c;border-radius:8px;font-weight:650;white-space:nowrap;
   z-index:99;text-decoration:none}
@@ -247,7 +247,7 @@ $('#finds').innerHTML = (D.findings && D.findings.length) ? D.findings.map(f =>
    wonder whether a colour meant "BOFU" or "warning". Each gets its own labelled row. */
 $('#legend').innerHTML =
   `<div class="row"><span class="cap">Stranded</span>` +
-  `<span class="it" style="gap:7px"><span class="ramp"></span>` +
+  `<span class="it" style="gap:7px"><span class="ramp"><i style="background:rgb(96,52,150)"></i><i style="background:rgb(150,42,116)"></i><i style="background:rgb(255,42,96)"></i></span>` +
   `<span>fewer pages with no inbound link &rarr; more</span></span>` +
   `<span style="color:var(--dim)">tile area = page count &middot; % stranded = share of ` +
   `that section with zero inbound links</span></div>` +

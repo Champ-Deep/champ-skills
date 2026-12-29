@@ -12,6 +12,8 @@ metadata:
 
 # Microsite Refresh
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 Use this for any of Deep's marketing microsites (SellerLedger and the other Champ site properties) built or refreshed through the Champ-Deep `microsite-refresh` plugin: "use the microsite refresh plugin", a site refresh with intake contracts and a handoff build.
@@ -49,7 +51,7 @@ A single-offer SPAN page starts with the portable `span-landing-page` skill in C
 
 Three section shapes to build the right way from the start, because each has already been rejected once:
 
-- **A slider that crops data lists is a curtain, not a comparison.** With verified counts, keep separate adjustable bento boards per book, side by side on desktop, stacked on phones. Reorder stays inside its board while pin/ratio feedback can compare across boards. Do not combine PEO and EOR into one board. Without count evidence, omit the comparison instead of inventing distributions. A stat band, when supported, is always white with green figures after the dark hero.
+- **A slider that crops data lists is a curtain, not a comparison.** With verified counts, keep one adjustable board per book, with tiles sized by the counts, side by side on desktop, stacked on phones. Reorder stays inside its board while pin/ratio feedback can compare across boards. Do not combine PEO and EOR into one board. Without count evidence, omit the comparison instead of inventing distributions. A stat band, when supported, is always white with green figures after the dark hero.
 - **An FAQ or objections block ships one playable visual per answer, not five paragraphs.** Each answer gets a small interactive graphic that states it and responds to the reader (segment tiles that set the form, sources flowing into one record, an animating notice window, a stamped sample that tilts, role chips), with the copy underneath explaining it. A static diagram or a text-only FAQ on a paid page reads as a wall and gets skimmed past, so a rejection of a section as "shabby" or "hand drawn" means replace the composition, not recolour it.
 - **Absolutely positioned data tiles need an overlap probe, not just an area sum.** Border-box means a tile shorter than its own padding still renders at padding height, so region areas can sum to 1.0 while two tiles overlap by a couple of pixels. Zero the padding on tiles too small to label, and probe pairwise rect intersection alongside the sums.
 

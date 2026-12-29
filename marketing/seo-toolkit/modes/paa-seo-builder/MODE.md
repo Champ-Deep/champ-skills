@@ -2,6 +2,8 @@
 
 # PAA SEO Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 A 6-phase methodology for building question-based SEO dominance through People Also Ask
 optimization. This skill turns seed keywords into a comprehensive FAQ hub architecture
 with content briefs, internal linking blueprints, and a phased implementation roadmap.

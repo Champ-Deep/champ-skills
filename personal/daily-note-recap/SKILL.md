@@ -612,6 +612,8 @@ Hub: [[Home]] - [[Efforts MOC]]
 
 **This step is MANDATORY.** Every daily note MUST also produce a visual HTML report.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ### Output Path
 `Calendar/Daily Notes/Daily_Report_YYYY-MM-DD.html`
 
@@ -620,9 +622,7 @@ Hub: [[Home]] - [[Efforts MOC]]
 #### Colors
 | Element | Color | Hex |
 |---------|-------|-----|
-| Header gradient (left) | Gold | #FFB703 |
-| Header gradient (mid) | Red | #E8033A |
-| Header gradient (right) | Purple | #6D08BE |
+| Header ground | Purple, one flat fill | #6D08BE |
 | Body background | Light gray | #F8F9FA |
 | Card background | White | #FFFFFF |
 | Card shadow | | 0 2px 8px rgba(0,0,0,0.08) |
@@ -649,16 +649,16 @@ Hub: [[Home]] - [[Efforts MOC]]
 #### Layout
 - Mobile-first CSS. The manager reads this on a phone. Single-column, max-width 700px, centered, padding 40px 20px on desktop, 20px 12px on mobile.
 - Cards: white background, border-radius 12px, padding 24px, margin-bottom 16px
-- Gradient header bar: border-radius 12px 12px 0 0, padding 32px
+- Header bar, flat purple #6D08BE with a 4px gold #FFB703 rule under it: border-radius 12px 12px 0 0, padding 32px
 - Stats row: 3 equal-width stat boxes in a flexbox row, wrapping on narrow screens
 - Tables: full-width, subtle borders, alternating row colors, horizontally scrollable on mobile
 - Status badges: inline-block, rounded pill, 10px padding, colored bg
 - All CSS in a style tag in the head, no external CSS files
-- Text on the gradient header must be explicitly white and not overridden by a parent rule
+- Text on the purple header must be explicitly white and not overridden by a parent rule
 
 ### Report Sections (Distilled from Vault Note)
 
-1. **Header Banner:** Lake B2B gradient, Sreedeep's name, date, energy badge, focus mode
+1. **Header Banner:** flat Lake B2B purple, Sreedeep's name, date, energy badge, focus mode
 2. **Day at a Glance:** Top accomplishment (hero text) + stat cards: hours, meetings, tasks completed
 3. **Today's Top 3:** Numbered list, bold titles, checkmark if completed
 4. **Meetings:** Clean table: time (IST), name, 1-line takeaway, small source chip (Zoom / Wispr / Cal). Recording link on the name where one exists.
@@ -668,7 +668,7 @@ Hub: [[Home]] - [[Efforts MOC]]
 8. **Deliverables:** If any, table with file name, format, recipient
 9. **Tasks Summary:** Three stat cards: Completed (green), Carried Forward (orange), New (purple)
 10. **Tomorrow's Focus:** Top 3, numbered, bold
-11. **Footer:** "Generated at HH:MM IST . Celsus Vault . Lake B2B" + subtle gradient line + a one-line integration status strip in 11px gray so gaps are visible without dominating
+11. **Footer:** "Generated at HH:MM IST . Celsus Vault . Lake B2B" + a 1px hairline + a one-line integration status strip in 11px gray so gaps are visible without dominating
 
 ---
 

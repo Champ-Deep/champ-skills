@@ -1,10 +1,11 @@
 ---
 name: "frontend-design"
-description: "Create distinctive, production-grade frontend interfaces with high design quality. Use when asked to build web components, pages, artifacts, posters, dashboards, data visualizations, or apps on any platform (web, mobile, desktop, foldable, screenless companion). Avoids generic AI aesthetics. Includes a Design System Generator, 50+ styles, 161 palettes, 57 font pairings, 25 chart types across 10 stacks, a gated Expressive Tier (3D carousels, endless and scattered galleries, shader distortion), liquid-glass navigation rules, and device-class guidance for wide foldables and screenless wearables. MANDATORY TRIGGER for any UI/UX work, frontend code, design system creation, component building, dashboard design, chart creation, or mobile, foldable, and wearable companion UI."
+description: "Create distinctive, production-grade frontend interfaces with high design quality. Use when asked to build web components, pages, artifacts, posters, dashboards, data visualizations, or apps on any platform (web, mobile, desktop, foldable, screenless companion). Avoids generic AI aesthetics. Includes a Design System Generator, 50+ styles, 161 palettes, 57 font pairings, 25 chart types across 10 stacks, a gated Expressive Tier (3D carousels, endless and scattered galleries, shader distortion), solid floating-navigation rules, and device-class guidance for wide foldables and screenless wearables. MANDATORY TRIGGER for any UI/UX work, frontend code, design system creation, component building, dashboard design, chart creation, or mobile, foldable, and wearable companion UI."
 ---
 
 This skill creates distinctive, production-grade frontend interfaces that avoid generic "AI slop" aesthetics. It combines two systems: the **Impeccable** design language (anti-patterns and principles by Paul Bakaus, Apache 2.0) with a **Design System Generator** (concrete styles, palettes, fonts, and product-type intelligence inspired by UI UX Pro Max).
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
 
 **House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
 
@@ -148,7 +149,7 @@ If the user has brand guidelines or a brand skill, load and apply those. If ambi
 Commit to a BOLD aesthetic direction. "Clean and modern" is not a direction. It's a non-decision.
 
 - **Purpose**: What problem does this solve? Who uses it?
-- **Tone**: Pick from the [styles database](reference/styles-database.md) or go custom. Starting points: brutally minimal, maximalist, retro-futuristic, organic, luxury, playful, editorial, brutalist, art deco, soft/pastel, industrial, neo-grotesque, Swiss, Memphis, Scandinavian, cyberpunk, neo-brutalist, glass, neumorphic, editorial grid, monochrome, duotone, gradient mesh, paper/analog, terminal/hacker, vaporwave, hand-drawn, corporate sharp, warm tech, cold precision.
+- **Tone**: Pick from the [styles database](reference/styles-database.md) or go custom. Starting points: brutally minimal, maximalist, retro-futuristic, organic, luxury, playful, editorial, brutalist, art deco, soft/pastel, industrial, neo-grotesque, Swiss, Memphis, Scandinavian, cyberpunk, neo-brutalist, neumorphic, editorial grid, monochrome, duotone, colour-blocked, print/analog on white stock, terminal/hacker, hand-drawn, corporate sharp, warm tech, cold precision.
 - **Constraints**: Framework, performance budget, accessibility level (AA minimum, AAA preferred).
 - **Differentiation**: What makes this UNFORGETTABLE? The one thing someone remembers.
 
@@ -167,7 +168,7 @@ Commit to a BOLD aesthetic direction. "Clean and modern" is not a direction. It'
 
 The same rejection a *second* time always means the first diagnosis was wrong: re-diagnose before patching again.
 
-For prose-heavy editorial, service or data pages the strongest anti-generic metaphor is the **document**, not the landing page: title block, numbered clauses, a sticky margin index with scroll spy, hairline-ruled dense tables, line-drawn figures labelled Fig. N, one accent color reserved for links and callouts and a second reserved only for defects or warnings, no cards, no shadows, no fade-up entrances. Editorial or technical *object* beats editorial *skin*: a page that reads as a spec sheet, ledger, dossier or field guide passes the swap test where a recolored card grid never does.
+For prose-heavy editorial, service or data pages the strongest anti-generic metaphor is the **document**, not the landing page: title block, plainly named clauses, a sticky margin index with scroll spy, hairline-ruled dense tables, line-drawn figures labelled Fig. N, one accent color reserved for links and callouts and a second reserved only for defects or warnings, no cards, no shadows, no fade-up entrances. Editorial or technical *object* beats editorial *skin*: a page that reads as a spec sheet, ledger, dossier or field guide passes the swap test where a recolored card grid never does.
 
 **A working page with dead space is not finished.** A build can pass every functional check (zero console errors, correct behaviour, no page scroll) and still read as unfinished: an empty rail, a stretched native input, an orphaned card in an odd-column grid, a start screen anchored to one corner. Judge the screenshot against the direction before reporting done, and treat those layout defects as a required pass, not as notes for later. Functional proof and design proof are separate claims, and only one of them was measured. Measure the gap in the state the user works in, not only the load state: a form that opens on an action (clock in, edit) can leave 400px of air under the other column at every desktop width while the idle shot looks balanced. Writing that gap into the handoff's `limits` does not finish the pass; fix it or the review returns it.
 
@@ -208,33 +209,27 @@ Non-negotiable. Check BEFORE shipping.
 - No modals unless truly no better alternative
 - **No colored `border-left`/`border-right` side-tab stripes** on cards, list items, callouts, or alerts. Per Impeccable (github.com/pbakaus/impeccable), this is "the single most recognizable AI-dashboard tell." Use fill, weight, or a leading icon to signal status instead.
 - **No rounded-square icon tile sitting above every section heading.** That generic-SaaS pattern (icon in a soft rounded box, centered above a heading, repeated per section) reads as templated. Vary the treatment or drop the tile.
-- **No dark glows** (soft colored box-shadow blooms behind cards or text on dark surfaces) as a default decoration. If used at all, it must be load-bearing for one hero moment, not sprinkled across the UI.
+- **No dark glows** (soft colored box-shadow blooms behind cards or text on dark surfaces) anywhere. Separate surfaces with lightness and a hairline edge instead.
 - **No shimmer skeletons.** The pulsing grey bars across a loading card are the loading-state tell for every generated dashboard. Prefer content placeholders with real copy, a spinner naming the operation, or rendering the shell and filling data in. Skeletons only where the user explicitly asked for them.
 - **No filter and sort chips.** Removable pill-shaped tags for active filters, close icons on selections, and pill-button filter bars are the default data-product UI. Use a labelled select, a segmented control, or a plain list of checkboxes, and show the active state on the control itself. Reserve chips for user-generated token input.
 - **No tabbed auth.** The Sign in / Sign up tabs sharing one card are a stock pattern. Prefer a single form with the alternate path as a text link below the primary action.
 - **No hover label swaps on buttons.** A label that changes on hover hides the action text at the moment of intent. Keep the label static and animate a secondary element (arrow, underline) unless the brand signature calls for the swap.
 
-**Glass: the ban stands, with one sanctioned exception.**
+**Glass: banned everywhere, navigation included.**
 
-Decorative glassmorphism, meaning frosted panels sprinkled across cards, sections, and hero backgrounds because they look futuristic, remains banned. It is one of the loudest AI-slop tells and it wrecks contrast.
+Frosted panels are sign 12 on Champ's list. They wreck contrast and they read as generated, on a nav bar as much as on a card. Give every surface a solid fill and a hairline edge:
 
-The exception is **liquid glass as a navigation material**. Platform design systems have converged here, and it now reads as native rather than as decoration. Use it ONLY on surfaces that float above scrolling content:
-
-| Sanctioned | Banned |
+| Surface | Build it like this |
 |---|---|
-| Floating bottom tab bars and pill navs | Content cards |
-| Sticky top bars that overlay scrolled content | Page or hero backgrounds |
-| Search fields and command bars that hover | Form containers, tables, dashboards |
-| Toolbars, sheet handles, transient overlays | Anything static that never overlays anything |
+| Floating tab bars, sticky top bars, toolbars | Solid page or brand colour, 1px hairline border, a small plain shadow only if it overlaps content |
+| Search fields and command bars that hover | Solid surface one step lighter or darker than the page, 1px border |
+| Modals, sheets, menus | Solid panel over a flat dark scrim (`rgb(0 0 0 / .5)`), no blur |
+| Cards, forms, tables, heroes | Flat fill, with a rule or a tint to group things |
 
-Rules when you do use it:
+Rules for a bar that floats:
 
-- Glass is a **material for things that float**, never a texture for things that sit still. If nothing scrolls beneath it, it is decoration and it is banned.
-- Contrast is measured against the **worst-case backdrop**, not a friendly screenshot. Test the nav over a white image and over a black one. If either fails 4.5:1, add a scrim or a tint layer until both pass.
-- Always ship a **solid fallback**: `@supports not (backdrop-filter: blur(1px))` gets an opaque surface at the same token color.
-- Respect `prefers-reduced-transparency` alongside `prefers-reduced-motion`.
-- Blur is expensive. Cap it to one or two glass layers per screen and never nest them.
-- Do not stack glass on a gradient mesh. That combination is the single fastest route to looking generated.
+- It stays fully opaque while content scrolls under it, so its contrast never depends on the backdrop.
+- `backdrop-filter: blur()` does not ship. A platform system bar drawn by iOS or Android itself is the platform's business, and its solid setting is still the better choice where one exists.
 
 ### HIGH: Layout & Responsive
 → *Consult [spatial reference](reference/spatial-design.md), [responsive reference](reference/responsive-design.md), [platform reference](reference/platform-guidelines.md)*
@@ -294,10 +289,10 @@ Rings, screenless fitness bands, and camera or audio glasses have no canvas. The
 
 **Color:**
 - OKLCH for perceptually uniform palettes
-- Tint neutrals toward brand hue (0.01 chroma)
-- Never pure black (#000) or pure white (#fff)
+- Tint text, borders and dark surfaces toward the brand hue (0.01 chroma). Light page backgrounds stay white or a true grey (#FFFFFF, #F4F4F5), never a warm tint that reads as cream
+- Never pure black (#000) for large areas
 - 60-30-10 rule: 60% neutral, 30% secondary, 10% accent
-- Avoid the AI palette: cyan-on-dark, purple-to-blue gradients, neon accents
+- Avoid the AI palette: cyan-on-dark, any purple gradient, neon accents
 - **Gradient text via `background-clip: text` is banned outright.** Do not clip a gradient to text for "impact." Use weight and size to create emphasis instead.
 - Dark mode is NOT inverted light mode
 
@@ -330,7 +325,7 @@ These rules govern **product UI without exception**. The narrow set of cases whe
 - Consistent back behavior
 - Deep linking support
 - Skip links for keyboard users
-- If the nav floats, it may use liquid glass under the rules in Style Selection above. It still needs a solid fallback and a worst-case contrast check.
+- If the nav floats, it is solid with a hairline edge, as in Style Selection above.
 
 ### Charts & Data Visualization
 
@@ -376,9 +371,9 @@ A set of high-craft techniques now separates memorable sites from competent ones
 
 **Cinematic 3D carousels.** On load, cards expand outward from center toward the edges rather than sliding in a flat row. The value is sequencing: the reveal orders the story. Keep the depth subtle enough that text stays legible, keep the sequence under roughly 800ms total, and make sure the carousel is fully operable by keyboard and swipe once the entrance completes.
 
-**Endless and scattered galleries.** Two variants. The *endless* one loops a finite set of images (ten is plenty) into an apparently infinite scroll or drag with a sense of depth. The *scattered* one abandons the grid and places elements freely on a pannable canvas, closer to a Figma board than a page, with hover and click interactions per element. Both need: a visible affordance that the canvas is draggable, an escape route back to a linear list, virtualized rendering so offscreen items cost nothing, and a genuinely usable keyboard path. The best-in-class version of this is a zoomable spatial gallery where you pull back to an overview and dive into a single piece. That is also the most expensive thing in this document. Do not attempt it without the performance gate signed.
+**Endless and scattered galleries.** Two variants. The *endless* one loops a finite set of images (ten is plenty) into an apparently infinite scroll or drag with a sense of depth. The *scattered* one abandons the grid and places elements by hand on a pannable canvas (positions chosen for this content, never random), closer to a Figma board than a page, with hover and click interactions per element. Both need: a visible affordance that the canvas is draggable, an escape route back to a linear list, virtualized rendering so offscreen items cost nothing, and a genuinely usable keyboard path. The best-in-class version of this is a zoomable spatial gallery where you pull back to an overview and dive into a single piece. That is also the most expensive thing in this document. Do not attempt it without the performance gate signed.
 
-**Shader-driven image distortion.** Displacement, ripple, grain, and refraction applied to imagery, buttons, or type. Now within reach through mainstream tooling: shader support is arriving in mainstream design tools, and Unicorn Studio exports shader and distortion effects into HTML, Framer, or Webflow. Restraint is the whole game. One distorted hero image reads as art direction. Distortion on every image reads as a filter someone discovered. Distortion works when it is tied to brand meaning, and it fails when it is a texture applied uniformly. Never distort anything a user must read, and never distort a control's hit area away from its visual area.
+**Shader-driven image distortion.** Displacement, ripple and refraction applied to imagery, buttons, or type, driven by a map drawn for this page. Random noise, grain and generated patterns are sign 21 and stay out. Now within reach through mainstream tooling: shader support is arriving in mainstream design tools, and Unicorn Studio exports shader and distortion effects into HTML, Framer, or Webflow. Restraint is the whole game. One distorted hero image reads as art direction. Distortion on every image reads as a filter someone discovered. Distortion works when it is tied to brand meaning, and it fails when it is a texture applied uniformly. Never distort anything a user must read, and never distort a control's hit area away from its visual area.
 
 ### The expressive-tier slop test
 
@@ -393,14 +388,14 @@ A first build is rarely the shippable build. Once Step 3 is functionally complet
 1. **Hand the DESIGN.md to `ui-polish`.** It reads the same tokens you produced, so refinement enforces the system rather than reinventing it. If the `ui-polish` skill is installed, invoke it now as the second pass.
 2. **If `ui-polish` is not available**, apply its checklist inline. The high-impact moves, cheapest first:
    - Replace any emoji with one icon family (Lucide or Phosphor) at a consistent size and weight.
-   - Re-anchor the palette on one considered hue, kill cyan-on-dark and purple-to-blue gradients, tint neutrals, and avoid pure black or white surfaces.
+   - Re-anchor the palette on one considered hue, kill cyan-on-dark and purple gradients, keep light grounds white or true grey, and avoid pure black surfaces.
    - Swap decorative stat-card icons for functional micro-charts (sparkline, trend delta, mini bar).
    - Consolidate the sidebar to 5 to 7 items, and move settings-type routes into an account-card popover.
    - Collapse per-row buttons into a kebab menu, and use icons with tooltips over text chips.
    - Move creation flows into a modal with advanced options collapsed by default.
    - Rebuild billing as two columns with usage donuts and a recommended, differentiated plan set.
-   - On landing pages, lead with stylized screenshots of the real product over generic icons.
-   - Audit glass: every frosted surface must be a floating one. Anything static goes solid.
+   - On landing pages, lead with real screenshots of the real product, never an invented dashboard or generic icons.
+   - Audit glass: no frosted surface is left. Every one goes solid with a hairline edge.
    - Audit the expressive tier: throttle the CPU to 4x in DevTools and re-check. If it stutters, it ships as the fallback.
 
 The goal of Phase 2 is the AI-slop test below: it should be impossible to tell an AI made this.
@@ -409,7 +404,7 @@ The goal of Phase 2 is the AI-slop test below: it should be impossible to tell a
 
 If you showed this interface and said "AI made this," would they believe you immediately? If yes, redesign.
 
-The DON'T guidelines above are the fingerprints of AI-generated work. The classic set is 2024 to 2025 vintage: purple-to-blue gradients, cyan on dark, emoji as icons, glass everywhere, Inter for everything. The emerging set is 2026 vintage: untethered WebGL scenes, uniform image distortion, liquid glass applied as texture rather than as material, and infinite galleries with no way out. Actively avoid both.
+The DON'T guidelines above are the fingerprints of AI-generated work. The classic set is 2024 to 2025 vintage: purple-to-blue gradients, cyan on dark, emoji as icons, glass everywhere, Inter for everything. The emerging set is 2026 vintage: untethered WebGL scenes, uniform image distortion, liquid glass on navigation and cards, and infinite galleries with no way out. Actively avoid both.
 
 ---
 
@@ -451,7 +446,7 @@ The DON'T guidelines above are the fingerprints of AI-generated work. The classi
 8. Empty states, loading states, error states: all designed
 9. **DESIGN.md consistency**: final output matches DESIGN.md tokens (spot-check 3+ components against spec)
 10. **Polish pass complete (ui-polish Phase 2)**: emoji removed, palette de-defaulted, micro-charts in place, sidebar consolidated, account card present, creation in a modal, billing humanized, landing uses real screenshots
-11. **Glass audit**: every frosted surface floats over scrolling content, worst-case backdrop contrast passes, solid fallback present, reduced-transparency respected
+11. **Glass audit**: no `backdrop-filter: blur()` left anywhere, floating bars are solid with a hairline edge
 12. **Expressive tier gates**: surface, fallback, performance, semantics, and narrative gates all signed, or the tier is not used
 13. **Device class verified**: for foldables, cover screen and unfolded and the fold transition tested; for screenless companions, haptic vocabulary documented and glanceable density reviewed
 

@@ -5,6 +5,8 @@ description: Use when a UI needs a component and a library might do it better th
 
 # UI library picker
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 AI builds toasts, drawers, command menus and number animations from scratch, with the same default look every time. The cheapest upgrade to any interface is to stop doing that and use the right library for the job. This skill is the lookup, the order of precedence, and the prompt template.
@@ -37,7 +39,7 @@ Exit code 2 and "Not covered" means the task is not on the list: go to the 21st.
 |---|---|---|---|
 | Foundation | Behaviour, keyboard, focus, accessibility, restyled by you | shadcn/ui, Base UI, Radix | Use for buttons, inputs, dialogs, lists, tabs. Change radius, grey and font before anything ships: the default shadcn look is the AI calling card |
 | Specialist | One component done very well | Sonner (toasts), Vaul (drawers), cmdk (command menu), NumberFlow (numbers), input-otp, dnd kit, Virtuoso, Recharts | Hand-built versions overlap, do not drag, or break on keyboard. Always use the specialist |
-| Design | Styled, ready-made, copied into the project | Beautiful UI (AI interfaces), RareUI (showpieces), Magic UI (animated, on shadcn), Aceternity (landing effects), 21st.dev (marketplace) | One bright accent, one animated header or one interactive background per page. Ten of them is the glowing, moving, nothing-stands-out look |
+| Design | Styled, ready-made, copied into the project | Beautiful UI (AI interfaces), RareUI (showpieces), Magic UI (animated, on shadcn), Aceternity (landing effects), 21st.dev (marketplace) | One bright accent or one animated header per page. Never take their bento grids, auroras, beams, particles, meteors, glows, glass or sparkles: those are signs 10, 12, 16, 20 and 21 |
 
 Registry also carries a motion-data layer (motion, Cobe, shiki, Satori, torph) and a plumbing layer (zustand, clsx, cva, tailwind-merge, next-themes, Lucide).
 
@@ -76,7 +78,7 @@ The registry URL forms that work: `https://magicui.design/r/<name>.json`, `https
 - A number animated by re-rendering text: NumberFlow.
 - A 1,000+ row list rendered directly: Virtuoso.
 - A bottom sheet that only opens and closes: Vaul.
-- Ten glowing effects on one page: keep one.
+- A glow, aurora, beam, particle field or bento grid from an effects library: take it out. Use a plain solid line, a real photo or ruled rows.
 - Emoji standing in for icons: Lucide.
 
 ## Keeping the list honest

@@ -5,6 +5,8 @@ description: "Turns a dull campaign report (vendor rollouts, lead sheets, meetin
 
 # Campaign Visualization
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Entry point: `research-to-visual` routes a campaign report to the Report format; load `visual-report-builder` for the report craft and this skill for the full-width sales and marketing review layout (Virtusa and Epicor pattern).
 
 A campaign report arrives as tables in emails, a lead workbook, and a meeting recap. This skill turns that into one page a sales or marketing leader can read in three minutes and act on: what ran, what came out, what the calls and emails taught us, what we own, what changes. The reader may be the client (Li zhen at Epicor, Aseem at Virtusa) or the internal team. Savvy readers will check the arithmetic, so every chart must sum and every figure must trace to a source.
@@ -60,19 +62,19 @@ One clarifying round at most (AskUserQuestion) if the reader or the entity is un
 
 Use the ones the data supports. Each row names the visual that carries it; a section without its visual is cut.
 
-| # | Section | Visual |
+| Section | What it holds | Visual |
 |---|---|---|
 | Hero | Eyebrow (segment, markets, date range), assertion h1, three-sentence lede, one-line meta, four stat tiles (the last tinted as the number that matters) | Stat tiles with the split in the caption ("Singapore 2, Malaysia 9, Indonesia 4") |
-| 01 What ran, in order | Timeline track, 8 to 10 steps, key steps filled in the accent, pauses and deadlines as dashed dots | Horizontal track, stacks vertical on phone |
-| 02 The leads or slots | Status breakdown bars (to scale) beside the claim; full-width table grouped into bands (A strongest fit, B re-qualify, C nurture) with pills for the qualifying answers | Table with band rows, pills: go, warn, neutral for "not asked" |
-| 03 By market or by account | Three market tiles (slots as the big number, contacts emailed and list size beneath, one email rate) or the per-account strip from the Virtusa page | Tiles with a scaled meter, or account strip |
-| 04 The client's qualifying questions | One small bar chart per question (project status, decision authority, current platform, timeline), then four learning cards each ending in a Change line | Three cards in a row, four learning cards below |
-| 05 Email | Stacked bars per send (clicked, opened no click, not opened), legend, per-country table for the latest send, two learning cards | Stacked bars, sequential single hue |
-| 06 What we own | Dark band, four items, each a bold miss plus what changes | Band |
-| 07 What changes | Learned-to-changes table, plus an outlined box with the proposal for the client's decision (numbered, five lines at most) | Table plus proposal box |
+| What ran, in order | Timeline track, 8 to 10 steps, key steps filled in the accent, pauses and deadlines as dashed dots | Horizontal track, stacks vertical on phone |
+| The leads or slots | Status breakdown bars (to scale) beside the claim; full-width table grouped into bands (A strongest fit, B re-qualify, C nurture) with pills for the qualifying answers | Table with band rows, pills: go, warn, neutral for "not asked" |
+| By market or by account | Three market tiles (slots as the big number, contacts emailed and list size beneath, one email rate) or the per-account strip from the Virtusa page | Tiles with a scaled meter, or account strip |
+| The client's qualifying questions | One small bar chart per question (project status, decision authority, current platform, timeline), then four learning cards each ending in a Change line | Three cards in a row, four learning cards below |
+| Email | Stacked bars per send (clicked, opened no click, not opened), legend, per-country table for the latest send, two learning cards | Stacked bars, sequential single hue |
+| What we own | Dark band, four items, each a bold miss plus what changes | Band |
+| What changes | Learned-to-changes table, plus an outlined box with the proposal for the client's decision (numbered, five lines at most) | Table plus proposal box |
 | Footer | Sources with dates, definitions ("slot booked", "not asked"), "No figure on this page is an estimate", prepared-by line | Three columns |
 
-The rail, top to bottom: brand line and date; numbered section nav; running figures (four); next review box (date, three decisions to leave with); reading key (what each pill and bar colour means, hover hint, the definition of the lead unit).
+The rail, top to bottom: brand line and date; section nav in plain words, no numbers; running figures (four); next review box (date, three decisions to leave with); reading key (what each pill and bar colour means, hover hint, the definition of the lead unit).
 
 ## Phase 4: Build
 

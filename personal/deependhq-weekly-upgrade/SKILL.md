@@ -5,6 +5,8 @@ description: "Turns leftover weekly model usage into one effective, agent-propos
 
 # deependhq weekly upgrade
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Leftover usage is a budget, not a chore. The rule of this skill: **every pass ends with something that did not exist before** (a shipped fix, a preview URL, a decision card, or a logged audit with a dated backlog). A pass that only "explored" has failed, however much usage it burned.
 
 Load first: `deependhq-design-system` (tokens, density law, honesty rule, definition of done) and `deependhq-site-ops` (how publishing works, worktree rules, traps). This skill never repeats what they say; it sequences them.

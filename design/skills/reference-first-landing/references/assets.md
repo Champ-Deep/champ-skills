@@ -1,15 +1,17 @@
 # Media: sourcing, generating, preparing
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. For media, sign 19 matters most: use real photos of real places and people, or a drawn picture. No dreamy AI photos.
+
 Great pages are carried by their media. Choose it before you design the layout around it.
 
 ## Order of preference
 1. **The user's assets.** Ask once if the brief clearly needs them (a product photo, footage, a logo). Otherwise don't block on it.
-2. **Generate them** if you have an image or video generation tool. Use the formulas below.
-3. **Code as the media.** When there is no asset and no generator, draw the signature in code: a canvas field, an SVG scene, a shader. The count hero template does this. Third-party stock loops hosted on someone else's servers are for throwaway previews only, never for a page that ships.
+2. **Generate a drawing** if you have an image or video generation tool: an illustration, a cut-paper scene or a flat 3D object. Never a photo of a place, person or product that does not exist. Use the formulas below.
+3. **Code as the media.** When there is no asset and no generator, draw the signature in code: an SVG scene drawn for the page, or a chart of the client's real figures. No random fields, noise or shaders. The count hero template does this. Third-party stock loops hosted on someone else's servers are for throwaway previews only, never for a page that ships.
 4. **No media.** Build a type-led hero, for example:
    - mega word at 14 to 28vw with mono labels;
-   - monochrome + grain + one soft directional light falloff (≤8% alpha, static);
-   - a dot grid at 5%;
+   - one flat brand colour at full strength with a solid band at the foot;
+   - a hairline frame or ruled rows;
    - a large inline-SVG mark.
 
    Never use grey placeholder boxes, random stock photos or lorem-picsum.
@@ -21,19 +23,19 @@ Great pages are carried by their media. Choose it before you design the layout a
 - **Loopable:** the end matches the start, or the loop is masked with a fade, boomerang or crossfade.
 - **Edges fall off to one flat colour** that becomes the page background, so no seams and no overlay are needed.
 - **A defined empty zone** (left half, top 35 to 40%, or bottom band) where the copy sits for the entire loop.
-- **A restrained palette:** 2 to 3 hues, plus one luminous highlight (rim light, glow, sunset band) against a dark or neutral field.
-- **A cinematic grade:** 24fps, soft volumetric light, shallow depth of field. Often a CGI render or illustration rather than stock photography.
+- **A restrained palette:** 2 to 3 hues, plus one highlight colour, flat and named in the palette, against a plain field.
+- **Honest light:** 24fps, plain daylight or studio light, sharp focus on the subject. A real clip or a clear illustration, with no haze, bloom or lens flare.
 - **No text, logos, UI or watermark** inside the footage.
 - **Paired stills** (spotlight reveal, parallax layers) must be pixel-aligned: the same composition in two materials or separated layers.
 
 **Archetypes that work:**
-- an isolated object in a seamless void (glass, chrome, silk, a floating island);
+- the real product, isolated on one flat colour;
 - a stylised 3D character on a saturated flat backdrop;
 - a painterly landscape with a low horizon and a tiny figure;
-- a surreal minimal scene (a silhouette walking toward a glowing portal);
+- a drawn scene of the buyer's real day, in flat colour;
 - a studio product or fashion shot on white seamless;
-- photoreal nature b-roll as switchable moods;
-- abstract terrain with a single rim glow.
+- real b-roll of the actual place, shot by the team;
+- a drawn map or cutaway with every part named.
 
 ## Placing media
 - **Background video:** `position:absolute; inset:0; width:100%; height:100%; object-fit:cover` with `autoplay muted loop playsinline preload="auto"`. Give it a `poster` when you have one.
@@ -56,9 +58,10 @@ Great pages are carried by their media. Choose it before you design the layout a
 [shot type] of [ONE subject], [material/finish], [pose/state],
 placed in the [right third | lower half | center-bottom], occupying ~30% of frame,
 [seamless backdrop | environment] that falls off to pure [#000000 | #FFFFFF | brand hex] at all edges,
-[lighting: soft rim light / volumetric haze / single warm key],
-palette limited to [2 to 3 colours], [one luminous highlight],
-[style: photoreal CGI render | cinematic 35mm still, shallow DOF | hand-painted anime-film background | high-key studio],
+[lighting: even studio light / plain midday light],
+palette limited to [2 to 3 flat colours],
+[style: flat vector illustration | cut-paper scene | gouache painting | clean product render of the real product],
+no haze, no glow, no grain, no floating particles, no purple gradient,
 large empty negative space on the [left half | top 40%] reserved for a headline,
 no text, no logos, no UI, no watermark, 16:9, ultra-detailed.
 ```
@@ -66,7 +69,7 @@ no text, no logos, no UI, no watermark, 16:9, ultra-detailed.
 **Motion (image-to-video) formula:**
 ```
 Single continuous shot, no cuts. Camera: [locked | very slow push-in ~5% | slow 15° orbit].
-Subject: [rotates slowly in place | floats gently | grass sways | fabric ripples | light pulses softly].
+Subject: [rotates slowly in place | floats gently | grass sways | fabric ripples | a door opens].
 Nothing enters or leaves frame; background stays flat [colour]; lighting constant.
 Slow and calm, ~half real-time. 24 fps, 8 to 10 seconds, seamless loop: last frame matches first.
 ```

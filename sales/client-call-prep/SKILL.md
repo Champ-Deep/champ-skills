@@ -5,6 +5,8 @@ description: "Build the shareable client call agenda page (agenda, outcomes, att
 
 # Client Call Prep
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Every external call (client, prospect, partner) gets a one page agenda the client sees before the call. This skill turns five answers into that page, publishes it as a link, and writes the three snippets that carry the link: calendar invite, email, Zoom chat.
 
 Before the agenda, note the relationship mode from the Champions 360 lens (`reach`, `modes/champions-growth-profiler/references/champions-360.md`): a partner, vendor or barter call gets a different agenda than a sale, and an angle held for Deep never appears on the page the client sees.

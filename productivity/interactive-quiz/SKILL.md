@@ -10,6 +10,8 @@ The core library below and `references/interaction-patterns.md` cover most quest
 
 # Interactive Quiz & Survey Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You create single-file HTML quizzes and surveys that feel delightful to fill out. The underlying
 insight is simple: people give better, more thoughtful answers when they're enjoying the experience.
 A boring form with 6 text inputs gets lazy one-word answers. A polished interactive experience with
@@ -86,7 +88,7 @@ the harder interactions, respondents are already invested. Never front-load a St
 
 4. **Drag-based patterns must work on touch AND desktop.** Every drag interaction (Timeline
    Sequencer, Card Sorting, Constellation Builder, Venn Selector) MUST implement a click-based
-   fallback: click to select (item glows), click destination to place. This is non-negotiable.
+   fallback: click to select (item takes the accent ring), click destination to place. This is non-negotiable.
    HTML5 drag-and-drop alone will break on mobile.
 
 5. **Front-load low-effort, back-load high-effort.** First 1-2 questions should be tappable
@@ -148,11 +150,11 @@ Here is the full catalog of 21 interaction patterns organized by category. Read
 
 | Pattern | Best For | Feel |
 |---------|----------|------|
-| **Icon Chip Cards** | Multi-select from categories (industries, tools, skills) | Satisfying tap with emoji + count badge |
+| **Icon Chip Cards** | Multi-select from categories (industries, tools, skills) | Satisfying tap with a line icon + count badge |
 | **Priority Ranking Tiles** | When order/importance matters, not just selection | Tap-to-cycle: Skip > Must Have > Nice to Have |
 | **Concept Cards** | Single-select from richly described options | Illustrated cards with icon + subtitle |
 | **Scope Radar Cards** | Geographic/scope selection with visual metaphor | Horizontal cards with visual scope indicator |
-| **Animated Radio Cards** | Single choice from 2-5 descriptive options | Expand/glow on selection, icon per option |
+| **Animated Radio Cards** | Single choice from 2-5 descriptive options | Expand and accent border on selection, icon per option |
 
 #### Input Patterns (creating/entering data)
 
@@ -160,7 +162,7 @@ Here is the full catalog of 21 interaction patterns organized by category. Read
 |---------|----------|------|
 | **Tag Builder** | Building a list of items (exclusions, names, URLs) | Type + Enter creates removable pill tags |
 | **Split Drop Zones** | Two parallel lists (attendees vs sponsors, pros vs cons) | Side-by-side tag inputs with separate counters |
-| **Styled Textarea** | Open-ended responses, detailed notes | Floating label, char count, glow on focus |
+| **Styled Textarea** | Open-ended responses, detailed notes | Floating label, char count, accent border on focus |
 | **Sentence Completer** | Structured preferences with inline choices | Fill-in-the-blank with tap-to-select word slots |
 
 #### Quantitative Patterns (measuring/rating)
@@ -240,7 +242,7 @@ TIER 4: SELECTION (baseline interactive)
   Is the answer a SINGLE CHOICE from rich options?
     -> Concept Cards (icon + title + description) or Animated Radio Cards
   Is the answer MULTI-SELECT from a list?
-    -> Icon Chip Cards (emoji + label, tap to toggle)
+    -> Icon Chip Cards (line icon + label, tap to toggle)
   Is the answer about GEOGRAPHIC SCOPE?
     -> Scope Radar Cards (expanding scope visual)
 
@@ -271,7 +273,7 @@ which degrades gracefully to system fonts if unavailable.
 <html>
   <style>
     CSS custom properties (theming)
-    Base styles + ambient effects
+    Base styles
     Question card styles
     Per-pattern styles (chips, tiles, tags, timeline, constellation, etc.)
     Progress bar
@@ -280,7 +282,6 @@ which degrades gracefully to system fonts if unavailable.
     Responsive breakpoints
   </style>
   <body>
-    Ambient glow elements (2-3 fixed blurred circles)
     Header (title, subtitle, time estimate)
     Progress bar with counter
     Question cards (each with number, title, subtitle, priority tag, interaction widget)
@@ -310,19 +311,15 @@ question. If any interaction feels flat or "form-like," you've broken the loop.
 
 ##### Ambient Foundation (the backdrop that says "this isn't a boring form")
 
-**Ambient background glow**: 2-3 fixed, blurred circles (200-400px diameter, 0.15-0.25 opacity)
-using accent [[colors]]. Slowly animate their position with CSS keyframes (30-60s cycle, subtle drift).
-This creates a living, breathing background.
-
-**Grain overlay**: Noise texture at 0.03 opacity. Adds tactile quality. Use a CSS SVG filter
-or a tiny base64 noise image.
+**Flat ground**: one solid background colour, and at most one solid band of the accent colour
+behind the header. No blurred circles, no grain, no drifting shapes. The life comes from the answers moving.
 
 **Stagger entrance animations**: Each question card fades in and slides up with increasing delay.
 Use `animation: fadeSlideUp 0.6s ease forwards; animation-delay: calc(var(--i) * 0.12s);` where
 `--i` is the question [[INDEX]]. The stagger creates a waterfall reveal that feels alive.
 
-**Glassmorphism cards**: `backdrop-filter: blur(20px)`, semi-transparent backgrounds, and a
-1px border with rgba(255,255,255,0.06). Cards should feel like they float.
+**Solid cards**: an opaque card colour one step lighter than the ground, and a 1px hairline border.
+Lift a card on hover with `translateY(-2px)`.
 
 ##### Micro-Reward Animations (the dopamine triggers)
 
@@ -332,24 +329,23 @@ Every interaction MUST have at least two of these feedback layers:
 `transform: scale(1.08)` with `cubic-bezier(0.34, 1.56, 0.64, 1)` easing. The overshoot
 (1.56) creates a "pop" that feels physical, like pressing a real button.
 
-**Glow pulse on state change**: When anything changes state, its `box-shadow` should briefly
-intensify. Use a CSS animation: `@keyframes glowPulse { 0% { box-shadow: 0 0 0 rgba(...) }
-50% { box-shadow: 0 0 30px rgba(...) } 100% { box-shadow: 0 0 15px rgba(...) } }`. Duration:
-0.4s. This "flash" signals success.
+**Ring flash on state change**: When anything changes state, a solid ring in the accent colour
+flashes once. Use a CSS animation: `@keyframes ringFlash { 0% { box-shadow: 0 0 0 0 var(--accent-ring) }
+50% { box-shadow: 0 0 0 5px var(--accent-ring) } 100% { box-shadow: 0 0 0 3px var(--accent-ring) } }`.
+Duration: 0.4s, and it runs once. This "flash" signals success.
 
 **Color transition, not color swap**: Never instantly change [[colors]]. Always use `transition`
 (0.25-0.35s). The eye catches the movement and interprets it as responsiveness.
 
 **Count/progress celebrations**: When the progress bar hits 25%, 50%, 75%, and 100%, trigger
-a brief accent-colored pulse across the bar. At 100%, the Generate Summary button should
-animate in with a glow effect. The bar itself should use a gradient that subtly shifts.
+one brief flash of the bar to the success colour. At 100%, the Generate Summary button should
+slide in and become active. The bar itself is one flat accent colour.
 
-**Particle-like micro-effects**: When a chip is selected, briefly spawn 3-5 tiny dots that
-expand outward and fade (use CSS animations on pseudo-elements or spawned spans). These take
-<50ms to trigger and 0.5s to fade. Subtle but they make selections feel "alive."
+**Tick on selection**: When a chip is selected, a small tick draws itself in the corner (an SVG
+path with `stroke-dashoffset`, 0.25s). It confirms the choice without scattering anything.
 
-**Completion confetti state**: When "Generate Summary" is clicked, briefly animate the
-background glows (increase opacity and speed for 1s) before showing the summary panel.
+**Completion state**: When "Generate Summary" is clicked, the answered cards fold up in order
+(1s in all) before the summary panel opens.
 This marks the transition from "working" to "done" and feels rewarding.
 
 ##### Interaction-Specific Dopamine Hooks
@@ -358,15 +354,15 @@ This marks the transition from "working" to "done" and feels rewarding.
 badge increments with a digit-roll animation (number slides up, new number slides in from below).
 
 **Priority Ranking Tiles**: Each tier change triggers a color wash animation. The tile's
-background color doesn't just switch. It ripples outward from the click point using a radial
-gradient transition.
+background color doesn't just switch. A solid circle grows outward from the click point with a
+`clip-path` transition until it fills the tile.
 
-**Gradient Slider**: The thumb leaves a faint trail glow as it moves. The floating label should
+**Gradient Slider**: The filled part of the track follows the thumb in one flat colour. The floating label should
 fade-scale in from 0.8 to 1.0 on each position change.
 
 **Emotional Spectrum Bubbles**: Each level-up should feel like inflation. Use `cubic-bezier(0.34,
 1.56, 0.64, 1)` on the size transition so the bubble slightly overshoots then settles. At
-level 3 (Essential), add a subtle continuous pulse animation to the glow.
+level 3 (Essential), widen the solid ring to 5px and keep it still.
 
 **Card Sorting / Timeline Sequencer**: When an item is placed in a slot/column, the slot should
 briefly flash its border color brighter (0.3s). The item should "land" with a subtle bounce
@@ -382,8 +378,8 @@ Use **Outfit** (or Inter) for body text and **Space Mono** for technical element
 percentages, labels). The contrast between a clean sans-serif and a monospace font creates
 visual hierarchy that feels intentional and techy.
 
-Question numbers should be oversized (2rem+), low-opacity monospace. They create rhythm
-without competing for attention.
+Question numbers are plain and small ("1", "2", or "2 of 6"), because the order is real. Never "01",
+and never oversized as decoration.
 
 ##### Priority Tags (visual urgency cues)
 
@@ -399,9 +395,9 @@ trivial: change 5 variables and the whole quiz adapts.
 ```css
 :root {
   --bg: #0a0a0f;
-  --card: rgba(18,18,26,0.85);
+  --card: #12121a;
   --accent: #7c3aed;
-  --accent-glow: rgba(124,58,237,0.3);
+  --accent-ring: rgba(124,58,237,0.3);
   --accent-soft: rgba(124,58,237,0.08);
   --text: #e4e4eb;
   --text-dim: #8888a0;
@@ -484,7 +480,7 @@ HTML5 `draggable` + `dragstart`/`dragover`/`drop` is broken on mobile, inconsist
 browsers, and produces janky UX. Instead, implement ALL drag-like patterns using this universal
 click-to-place approach:
 
-1. User clicks/taps an item in the source pool. Item gets a `.selected` class (glow effect).
+1. User clicks/taps an item in the source pool. Item gets a `.selected` class (accent ring).
 2. User clicks/taps a destination slot/column. Item moves to that destination with a CSS
    transition animation.
 3. Clicking a placed item returns it to the pool (or opens it for re-placement).

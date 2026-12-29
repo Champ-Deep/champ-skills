@@ -497,7 +497,7 @@ def render(site, source, template_path=None):
     if diagram:
         v['dossier.sheet'] = sheet(d)
         v['account.diagram'] = market(site['account']['diagram'])
-    template = Path(template_path or ROOT / 'template.html').read_text(encoding='utf-8')
+    template = Path(template_path or ROOT / 'template-v2.html').read_text(encoding='utf-8')
     sections = {key: key in site for key in ('band', 'clients', 'compare')}
     sections.update(market=diagram and not picker and not orbit, orbit=bool(orbit), sheet='sheet' in d, picker=bool(picker), bento='compare' in site or bool(picker), legacy='sheet' not in d)
     for key, enabled in sections.items():
@@ -523,7 +523,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', type=Path, help='Directory holding site.json and the PNG logo')
     p.add_argument('--out', type=Path, required=True, help='Path of the HTML file to write')
-    p.add_argument('--template', type=Path, default=ROOT / 'template.html', help='Template to render (default template.html; template-v2.html for the v2 look)')
+    p.add_argument('--template', type=Path, default=ROOT / 'template-v2.html', help='Template to render (default template-v2.html; template.html is the retired pixel look)')
     a = p.parse_args()
     build(a.source, a.out, a.template)
     print('built', a.out)

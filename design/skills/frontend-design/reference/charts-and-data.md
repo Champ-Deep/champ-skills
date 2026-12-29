@@ -6,11 +6,11 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 
 | Question Type | Chart Families |
 |--------------|----------------|
-| **Comparison** — how do items rank or differ? | Bar, Column, Dot Plot, Bullet |
-| **Trend** — how does something change over time? | Line, Area, Step, Candlestick |
-| **Distribution** — how is data spread? | Histogram, Box Plot, Violin, Density |
-| **Composition** — what makes up the whole? | Pie, Donut, Stacked Bar, Treemap, Waffle |
-| **Relationship** — how do two variables relate? | Scatter, Bubble, Heatmap, Correlation |
+| **Comparison**: how do items rank or differ? | Bar, Column, Dot Plot, Bullet |
+| **Trend**: how does something change over time? | Line, Area, Step, Candlestick |
+| **Distribution**: how is data spread? | Histogram, Box Plot, Violin, Density |
+| **Composition**: what makes up the whole? | Pie, Donut, Stacked Bar, Treemap, Waffle |
+| **Relationship**: how do two variables relate? | Scatter, Bubble, Heatmap, Correlation |
 | **Part-to-whole over time** | Stacked Area, Streamgraph, Alluvial |
 | **Geographic** | Choropleth, Dot Map, Hex Map |
 | **Flow / Process** | Sankey, Chord, Network |
@@ -23,7 +23,7 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 
 **1. Bar Chart (Horizontal)**
 - Use when: Comparing categories with long labels, ranking items
-- Best for: "Which category is largest?" with 4–20 categories
+- Best for: "Which category is largest?" with 4 to 20 categories
 - Axis: Categories on Y, values on X
 - DO: Sort by value unless order has semantic meaning
 - DON'T: Use when categories have natural order (use column chart)
@@ -38,7 +38,7 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 **3. Grouped Bar/Column Chart**
 - Use when: Comparing multiple series across the same categories
 - Best for: "How does A vs B compare across categories?"
-- Limit: 2–4 groups maximum. More creates visual noise.
+- Limit: 2 to 4 groups maximum. More creates visual noise.
 - DO: Use consistent color coding per group
 
 **4. Dot Plot**
@@ -58,18 +58,18 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 - Best for: Metrics over days/weeks/months, multiple series comparison
 - DO: Use direct labels on lines instead of legend when possible
 - DON'T: Use for categorical (non-continuous) X axis
-- DON'T: Use more than 5–6 lines (use small multiples instead)
+- DON'T: Use more than 5 to 6 lines (use small multiples instead)
 
 **7. Area Chart**
 - Use when: Emphasizing volume/magnitude over time, not just trend
 - Best for: Revenue, user counts, where the "area" communicates quantity
 - DO: Use with transparency for overlapping series
-- DON'T: Use stacked area for more than 3–4 categories (illegible)
+- DON'T: Use stacked area for more than 3 to 4 categories (illegible)
 
 **8. Stacked Area Chart**
 - Use when: Showing how parts of a total change over time
 - Best for: Market share evolution, revenue by segment
-- Limitation: Individual segment trends are hard to read — use stacked bar for snapshots
+- Limitation: Individual segment trends are hard to read; use stacked bar for snapshots
 
 **9. Step Chart**
 - Use when: Values change discretely, not continuously (pricing tiers, policy changes)
@@ -85,7 +85,7 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 **11. Histogram**
 - Use when: Showing frequency distribution of a continuous variable
 - Best for: Age distribution, response time distribution, score distribution
-- DO: Vary bin size to show different patterns — fixed bins can mislead
+- DO: Vary bin size to show different patterns; fixed bins can mislead
 
 **12. Box Plot (Box & Whisker)**
 - Use when: Comparing distributions across groups, showing median + quartiles
@@ -111,7 +111,7 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 
 **16. Pie Chart**
 - Use when: Showing one or two dominant segments of a whole
-- Best for: 2–4 slices maximum where one slice dominates
+- Best for: 2 to 4 slices maximum where one slice dominates
 - DON'T: Use for more than 5 slices (use bar chart instead)
 - DON'T: Use for comparing similar-sized slices (too hard to read)
 
@@ -132,7 +132,7 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 **20. Stacked Bar Chart**
 - Use when: Showing part-to-whole across categories
 - Best for: Survey response distributions, budget allocations
-- Limitation: Middle segments are hard to compare — only first and last are easy to read
+- Limitation: Middle segments are hard to compare; only first and last are easy to read
 
 ### Relationship & Flow Charts
 
@@ -170,28 +170,28 @@ Choose chart type based on the **question** the data answers, not aesthetics.
 
 **Sequential**: For ordered data from low to high (e.g., light to dark blue)
 **Diverging**: For data with a meaningful midpoint (e.g., temperature, political lean)
-**Categorical**: For distinct unordered groups — use max 7–8 distinct hues
+**Categorical**: For distinct unordered groups; use max 7 to 8 distinct hues
 
-**Never use rainbow/jet scales** — perceptually nonuniform, misleading, and inaccessible to colorblind users.
+**Never use rainbow/jet scales**: perceptually nonuniform, misleading, and inaccessible to colorblind users.
 
-**Always test with deuteranopia simulation** — 8% of men can't distinguish red/green.
+**Always test with deuteranopia simulation**: 8% of men can't distinguish red/green.
 
 ### Accessibility for Charts
 
-- Don't rely on color alone — use patterns, direct labels, or both
+- Don't rely on color alone: use patterns, direct labels, or both
 - Provide data table alternative for all charts
 - Chart title should state the conclusion: "Mobile users up 40% YoY" not "Mobile Users"
-- Tooltips for detail-on-demand — don't over-clutter the base chart
+- Tooltips for detail-on-demand: don't over-clutter the base chart
 
 ### Responsive Chart Behavior
 
 | Breakpoint | Adaptation |
 |-----------|------------|
 | < 480px | Single metric, sparkline, or simplified bar |
-| 480–768px | Simplified axes, fewer data points, larger touch targets |
+| 480 to 768px | Simplified axes, fewer data points, larger touch targets |
 | > 768px | Full chart with all labels and legend |
 
-- Simplify, don't just shrink — a full chart at 320px is unreadable
+- Simplify, don't just shrink: a full chart at 320px is unreadable
 - Prefer horizontal bar charts on mobile (category labels don't truncate)
 - Hide secondary gridlines on small screens
 

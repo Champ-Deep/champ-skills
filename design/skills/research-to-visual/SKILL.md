@@ -5,6 +5,8 @@ description: "Entry point for any visual page built from text; routes to one-pag
 
 # Research to Visual
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 Input is text we already researched. Output is ONE self-contained `.html` file a busy reader understands in ninety seconds, on a phone, in light or dark. You do not add research. You find the answer in the text, find the numbers, decide what the reader must do, and give each piece of evidence a visual.
@@ -22,8 +24,8 @@ If the user named one, use it. Otherwise pick by the reader's job and say which 
 | Format | Use when | Shape | Height budget | Then load |
 |---|---|---|---|---|
 | **One-pager** (default) | A decision-maker needs the answer and an ask. Summaries, follow-ups, leave-behinds, status readouts | Verdict, at most 5 evidence sections, next steps | 3,000px at 1440, 6,500px at 390 | `executive-one-pager` |
-| **Report** | A reader will study it or come back to it. Audits, campaign results, market scans, competitor landscapes, strategy briefs | Hero with stat strip, 4 to 8 numbered sections each with a thesis heading and a visual, closing question, footer | 4,000 to 6,000px at 1440 | `visual-report-builder`; for a campaign report also `campaign-visualization` for its full-width review layout |
-| **Showcase** | The page must prove one result to a skeptical buyer. Case studies, campaign wins, event recaps, partner pages | Atmospheric hero with the result as headline, 3 floating stat cards, split challenge/approach, main chart section, stat band, closing fact, CTA | 4,500 to 6,500px at 1440 | `showcase-page` |
+| **Report** | A reader will study it or come back to it. Audits, campaign results, market scans, competitor landscapes, strategy briefs | Hero with stat strip, 4 to 8 sections, not numbered, each with a thesis heading and a visual, closing question, footer | 4,000 to 6,000px at 1440 | `visual-report-builder`; for a campaign report also `campaign-visualization` for its full-width review layout |
+| **Showcase** | The page must prove one result to a skeptical buyer. Case studies, campaign wins, event recaps, partner pages | Flat brand-colour or real-photo hero with the result as headline, 3 floating stat cards, split challenge/approach, main chart section, stat band, closing fact, CTA | 4,500 to 6,500px at 1440 | `showcase-page` |
 
 This skill decides the format and the verdict brief; the "Then load" skill carries the craft for that format (templates, components, export). Load it after Step 2, before any HTML. An audit or pitch document rendered for a chairman or a client is a Report, never a Showcase: a showcase proves a result we delivered, an audit proves a problem we found.
 
@@ -63,7 +65,7 @@ If the research has few numbers, do not invent any. Use structure visuals instea
 10. **Status is shape plus colour.** Blocked is a square, needs-the-reader is a diamond, moving is a half ring, on track is a dot, done is a check. Include a small legend.
 11. **Progressive disclosure.** Detail sits in native `<details>`, closed by default. The page is fully readable at rest: nothing parked at `opacity:0` waiting on a script.
 12. **No dashes.** Zero em dashes and zero en dashes anywhere (headings, labels, date ranges, chart text). Use commas, periods, colons, "to", or a slash.
-13. **No AI tells.** No short horizontal rule before an eyebrow. No emoji as markers. No purple-to-blue gradients. No four-up stat grid under a gradient hero. No identical white rounded card with a corner pill repeated down the page. No coloured side-stripe on cards. No 01/02/03 numbering on things that are not a sequence. Hero eyebrow is plain sentence-case text; keep spaced mono uppercase for small data labels only.
+13. **No AI tells.** No short horizontal rule before an eyebrow. No emoji as markers. No purple gradients, no glow, no frosted glass, no cream ground. No four-up stat grid under a gradient hero. No identical white rounded card with a corner pill repeated down the page. No coloured side-stripe on cards. No 01/02/03 numbering on things that are not a sequence. Hero eyebrow is plain sentence-case text; keep spaced mono uppercase for small data labels only.
 14. **Copy gate.** No binary contrasts ("not X but Y"), no colon reveals as a rhythm device, no dramatic fragments, no kicker aphorisms, no puffery, no throat-clearing. Short sentences, plain words, active voice. Asks start with a verb. The closing line is the most concrete fact on the page.
 15. **Full width.** Container up to 1440px (showcase: 1600px) with a fluid gutter `clamp(16px,4vw,64px)`. Never a narrow centered column with dead space either side.
 16. **Mobile-first, both themes.** Base CSS targets 390px: one column, 16 to 17px body, 44px tap targets, no horizontal overflow. `min-width:860px` adds columns. Light on bare `:root`, dark under `prefers-color-scheme: dark` plus `[data-theme="dark"]`. `body` paints its own background. Grid tracks use `minmax(0,1fr)`; wide tables sit in an `overflow-x:auto` wrapper.
@@ -101,20 +103,20 @@ If the research has few numbers, do not invent any. Use structure visuals instea
 1. **Read the whole transcript before you quote any of it.** Pull it in full with `read_file` offset pagination until `next_offset` runs out, and keep pulling past the point where your first answer seems formed. A long transcript is the one source that most rewards a partial read and most punishes it, because the passages that change the conclusion sit at the far end.
 2. **Agreed is not the same as proposed.** Split what the room produced into three buckets and label each on the page: agreed (someone else answered yes), proposed (offered, no ruling), and gaps (nobody answered). A proposal from the person drafting the page belongs in the proposed bucket and is marked as such, never promoted by proximity to the agreed material.
 3. **Keep attribution on every quote.** Take names and timestamps from the recording metadata and never guess a speaker; where attribution is genuinely unclear, show the quote unattributed and flag it rather than crediting the most senior voice. A quote with no clear speaker is a gap, not a licence to assign it.
-4. **Do not quietly supersede an earlier artifact of the same work.** When a previous pass already produced a draft of this document, say on the record which file supersedes which and why, because two files in one folder will both get sent otherwise.
+4. **Do not silently supersede an earlier artifact of the same work.** When a previous pass already produced a draft of this document, say on the record which file supersedes which and why, because two files in one folder will both get sent otherwise.
 
 Chart rules: values sit on or beside the mark; bar widths are computed from the stated number, never by eye; dot and bubble sizes scale by area; colour encodes one thing per chart (accent or ink for "ours", neutral for "missing", red outline for a risk); every chart has a one-line caption saying what a mark means; each unit gets its own scale.
 
 ## Step 5: Design treatment
 
-Pick one by the page's job, and record the choice and the reason in one HTML comment at the top of `<style>`. Spend boldness in one place; keep the rest quiet. Do not reuse the previous page's treatment unless the pages are a matched series.
+Pick one by the page's job, and record the choice and the reason in one HTML comment at the top of `<style>`. Spend boldness in one place; keep the rest plain. Do not reuse the previous page's treatment unless the pages are a matched series.
 
 | Treatment | Job | Structure and type | The one bold move |
 |---|---|---|---|
-| **Docket** | internal readouts, board and chairman updates | near-white ground, 1px hairlines, 3 to 4px radii, mono docket line over a 2px ink rule, rows not cards. Inter Tight 800 display, Inter body, JetBrains Mono labels | the ask panel as a solid brand-colour block with ink text |
+| **Docket** | internal readouts, board and chairman updates | white ground, 1px hairlines, 3 to 4px radii, mono docket line over a 2px ink rule, rows not cards. Inter Tight 800 display, Inter body, JetBrains Mono labels | the ask panel as a solid brand-colour block with ink text |
 | **Deal Room** | client follow-ups, leave-behinds, partner pitches | white surfaces on a faint brand-tinted ground, one full-bleed verdict band in the brand's deepest colour. Schibsted Grotesk display, Source Sans 3 body, IBM Plex Mono labels | the three numbers set huge inside the verdict band |
-| **Editorial dark** | visual reports | dark ground, serif display (Fraunces) with one italic word, sans body, mono data labels, section tags like "01 / The setup", stat strip on hairlines | stat strip and numbers as the heroes |
-| **Atmospheric** | showcase pages | one atmospheric hero moment (gradient sky, glow horizon), word-by-word headline, floating stat cards, Paddle-style stat band, real charts | the hero and the animated main chart |
+| **Editorial dark** | visual reports | dark ground, serif display (Fraunces), all upright, with one phrase in the accent colour, sans body, mono data labels, section tags in plain words like "The setup", stat strip on hairlines | stat strip and numbers as the heroes |
+| **Atmospheric** | showcase pages | one full-width hero in a flat brand colour with a solid contrasting band at its foot, or a real photo of the place or people, word-by-word headline, floating stat cards, Paddle-style stat band, real charts | the hero and the animated main chart |
 
 One-pager defaults to Docket (internal) or Deal Room (external). Report defaults to Editorial dark. Showcase uses Atmospheric. `assets/starter.html` is Docket; adapt it for the others.
 
@@ -126,7 +128,7 @@ If the user names or supplies a brand, lock its colours, fonts and logo; brand r
 |---|---|---|
 | Champions Group | fill `#F26722`; accent text `#B8420A` on light, `#FF9A62` on dark | text on the orange fill is ink `#1A1A1A` |
 | Lake B2B | purple `#6D08BE`, red `#E8033A`, gold `#FFB703` | Montserrat body; full-colour logo on light, reversed on dark; 180px minimum |
-| Neutral (no brand) | `#3B4BD8` blue, `#D9480F` orange | paper `#FBFAF7`, ink `#17161A`; Fraunces display, Inter Tight body, IBM Plex Mono labels |
+| Neutral (no brand) | `#3B4BD8` blue, `#D9480F` orange | ground `#FFFFFF`, second ground `#F4F4F5`, ink `#17161A`; Fraunces display, Inter Tight body, IBM Plex Mono labels |
 
 A client works with Lake B2B or SPAN, never both; strip the other from client pages. For a brand you have no tokens for, measure the dominant colours from the supplied logo, take one geometry cue (corner treatment, dot or ring), and note the derived tokens in a CSS comment. Never invent a palette and call it theirs.
 
@@ -149,7 +151,7 @@ Motion rules:
 - Opt-in by script: add `html.motion` only when JS runs, IntersectionObserver exists, reduced motion is off, and the URL has no `?static=1`. Hidden start states are written under `.motion`, so a page without JS is complete.
 - Final values live in the HTML. Count-ups end on the exact stated value.
 - Animate `transform` and `opacity` only.
-- One-pager: transform-only reveals (start at `translateY(12px)`, full opacity) or none; no ambient particles, no tilt cards. Showcase and report may rise-and-fade on scroll (28px, 900ms) with 60 to 150ms sibling stagger, bars growing with `scaleX` over 1.1s, one orchestrated load sequence in the hero.
+- One-pager: transform-only reveals (start at `translateY(12px)`, full opacity) or none; no tilt cards. No format gets ambient particles, stars or noise. Showcase and report may rise-and-fade on scroll (28px, 900ms) with 60 to 150ms sibling stagger, bars growing with `scaleX` over 1.1s, one orchestrated load sequence in the hero.
 - `prefers-reduced-motion: reduce` removes every animation and transition.
 - `?static=1` adds `html.static`: no animation, every reveal in its end state. Use it for PDF and PNG export.
 - Interactive controls must be proved by driving them: assert the filtered count, the selected state, state after reload, and reset. A page that looks right can still have dead buttons.

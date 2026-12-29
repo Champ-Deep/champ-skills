@@ -2,11 +2,11 @@
 {{HEAD}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Kalam:wght@400;700&display=swap">
 <style>
 /* Layout: full-width ledger. A strategist's desk: ruled paper, red pencil for problems, green for verified, blue pencil for next steps. Demonstration hero, then sections that change shape as the argument moves. */
 :root{
-  --paper:#F4F3EE; --sheet:#FBFAF7; --rule:#DCE3E3; --ink:#17181B; --ink-2:#4A4C53; --mute:#686B73;
+  --paper:#F4F4F5; --sheet:#FFFFFF; --rule:#DCE3E3; --ink:#17181B; --ink-2:#4A4C53; --mute:#686B73;
   --red:#D61F27; --red-soft:#FBE0E0; --brand-red:#EE2229; --brand-green:#9CB43C; --green:#4E6418; --green-soft:#E8EFD2; --blue:#2A55BE; --blue-soft:#DCE4F7; --amber:#8A5A12; --amber-soft:#F5E8CF;
   --night:#16171A; --night-fg:#EDEBE5; --shadow:0 1px 0 rgba(23,24,27,.04),0 18px 40px -24px rgba(23,24,27,.28);
   --f-display:"Instrument Serif",Georgia,"Times New Roman",serif;
@@ -40,7 +40,7 @@ p{margin:0}
 .ruled{background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 32px;background-position:0 -1px}
 
 /* buttons: MicroKit project-text-swap-button + projects-arrow-button, ported */
-.btn{--h:48px;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 8px 0 20px;border-radius:999px;border:0;cursor:pointer;font:600 .95rem/1 var(--f-body);text-decoration:none;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn{--h:48px;display:inline-flex;align-items:center;gap:12px;height:var(--h);padding:0 8px 0 20px;border-radius:4px;border:0;cursor:pointer;font:500 .95rem/1 var(--f-body);text-decoration:none;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .btn-ink{background:var(--ink);color:var(--paper)}
 .btn-red{background:var(--brand-red);color:#fff}
 .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);padding-right:20px}
@@ -55,12 +55,13 @@ p{margin:0}
 .arr i+i{transform:translateX(-32px)}
 .btn:hover .arr i:first-child{transform:translateX(32px)}
 .btn:hover .arr i+i{transform:translateX(0)}
-/* MicroKit whats-new-glow-button, ported: glow follows pointer */
-.glow::before{content:"";position:absolute;inset:-40%;background:radial-gradient(140px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
-.glow:hover::before{opacity:1}
+/* flat wipe from the left on hover. The class name stays because the script and the markup use it */
+.glow::before{content:"";position:absolute;inset:0;background:rgba(127,127,127,.28);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.glow:hover::before{transform:none}
+.glow>*{position:relative}
 
 /* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
 .nav>.wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .logo img{display:block;height:40px;width:auto}.lg-d{display:none!important}
@@ -79,7 +80,7 @@ p{margin:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
 @media (max-width:1060px){.hero .wrap{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(2.9rem,6.4vw,6rem);line-height:.94;margin-top:18px}
-.hero h1 em{font-style:italic;color:var(--red);position:relative;white-space:nowrap}
+.hero h1 em{font-style:normal;color:var(--red);position:relative;white-space:nowrap}
 .hero .sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--ink-2);max-width:34em;margin-top:22px}
 .words span{display:inline-block;animation:rise 1s var(--ease) both;animation-delay:calc(var(--i)*70ms + 120ms)}
 @keyframes rise{from{transform:translateY(.35em);opacity:.001}to{transform:none;opacity:1}}
@@ -253,7 +254,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--nigh
 .sel{user-select:all}
 
 /* mobile sticky CTA, appears after hero */
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--rule);display:none;transform:translateY(110%);transition:transform .4s var(--ease)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--rule);display:none;transform:translateY(110%);transition:transform .4s var(--ease)}
 .sticky-cta .btn{width:100%;justify-content:space-between}
 .sticky-cta.show{transform:none}
 @media (max-width:760px){.sticky-cta{display:block}}
@@ -350,7 +351,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--nigh
 <section class="block steps-band" id="how">
   <div class="wrap">
     <div class="mono">How it works</div>
-    <h2 style="margin-top:14px;max-width:14em">Three steps. You decide whether the third one happens.</h2>
+    <h2 style="margin-top:14px;max-width:14em">Three steps, and you decide whether the third one happens.</h2>
     <div class="steps" id="steps">
       <div class="step reveal"><div class="n">1</div><h3>Drop your list</h3><p>Your browser reads the file and marks the obvious problems: bad syntax, duplicates, role inboxes, personal addresses, missing fields.</p><span class="time">Seconds</span></div>
       <div class="step reveal"><div class="n">2</div><h3>We verify 1,000 free</h3><p>Add a work email and we check the first 1,000 contacts against live mail servers: valid, risky, catch-all or undeliverable.</p><span class="time">Within one business day</span></div>

@@ -49,6 +49,7 @@ When the headline/logo/CTA will be composited afterward (the recommended shape, 
 
 - Reserve the type area in words: "upper 45-50% completely empty dark [color] for later typography". A busy top third forces copy over detail and kills the layout no matter how good the image is.
 - Forbid output text outright: "No words, numbers, diagrams, logos, maps, labels, people or watermark." The model will otherwise invent pseudo-text and fake brand marks you then have to crop out.
+- No dreamy AI photos (sign 19). Start from the client's real photo, product or screen, or ask for a drawn, flat illustration. Never ask for haze, glow, soft golden light, lens flare, floating particles or a purple gradient.
 - Name the exact object archetypes and add an explicit negative list for the known drift. Generic nouns ("architecture", "commercial buildings") drift toward temples, pyramids, monuments and spires, which read as landmarks rather than business properties and can carry unintended symbolism. Spell the objects ("modern rectangular glass office block, small flat-roof factory, rectangular warehouse") and close with "absolutely no temples, pyramids, monuments, spires, towers or antique architecture."
 - State medium and lighting to keep a set coherent across variants ("sophisticated macro photograph, subtle amber side light, dark midnight navy") so multiple ads read as one campaign.
 

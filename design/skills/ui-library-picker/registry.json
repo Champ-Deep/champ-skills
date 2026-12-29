@@ -737,7 +737,7 @@
    "why": "Showpiece moments: animated buttons, text effects, interactive backgrounds. CLI: npx rareui add <component>.",
    "source": "Griffin Wooldridge video zsCGS-Yzjnw, 7 Nov 2026",
    "install": "npx rareui add <component>",
-   "avoid": null,
+   "avoid": "Skip anything with a glow, particles or a generated background: Champ's 21 slop signs ban them.",
    "flags": [
     "Site says free for commercial use; a MIT repo Codewithswappy/RareUI exists but I did not confirm it is the same project. Not install-tested"
    ],
@@ -751,12 +751,7 @@
    "tasks": [
     "marquee",
     "globe animated component",
-    "bento grid",
-    "animated beam",
     "number ticker",
-    "border beam",
-    "particles",
-    "meteors",
     "shimmer button",
     "animated list",
     "hero effect",
@@ -767,7 +762,7 @@
    "why": "260 free animated components on top of shadcn (registry count 11 Nov). Landing-page set pieces.",
    "source": "Griffin Wooldridge video zsCGS-Yzjnw, 7 Nov 2026",
    "install": "npx shadcn@latest add https://magicui.design/r/<name>.json",
-   "avoid": "One accent per page, not ten.",
+   "avoid": "One accent per page, not ten. Never its bento grid, beams, particles, meteors or sparkles: Champ's 21 slop signs ban them.",
    "flags": [
     "MIT on GitHub (magicuidesign/magicui)",
     "Install-tested 11 Nov: marquee via the shadcn CLI landed clean, wrote its keyframes into index.css, typechecked and built"
@@ -780,20 +775,17 @@
    "name": "Aceternity UI",
    "layer": "design",
    "tasks": [
-    "aurora background",
-    "background beams",
     "3d card",
     "landing page effect",
     "moving lines",
     "spotlight",
     "landing page hero",
-    "background rays",
     "3d map"
    ],
-   "why": "Landing-page effects: 3D maps, beams, moving lines. Install through the shadcn CLI or the agent.",
+   "why": "Landing-page set pieces: 3D maps, 3D cards, moving lines. Install through the shadcn CLI or the agent.",
    "source": "Griffin Wooldridge video zsCGS-Yzjnw, 7 Nov 2026",
    "install": "npx shadcn@latest add https://ui.aceternity.com/registry/<name>.json",
-   "avoid": null,
+   "avoid": "Never its aurora, beams, background rays or glow effects: Champ's 21 slop signs ban them. The 3D map and 3D card can stay.",
    "flags": [
     "Install-tested 11 Nov: background-beams via the shadcn CLI landed and built; it pulls motion and needs @/lib/utils. Its file left an unused variable that fails strict noUnusedLocals",
     "Free-tier licence not checked; some components are paid Pro"

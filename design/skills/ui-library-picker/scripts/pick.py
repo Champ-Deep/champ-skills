@@ -172,7 +172,7 @@ def selftest() -> int:
         "dialog modal popover accessible": "base-ui",
         "buttons inputs tabs": "shadcn",
         "streaming text agent approval card": "beautiful-ui",
-        "landing page aurora background": "aceternity",
+        "landing page hero with a 3d map": "aceternity",
         "marquee globe animated component": "magic-ui",
         "need something specific from many authors": "21st-dev",
         "line chart dashboard": "recharts",

@@ -4,22 +4,22 @@
 
 ### Architecture Patterns
 
-**CSS Modules** for component-scoped styles — zero runtime cost, full CSS feature access.
-**Tailwind CSS** for utility-first rapid development — customize the config aggressively. Don't ship with default Tailwind tokens; override colors, fonts, spacing.
-**CSS-in-JS** (Styled Components, Emotion) for truly dynamic styles based on props — but avoid for static styles due to runtime overhead.
+**CSS Modules** for component-scoped styles: zero runtime cost, full CSS feature access.
+**Tailwind CSS** for utility-first rapid development: customize the config aggressively. Don't ship with default Tailwind tokens; override colors, fonts, spacing.
+**CSS-in-JS** (Styled Components, Emotion) for truly dynamic styles based on props: but avoid for static styles due to runtime overhead.
 
 ### Performance
 
-- Use **Server Components** by default in Next.js App Router — only add `'use client'` when you need interactivity or browser APIs
-- **Image optimization**: Use Next.js `<Image>` component — automatic WebP/AVIF, lazy loading, blur placeholder
-- **Font optimization**: Use `next/font` — eliminates layout shift, self-hosts fonts
+- Use **Server Components** by default in Next.js App Router: only add `'use client'` when you need interactivity or browser APIs
+- **Image optimization**: Use Next.js `<Image>` component; automatic WebP/AVIF, lazy loading, blur placeholder
+- **Font optimization**: Use `next/font`: eliminates layout shift, self-hosts fonts
 - **Dynamic imports**: `dynamic(() => import('./Heavy'))` for code splitting heavy components
-- **Bundle analysis**: `@next/bundle-analyzer` — run before each major release
+- **Bundle analysis**: `@next/bundle-analyzer`: run before each major release
 
 ### Component Patterns
 
 ```jsx
-// Design tokens via CSS custom properties — works across any styling system
+// Design tokens via CSS custom properties: works across any styling system
 const TokensProvider = () => (
   <style>{`
     :root {
@@ -31,7 +31,7 @@ const TokensProvider = () => (
   `}</style>
 );
 
-// Compound components for complex UI — cleaner API than prop-drilling
+// Compound components for complex UI: cleaner API than prop-drilling
 const Card = ({ children }) => <div className={styles.card}>{children}</div>;
 Card.Header = ({ children }) => <div className={styles.header}>{children}</div>;
 Card.Body = ({ children }) => <div className={styles.body}>{children}</div>;
@@ -52,10 +52,10 @@ Card.Body = ({ children }) => <div className={styles.body}>{children}</div>;
 
 ### Architecture Patterns
 
-**Scoped styles** (`<style scoped>`) — Vue's default component isolation.
-**CSS custom properties** for design tokens — reactive with `v-bind()` in `<style>`.
-**Pinia** for global state — composable, TypeScript-friendly.
-**Nuxt UI** or **Shadcn-Vue** — customize tokens before using components.
+**Scoped styles** (`<style scoped>`): Vue's default component isolation.
+**CSS custom properties** for design tokens: reactive with `v-bind()` in `<style>`.
+**Pinia** for global state: composable, TypeScript-friendly.
+**Nuxt UI** or **Shadcn-Vue**: customize tokens before using components.
 
 ### Performance
 
@@ -93,14 +93,14 @@ const buttonClasses = computed(() => ({
 
 ### Architecture Patterns
 
-**Scoped CSS** by default — no class name collisions, zero runtime overhead.
-**Svelte stores** for reactive global state — simpler than Redux/Pinia.
-**SvelteKit** for SSR/SSG — load functions for data fetching.
-**Transitions API** for smooth animations — built-in `fly`, `fade`, `slide`, `scale`.
+**Scoped CSS** by default: no class name collisions, zero runtime overhead.
+**Svelte stores** for reactive global state: simpler than Redux/Pinia.
+**SvelteKit** for SSR/SSG: load functions for data fetching.
+**Transitions API** for smooth animations: built-in `fly`, `fade`, `slide`, `scale`.
 
 ### Performance
 
-Svelte has the best out-of-box performance of any major framework — compiles to vanilla JS, no virtual DOM. Focus on:
+Svelte has the best out-of-box performance of any major framework: compiles to vanilla JS, no virtual DOM. Focus on:
 - **Lazy loading routes** via dynamic imports in SvelteKit
 - **Intersection Observer** for scroll-triggered features
 - **Web Vitals**: Svelte's compile step eliminates most React performance anti-patterns
@@ -159,8 +159,8 @@ module.exports = {
 
 ### shadcn/ui Customization
 
-1. Install components via CLI — they live in your codebase, not a dependency
-2. Modify component source directly — you own it
+1. Install components via CLI: they live in your codebase, not a dependency
+2. Modify component source directly: you own it
 3. Override CSS variables in `globals.css` for theme-wide changes
 4. Use `cn()` utility for conditional class merging
 
@@ -177,9 +177,9 @@ module.exports = {
 
 ### Architecture Principles
 
-**CSS custom properties for all tokens** — single source of truth, no build step required.
-**Progressive enhancement** — start with working HTML, layer CSS, then JS.
-**BEM naming** for class-based CSS — Block, Element, Modifier prevents conflicts.
+**CSS custom properties for all tokens**: single source of truth, no build step required.
+**Progressive enhancement**: start with working HTML, layer CSS, then JS.
+**BEM naming** for class-based CSS: Block, Element, Modifier prevents conflicts.
 
 ```css
 /* Token layer */
@@ -215,7 +215,7 @@ module.exports = {
 
 ### Design System
 
-React Native has no CSS — use `StyleSheet.create()` for performance.
+React Native has no CSS: use `StyleSheet.create()` for performance.
 
 ```jsx
 const styles = StyleSheet.create({
@@ -255,16 +255,16 @@ const shadow = Platform.select({
 
 ### Performance
 
-- **FlatList / SectionList** — never `ScrollView` with `map()` for long lists
-- **memo()** — wrap expensive components
-- **Animated API** — use native driver (`useNativeDriver: true`) for 60fps
+- **FlatList / SectionList**: never `ScrollView` with `map()` for long lists
+- **memo()**: wrap expensive components
+- **Animated API**: use native driver (`useNativeDriver: true`) for 60fps
 - **Image**: Use `@shopify/flash-list` for image-heavy lists
 
 ### Navigation
 
-- **React Navigation** — standard choice, well-maintained
-- **Expo Router** — file-based routing (if using Expo)
-- Deep linking support is table stakes — configure from day one
+- **React Navigation**: standard choice, well-maintained
+- **Expo Router**: file-based routing (if using Expo)
+- Deep linking support is table stakes: configure from day one
 
 ---
 
@@ -290,16 +290,16 @@ ThemeData customTheme = ThemeData(
 
 ### Material 3 Principles
 
-- Use **dynamic color** (`ColorScheme.fromSeed`) — generates full tonal palette from brand color
-- Use **semantic components** (FilledButton, OutlinedButton, TextButton) — not custom widgets for standard interactions
-- **Custom painters** for truly bespoke UI elements — but profile performance
+- Use **dynamic color** (`ColorScheme.fromSeed`): generates full tonal palette from brand color
+- Use **semantic components** (FilledButton, OutlinedButton, TextButton): not custom widgets for standard interactions
+- **Custom painters** for truly bespoke UI elements: but profile performance
 
 ### Performance
 
-- **const constructors** — reduces rebuilds
-- **ListView.builder** — lazy list rendering
-- **RepaintBoundary** — isolate expensive subtrees
-- **Avoid `BuildContext` lookups in loops** — cache Theme.of(context) above loops
+- **const constructors**: reduces rebuilds
+- **ListView.builder**: lazy list rendering
+- **RepaintBoundary**: isolate expensive subtrees
+- **Avoid `BuildContext` lookups in loops**: cache Theme.of(context) above loops
 
 ---
 
@@ -333,8 +333,8 @@ struct CardStyle: ViewModifier {
 
 ### Platform Integration
 
-- **SF Symbols** — use for icons; they scale with Dynamic Type and match platform
-- **Dynamic Type** — use `.font(.body)` system fonts or `scaledFont` for custom fonts
+- **SF Symbols**: use for icons; they scale with Dynamic Type and match platform
+- **Dynamic Type**: use `.font(.body)` system fonts or `scaledFont` for custom fonts
 - **Environment values** (`@Environment(\.colorScheme)`) for dark mode
 - **Adaptive layouts** (`GeometryReader`, `ViewThatFits`) for iPad/Mac Catalyst
 
@@ -342,7 +342,7 @@ struct CardStyle: ViewModifier {
 
 - **LazyVStack / LazyHStack** for long lists
 - **.drawingGroup()** for complex custom graphics
-- **@State vs @StateObject** — use @State for simple values, @StateObject for ObservableObject
+- **@State vs @StateObject**: use @State for simple values, @StateObject for ObservableObject
 
 ---
 

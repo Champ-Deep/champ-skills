@@ -6,6 +6,8 @@ status: active
 
 # Skill: html-anything
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Agentic HTML editor from `nexu-io/html-anything` (same team as [[open-design]]).
 78 skills across 9 surfaces. Harvested as `ha-*` in `champ-skills-bundle`.
 Tier 2. The full app is Next.js; we lifted the skills, not the app.

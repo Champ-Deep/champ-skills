@@ -1,4 +1,4 @@
-# PRD Template — CHAMP Framework
+# PRD Template: CHAMP Framework
 
 Use this template when the user requests a PRD after a Product-mode brainstorming session.
 This is a feasibility-focused PRD designed for MVP planning and the journey from MVP to
@@ -9,10 +9,10 @@ milestones. It should feel like a battle-tested plan, not a wish list.
 ```markdown
 # Product Requirements Document: [Product Name]
 
-**Version:** 1.0 — MVP
+**Version:** 1.0, MVP
 **Author:** [User Name]
 **Date:** [Date]
-**Status:** Draft — Post-CHAMP Brainstorm
+**Status:** Draft, post-CHAMP Brainstorm
 
 ---
 
@@ -49,7 +49,7 @@ insights from the C (Customer) phase of the brainstorm.]
 
 **Riskiest Assumption:** [From the H phase]
 
-**Validation Method:** [How the MVP will test this — specific experiment design]
+**Validation Method:** [How the MVP will test this, specific experiment design]
 
 **Success Signal:** [What data point confirms product-market fit?]
 
@@ -63,7 +63,7 @@ insights from the C (Customer) phase of the brainstorm.]
 
 [1-2 sentences. What does this product do and why should anyone care?]
 
-### 3.2 Key Features — MVP Scope
+### 3.2 Key Features: MVP Scope
 
 | Feature | Priority (P0/P1/P2) | Description | Rationale |
 |---------|---------------------|-------------|-----------|
@@ -75,10 +75,10 @@ insights from the C (Customer) phase of the brainstorm.]
 ### 3.3 Explicitly Out of Scope for MVP
 
 [List features or capabilities that are intentionally deferred. This is as important as
-what's in scope — it prevents scope creep and keeps the team focused.]
+what's in scope: it prevents scope creep and keeps the team focused.]
 
-- [Feature/capability] — Deferred to [Milestone X] because [reason]
-- [Feature/capability] — Deferred to [Milestone X] because [reason]
+- [Feature/capability]: Deferred to [Milestone X] because [reason]
+- [Feature/capability]: Deferred to [Milestone X] because [reason]
 
 ---
 
@@ -90,8 +90,8 @@ what's in scope — it prevents scope creep and keeps the team focused.]
 
 **Critical Path (MVP):**
 1. [Step 1: How user discovers the product]
-2. [Step 2: First interaction — what happens in the first 30 seconds]
-3. [Step 3: The "aha moment" — when the value becomes undeniable]
+2. [Step 2: First interaction, what happens in the first 30 seconds]
+3. [Step 3: The "aha moment", when the value becomes undeniable]
 4. [Step 4: What brings them back]
 
 ---
@@ -111,7 +111,7 @@ what's in scope — it prevents scope creep and keeps the team focused.]
 ### 5.2 Architecture Overview
 
 [Brief description of the system architecture. Include a simple diagram description
-if helpful — e.g., "Client → API Gateway → Microservices → DB" or similar.]
+if helpful, e.g., "Client → API Gateway → Microservices → DB" or similar.]
 
 ### 5.3 Technical Risks
 
@@ -160,14 +160,14 @@ if helpful — e.g., "Client → API Gateway → Microservices → DB" or simila
 
 **TAM:** [Total Addressable Market with logic]
 **SAM:** [Serviceable Addressable Market]
-**SOM:** [Serviceable Obtainable Market — realistic Year 1]
+**SOM:** [Serviceable Obtainable Market, realistic Year 1]
 
 **Positioning Statement:**
 For [target customer], [product name] is the [category] that [key benefit],
 unlike [primary competitor], because [reason to believe].
 
 **Competitive Differentiation:**
-[2-3 sentences on what makes this genuinely different — not "better UI" but a
+[2-3 sentences on what makes this genuinely different. Not "better UI" but a
 structural or strategic advantage]
 
 ---
@@ -209,7 +209,7 @@ structural or strategic advantage]
 
 **Kill Criteria:**
 [The specific conditions under which the project should be shelved entirely.
-Be honest and specific — this is what separates disciplined founders from stubborn ones.]
+Be honest and specific: this is what separates disciplined founders from stubborn ones.]
 
 ---
 
@@ -223,5 +223,5 @@ Be honest and specific — this is what separates disciplined founders from stub
 
 ---
 
-*Generated via CHAMP Framework — Champions Accelerator*
+*Generated via CHAMP Framework, Champions Accelerator*
 ```

@@ -5,11 +5,13 @@ description: Designs and builds the signature moment of a microsite refresh, an 
 
 # Signature hero
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 > Vendored into champ-skills from Champ's microsite-refresh plugin (v0.4.0, repo Champ-Deep/microsite-refresh) so agents without the plugin can use it. Paths below are from the champ-skills repo root; inside the plugin they sit under the plugin root. When the plugin changes, copy the change here too.
 
 Every refreshed microsite gets one moment a visitor remembers. It is an opening scene, then a first scroll that lands on a live object they can touch, and that object feeds the call to action.
 
-The LakeB2B Living Data Globe (October 2026) is the bar. A glow horizon and one line of headline open the page. Scrolling raises a globe out of the horizon into the hero. Visitors hover a market for a glass card, pin it, re-cut it by industry, and the sample request prefills with their market. The finished build ships in `reference/LakeB2B_Living_Data_Globe_cobe.html`. Open it before you design anything.
+The LakeB2B Living Data Globe (October 2026) is the bar. A solid horizon band and one line of headline open the page. Scrolling raises a globe out of the horizon into the hero. Visitors hover a market for a card, pin it, re-cut it by industry, and the sample request prefills with their market. The finished build ships in `reference/LakeB2B_Living_Data_Globe_cobe.html`. Open it before you design anything. It was redrawn in flat colour on 30 December 2026: the glow, the glass and the purple fades are gone, so copy this file and not an older one.
 
 Deep's direction is to keep bringing ideas of this quality and to work them out with the owner instead of guessing.
 
@@ -145,5 +147,6 @@ When a critique is durable, propose an edit to this skill, `references/concepts.
   - no short rule line before an eyebrow, and at most one eyebrow per three sections;
   - no section counters;
   - no animated "scroll" nudge;
-  - no gradient text.
-- **Buttons.** CTAs are rectangular (not pills) and the label is not bold. Vary the button animation by role: one magnetic primary at most, then glow, shine or underline for the rest.
+  - no gradient text;
+  - no glow, glass, particles or scattered dots.
+- **Buttons.** CTAs are rectangular (not pills) and the label is not bold. Vary the button animation by role: one magnetic primary at most, then a flat colour fill, a drawn line or an underline for the rest.

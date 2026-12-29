@@ -1,9 +1,11 @@
 # The build spec
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Quality is decided here, before any code. A gallery-grade spec reads like a precise brief from a senior designer to a developer: every visible element has real values, every asset a real URL, every motion a delay, duration and easing. Aim for 600 to 1,200 words for a hero and 1,200 to 2,500 for a multi-section page. The examples you opened in step 2 are your calibration; match their density.
 
 ## Precision rules
-- **No adjective stands alone.** "Cinematic", "premium" and "glassy" must be followed by the values that produce them: blur px, alpha, gradient stops, durations.
+- **No adjective stands alone.** "Cinematic" and "premium" must be followed by the values that produce them: fills, sizes, crops, durations.
 - **Every visible element gets a full style line:** size at each breakpoint (3 to 5 tiers or `clamp()`), weight, line-height, tracking, colour with opacity, max-width and margins.
 - **Colour:** hex/HSL tokens only, with opacity steps for hierarchy (100 / 80 / 60 / 40).
 - **Motion:** per element, give the trigger, delay, duration, easing and from→to values. Write stagger formulas out (`delay = 0.3 + i*0.12s`).
@@ -38,7 +40,7 @@ Fidelity: build exactly as specified; add no sections, cards, badges, gradients 
 ## 2. Fonts
 | Role | Family | Weights/style | Used on |
 |---|---|---|---|
-| Display | {{…}} | {{…}} | {{H1, accent words, big numbers}} |
+| Display | {{…}} | {{…}} | {{H1, big numbers}} |
 | Body/UI | {{…}} | {{400/500}} | {{nav, body, buttons}} |
 | Labels (optional) | {{mono or body}} | {{…}} | {{eyebrows, indices, metadata}} |
 Load: `{{exact Google Fonts URL}}`. Fallback stack: `{{…}}`.
@@ -57,7 +59,7 @@ html,body{background:var(--bg);color:var(--fg)}   /* first rule: no white flash 
 Text hierarchy over media: {{fg 100 headline / 80 nav / 60 body / 40 labels}}.
 
 ## 4. Global utilities (verbatim)
-{{material class (e.g. glass), grain, keyframes, reduced-motion block}}
+{{solid surface class (fill + 1px hairline), keyframes, reduced-motion block. No glass, no grain}}
 
 ## 5. Assets
 | Slot | Type | URL | Element & attributes | Fit & focal point | Behaviour | Fallback |
@@ -68,7 +70,7 @@ Overlay policy: {{none | bottom fade to --bg | edge vignette}}.
 
 ## 6. Layers & root
 Root: {{position, height 100vh then 100dvh, overflow}}.
-z-ladder: media 0 → fades 1 → content 10 → nav 20 → menu 50 → grain 100 (pointer-events none).
+z-ladder: media 0 → fades 1 → content 10 → nav 20 → menu 50.
 Skeleton: {{e.g. flex column: nav / flex-1 stage with content pinned bottom-left / bottom strip}}.
 
 ## 7. Navbar
@@ -104,7 +106,7 @@ State, handlers, constants, algorithm in steps, cleanup, touch fallback.
 Use 100dvh and safe-area insets; no horizontal scroll at 375px; add a short-viewport rule (max-height 720px) when the hero is dense.
 
 ## 13. Constraints & acceptance
-Do not: {{…}}.
+Do not: use any of the 21 signs of AI slop (cream ground, glass, glow, grain, purple gradient, bento, numbered sections, one italic word, sparkles, pulsing dots). {{…}}.
 Must: {{…}}.
 Acceptance (first viewport): {{one paragraph describing exactly what's visible and where}}.
 ````
@@ -131,7 +133,7 @@ Append the one(s) that match the brief.
   - Which words sit in front of or behind the media.
   - A mono micro-label system.
 - **SaaS.**
-  - Product mock-up anatomy (window chrome, columns, realistic rows).
+  - A real product screenshot or a working part of the product (crop, size, caption). Never an invented dashboard.
   - Logo strip (opacity, edge mask).
   - Pricing (material, toggle).
 - **Portfolio.**

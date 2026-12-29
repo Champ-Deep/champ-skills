@@ -1,5 +1,7 @@
 # CSS Starter Template
 
+Flat colour only: no gradient fills, no blurred or see-through panels, no glow shadows, no pulsing dots, no section numbers, no italic word in a headline (`design/skills/design-director/references/ai-slop-signs.md`).
+
 > Read this file when starting a new report. Copy the custom property block and adapt
 > the palette to the brand. The class names below use `{p}` as a placeholder for your
 > project prefix (e.g., `mvajv`, `span`, `amp`).
@@ -13,12 +15,12 @@
   --{p}-surface-2:    #1c1c2a;
   --{p}-line:         #2a2a3a;
   --{p}-line-2:       #3a3a4d;
-  --{p}-text:         #f0eee6;
+  --{p}-text:         #f4f4f5;
   --{p}-text-2:       #a8a5b0;
-  --{p}-text-3:       #6e6b7a;
+  --{p}-text-3:       #8f8c9c;
 
-  --{p}-accent:       #9333ea;
-  --{p}-accent-glow:  #c084fc;
+  --{p}-accent:       #4f8cff;
+  --{p}-accent-glow:  #a9c6ff;  /* flat tint, never a glow */
   --{p}-positive:     #34d399;
   --{p}-warning:      #fbbf24;
   --{p}-negative:     #ef4444;
@@ -44,7 +46,7 @@ Always pull values from the actual brand skill, not from memory.
 
 ### LakeB2B (from lakeb2b-brand-guidelines)
 ```
---accent:       #6D08BE  (LakeB2B Purple, primary brand color, 60% gradient share)
+--accent:       #6D08BE  (LakeB2B Purple, primary brand color, 60% share)
 --accent-glow:  #7A76DA  (LakeB2B Lavender)
 --positive:     #0095A0  (LakeB2B Teal)
 --warning:      #FFB703  (LakeB2B Gold)
@@ -75,7 +77,7 @@ No dedicated brand skill yet. Primary green confirmed by user.
 --negative:     #B91C1C  (Alert Red)
 ```
 Extended: Light Blue #E6F0FD, Dark Blue #003D80, Coral #FFC5C6.
-Healthcare gradient: #0071EB to #00A3E0. Font: Roboto (300-900).
+Fills are flat. Font: Roboto (300-900).
 
 ### Champions Group (from champions-group-brand)
 ```
@@ -86,7 +88,7 @@ Healthcare gradient: #0071EB to #00A3E0. Font: Roboto (300-900).
 --negative:     #B91C1C  (Alert Red)
 ```
 Extended: Soft Peach #FFF4EC, Warm Tint #FFE8D6, Ink #1A1A1A.
-Gradient hero: #F26722 to #D94F0A. Font: Inter (web), Calibri (docs).
+Hero: flat #F26722 with #1A1A1A text. Font: Inter (web), Calibri (docs).
 
 ## Google Fonts Preconnect Block
 

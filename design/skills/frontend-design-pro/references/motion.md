@@ -1,6 +1,6 @@
 # Motion
 
-One orchestrated load sequence in the hero, then quiet reveals as the reader scrolls. Motion explains (a bar growing to its value, a line drawing through steps) or it does not ship.
+One orchestrated load sequence in the hero, then small reveals as the reader scrolls. Motion explains (a bar growing to its value, a line drawing through steps) or it does not ship.
 
 ## The house sequence
 
@@ -15,7 +15,6 @@ One orchestrated load sequence in the hero, then quiet reveals as the reader scr
 | Scroll | unit dots fill in a diagonal sweep | 18ms per column plus 22ms per row |
 | Scroll | timeline line draws, step dots pop | 1800ms line, dots at 200, 600, 1000, 1400ms |
 | Always | scroll progress bar at the top | rAF on scroll |
-| Always | stars twinkle | 3.6 to 6.4s loops, CSS only |
 
 Stagger between siblings stays between 60 and 150ms; whole sequences stay under 600ms of total stagger so nothing feels slow. Easing: `cubic-bezier(.16,1,.3,1)` for entrances, `cubic-bezier(.34,1.56,.64,1)` for small springs (rings, arrows), linear only for loops.
 
@@ -27,11 +26,11 @@ Stagger between siblings stays between 60 and 150ms; whole sequences stay under 
 4. **Static export mode.** `?static=1` or `#static` adds `html.static`: no animation, no transitions, progress bar hidden, scroll-spy rail hidden, every reveal in its end state. Use it for PDF and PNG exports and for thumbnails. Artifacts do not receive the query string, so static mode is a local export tool, not a viewer setting.
 5. **Animate transform and opacity only.** Width, height and top animate only on small elements (the spy rail).
 6. **The one-pager exception.** `executive-one-pager` forbids content parked at opacity 0 waiting on a scroll observer. In one-pagers use transform-only reveals (start at `translateY(12px)`, full opacity) or none.
-7. **No ambient motion that pushes content.** Twinkling stars and the conic shine are fine; marquees pause on hover; nothing autoplays sound.
+7. **No ambient motion that pushes content.** No twinkling stars, drifting particles or pulsing dots; marquees pause on hover; nothing autoplays sound.
 
 ## Export recipe (from `kit/shoot.py`)
 
 1. Load the built HTML with `?static=1` at 1440x900, device scale 2; full-page screenshot is the PNG.
-2. Flatten the hero atmosphere before the PDF: hide the hero text, screenshot the hero as a JPEG, set it as the hero background, hide the SVG clouds and stars. This keeps the PDF near 1 to 2MB instead of 20MB of rasterized filters.
+2. If the hero carries a large photo or drawing, flatten it before the PDF: hide the hero text, screenshot the hero as a JPEG and set it as the hero background. This keeps the PDF near 1 to 2MB.
 3. `page.pdf` with width 1440px and height equal to `scrollHeight`, `print_background`, zero margins, one page.
 4. Check the PDF text for dashes with `pdftotext file.pdf - | grep -c` on the two dash characters; it must print 0.

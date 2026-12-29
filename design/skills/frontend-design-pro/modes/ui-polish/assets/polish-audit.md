@@ -14,7 +14,7 @@ Run this twice: once in step 1 to find the AI tells, and once in step 7 to verif
 
 - [ ] No emojis anywhere in the chrome. One icon family (Lucide or Phosphor) only.
 - [ ] Icons share one size and one stroke weight per context.
-- [ ] Palette is one cohesive considered direction, not the AI default (no cyan-on-dark, no purple-to-blue gradient, no neon accent).
+- [ ] Palette is one cohesive considered direction, not the AI default (no cyan-on-dark, no purple gradient, no neon accent, no cream page ground).
 - [ ] 60-30-10 holds: one dominant neutral, one secondary, one accent.
 - [ ] Neutrals tinted toward the brand hue. No pure black (#000) or pure white (#fff) surfaces.
 - [ ] Decorative stat-card icons replaced with functional micro-charts (sparkline, delta, mini bar).
@@ -26,7 +26,7 @@ Run this twice: once in step 1 to find the AI tells, and once in step 7 to verif
 - [ ] Generic gradient avatar circle replaced with an account-card popover.
 - [ ] Account card holds settings, billing, team or workspace switch, and secondary links.
 - [ ] Per-row buttons collapsed into a kebab menu (at most one inline quick-action).
-- [ ] Text chips replaced with icons plus tooltips. Dates quieted and aligned consistently.
+- [ ] Text chips replaced with icons plus tooltips. Dates muted and aligned consistently.
 - [ ] Each card has one clear focal point. Column rhythm is consistent across rows.
 
 ## Pillar 3: Features and interaction

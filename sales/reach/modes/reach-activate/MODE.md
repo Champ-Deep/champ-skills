@@ -2,6 +2,8 @@
 
 # REACH: Activate (Stage A)
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Stop sending one lonely email. One research session becomes up to seven ways to show up, all on one plan, so the prospect keeps encountering you on purpose.
 
 ## Tailor this first (edit once, then save your copy)

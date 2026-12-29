@@ -5,6 +5,8 @@ description: "Builds a landing page for a place or experience (yachts, an island
 
 # Film journey page
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 A place sells on how it feels before anyone reads a word. This template opens with one continuous camera move that the visitor scrolls through, then hands them a postcard, a board of postcards to turn over, a ticket to fill in and a footer of stickers to play with. Champ approved it on the Champions Island page (11 Dec 2026): "this is great now and feels/looks polished". The Champions Club yacht page is the first build of the same pattern.
@@ -32,7 +34,8 @@ Build it as one self-contained HTML file with no framework. It works as a privat
 ### 1. Film hero
 
 One continuous camera move, driven frame by frame by the scroll.
-- **Make the footage in Higgsfield.** First make a still of the first frame and one of the last frame, then a video between them. Generated footage often has hard cuts and glitches. Bridge a bad stretch with a short second clip from a frame before it to a frame after it. Hide the remaining joins with the canvas transitions in the kit: a leaf pass (blur plus a green dip) and a whip pan (horizontal shift plus blur).
+- **Start from real footage.** Ask for a drone or phone clip of the place first. Champ's list bans dreamy AI photos (sign 19), so a photoreal generated film needs his clear yes for that page. Without real footage, make the film as a moving painting in the same gouache style as the postcard, in Higgsfield, with plain daylight and no haze, glow or floating specks.
+- **How to make it.** First make a still of the first frame and one of the last frame, then a video between them. Generated footage often has hard cuts and glitches. Bridge a bad stretch with a short second clip from a frame before it to a frame after it. Hide the remaining joins with the canvas transitions in the kit: a leaf pass (blur plus a green dip) and a whip pan (horizontal shift plus blur).
 - **Cut it into frame sheets.** Use 896 by 504 frames, six stacked per sheet, JPEG quality around 52, under 500 KB a sheet. Take about every fourth frame, more near cuts and slow moments. `scripts/sheets.sh` has the steps.
 - **Drive it.** A monotone drive curve maps scroll to film time. A focus curve keeps the subject in frame on narrow screens. A poster still fades out at the start, and the final still fades in at the end.
 - **Text rises from behind a real edge** in the footage, such as a treeline, a hull or a ridge. Measure that edge from the frames with `scripts/sil.py`, smooth it over time and clip the text to it. Check the measured line over one frame before trusting it. Never guess the silhouette.
@@ -47,7 +50,7 @@ One continuous camera move, driven frame by frame by the scroll.
   - Use a shorter scroll track on phones and portrait screens (about 440 svh instead of 620), larger type for each beat, and beat positions set from the top of the screen rather than from the picture.
 - **Honest footage.** If the generated place does not look like the real one, say so in the report. The island film shows a small islet, not Divar.
 
-**Second hero option: the depth glide.** In place of a video, one tall aerial still that the camera glides up as the visitor scrolls. A depth map drawn in WebGL makes the tree crowns slide against the ground, mist drifts at three depths, the copy rolls through line masks, and a small trail line counts the distance. The source is the 21st.dev forest passage hero that Champ shared for the Ranch (11 Dec 2026). It is cheaper than a film: one still and one depth map, with no video credits and no frame sheets. Port it to plain HTML, then give it rectangular buttons with text that is not bold, in place of its round pill button. Use it when the place reads best from above, such as a path, a ranch or a coastline. The Ranch page will try it first.
+**Second hero option: the depth glide.** In place of a video, one tall real aerial photo that the camera glides up as the visitor scrolls. A depth map drawn in WebGL makes the tree crowns slide against the ground, the copy rolls through line masks, and a small trail line counts the distance. The source is the 21st.dev forest passage hero that Champ shared for the Ranch (11 Dec 2026). It is cheaper than a film: one still and one depth map, with no video credits and no frame sheets. Port it to plain HTML, then give it rectangular buttons with text that is not bold, in place of its round pill button. Use it when the place reads best from above, such as a path, a ranch or a coastline. The Ranch page will try it first.
 
 ### 2. Die-cut postcard
 
@@ -58,7 +61,7 @@ One continuous camera move, driven frame by frame by the scroll.
 ### 3. Postcard board
 
 - Five or so postcards pinned on one board, a mix of portrait and landscape. Each flips to a short handwritten list. Add one pin note with a button to the form.
-- The board sits on its own painting in the same watercolour style as section 2. Make it in Higgsfield with the section 2 painting as the style reference, wide (about 21:9) with a quiet middle.
+- The board sits on its own painting in the same watercolour style as section 2. Make it in Higgsfield with the section 2 painting as the style reference, wide (about 21:9) with a plain middle.
 - Keep the painting visible. Use a soft tint for text contrast, with no heavy blur and no darkening to black. Champ's words on the first try: the background "needs to be improved just like the art in the 1st scroll".
 - Under 1180 px the board becomes a grid of two columns, and under 640 px one column. Cards still flip on a tap.
 
@@ -81,7 +84,7 @@ The enquiry form is a themed ticket the visitor fills in: a boarding pass for ya
 
 ### 5. Sticker footer
 
-- A paper frame around a deep panel in the place's darkest colour.
+- A white frame around a flat panel in the place's darkest colour. No grain and no ring pattern.
 - Three columns with tape labels (for example "the island", "come over", "say hello").
 - A large wordmark that writes itself in.
 - Six or seven die-cut stickers the visitor can drag. They slap down with a thwack, and a double click sends one home. Make the stickers about the place. Island set: a sun with the Konkani word "suryo", a palm, the machan, a paddle board, a mangrove leaf, an "island time" bubble and a kayak.
@@ -94,7 +97,7 @@ A fixed header with the mark, the section links, a sound button and one button t
 
 ## Joins between sections
 
-Every join between two painted sections gets a soft blur band: `.seam`, a 140 to 160 px strip with a backdrop blur, masked at both ends. Skip it at the top of the footer. On touch screens use a lighter blur (10 px) and a 112 px band, because backdrop blur is costly while a phone scrolls. Champ's words: the seams "need to be blurred a bit so things dont look jarring from one scroll to another".
+Every join between two painted sections gets a soft colour band: `.seam`, a 112 to 160 px strip where the next section's own colour fades in and out (set `--seam` on each one). Skip it at the top of the footer. It replaces the backdrop blur of the first builds, which is frosted glass on Champ's no-no list, and it costs nothing while a phone scrolls. The reason for a soft join stays, in Champ's words: the seams "need to be blurred a bit so things dont look jarring from one scroll to another".
 
 ## Facts
 

@@ -63,7 +63,7 @@ Headings use `line-height: 1.2` and `text-wrap: balance`. Numbers use `font-vari
 
 | Component | Spec |
 |---|---|
-| Top bar | Sticky, 64px min height, 88% `--bg` with blur, bottom rule. Brand left, breadcrumbs, tools right. |
+| Top bar | Sticky, 64px min height, solid `--bg`, 1px bottom rule. Brand left, breadcrumbs, tools right. |
 | Button | 42px high, 10px radius, 1px `--rule` border, `--surface` ground, 700 weight, 16px inline SVG icon. Hover: border `--green`, lift 1px. |
 | Primary button | `--green-d` ground, white ink, 52px min height, arrow nudges 5px on hover. One per page region. |
 | Ask AI menu | Button opens a 230px menu of four links (ChatGPT, Claude, Perplexity, Google AI Mode), each with a prompt naming the page URL. |

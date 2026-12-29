@@ -1,4 +1,4 @@
-# Campaign Brief Template — CHAMP Framework
+# Campaign Brief Template: CHAMP Framework
 
 Use this template when the user requests a campaign brief after a Campaign-mode brainstorming
 session. This should be a document that a creative team or marketing agency can pick up and
@@ -19,7 +19,7 @@ and measurable outcomes.
 
 ## 1. Campaign Objective
 
-**Primary Goal:** [One sentence — what must this campaign achieve?]
+**Primary Goal:** [One sentence: what must this campaign achieve?]
 
 **Secondary Goals:**
 - [Goal 2]
@@ -32,8 +32,8 @@ and measurable outcomes.
 ## 2. Target Audience
 
 ### Primary Audience
-- **Who:** [Vivid persona — not just demographics but psychographics, behaviors, motivations]
-- **Where They Are:** [Physical and digital — platforms, communities, contexts]
+- **Who:** [Vivid persona: not just demographics but psychographics, behaviors, motivations]
+- **Where They Are:** [Physical and digital: platforms, communities, contexts]
 - **What They Care About:** [Values, concerns, aspirations]
 - **Current Perception:** [What they think/feel about the brand/category right now]
 - **Desired Perception:** [What we want them to think/feel after the campaign]
@@ -64,7 +64,7 @@ Reference the emotional lever identified in the brainstorm.]
 
 ### Creative Execution
 
-**Hero Asset:** [Describe the flagship creative piece in vivid detail —
+**Hero Asset:** [Describe the flagship creative piece in vivid detail:
 what does the viewer/user see, hear, feel?]
 
 **Personalization Variants:**
@@ -76,9 +76,9 @@ Describe 2-3 example variants to illustrate the range.]
 - **Variant C (Segment C):** [Description]
 
 **Supporting Assets:**
-- [Asset type 1] — [Purpose and description]
-- [Asset type 2] — [Purpose and description]
-- [Asset type 3] — [Purpose and description]
+- [Asset type 1]: [Purpose and description]
+- [Asset type 2]: [Purpose and description]
+- [Asset type 3]: [Purpose and description]
 
 ### Tone & Style
 - **Voice:** [e.g., "Confident but not arrogant. Witty but not sarcastic."]
@@ -149,7 +149,7 @@ a social mechanic, or a participation element?]
 - [Action: War room review, creative pivot, scope adjustment]
 
 **Creative Backup:**
-[Describe Plan B creative concept — a ready-to-go alternative direction]
+[Describe Plan B creative concept, a ready-to-go alternative direction]
 
 ---
 
@@ -158,10 +158,10 @@ a social mechanic, or a participation element?]
 [List 2-3 campaigns that embody the spirit, ambition, or technique of this brief.
 For each, note what specifically to learn from it.]
 
-- **[Campaign Name]** by [Brand] — [What to learn from it]
-- **[Campaign Name]** by [Brand] — [What to learn from it]
+- **[Campaign Name]** by [Brand]: [What to learn from it]
+- **[Campaign Name]** by [Brand]: [What to learn from it]
 
 ---
 
-*Generated via CHAMP Framework — Champions Accelerator*
+*Generated via CHAMP Framework, Champions Accelerator*
 ```

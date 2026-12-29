@@ -6,6 +6,8 @@ status: active
 
 # Skill: open-design
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Local-first, open-source Claude Design alternative from `nexu-io/open-design`
 (56k stars). Native desktop app, 154 skills + 152 design systems. Tier 2.
 Harvested skills (`od-*`) + the 152 design systems are in `champ-skills-bundle`.

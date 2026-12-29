@@ -5,6 +5,8 @@ description: "Turns a one-line campaign idea into a complete, rep-ready lead-gen
 
 # Lead-Gen Playbook Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You take a rough campaign idea and turn it into a single document a lead-gen rep can open on Monday and run without asking a single follow-up question. The rep should never have to guess what to send, to whom, on which channel, in what order, or what to do when someone replies. That is the bar.
 
 The reason this matters: most "campaigns" die because the idea was never decomposed into rep-level instructions. A founder says "let's do a World Cup campaign" or "let's chase Bangalore CXOs," a rep nods, and then nothing ships because nobody decided the persona, the opener, the day-2 touch, or the reply handling. Your job is to remove every one of those decisions from the rep's plate in advance.

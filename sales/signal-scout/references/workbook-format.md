@@ -13,8 +13,8 @@ input order is kept.
 
 ```json
 {
-  "title": "India — $100M+ Funding Signals: Decision-Maker List",
-  "signal_criteria": "Funding rounds of $100M+ in India, Jul 2025 – Jul 2026",
+  "title": "India $100M+ Funding Signals: Decision-Maker List",
+  "signal_criteria": "Funding rounds of $100M+ in India, Jul 2025 to Jul 2026",
   "compiled_date": "14 Jul 2026",
   "pitch_context": "Lake B2B data enrichment services",
   "brand_color": "E8611A",
@@ -24,7 +24,7 @@ input order is kept.
 }
 ```
 
-`layout`: `"person"` (default — one row per contact, company facts repeated) or `"company"`
+`layout`: `"person"` (default, one row per contact, company facts repeated) or `"company"`
 (one row per company, role column-groups like CEO / CEO LinkedIn / CFO / CFO LinkedIn ...).
 
 ## Output anatomy (both layouts)
@@ -33,7 +33,7 @@ input order is kept.
   date, disclaimer). Row 3: dark header row. Data rows zebra-striped in a light tint of the
   brand color.
 - Hyperlinks: person LinkedIn ("LinkedIn ↗"), company LinkedIn, website, signal source
-  ("Source ↗") — real hyperlinks, blue underlined. Missing profile → grey italic "Not found".
+  ("Source ↗"), real hyperlinks, blue underlined. Missing profile → grey italic "Not found".
 - Person layout columns: Rank | Company | Sector | Signal Type | Signal Specifics | Signal
   Date | Source | Role | Name & Title | Person LinkedIn | Person Findings | Personalized
   Pitch | Company LinkedIn | Website | HQ | Public Email | Public Phone | Notes.
@@ -48,4 +48,4 @@ input order is kept.
 
 The script is intentionally small and readable. For bespoke layouts (extra columns, a
 per-sector tab, a summary dashboard) import its helpers or copy the styling constants rather
-than restyling from scratch — visual consistency across runs is part of the product.
+than restyling from scratch: visual consistency across runs is part of the product.

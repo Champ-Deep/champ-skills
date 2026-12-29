@@ -6,6 +6,8 @@ description: >-
 
 # Frontend Design Pro
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Standard `frontend-design` builds the first version of an interface. This skill is the pro layer on top of it: pages that must convert, pages that must look premium, and the passes that remove the AI-default look. Brand locks from the relevant brand skill are absolute in every mode.
 
 | Mode | Use when | Read |
@@ -61,7 +63,7 @@ When the MCP is not connected, say so in one line and build from the tested fall
 
 ### 4. Micro-interactions from MicroKit
 
-Every interactive element gets a clear hover, focus and touch response. Reuse its library's accessible baseline first; use `references/micro-interactions.md` only when extra motion improves feedback (MicroKit UI patterns, MIT, already ported to vanilla in the showcase kit): arrow slide-through on buttons (keep the label static; a hover label swap is opt-in, not baseline, since it hides the action text at the moment of intent), pointer-following glow on the primary CTA, edge shine on ghost buttons, spotlight rail on step lists, top-rail glow on pills, tilt and sheen on stat cards, animated row reorder on sortable tables. One interaction per element, 200 to 500ms, brand colours, reduced motion respected. In a React project, install originals with `npx shadcn@latest add @microkit/<name>`.
+Every interactive element gets a clear hover, focus and touch response. Reuse its library's accessible baseline first; use `references/micro-interactions.md` only when extra motion improves feedback (MicroKit UI patterns, MIT, already ported to vanilla in the showcase kit): arrow slide-through on buttons (keep the label static; a hover label swap is opt-in, not baseline, since it hides the action text at the moment of intent), flat colour wipe on the primary CTA, border colour change on ghost buttons, solid spotlight rail on step lists, solid top rail on pills, tilt and sheen on stat cards, animated row reorder on sortable tables. One interaction per element, 200 to 500ms, brand colours, reduced motion respected. In a React project, install originals with `npx shadcn@latest add @microkit/<name>`.
 
 ### 5. Charts, tables and motion
 
@@ -69,7 +71,7 @@ Charts and tables follow `references/charts-tables.md` (pick by data shape, valu
 
 ### 5b. Art style (only when the brief names a mood or look)
 
-When the request asks for a style (pop art, neon, stained glass, claymation, glitch and so on) or a campaign, event or social look without a brand lock on the visuals, pick one of the 20 in `references/art-styles.md`. Each has a short image prompt with a `{subject}` slot, a web recipe, taste dials and an Avoid line. One style per page. The brand skill still wins on colour, type and logo; the style supplies texture, light and composition. Skip this step for product UI and data pages.
+When the request asks for a style (pop art, synthwave, stained glass, claymation, glitch and so on) or a campaign, event or social look without a brand lock on the visuals, pick one of the 20 in `references/art-styles.md`. Each has a short image prompt with a `{subject}` slot, a web recipe, taste dials and an Avoid line. One style per page. The brand skill still wins on colour, type and logo; the style supplies texture, light and composition. Skip this step for product UI and data pages.
 
 ### 6. Quality gate (before delivery, every mode)
 

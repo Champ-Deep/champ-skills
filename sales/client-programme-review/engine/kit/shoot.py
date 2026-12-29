@@ -39,16 +39,6 @@ async def run(slug, export=False):
             pg = await ctx.new_page()
             await pg.goto(f.as_uri() + '?static=1', wait_until='networkidle'); await pg.wait_for_timeout(800)
             await pg.screenshot(path=str(exp/f'{slug}.png'), full_page=True)
-            # flatten the hero atmosphere (SVG filters + stars) into one JPEG so the PDF stays small
-            await pg.add_style_tag(content='.nav,.hero-inner,.floaters{visibility:hidden!important}')
-            hero = await pg.query_selector('.hero')
-            jpg = await hero.screenshot(type='jpeg', quality=86)
-            import base64
-            uri = 'data:image/jpeg;base64,' + base64.b64encode(jpg).decode()
-            await pg.add_style_tag(content='.nav,.hero-inner,.floaters{visibility:visible!important}'
-                                   '.hero{background:url(' + uri + ') center/100% 100% no-repeat!important}'
-                                   '.hero .stars,.hero .clouds,.hero .glow{display:none!important}.hero::after{display:none!important}')
-            await pg.wait_for_timeout(300)
             H = await pg.evaluate('document.documentElement.scrollHeight')
             await pg.emulate_media(media='screen')
             await pg.pdf(path=str(exp/f'{slug}.pdf'), width='1440px', height=f'{H+2}px', print_background=True,

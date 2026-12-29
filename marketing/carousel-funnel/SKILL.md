@@ -6,6 +6,8 @@ description: >-
 
 # Carousel Funnel
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 > One long asset in. A carousel that teaches, a comment that links, a page that identifies who came. All three ship together.
 
 A carousel is not a summary of the document. It is the argument of the document, one idea per slide, ending with a reason to read the whole thing. The link lives in the first comment, the full asset lives on our site as an HTML page (never a bare PDF), and every link carries a UTM that Factors.ai and GA4 can read. If any of those three is missing the post is content, not a funnel.
@@ -32,9 +34,9 @@ Then pick the hook. It is the asset's sharpest reframe, in the reader's language
 Read `references/slide-patterns.md` for slide types, visual blocks and the copy budgets. Then write `<slug>.json` following the shape in `examples/intent-signal-playbook.json`:
 
 - `slug`, `brand` (name, tagline, handle, primary, dark, accent hex from the brand skill; optional `logo_src` as a data URI if the wordmark should be the real logo).
-- `slides`: one `hook` (title plus one object from the buyer's world, usually a `uicard`), eight or so `point` slides (each with `n`, `kicker`, `title`, one or two blocks in `visual` or `visuals`, and an optional `after` line), one `cta` with a `page` mock of the landing page, `cta` text naming the first comment, and a `pill` for the save ask.
+- `slides`: one `hook` (title plus one object from the buyer's world, usually a `uicard`), eight or so `point` slides (each with `kicker`, `title`, an `n` only for real steps in order, one or two blocks in `visual` or `visuals`, and an optional `after` line), one `cta` with a `page` mock of the landing page, `cta` text naming the first comment, and a `pill` for the save ask.
 
-Vary the block from slide to slide (tiles, then bars, then columns, then bento, then timeline, then messages, then chart plus account card). Two neighbouring slides with the same block is the structural tell that makes a carousel look generated.
+Vary the block from slide to slide (tiles, then bars, then columns, then buckets, then timeline, then messages, then chart plus account card). Two neighbouring slides with the same block is the structural tell that makes a carousel look generated.
 
 Rules that are not optional: one idea per slide; titles are sentences that carry the argument when read in sequence; 90 words per slide ceiling; no em dashes or en dashes anywhere (the renderer refuses the file); no emojis; no stock imagery; the CTA slide says "link in the first comment" in words.
 
@@ -86,7 +88,7 @@ Keep approval-process copy outside buyer-facing event copy while clearly marking
 
 Canonical copies of the full folder (template, script, references, examples) live in the shared library at `~/champ-skills/marketing/carousel-funnel/` and in the vault at `Celsus/Other/Skills/carousel-funnel/`. If this SKILL.md is loaded without its folder, read from one of those.
 
-- `templates/carousel.html`: the single-file slide template (Montserrat display, Alata labels, brand tokens as CSS variables, twelve blocks: uicard, stats, bars, columns, bento, timeline, messages, account, card, quote, table, list). Edit the CSS here to change the look for every future carousel.
+- `templates/carousel.html`: the single-file slide template (Montserrat display, Alata labels, brand tokens as CSS variables, twelve blocks: uicard, stats, bars, columns, buckets, timeline, messages, account, card, quote, table, list). Edit the CSS here to change the look for every future carousel.
 - `scripts/render.py`: JSON to PNGs and PDF via Playwright. Dash check, overflow fit, lossless PDF, and the rendered HTML kept next to the outputs for `visual-verify`.
 - `references/design-system.md`: the DESIGN.md contract for the template (colour roles, type scale, components, depth, do and do not) and the design-trends register with review dates. Read before changing the template.
 - `references/slide-patterns.md`: slide types, visual blocks, copy budgets, what not to do.

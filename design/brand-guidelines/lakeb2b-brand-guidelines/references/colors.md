@@ -64,11 +64,9 @@ For backgrounds, supporting graphics, and digital platforms. Use sparingly.
 
 ### Gradients
 
-Create gradients by blending primary colors:
-- **Logo Gradient:** Gold (#FFB703) to Red (#E8033A) to Purple (#6D08BE)
-- **Gold-Orange Gradient:** #FFB703 to Lighter orange tone
-- **Red-Crimson Gradient:** #E8033A to Deeper red
-- **Purple-Blue Gradient:** #6D08BE to Lighter purple/blue
+One gradient exists, and it lives inside the logo file: Gold (#FFB703) to Red (#E8033A) to Purple (#6D08BE). The "Gradient Position" figures above describe the logo only.
+
+Pages, decks, documents and ads use flat fills. Purple is always flat #6D08BE, never blended to blue, navy, magenta or a lighter purple.
 
 ### Format Usage
 - **Digital (web, social, presentations):** RGB values

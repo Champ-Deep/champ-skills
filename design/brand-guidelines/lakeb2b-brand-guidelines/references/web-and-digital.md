@@ -1,15 +1,15 @@
 # LakeB2B on the web
 
-How the brand carries into web pages, case studies, reports and Artifacts. Built from the LakeB2B case study v2 pages (Oct 2026), which Deep approved as the reference look.
+How the brand carries into web pages, case studies, reports and Artifacts. Built from the LakeB2B case study v2 pages (Oct 2026), which Deep approved as the reference look, then made flat on 30 December 2026 when his 21 no-nos ruled out gradients, stars and cream paper.
 
 ## Colour roles on screen
 
 | Role | Value | Notes |
 |---|---|---|
-| Brand gradient | `linear-gradient(100deg, #6D08BE 0%, #A10FA8 45%, #E8033A 78%, #FF6903 100%)` | progress bars, chart fills for "ours", CTA panel; keep the 60/20/20 purple, red, gold balance across the page |
-| Night hero | `#0B031D` to `#4E0C8E` to `#C8146F` to `#FF7A3A` to `#FFB64F` top to bottom | dark sky into a sunset; twinkling stars and soft clouds; white text only |
-| Page ground | `#FDFCF8` (warm paper) and `#F2EDE5` (sand) for alternate sections | white cards sit on these |
-| Ink | `#1A1230` text, `#463F5C` secondary, `#857E94` muted | purple-biased neutrals, never pure black on tinted grounds |
+| Brand fill | flat `#6D08BE` | progress bars, chart fills for "ours", CTA panel; keep the 60/20/20 purple, red, gold balance across the page |
+| Night hero | flat `#0C0420` | a solid purple `#6D08BE` band and one thin gold `#FFB703` line at the foot; white text only |
+| Page ground | `#FFFFFF`, and `#F4F4F5` for alternate sections | white cards with a hairline border sit on these |
+| Ink | `#1A1230` text, `#463F5C` secondary, `#6A6280` muted | purple-biased neutrals, never pure black on tinted grounds |
 | Accent text | `#6D08BE` | eyebrows, active states, the brand word in a label |
 | Risk | `#E8033A` outline or pill | a flag, never a fill behind body text |
 | Data neutral | `#E4DEEE` | "to go", "missing" or "removed" marks |
@@ -27,7 +27,7 @@ White text passes on purple `#6D08BE` and navy `#011A6B`. Gold `#FFB703` takes d
 
 - Full width: content to 1600px with a fluid gutter (`clamp(16px, 4.2vw, 72px)`); never a narrow centered column.
 - The showcase kit (`Other/Skills/showcase-page/kit/` in the Celsus vault, skill `showcase-page`) carries the tokens, the nav with the reversed-to-colour logo swap, floating stat cards, charts, motion and micro-interactions already on brand. Start there for any LakeB2B case study, results page or campaign page.
-- Buttons: dark ink pill with a gold arrow square (primary), white pill on gradients, translucent outline (ghost).
+- Buttons: rectangular, label not bold. Dark ink with a gold arrow square (primary), white on purple or night grounds, solid outline (ghost).
 - CTA default: "Book a 20 minute data review" linking to `https://www.lakeb2b.com/contact-us`; secondary link `lakeb2b.com`.
 
 ## Client-facing rules that travel with the brand

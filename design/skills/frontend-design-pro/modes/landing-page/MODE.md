@@ -2,6 +2,8 @@
 
 # Landing Page
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 A landing page is not a website that happens to be short. It is an argument, delivered in a fixed order, to a person who has already decided to leave. Everything about it is downstream of one question: **what does this person need to believe, and in what sequence, before acting?**
 
 Most AI-built landing pages fail before a single pixel is placed, because they start with layout. A hero, three feature cards, a testimonial row, a pricing table, a footer. That template is not a design, it is the absence of one. It looks finished, which is what makes it dangerous.
@@ -90,9 +92,9 @@ Pricing or scope            the risk, made concrete
 Close                       the same CTA, restated
 ```
 
-Then give each one a **different shape**: one full-bleed, one narrow and centred, one asymmetric two-column, one dense table, one large quiet number. Alternating image-left and image-right more than twice reads as a template. Vary the background surface between sections rather than tinting every second one grey.
+Then give each one a **different shape**: one full-bleed, one narrow and centred, one asymmetric two-column, one dense table, one large plain number. Alternating image-left and image-right more than twice reads as a template. Vary the background surface between sections rather than tinting every second one grey.
 
-**On feature grids.** Three identical cards in a row is the default AI layout and the audit flags it. If you use a grid, break its uniformity deliberately: make one card wider, give the most important one a real screenshot while the others carry text, or replace the grid entirely with a numbered sequence when the features have an order. If three features genuinely matter equally, a grid is honest, but check that assumption first.
+**On feature grids.** Three identical cards in a row is the default AI layout and the audit flags it. If you use a grid, break its uniformity deliberately: give the most important feature its own full-width band with a real screenshot and list the others as ruled rows, or replace the grid entirely with a numbered sequence when the features have an order. If three features genuinely matter equally, use three plain columns of text or three ruled rows. Three icon cards in a row (sign 4) and bento grids (sign 10) do not ship.
 
 **Length.** Higher price and higher risk means longer page: an enterprise contract needs the objections handled, a $9 tool does not. A free signup can convert in one screen. Length is a function of what has to be believed, never a target.
 
@@ -130,7 +132,7 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | Tell | Fix |
 |---|---|
 | Headline that any competitor could claim | The swap test. Rewrite until it becomes false for them. |
-| Three identical feature cards | Break the uniformity or replace with a sequence |
+| Three identical feature cards | Ruled rows, a table, or one main point with its evidence under it. Not a bento grid |
 | Every section the same shape | Vary the architecture: full-bleed, narrow, asymmetric, dense |
 | Stock illustration or abstract 3D blob in the hero | Real product, real screenshot, or nothing at all |
 | A fake dashboard built out of divs | An actual screenshot of the actual product |
@@ -141,7 +143,7 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | Section numbers as decoration | Cut them |
 | Fake ambient detail: live clocks, locale strips, unset version badges | Cut. Texture pretending to be information. |
 | Two CTAs meaning the same thing | One intent per screen |
-| Gradient text, purple-to-blue, cyan on dark | One considered palette, emphasis via weight and size |
+| Gradient text, any purple gradient, glow, cyan on dark | One considered palette, emphasis via weight and size |
 | Feature list where a benefit belongs | Say what it does for them, then how it works |
 | "Trusted by teams worldwide" with no names | Name three, or say nothing |
 | Copy that hedges: helps you to potentially improve | State the claim |

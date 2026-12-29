@@ -36,10 +36,8 @@
   .slide { width: var(--slide-w); height: var(--slide-h); position: relative; overflow: hidden; background: var(--paper); padding: var(--pad); display: flex; flex-direction: column; margin: 0 auto 24px; }
   .slide.dark { background: var(--dark); color: #fff; }
   .slide.brand { background: var(--primary); color: #fff; }
-  /* Texture only on atmosphere slides (hook, CTA). Data slides stay flat. */
-  .slide.dark::before, .slide.brand::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.16) 1.6px, transparent 1.6px); background-size: 34px 34px; opacity: .45;
-    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 78%); }
+  /* Hook and CTA slides carry one solid accent band along the top edge. No dots, texture or gradient on any slide. */
+  .slide.dark::before, .slide.brand::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--accent); pointer-events: none; }
   .slide > * { position: relative; }
 
   /* Chrome */
@@ -144,12 +142,12 @@
   .hrow .hn { grid-column: 2; font-size: 22px; line-height: 1.3; font-weight: 500; color: var(--muted); }
   .slide.dark .hrow .hn { color: rgba(255,255,255,.72); }
 
-  /* bento */
-  .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .bento .card { padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; }
-  .bento .card .card-title { font-size: 31px; }
-  .bento .card .card-text { font-size: 24px; margin-top: 4px; }
-  .bento .card.solid .chip, .bento .card.navy .chip { background: rgba(255,255,255,.18); color: #fff; }
+  /* buckets: equal cards, two across (JSON kind "buckets"; "bento" is the old name and still works) */
+  .buckets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .buckets .card { padding: 28px 30px; display: flex; flex-direction: column; gap: 10px; }
+  .buckets .card .card-title { font-size: 31px; }
+  .buckets .card .card-text { font-size: 24px; margin-top: 4px; }
+  .buckets .card.solid .chip, .buckets .card.navy .chip { background: rgba(255,255,255,.18); color: #fff; }
 
   /* timeline */
   .timeline { display: flex; flex-direction: column; gap: 0; }
@@ -195,7 +193,7 @@
   .pagecard .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .cta-line { font-size: 34px; line-height: 1.35; font-weight: 600; }
   .cta-line b { color: var(--accent); font-weight: 800; }
-  .cta-pill { display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: var(--dark); font-weight: 800; font-size: 30px; padding: 20px 34px; border-radius: 999px; }
+  .cta-pill { display: inline-flex; align-items: center; gap: 12px; background: var(--accent); color: var(--dark); font-weight: 500; font-size: 30px; padding: 20px 34px; border-radius: 10px; }
 
   /* legacy blocks kept for older JSON: table, steps, list, quote, compare, funnel, ladder, stat */
   table.t { width: 100%; border-collapse: collapse; font-size: 29px; }
@@ -249,7 +247,7 @@
 
   function chrome(i) {
     const mark = b.logo_src ? `<img src="${b.logo_src}" alt="">` : `${esc(b.name || '')}`;
-    return `<div class="top"><div class="wordmark">${mark}${b.tagline ? `<small>${esc(b.tagline)}</small>` : ''}</div><div class="counter">${String(i+1).padStart(2,'0')} / ${String(total).padStart(2,'0')}</div></div>`;
+    return `<div class="top"><div class="wordmark">${mark}${b.tagline ? `<small>${esc(b.tagline)}</small>` : ''}</div><div class="counter">${i+1} / ${total}</div></div>`;
   }
   function foot(i) {
     const dots = slides.map((_, j) => `<i class="${j===i?'on':''}"></i>`).join('');
@@ -299,8 +297,9 @@
         return `<div class="stats">${(v.tiles||[]).map(t => `<div class="tile ${esc(t.cls||'')}"><div class="v">${esc(t.value)}</div><div class="l">${rich(t.label)}</div></div>`).join('')}</div>`;
       case 'bars': return bars(v);
       case 'columns': return columns(v);
+      case 'buckets':
       case 'bento':
-        return `<div class="bento">${(v.cards||[]).map(c => `<div class="card ${esc(c.cls||'')}"><div class="card-head"><div class="card-title">${esc(c.title)}</div></div>${c.chip ? `<div><span class="chip ${esc(c.chip_cls||'')}">${esc(c.chip)}</span></div>` : ''}<div class="card-text">${rich(c.text)}</div></div>`).join('')}</div>`;
+        return `<div class="buckets">${(v.cards||[]).map(c => `<div class="card ${esc(c.cls||'')}"><div class="card-head"><div class="card-title">${esc(c.title)}</div></div>${c.chip ? `<div><span class="chip ${esc(c.chip_cls||'')}">${esc(c.chip)}</span></div>` : ''}<div class="card-text">${rich(c.text)}</div></div>`).join('')}</div>`;
       case 'timeline':
         return `<div class="timeline">${(v.items||[]).map((it, i) => `<div class="tstep"><div class="dot">${esc(it.k || (i+1))}</div><div class="t">${it.label ? `<small>${esc(it.label)}</small>` : ''}${rich(it.text)}</div></div>`).join('')}</div>`;
       case 'messages':
@@ -320,7 +319,7 @@
       case 'steps':
         return `<ol class="steps">${(v.items||[]).map(it => `<li><span class="k">${esc(it.k)}</span><span>${rich(it.text)}</span></li>`).join('')}</ol>`;
       case 'tiers':
-        return `<div class="bento">${(v.items||[]).map(t => `<div class="card ${({t1:'solid',t2:'tint',t3:'flat',x:'danger'})[t.cls]||''}"><div class="card-title">${esc(t.name)}</div><div><span class="chip ${t.cls==='x'?'red':(t.cls==='t1'?'ghost':'')}">${esc(t.rule)}</span></div><div class="card-text">${rich(t.what)}</div></div>`).join('')}</div>`;
+        return `<div class="buckets">${(v.items||[]).map(t => `<div class="card ${({t1:'solid',t2:'tint',t3:'flat',x:'danger'})[t.cls]||''}"><div class="card-title">${esc(t.name)}</div><div><span class="chip ${t.cls==='x'?'red':(t.cls==='t1'?'ghost':'')}">${esc(t.rule)}</span></div><div class="card-text">${rich(t.what)}</div></div>`).join('')}</div>`;
       case 'compare':
         return `<div class="msgs">${(v.items||[]).map(c => `<div class="msg ${esc(c.cls)}"><div class="av">${c.cls==='bad'?'?':'!'}</div><div class="bubble"><div class="tag"><span class="chip ${c.cls==='bad'?'red':'solid'}">${icon(c.cls==='bad'?'x':'check')}${esc(c.tag)}</span></div>${rich(c.text)}</div></div>`).join('')}</div>`;
       case 'quote': return `<div class="quote">${rich(v.text)}</div>`;
@@ -333,7 +332,7 @@
   function slide(s, i) {
     const cls = s.theme || (s.type === 'hook' ? 'dark' : s.type === 'cta' ? 'brand' : '');
     let inner = '';
-    const kick = s.kicker ? `<div class="kicker">${s.n ? `<span class="n">${esc(s.n)}</span>` : ''}${esc(s.kicker)}</div>` : '';
+    const kick = s.kicker ? `<div class="kicker">${s.n ? `<span class="n">${esc(String(s.n).replace(/^0+/, ''))}</span>` : ''}${esc(s.kicker)}</div>` : '';
     if (s.type === 'hook') {
       inner = `${kick}<h1>${rich(s.title)}</h1>${s.sub ? `<div class="sub">${rich(s.sub)}</div>` : ''}${visuals(s)}`;
     } else if (s.type === 'cta') {

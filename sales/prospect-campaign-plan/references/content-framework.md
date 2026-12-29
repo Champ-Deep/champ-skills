@@ -1,6 +1,6 @@
 # Content Framework Reference
 
-Patterns for writing the strategy, email, and LinkedIn sections of the campaign plan. These are templates — fill in with real research findings, not generic placeholders.
+Patterns for writing the strategy, email, and LinkedIn sections of the campaign plan. These are templates: fill in with real research findings, not generic placeholders.
 
 ---
 
@@ -21,7 +21,7 @@ Where they are: [channels they're active on]
 
 "We believe [primary audience segment] will engage with [company name] when they see [specific positioning angle], because [market insight or behavioral truth about this segment]."
 
-Good example: "We believe UAE SME general counsels will engage with Sultan Al Hosani Legal when they see proactive legal intelligence (not just reactive advice), because in the DIFC/ADGM environment, legal surprises are career risk — prevention is more valuable than cure."
+Good example: "We believe UAE SME general counsels will engage with Sultan Al Hosani Legal when they see proactive legal intelligence (not just reactive advice), because in the DIFC/ADGM environment, legal surprises are career risk, prevention is more valuable than cure."
 
 Avoid: Generic statements. Every hypothesis should be falsifiable and specific to this company.
 
@@ -49,12 +49,12 @@ Structure:
 2. Hero: Company name + "Welcome" headline + one-sentence belief statement
 3. Body: Thank you for subscribing + who we are + why we exist (2-3 short paragraphs)
 4. Featured insight: One genuinely useful tip or framework (numbered list, 3 items)
-5. Social proof: One testimonial (anonymized if needed)
+5. Social proof: one real quote with the full name, role and company of a person who agreed, or one figure with its source. With neither, leave the block out
 6. What's coming: 2-3 bullets of what subscribers will receive
 7. CTA: Visit website (low commitment)
 8. Footer: Address, unsubscribe
 
-Subject line formula: "Welcome to [Company] — [belief or promise about the industry]"
+Subject line formula: "Welcome to [Company]: [belief or promise about the industry]"
 Alternative: "The [Company] approach to [core topic]: a quick intro"
 
 ### Email 2: Nurture / Insight (Persona-segmented)
@@ -65,7 +65,7 @@ Structure:
 1. Preheader: Hint at the key insight
 2. Hero: "[Number] patterns/mistakes/insights we see in [industry]"
 3. Numbered cards: 3 specific, researched insights relevant to this persona (not generic)
-4. Testimonial: Real quote from a relevant client type
+4. Testimonial: a real quote with full name, role and company, from a client who agreed. Without one, leave it out
 5. Soft CTA: "Would any of these apply to your [business/situation]?"
 6. CTA button: Book a call / Get an audit / Learn more (low friction)
 
@@ -100,16 +100,16 @@ Alternative: "[First Name], ready when you are"
 
 **Structure**:
 ```
-[Bold hook line — a counterintuitive claim or surprising number]
+[Bold hook line, a counterintuitive claim or surprising number]
 
 [2-sentence context that earns the reader's attention]
 
 Here are [4-5 specific things] [relevant audience] needs to know:
 
-1. [Specific item] — [1-2 sentence explanation with real detail]
-2. [Specific item] — [1-2 sentence explanation]
-3. [Specific item] — [1-2 sentence explanation]
-4. [Specific item] — [1-2 sentence explanation]
+1. [Specific item]: [1-2 sentence explanation with real detail]
+2. [Specific item]: [1-2 sentence explanation]
+3. [Specific item]: [1-2 sentence explanation]
+4. [Specific item]: [1-2 sentence explanation]
 
 [1-sentence synthesis or takeaway]
 
@@ -125,7 +125,7 @@ Hook formula examples:
 
 **Structure**:
 ```
-🚨 [Specific regulation/change] — [Date or Q]:
+[Specific regulation/change]: [Date or Q]:
 
 [1-sentence plain-English summary of what changed]
 
@@ -134,7 +134,7 @@ What this means for [specific audience]:
 - [Impact 2]
 - [Impact 3]
 
-[What to do next — specific action, not vague advice]
+[What to do next, specific action, not vague advice]
 
 [CTA: DM for guidance / link to resource / comment below]
 ```
@@ -151,7 +151,7 @@ Here's what we found, and what we did about it:
 
 [2-3 sentences: the situation, with specific details that feel real]
 
-What we found: [Specific insight — the unexpected angle]
+What we found: [Specific insight, the unexpected angle]
 
 What we did: [Specific action]
 

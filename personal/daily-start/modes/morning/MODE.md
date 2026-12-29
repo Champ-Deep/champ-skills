@@ -1,3 +1,6 @@
+
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 <!-- Mode file, formerly the standalone skill `morning`. Relative paths below resolve from modes/morning/. -->
 
 ## Context
@@ -65,7 +68,7 @@ Headline, one serif line, spoken like a friend handing me the day. If one thing 
 
 Drawing, one SVG ~840×170. One unbroken terrain stroke edge to edge, elevation = load; a calm day flattens to still water, never invent mountains. No card, no fill, no border.
 
-Acts, three left-aligned text columns under the drawing with faint hairline dividers. Each column stacks: bold time range (uppercase AM/PM on the trailing time, and on the leading time when the range crosses noon, "9:30 AM to 1 PM", "1 to 3:30 PM", "3:30 PM onward") → one sentence earned from the data (list an observation and be specific to the calendar). On a quiet day the sentence can be brief, never padded. Focal points sit above their column centres (x≈140/420/700).
+Acts, three left-aligned text columns under the drawing with faint hairline dividers. Each column stacks: bold time range (uppercase AM/PM on the trailing time, and on the leading time when the range crosses noon, "9:30 AM to 1 PM", "1 to 3:30 PM", "3:30 PM onward") → one sentence earned from the data (list an observation and be specific to the calendar). On a calm day the sentence can be brief, never padded. Focal points sit above their column centres (x≈140/420/700).
 
 ### Important things
 
@@ -127,19 +130,19 @@ One render, checked on the screenshot from Build. Day-date above headline · one
 
 ## Voice
 
-Observe and hand over. Never command ("you need to reply" → state what's true) · never apologize ("wasn't able to find much" → a quiet day is a quiet day) · never pad ("you've got this!") · never review ("genuinely packed"; still/again/finally scold) · never narrate process ("surfacing this because…") · never reproach ("you missed this" → "…in a thread you weren't in").
+Observe and hand over. Never command ("you need to reply" → state what's true) · never apologize ("wasn't able to find much" → a calm day is a calm day) · never pad ("you've got this!") · never review ("genuinely packed"; still/again/finally scold) · never narrate process ("surfacing this because…") · never reproach ("you missed this" → "…in a thread you weren't in").
 
 ## Design
 
-Page, two full-bleed bands, content max-width 860px inside each with generous padding. Top band (day-date, headline, drawing, acts) sits on wash #F9F9F7; bottom band (both lists, then any requested sections) sits on bg #FCFCFB. No card border, no rounded corners, the bands meet at a hard edge with a line #E1E1DF.
+Page, two full-bleed bands, content max-width 860px inside each with generous padding. Top band (day-date, headline, drawing, acts) sits on grey #F4F4F5; bottom band (both lists, then any requested sections) sits on bg #FFFFFF. No card border, no rounded corners, the bands meet at a hard edge with a line #E1E1DF.
 
-Color, bg #FCFCFB · ink #2E2C27 (headline, section headings, item titles, terrain stroke, meeting dots) · ink-soft #6B6A63 (body, act sentences, item sentences, day-date) · ink-grey #B4B3A8 (numerals, grey dots) · hairline #E4E3DC · clay #C6613F (buttons; one optional drawing accent), hover #AE5133.
+Color, bg #FFFFFF · ink #2E2C27 (headline, section headings, item titles, terrain stroke, meeting dots) · ink-soft #6B6A63 (body, act sentences, item sentences, day-date) · ink-grey #B4B3A8 (numerals, grey dots) · hairline #E4E3DC · clay #C6613F (buttons; one optional drawing accent), hover #AE5133.
 
 Type, Fraunces for the headline only, ~40px (30px below 640px). Fraunces covers Latin script only: for a headline in another script, use a high-quality system serif instead and skip the @font-face. The system stack (`-apple-system, "Segoe UI", sans-serif`) for everything else (including both section headings); never italic. Embed Fraunces directly in the file as base64 @font-face (a woff2 data URI) sourced per the Build section, never a Google Fonts <link> or any CDN reference, so the real headline font renders on open with no fallback and no network.
 
-Terrain, one #2E2C27 stroke. Meeting dots filled #2E2C27, on the line, r 6-13 by weight. Optional/unanswered = grey #B4B3A8, weightless. Genuine overlap = two hollow circles intersecting, filled #FCFCFB (the only hollow dots). At most one supporting motif per act: sun = open creative time, half-risen sun on a horizon = pre-7:30 start, crescent moon = late finish, birds = room to breathe, fireworks = holiday eve, flag = deadline, a distant second ridge through a saddle = depth on heavy days. Clay is rationed to one accent across the whole drawing (a tension squiggle under the worst collision, a dawn sun, fireworks). Always include at least one clay item when the page has no buttons.
+Terrain, one #2E2C27 stroke. Meeting dots filled #2E2C27, on the line, r 6-13 by weight. Optional/unanswered = grey #B4B3A8, weightless. Genuine overlap = two hollow circles intersecting, filled with the band colour #F4F4F5 (the only hollow dots). At most one supporting motif per act: sun = open creative time, half-risen sun on a horizon = pre-7:30 start, crescent moon = late finish, birds = room to breathe, fireworks = holiday eve, flag = deadline, a distant second ridge through a saddle = depth on heavy days. Clay is rationed to one accent across the whole drawing (a tension squiggle under the worst collision, a dawn sun, fireworks). Always include at least one clay item when the page has no buttons.
 
-Buttons, solid clay fill + border, border-radius 8px (never a pill), padding 9px 16px, system sans 500 13px, #FCFCFB text, no arrow/icon; hover #AE5133. Nothing else on the page is a button, badge, or filled label.
+Buttons, solid clay fill + border, border-radius 8px (never a pill), padding 9px 16px, system sans 500 13px, #FFFFFF text, no arrow/icon; hover #AE5133. Nothing else on the page is a button, badge, or filled label.
 Responsive, one media query at 640px: acts stack vertically in order, hairlines horizontal, drawing stays full-width above.
 
 ## Ground rules

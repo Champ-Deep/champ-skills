@@ -89,11 +89,11 @@ Generate a beautiful, dark-themed interactive HTML quiz using the interactive-qu
 
 | # | Question | Pattern | Priority | Details |
 |---|----------|---------|----------|---------|
-| 1 | "How did your energy flow this week?" | **Gradient Slider x5** | Critical | Five sliders, one per day (Mon-Fri). Labels: "Drained" (0) to "On Fire" (10). Each slider uses the Lake B2B gradient for the fill track. |
+| 1 | "How did your energy flow this week?" | **Gradient Slider x5** | Critical | Five sliders, one per day (Mon-Fri). Labels: "Drained" (0) to "On Fire" (10). Each slider fills its track in flat gold #FFB703. |
 | 2 | "What were your proudest wins this week?" | **Tag Builder** | Critical | Type + Enter to add wins as removable pill tags. No limit. Placeholder: "Type a win and press Enter..." |
 | 3 | "What blocked you or slowed you down?" | **Priority Ranking Tiles** | Important | Pre-populate tiles from effort names detected in daily notes (read them first). Add "Custom..." tile for free-form entry. Tap-to-cycle: Skip / Major Blocker / Minor Friction. |
 | 4 | "Rate your week across these dimensions" | **Heat Map Grid** | Important | Rows: Strategy, Product, Sales, Marketing, Ops. Columns: Impact, Time Spent, Satisfaction. Tap cells to cycle intensity 0-4. Color coding: 0=empty, 1=gold, 2=orange, 3=red, 4=purple. |
-| 5 | "Top 3 priorities for next week?" | **Styled Textarea** | Critical | Three separate text inputs with floating labels: "Priority 1", "Priority 2", "Priority 3". Glow-on-focus with purple accent. |
+| 5 | "Top 3 priorities for next week?" | **Styled Textarea** | Critical | Three separate text inputs with floating labels: "Priority 1", "Priority 2", "Priority 3". A 2px purple border on focus. |
 
 #### Quiz Output
 
@@ -372,22 +372,23 @@ tags:
 
 ### Design System
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Read `references/rpg-config.md` for the full XP table, level thresholds, class definitions, and badge catalog.
 
 #### Lake B2B Brand Colors (from daily-note-recap)
 
 | Element | Hex |
 |---------|-----|
-| Header gradient (left) | #FFB703 (Gold) |
-| Header gradient (mid) | #E8033A (Red) |
-| Header gradient (right) | #6D08BE (Purple) |
+| Header ground, one flat fill | #6D08BE (Purple) |
+| Rule under the header, 4px | #FFB703 (Gold) |
 | Body background | #0F0F1A (Dark) |
-| Card background | rgba(18,18,30,0.9) |
+| Card background | #12121E |
 | Card border | rgba(109,8,190,0.3) |
 | Text primary | #E4E4EB |
 | Text dim | #8888A0 |
 | Accent | #6D08BE |
-| XP bar fill | linear-gradient(90deg, #FFB703, #E8033A, #6D08BE) |
+| XP bar fill | #FFB703 flat, on a track of #2A2A3D |
 | Task complete | #22C55E |
 | Task carried | #F59E0B |
 | Task new | #6D08BE |
@@ -403,11 +404,11 @@ Read `references/rpg-config.md` for the full XP table, level thresholds, class d
 **IMPORTANT:** All CSS and JS must be inline in a single self-contained HTML file. No external dependencies except Google Fonts. All charts rendered as inline SVG. Print-friendly with `@media print` rules. NEVER use em-dashes in any text.
 
 #### 1. Hero Banner
-Full-width Lake B2B gradient header.
+Full-width flat Lake B2B purple header.
 - Week number + date range ("Week 12: Mar 16 - Mar 20, 2026")
 - Character class name in large text with class icon
 - Level badge + XP progress bar to next level
-- Streak counter (flame emoji per consecutive week)
+- Streak counter (the number of consecutive weeks, in words: "6 weeks in a row")
 
 #### 2. Stats Dashboard
 Four stat cards in a 2x2 grid:
@@ -426,7 +427,7 @@ Horizontal stacked bar showing XP earned by category:
 - Deliverables (red)
 - Decisions (teal)
 - Notes (gray)
-- Streak bonus (rainbow)
+- Streak bonus (orange #FF6903)
 
 Total XP in large text. Level progress bar below.
 
@@ -434,7 +435,7 @@ Total XP in large text. Level progress bar below.
 Inline SVG line chart of Mon-Fri energy ratings from the quiz.
 - X-axis: Mon, Tue, Wed, Thu, Fri
 - Y-axis: 0-10
-- Line color: Lake B2B gradient
+- Line color: flat gold #FFB703, 2px
 - Dots at each data point with value labels
 - Background grid lines in subtle gray
 - Average line as dashed horizontal
@@ -443,7 +444,7 @@ If quiz was skipped, use energy from daily note frontmatter.
 
 #### 5. Wins Showcase
 Each win displayed as an "Achievement Unlocked" card:
-- Gold border glow
+- Solid 2px gold border
 - Trophy icon
 - Win text
 - Fade-in animation with stagger
@@ -486,7 +487,7 @@ Top 3 priorities as "quest cards":
 #### 11. Footer
 - "Generated [timestamp IST]"
 - "Celsus Vault | Lake B2B"
-- Subtle gradient line separator
+- 1px hairline separator
 - Streak motivational message based on streak count
 
 ### Responsive Design

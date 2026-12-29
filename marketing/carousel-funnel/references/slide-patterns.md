@@ -2,6 +2,8 @@
 
 Read this while writing the slide JSON. It covers how many slides, what each slide does, how much text fits, and which visual block to reach for.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Length
 
 8 to 12 slides. Under 8 the carousel reads as a teaser and people do not save it. Over 12 the swipe-through rate collapses after slide 6 anyway. Ten is the sweet spot: hook, eight points, CTA.
@@ -16,7 +18,7 @@ Every carousel is one hook, several points, one CTA. Nothing else.
 
 Hook shapes that work for B2B: a reframe ("You don't have a lead problem. You have a timing problem."), a number with a consequence ("412 accounts. No idea which 40 matter."), a rule ("Use intent to pick the account. Never to write the message."). Hooks that fail: questions, "X tips for Y", anything with "ultimate" or "secrets".
 
-**Point (slides 2 to N-1).** One idea per slide. Number it. The title states the idea as a sentence (not a label: "One signal is close to worthless", not "Signal strength"). Then either a body paragraph OR a visual block, rarely both at full length. The optional "after" line is the takeaway in one sentence.
+**Point (slides 2 to N-1).** One idea per slide. Name it in the kicker; number it only when the slides are real steps in order. The title states the idea as a sentence (not a label: "One signal is close to worthless", not "Signal strength"). Then either a body paragraph OR a visual block, rarely both at full length. The optional "after" line is the takeaway in one sentence.
 
 **CTA (last slide).** Brand background. Tells them exactly what they get and where. A `page` block renders a browser-window mock of the landing page (URL, title, chips such as "8 chapters", "12 min read", "Free, no form") so the reader sees the destination before they go looking for the link. The link goes in the first comment, so the slide says so in words. A "save this" pill is the second ask, because saves are the strongest ranking signal on LinkedIn documents. Never put a QR code, a form, or three different CTAs here.
 
@@ -33,7 +35,7 @@ These are hard ceilings. The renderer scales a slide down when it overflows and 
 | After line | 25 words |
 | Bars | 6 rows, 12 word notes |
 | Columns | 5 columns, 3 word labels |
-| Bento | 4 cards, 20 words of text each |
+| Buckets | 4 cards, 20 words of text each |
 | Timeline | 5 steps, 14 words each |
 | Messages | 2 bubbles, 40 words each |
 | uicard | 5 rows, 6 word meta |
@@ -52,7 +54,7 @@ Pick the block that matches the shape of the idea. A slide may carry one or two 
 | `stats` | one to three numbers with a consequence, as tiles (`cls: "gold"` on the one that matters) | 412 in the view, 40 worth a call |
 | `bars` | a ranking, weights, a ladder, or a count narrowing through gates. Set `hi: true` on exactly one row | signal stack; scorecard weights; the 100 to 5 funnel |
 | `columns` | a value over ordered buckets, especially decay or growth | recency score by days |
-| `bento` | two to four buckets with a rule and an action each | Tier 1, 2, 3, disqualify |
+| `buckets` | two to four buckets with a rule and an action each | Tier 1, 2, 3, disqualify |
 | `timeline` | a numbered procedure with a time or stage label per step | five minutes, five questions |
 | `messages` | a bad example against a good one, in the medium they happen in | never write vs same signal, better |
 | `account` | one entity scored on several dimensions | Kelso Freight Systems, 92 |
@@ -63,11 +65,11 @@ Pick the block that matches the shape of the idea. A slide may carry one or two 
 
 Chart rules (from `dataviz`): one series per chart, one highlighted mark in gold, values and labels in ink or muted (never in the series colour), no gradients or effects on any bar, zero values still visible as a stub, categorical hues never cycled. Two measures never share one chart.
 
-Vary the architecture slide to slide. Two consecutive slides with the same block is the strongest structural tell; the example runs title over UI card, tiles, bars, bars (different label widths and a different story), columns, bento, timeline plus card, messages, bars plus account card, CTA with page mock.
+Vary the architecture slide to slide. Two consecutive slides with the same block is the strongest structural tell; the example runs title over UI card, tiles, bars, bars (different label widths and a different story), columns, buckets, timeline plus card, messages, bars plus account card, CTA with page mock.
 
 ## Reading order on each slide
 
-Eye lands on the number, then the title, then the visual, then the after line. Write the title so that someone who reads only titles across all ten slides gets the whole argument. Test this by reading the titles in sequence before rendering.
+Eye lands on the kicker, then the title, then the visual, then the after line. Write the title so that someone who reads only titles across all ten slides gets the whole argument. Test this by reading the titles in sequence before rendering.
 
 ## Type and colour are locked by the brand skill
 
@@ -79,7 +81,7 @@ The template ships in LakeB2B's faces (Montserrat display, Alata labels) and pal
 
 ## Theme overrides
 
-Any slide accepts `"theme": "dark" | "brand" | ""`. Default is dark for the hook, brand for the CTA, paper for points. Dark and brand slides carry the dot-grid texture; paper slides are flat by design because they hold the data.
+Any slide accepts `"theme": "dark" | "brand" | ""`. Default is dark for the hook, brand for the CTA, paper for points. Every slide ground is one flat colour; dark and brand slides add a solid accent band along the top edge.
 
 ## What not to do
 

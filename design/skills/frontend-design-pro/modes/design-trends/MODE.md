@@ -2,6 +2,8 @@
 
 # Design Trends
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 The last pass before anything ships. Three jobs, in this order.
 
 1. **Diagnose.** Decide which of three failures the piece actually has, because the wrong fix makes things worse.
@@ -145,9 +147,9 @@ The order is fixed. Identity, then layout, then section treatment, then motion. 
 
 Detailed workflow in `reference/soul-and-identity.md`. The sequence:
 
-1. **One image that carries the feeling.** Crop, darken, add noise, set the brand name on it. This composition is the mood board. Choose it specifically to escape both the bright sterile light-mode default and the flat typical dark-mode default.
+1. **One image that carries the feeling.** Use a real photo from the buyer's world. Crop it, darken it, set the brand name on it. No added noise. This composition is the mood board. Choose it specifically to escape both the bright sterile light-mode default and the flat typical dark-mode default.
 2. **Extract the palette from the imagery**, rather than choosing it abstractly. A palette sampled from the buyer's environment inherits the buyer's world for free. Add one or two accents the imagery does not supply.
-3. **Add texture from the domain.** Both surface texture (noise, grain, paper) and subject texture (the objects of the trade).
+3. **Add texture from the domain.** Subject texture: the objects, tools and materials of the trade, photographed or drawn for this piece. Generated noise, grain and paper fills are sign 21 and stay out.
 4. **Pair fonts for personality, not neutrality.** The second face should reference something in the buyer's world. Where the brand faces are locked, let the *treatment* carry the reference instead.
 5. **Build icons from the accents**, each tied to a real capability.
 6. **Close with imagery and the logo mark** in the composition.
@@ -224,10 +226,10 @@ Because the register records strength, scope, and tokens touched, retiring a lay
 
 These override any trend, any identity choice, at any strength, always.
 
-- **Contrast.** 4.5:1 body, 3:1 large text and meaningful UI, tested against every background variant. Noise over imagery is a legibility tool as much as an atmosphere one, so use it to *win* contrast rather than to excuse losing it.
+- **Contrast.** 4.5:1 body, 3:1 large text and meaningful UI, tested against every background variant. Win contrast over imagery with a solid panel or a flat scrim, never with noise.
 - **Data stays honest.** No texture, wobble, extrusion, tilt, parallax, or count-up animation on a chart, table, metric, or compliance statement. Depth may sit on the container. It never touches the figure.
 - **Motion respects `prefers-reduced-motion`**, collapsing to instant state changes and never to broken layout. Auto-rotating content pauses on hover and focus and exposes manual controls.
-- **Performance budget.** LCP under 2.5s, CLS under 0.1. Texture ships as CSS or inline SVG, never a heavy PNG. Blur transitions are GPU-expensive, so verify on a low-end Android.
+- **Performance budget.** LCP under 2.5s, CLS under 0.1. Drawn texture ships as inline SVG, never a heavy PNG. Blur transitions are GPU-expensive, so verify on a low-end Android.
 - **Mobile first.** Hyper-bold type checked at 360px with the longest real word in the actual copy. Section transitions simplified or disabled below 768px.
 - **Divi and WordPress safety.** Every class carries the brand module prefix. No bare element selectors, no global resets, no `!important` cascades, no tokens on `:root`, z-index under 10. Verify the module renders identically inside and outside the Divi builder.
 - **No em dashes** in any copy this skill writes or rewrites.
