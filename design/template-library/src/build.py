@@ -80,10 +80,10 @@ def build(path):
 </body>
 </html>
 """
-    bad = len(re.findall("[–—]", html))
+    bad = len(re.findall("[\u2013\u2014]", html))
     if bad:
         sys.exit(f"{path.name}: {bad} em or en dashes")
-    if "§" in html:
+    if "\u00a7" in html:
         sys.exit(f"{path.name}: section sign found")
     (OUT / path.name).write_text(html)
     return path.name, len(html)
