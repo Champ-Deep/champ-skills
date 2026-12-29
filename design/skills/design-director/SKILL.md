@@ -78,7 +78,7 @@ The template library holds tested pages with a shared kit of heroes, cards, char
 | Template | Use for | Default hero |
 |---|---|---|
 | `prep` | Counterparty meeting prep | Beam |
-| `results` | Client results readout, QBR | Lift |
+| `results` | Client results readout, QBR. Start from `readout-unslop.html` (booking wall, one square per meeting); use `r1.html` when you need a kit hero | booking wall, or Lift on `r1` |
 | `partner` | Partner and reseller pitch | Radar or Confluence |
 | `decision` | Decision one-pager | Confluence |
 | `decks` | Team showcase slides (visual deck) | slide cover with Orbit |

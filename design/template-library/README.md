@@ -9,17 +9,19 @@ Tested page templates with one shared kit of heroes, cards, charts and slides. B
 | `src/kit.css`, `src/kit.js` | The kit. No dependencies, every behaviour is opt in by class or data attribute |
 | `src/pages/*.html` | Page sources. Each starts with a JSON comment: title, brand, hero, heroes, desc |
 | `src/build.py` | Builds `examples/` from `src/`: inlines the kit and logos, adds the preview bar, fails on any em dash, en dash or section sign |
+| `src/standalone/` | Whole pages that do not use the kit, plus `build_standalone.py`, which swaps in the logo and writes them to `examples/` |
 | `src/logo/` | Transparent Champions Group and LakeB2B logos, light and reversed |
 | `examples/` | Built pages. Open `index.html` for the gallery with every hero on every page |
 
-Rebuild after any change: `python3 design/template-library/src/build.py`.
+Rebuild after any change: `python3 design/template-library/src/build.py`, and for standalone pages `python3 design/template-library/src/standalone/build_standalone.py`.
 
 ## Templates
 
 | File | Template | Default hero | Feeds these skills |
 |---|---|---|---|
 | `p1.html` | Counterparty meeting prep | Beam | meeting-prep, client-call-prep, showcase-page |
-| `r1.html` | Client results readout, QBR | Lift | showcase-page, visual-report-builder, campaign-visualization, b2b-growth-showcase |
+| `readout-unslop.html` | Client results readout, QBR (first choice): standalone page from a full unslop pass, with a booking wall hero (one square per meeting) and purple only for results after the change that mattered | booking wall | showcase-page, visual-report-builder, campaign-visualization, b2b-growth-showcase |
+| `r1.html` | Client results readout, QBR (kit version, all eight heroes) | Lift | showcase-page, visual-report-builder, campaign-visualization, b2b-growth-showcase |
 | `q1.html` | Partner and reseller pitch | Radar (Confluence also fits) | showcase-page, frontend-design-pro |
 | `x1.html` | Decision one-pager | Confluence | executive-one-pager |
 | `d2.html` | Team showcase deck, visual (the pick) | Orbit on the cover | power-design, clf-meeting-prep |
@@ -54,3 +56,13 @@ Data Confluence Hero (automateflows), Radar Effect (Aceternity), Orbiting Circle
 ## Feedback
 
 Every delivery built from this library ends with a feedback question. Answers go in `design/feedback/LOG.md`; see the `design-director` skill for how a note becomes a rule.
+
+## The unslop results readout
+
+`readout-unslop.html` came from running the unslop skill (github.com/heydamir/unslop, by Damir Sokolovsky, CC BY 4.0) in full on `r1.html`: audit, a five line direction, then nine passes in order (spacing, colour, icons, copy, type, layout, details, visuals, motion). The direction sits in a comment at the top of the file.
+
+- **Moment:** the hero is the data. Each month is a column of small squares, one per meeting, against the monthly target line. Hover or tap a column for that month's figures.
+- **Colour has one meaning:** purple marks only what came after the change that mattered (here, the September message). Chrome stays in warm paper neutrals; buttons are ink.
+- **Second moment:** a sticky email window that changes as the story scrolls (old message, the reply that asked the real question, new message, results side by side).
+- **Kept from Champ's rules where unslop differs:** cards that turn over or open, scroll reveals, rectangular 6px buttons, varied button motion.
+- **To reuse it:** swap the arrays at the top of the script (`meet`, `pipe`, `rr`, `TARGET`, `FROM`) and the copy. `FROM` is the index of the first month after the change.
