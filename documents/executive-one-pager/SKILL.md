@@ -5,6 +5,8 @@ description: "Distills meetings, transcripts, documents, decks, or a week of wor
 
 # Executive One-Pager
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 Entry point: `research-to-visual` picks the format and writes the verdict brief; load this skill after it for the one-pager craft (length budget, fold test, Artifact publish). Siblings: `visual-report-builder` (Report), `showcase-page` (Showcase).
 
 A decision-maker opens this on a phone, between meetings, and gives it ninety seconds. In that time they learn three things: what the answer is, what the numbers say, and what you want them to do. Everything else is evidence they can open if they choose.
@@ -331,7 +333,7 @@ Then look once: open the 390 light, 390 dark, and 1440 full screenshots with the
 7. **Width.** At 1440 the content spans the page with a gutter, not a narrow column.
 8. **Headline chain.** The h1 and h2s the gate printed read as one argument (Phase 4).
 
-Make one pass of fixes, re-run the script, and publish. In Presenter mode, count slide cards against source slides and confirm no script block is truncated. For client-facing pages, also run `visual-verify` (`audit.py` at 390 and 1440) for contrast and tap targets. If no browser is available, say so and label the page unverified.
+Run Deep's design corrections as a check on the final file: `visual-verify`'s `scripts/proof.py check <file>` must print 0 findings (dashes, section signs, pill or bold CTAs, logos on white boxes, a narrow page, a short line before an eyebrow, magnetic on every button, slop words). The cold read in item 1 keeps its own first-screen prompt; for a separate full-page review, use the `fresh-review` skill. Make one pass of fixes, re-run the script, and publish. In Presenter mode, count slide cards against source slides and confirm no script block is truncated. For client-facing pages, also run `visual-verify` (`audit.py` at 390 and 1440) for contrast and tap targets. If no browser is available, say so and label the page unverified.
 
 ## Phase 7: Deliver
 

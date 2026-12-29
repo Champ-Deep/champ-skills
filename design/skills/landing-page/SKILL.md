@@ -5,6 +5,8 @@ description: "Design and build landing pages, marketing sites, product pages, ca
 
 # Landing Page
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 A landing page is not a website that happens to be short. It is an argument, delivered in a fixed order, to a person who has already decided to leave. Everything about it is downstream of one question: **what does this person need to believe, and in what sequence, before acting?**
 
 Most AI-built landing pages fail before a single pixel is placed, because they start with layout. A hero, three feature cards, a testimonial row, a pricing table, a footer. That template is not a design, it is the absence of one. It looks finished, which is what makes it dangerous.

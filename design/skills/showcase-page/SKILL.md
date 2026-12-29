@@ -14,6 +14,8 @@ The working kit is the `kit/` folder in this skill's directory (`core.css`, `cor
 
 **House rules (Champ).** Before building, load `design-director` and apply its house rules: full width with no dead margins, rectangular CTAs with labels that are not bold, varied button effects (never one magnetic effect on every button), transparent logos with no white box, no short rule before an eyebrow, zero em or en dashes and no section signs, expandable or flippable cards, mobile first, 21st.dev components and MicroKit interactions, the live signature blocks (`executive-one-pager/references/systra-blocks.md`) where the page has sourced figures, and pages hosted on Cloudflare.
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 ## Start here: compose on the kit, whatever model you are
 
 The kit is what makes these pages beautiful, and it is not optional. In a same-brief bake-off (Opus 5.5, GPT-6.2 Astra, GPT-6.2 Sol, 2026-11-19, `Efforts/LLM Bake-off/Showcase Page Eval v1/`), all three pages passed every technical gate. Deep picked the Opus page. It was the only one built on the kit: 70 kit classes, 21 scroll reveals, 12 count-ups, waffle charts, spotlight panels, and a 6 by 3 matrix of buying roles by channel. The other two read the skill, then wrote a standalone page from scratch with their own CSS: zero count-ups, zero unit charts, zero spotlight. The Astra page took one write and one look and was done in 7 minutes. It was also the plainest. Follow these steps in order:
@@ -110,6 +112,7 @@ Propose one template from `references/templates.md` in a single AskUserQuestion,
 - Section headings are assertions. Step titles are verbs. Captions say what a mark means.
 - The closing line is the most concrete fact on the page, not an aphorism; its final clause is greyed.
 - Run `no-ai-slop` in Gate mode on every line (and `slop_lint.py` from the vault when mounted). No binary contrasts, colon reveals, fragments, kickers, puffery or banned words.
+- Run `visual-verify`'s `scripts/proof.py check <file>` on the built page before the browser pass. It must print 0 findings: it checks Deep's design corrections (rectangular CTAs with regular-weight text, logos without white boxes, full width, no short line before an eyebrow, button motion varied by role, no section signs or dashes).
 
 ## Step 5: Build with the kit
 

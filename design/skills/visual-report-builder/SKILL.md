@@ -6,6 +6,8 @@ description: >
 
 # Visual Report Builder
 
+**Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
+
 > Documents that happen to be built in HTML.
 
 This skill produces single-file, self-contained HTML pages that present data, decisions,
