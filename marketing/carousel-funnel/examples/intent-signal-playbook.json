@@ -18,7 +18,7 @@
       "visual": {
         "kind": "uicard",
         "title": "Saved view: ICP accounts",
-        "meta": "412 accounts, sorted by name",
+        "meta": "Sample data, 412 accounts",
         "rows": [
           { "name": "Abbott Field Services", "meta": "Row 1 of 412", "signals": 0, "dim": true, "score": "" },
           { "name": "Kelso Freight Systems", "meta": "3 signals, 2 families, 4 days old", "signals": 3, "hot": true, "chip": "Tier 1" },
@@ -30,7 +30,6 @@
     },
     {
       "type": "point",
-      "n": "01",
       "kicker": "The problem",
       "title": "Static lists bury the accounts that are ready.",
       "visual": {
@@ -44,7 +43,6 @@
     },
     {
       "type": "point",
-      "n": "02",
       "kicker": "The framework",
       "title": "One signal is close to worthless. Independence is the whole trick.",
       "visual": {
@@ -62,7 +60,6 @@
     },
     {
       "type": "point",
-      "n": "03",
       "kicker": "The scorecard",
       "title": "Six dimensions, weighted to 100, scored in ninety seconds.",
       "visual": {
@@ -82,7 +79,6 @@
     },
     {
       "type": "point",
-      "n": "04",
       "kicker": "Recency",
       "title": "A six-week-old signal describes a moment that has passed.",
       "visual": {
@@ -100,11 +96,10 @@
     },
     {
       "type": "point",
-      "n": "05",
       "kicker": "Prioritisation",
       "title": "Three tiers and one exit ramp.",
       "visual": {
-        "kind": "bento",
+        "kind": "buckets",
         "cards": [
           { "cls": "solid", "title": "Tier 1. Contact now", "chip": "70+, all gates met", "chip_cls": "ghost", "text": "Same-day outreach, one written hypothesis. 15 to 25 accounts per SDR per week, never more." },
           { "cls": "tint", "title": "Tier 2. Research and monitor", "chip": "45 to 69, fit 3+", "text": "Named owner, weekly review. Promote the moment a second signal family fires." },
@@ -115,7 +110,6 @@
     },
     {
       "type": "point",
-      "n": "06",
       "kicker": "The SDR workflow",
       "title": "Five minutes, five questions, one written hypothesis.",
       "visuals": [
@@ -134,7 +128,6 @@
     },
     {
       "type": "point",
-      "n": "07",
       "kicker": "Guardrails",
       "title": "Use intent to pick the account. Never to write the message.",
       "visual": {
@@ -148,7 +141,6 @@
     },
     {
       "type": "point",
-      "n": "08",
       "kicker": "Worked example",
       "title": "100 accounts down to 5, in one week.",
       "visuals": [

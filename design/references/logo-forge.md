@@ -7,11 +7,13 @@ status: ready
 
 # Logo Forge
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 A multi-lens logo and brand-mark skill. Point it at any repo, project folder, or a known Champions company and it auto-detects the brand context, then produces 2 to 3 genuinely different logo directions. Each direction is a written creative brief plus an editable SVG draft you refine inside Claude. No external editor in the loop.
 
 ## The thesis
 
-In a market flooded with flawless AI-generated visuals, imperfection has become the luxury signal. Raw texture and hand-made marks read as proof that a human cared, and that proof is hard to fake at scale. So **Imperfect-Luxury** is the flagship default lens. It is not the only one, which keeps the skill useful for data, cloud, and platform brands that want engineered precision.
+In a market flooded with flawless AI-generated visuals, imperfection has become the luxury signal. Hand-made marks read as proof that a human cared, and that proof is hard to fake at scale. So **Imperfect-Luxury** is the flagship default lens. It is not the only one, which keeps the skill useful for data, cloud, and platform brands that want engineered precision.
 
 ## The six lenses
 
@@ -38,7 +40,7 @@ In a market flooded with flawless AI-generated visuals, imperfection has become 
 
 ## Build notes
 
-- Marks bake the hand-made quality into the path geometry so they stay intact on export. Displacement and grain filters are an in-browser hero layer over a clean flat fallback, never the only thing holding the mark together. This was caught and fixed during verification when filtered marks flattened to black in a converter.
+- Marks bake the hand-made quality into the path geometry so they stay intact on export. Displacement and grain filters used to be an in-browser hero layer over a clean flat fallback. Leave them out now: generated noise is sign 21. The filter problem was caught and fixed during verification when filtered marks flattened to black in a converter.
 - Verified: every SVG is valid, renders correctly on light and dark, and holds toward favicon size.
 
 Related: [[Lake B2B]] · [[Cirralogix]] · [[Products MOC]] · [[Sreedeep Surapaneni]]

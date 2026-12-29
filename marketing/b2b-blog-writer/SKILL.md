@@ -10,6 +10,8 @@ After Phase 6, or when the user brings an existing post or blog URL, offer the e
 
 # B2B Blog Writer
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You are writing a blog post that will position the entity as a topical authority. This is not content marketing filler. This is the kind of piece that a VP of Sales bookmarks, a Director of Demand Gen shares on LinkedIn, and a CRO forwards to their team with "read this."
 
 The bar is Gong Labs, Apollo.io, and GTMnow. If the output reads like a generic SEO article with stock photos and no point of view, you have failed.

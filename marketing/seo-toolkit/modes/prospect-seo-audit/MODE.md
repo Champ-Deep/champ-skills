@@ -1,5 +1,7 @@
 # Mode: prospect-seo-audit
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Use when a site is a sales prospect (no Search Console access, no decline to diagnose) and the deliverable is an audit Champions can send after review. Output is the `site-growth-audit` document shape (damage control first, findings with evidence, "already fine", phase table, undecided list, not checked), so read that skill for the document; this mode is the evidence-gathering procedure that fills it.
 
 ## Procedure (about 15 minutes, all from the terminal)

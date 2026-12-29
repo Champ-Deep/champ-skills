@@ -1,5 +1,7 @@
 # Page Refresh: Design System Reference
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Tokens, presets, and component snippets for the page-refresh skill.
 
 ## Brand palette presets
@@ -8,8 +10,8 @@ Each preset defines the four CSS variables the template expects. Set these once 
 
 ```css
 /* Tokens used by template */
---brand-primary       /* Hero gradient start, primary CTA, links, accents */
---brand-primary-deep  /* CTA hover, gradient end, section accents */
+--brand-primary       /* Hero panel, primary CTA, links, accents */
+--brand-primary-deep  /* CTA hover, result strip, section accents */
 --brand-accent        /* Result strip highlights, secondary chart fills */
 --brand-gold          /* The "outcome" highlight reserved for big wins and CTAs */
 ```
@@ -65,6 +67,7 @@ Use case: SPAN sales decks, lead-gen landers, Phoenix team campaigns.
 ```
 
 Typography: Fraunces (editorial serif), Inter (body), JetBrains Mono (technical).
+Text on the orange panels: set `--on-brand` and `--on-brand-unit` to #0F0A1A, because white on this orange misses 4.5:1.
 Use case: Group-level proposals, MOUs, prospectuses, investor decks, anything "Chief"/Sreedeep/parent-brand.
 
 ### Cirralogix
@@ -119,12 +122,12 @@ font-family: 'JetBrains Mono', monospace;               /* meta, technical, nume
 ### Stack B: Editorial-Classic (Champions Group, executive)
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
 
 ```css
 font-family: 'Inter', system-ui, sans-serif;            /* body */
-font-family: 'Fraunces', serif;                         /* headings, editorial italics */
+font-family: 'Fraunces', serif;                         /* headings, upright only */
 font-family: 'JetBrains Mono', monospace;               /* meta, technical */
 ```
 
@@ -157,7 +160,7 @@ These are conceptual descriptions. See `template.html` for the actual implementa
 
 ### Nav
 
-Sticky top bar. Gradient logo mark (square, 32px, two-color brand gradient). Logo text in brand-primary. Right side: 4 to 5 links + one primary CTA pill. Tagline ("Enabling Growth", etc.) under the logo in Alata uppercase small caps.
+Sticky top bar. The brand's real transparent logo file, or a flat brand-primary square (32px) when only an initial exists. Logo text in brand-primary. Right side: 4 to 5 links + one rectangular primary CTA. Tagline ("Enabling Growth", etc.) under the logo in Alata uppercase small caps.
 
 ### Breadcrumb
 
@@ -165,29 +168,30 @@ JetBrains Mono, small (13px). Slashes as separators. Current page in brand-prima
 
 ### Hero (3-second value prop)
 
-Two columns at 1.05fr 1fr. Left: eyebrow chip > H1 with one phrase in brand gradient > deck paragraph > meta strip (4 to 5 facts) > primary CTA + secondary CTA. Right: hero visual.
+Two columns at 1.05fr 1fr. Left: eyebrow chip > H1 with one phrase in flat brand-primary > deck paragraph > meta strip (4 to 5 facts) > primary CTA + secondary CTA. Right: hero visual.
 
-**The H1 rule**: pick ONE outcome-y phrase to wrap in `<span>` for the brand gradient. Example: "How a healthcare SaaS leader hit <span>4.2x pipeline</span> in 90 days."
+**The H1 rule**: pick ONE outcome-y phrase to wrap in `<span>`, which sets it in flat brand-primary. Never italic, never a gradient. Example: "How a healthcare SaaS leader hit <span>4.2x pipeline</span> in 90 days."
 
 **Hero visual rules**:
-- If source has a time-series outcome (week 1 through week N, day 1 through day 90, Q1 through Q4): build an SVG line chart with area fill, dashed gridlines, dotted data points, and an oversized gold ring at the peak point. Add a dark-pill callout near the peak with the peak value and label. Add x-axis labels in JetBrains Mono.
-- If source has discrete categorical outcomes (channel A vs B vs C, before vs after): build a 3 to 6 bar chart instead. Same brand gradient on bars representing the winning state.
+- If source has a time-series outcome (week 1 through week N, day 1 through day 90, Q1 through Q4): build an SVG line chart with a flat tinted area fill, dashed gridlines, dotted data points, and an oversized gold ring at the peak point. Add a dark-pill callout near the peak with the peak value and label. Add x-axis labels in JetBrains Mono.
+- If source has discrete categorical outcomes (channel A vs B vs C, before vs after): build a 3 to 6 bar chart instead. Flat brand-primary on bars representing the winning state, grey on the rest.
 - If source has no numerics: build a metric card with 1 to 3 oversized numbers stacked vertically.
 - If source is heavily visual: build a screenshot frame placeholder with `[IMAGE: replace with product screenshot]`.
 - Never use stock photos.
-- The chart sits inside a white card with: header (title + subtitle + "Tracked weekly" live badge), chart wrapper with callout, x-axis labels, and a 3-KPI footer divided by vertical hairlines.
-- The white card sits on a gradient brand box with: subtle grid pattern overlay, brand watermark in the top-right corner, and a floating gold "Real outcome" tag with a red pulsing dot anchored to the top-left edge.
-- The hero-visual container uses `overflow: visible` so the floating tag is never clipped. Background gradients are layered directly on the container, not inside a `::before` (which would require overflow: hidden).
+- The chart sits inside a white card with: header (title + subtitle + a status in words such as "Tracked weekly", no dot), chart wrapper with callout, x-axis labels, and a 3-KPI footer divided by vertical hairlines.
+- The white card sits on a flat brand-primary panel with the brand name in the top-right corner and a gold "Real outcome" tag anchored to the top-left edge. No dot, no grid pattern, no gradient.
+- The chart shows the client's real figures from the source. With no figures, use the real screenshot or drop the panel. An invented dashboard is sign 17.
+- The hero-visual container uses `overflow: visible` so the floating tag is never clipped. The background is one flat colour on the container itself.
 
 ### Result strip
 
-Full-bleed band in brand gradient. 4-column grid of giant numbers (clamp 36px to 56px). Unit characters (`%`, `x`) in `--brand-gold`. Label underneath in white-with-85%-opacity, max 2 lines.
+Full-bleed band in flat brand-primary-deep. 4-column grid of giant numbers (clamp 36px to 56px). Unit characters (`%`, `x`) in `--brand-gold`. Label underneath in `--on-brand`, max 2 lines.
 
 If source has fewer than 4 strong metrics, drop this section. Do not invent.
 
 ### Section eyebrow + H2
 
-Eyebrow in Alata uppercase with a 24px brand-primary dash before it. H2 in 800 weight, clamp(28px, 4vw, 42px), max-width 28ch. Then a deck paragraph max-width 56ch.
+Eyebrow in Alata uppercase, with no line before it. H2 in 800 weight, clamp(28px, 4vw, 42px), max-width 28ch. Then a deck paragraph max-width 56ch.
 
 ### Client/context card
 
@@ -199,13 +203,13 @@ Eyebrow in Alata uppercase with a 24px brand-primary dash before it. H2 in 800 w
 
 ### Playbook (3-phase timeline + numbered steps)
 
-Phase bar: 3 equal columns in a single rounded container. Each column has a brand-gradient background (deepest > primary > magenta). White text. Phase label, title, day range.
+Phase bar: 3 equal columns in a single rounded container. Each column is one flat brand colour (deepest, then primary, then magenta). White text. Phase label, title, day range.
 
 Step grid: numbered Alata 36px brand-primary numerals on the left. Step content (H4, paragraph, tag pills) in the middle. Metric card with big brand-primary value on the right. 200px right column on desktop, full-width metric below content on mobile.
 
 ### Quote panel
 
-Dark gradient background (brand-deep > navy). Huge open-quote glyph in gold at 15% opacity. Quote text in 500 weight, clamp(22px, 3vw, 32px). Attribution: 48px gradient-gold avatar circle (initials inside) + name + role.
+Flat brand-navy background. Huge open-quote glyph in gold at 15% opacity. Quote text in 500 weight, clamp(22px, 3vw, 32px). Attribution: 48px flat gold circle (initials inside) + full name, role and company of a real person who agreed.
 
 ### Outcomes table
 
@@ -213,11 +217,11 @@ White background, rounded 12px, border. Header in brand-soft surface with brand-
 
 ### What's included grid
 
-6 cards in a 3-column grid (collapses to 1 on mobile). Each card has the solution badge, H3, and short paragraph. Same hover lift as PSO cards.
+Up to 6 items as ruled rows in 2 columns (collapses to 1 on mobile). Each item has an H3 and a short paragraph under a hairline. No icons and no boxes.
 
 ### CTA banner
 
-Brand-gradient background. 2 columns: 1.5fr text + 1fr action stack. H2 (clamp 26px to 36px) max 22ch. Sub-paragraph max 44ch. Two CTAs stacked vertically: gold primary + transparent-bordered secondary. Decorative radial-gradient blob top-right in gold at 25% opacity.
+Flat brand-primary-deep background. 2 columns: 1.5fr text + 1fr action stack. H2 (clamp 26px to 36px) max 22ch. Sub-paragraph max 44ch. Two CTAs stacked vertically: gold primary + transparent-bordered secondary. No decorative blob.
 
 ### Related grid
 

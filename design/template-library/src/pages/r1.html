@@ -1,8 +1,10 @@
-<!--{"title":"Client results readout v2","brand":"lake","hero":"lift","heroes":true,"desc":"Template preview of a client results readout where every card flips or opens. A switchable hero, flip cards with figures, a bento of cards that open into full charts and tables, a sticky chart that re-highlights as the story scrolls, and morph cards for related results. Also called a QBR or campaign report.","idea":"a results board where every tile turns over to show its working","picture":"the bento of opening cards and the morph cards","voice":"precise, the client is the hero"}-->
+<!--{"title":"Client results readout v2","brand":"lake","hero":"lift","heroes":true,"desc":"Template preview of a client results readout where every card flips or opens. A switchable hero, flip cards with figures, one wide trend card with three supporting cards that open into full charts and tables, a sticky chart that re-highlights as the story scrolls, and morph cards for related results. Also called a QBR or campaign report.","idea":"a results board where every tile turns over to show its working","picture":"the wide trend card and the morph cards","voice":"precise, the client is the hero"}-->
 <style>
 .mini{height:170px;margin-top:14px}
-.bento>[data-x],.bento>.flip{min-height:250px}
-.bento .flip .fin>*{height:100%}
+.glance{display:grid;gap:clamp(14px,1.6vw,24px)}
+.glance .g3>[data-x],.glance .g3>.flip{min-height:250px}
+.glance .flip .fin>*{height:100%}
+.glance #trendcard .mini{height:clamp(200px,20vw,280px)}
 .big-n{font:800 clamp(34px,3vw,46px)/1 var(--f-d);letter-spacing:-.03em;margin-top:10px;font-variant-numeric:tabular-nums}
 .stackbar{display:flex;height:16px;border-radius:6px;overflow:hidden;gap:3px;margin-top:22px}
 .stackbar i{display:block;height:100%}
@@ -48,19 +50,21 @@
 
 <section class="band" id="glance"><div class="wrap">
  <div class="sec-head"><span class="eyebrow">At a glance</span><h2>Every card opens. Press the plus for the full chart and table.</h2></div>
- <div class="bento">
-  <div class="panel b-4" data-x="Meetings, pipeline and reply rate by month" id="trendcard"><span class="label">Meetings per month</span><div class="big-n">97 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">in December, up from 38 in July</span></div><div class="fig mini" id="minitrend"></div>
+ <div class="glance">
+  <div class="panel" data-x="Meetings, pipeline and reply rate by month" id="trendcard"><span class="label">Meetings per month</span><div class="big-n">97 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">in December, up from 38 in July</span></div><div class="fig mini" id="minitrend"></div>
    <div class="xmore"><div class="seg" id="xseg"><button data-v="m" aria-selected="true">Meetings</button><button data-v="p">Pipeline</button><button data-v="r">Reply rate</button></div><div class="fig" id="xfig"></div><p class="label" id="xcap"></p>
     <div class="tw"><table class="data"><thead><tr><th>Month</th><th class="n">Meetings</th><th class="n">Pipeline</th><th class="n">Reply rate</th></tr></thead><tbody><tr><td>July</td><td class="n">38</td><td class="n">$310K</td><td class="n">5.3%</td></tr><tr><td>August</td><td class="n">44</td><td class="n">$420K</td><td class="n">5.6%</td></tr><tr><td>September</td><td class="n">61</td><td class="n">$520K</td><td class="n">6.4%</td></tr><tr><td>October</td><td class="n">82</td><td class="n">$560K</td><td class="n">6.9%</td></tr><tr><td>November</td><td class="n">90</td><td class="n">$690K</td><td class="n">7.0%</td></tr><tr><td>December</td><td class="n">97</td><td class="n">$700K</td><td class="n">7.2%</td></tr></tbody></table></div></div></div>
-  <div class="panel b-2" data-x="Booking rate by segment"><span class="label">Booking rate by segment</span>
+ <div class="grid g3">
+  <div class="panel" data-x="Booking rate by segment"><span class="label">Booking rate by segment</span>
    <div class="hbars" style="margin-top:18px"><div class="hb"><span>Revenue cycle</span><span class="t"><i style="--w:92%"></i></span><span class="v">11.4%</span></div><div class="hb"><span>Clinical ops</span><span class="t"><i style="--w:70%"></i></span><span class="v">8.7%</span></div><div class="hb"><span>Hospital IT</span><span class="t"><i style="--w:46%"></i></span><span class="v">5.7%</span></div></div>
    <div class="xmore"><p class="lead">Share of contacted accounts that booked a meeting. Finance gets a new message in January.</p><div class="tw"><table class="data"><thead><tr><th>Segment</th><th class="n">Accounts contacted</th><th class="n">Meetings</th><th class="n">Booking rate</th></tr></thead><tbody><tr><td>Revenue cycle</td><td class="n">1,520</td><td class="n">173</td><td class="n">11.4%</td></tr><tr><td>Clinical operations</td><td class="n">1,310</td><td class="n">114</td><td class="n">8.7%</td></tr><tr><td>Hospital IT</td><td class="n">1,480</td><td class="n">84</td><td class="n">5.7%</td></tr><tr><td>Finance</td><td class="n">1,080</td><td class="n">41</td><td class="n">3.8%</td></tr></tbody></table></div></div></div>
-  <div class="panel b-3" data-x="Meetings by channel"><span class="label">Meetings by channel</span><div class="big-n">196 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">from email, the largest share</span></div>
+  <div class="panel" data-x="Meetings by channel"><span class="label">Meetings by channel</span><div class="big-n">196 <span class="mute" style="font:500 15px var(--f-b);letter-spacing:0">from email, the largest share</span></div>
    <div class="stackbar"><i style="flex:196;background:var(--a)"></i><i style="flex:121;background:var(--g2)"></i><i style="flex:64;background:var(--g1)"></i><i style="flex:31;background:var(--ink2)"></i></div>
    <div class="legend"><span style="--c:var(--a)">Email 196</span><span style="--c:var(--g2)">Calls 121</span><span style="--c:var(--g1)">LinkedIn 64</span><span style="--c:var(--ink2)">Events 31</span></div>
    <div class="xmore"><p class="lead">Show rate is the share of booked meetings that took place. Sort any column.</p><div class="tw"><table class="data" data-sortable><thead><tr><th data-k>Channel</th><th class="n" data-k>Meetings</th><th class="n" data-k>Show rate</th><th class="n" data-k>Cost per meeting</th></tr></thead><tbody><tr><td>Email sequences</td><td class="n" data-s="196">196</td><td class="n" data-s="78">78%</td><td class="n" data-s="142">$142</td></tr><tr><td>Calls</td><td class="n" data-s="121">121</td><td class="n" data-s="91">91%</td><td class="n" data-s="236">$236</td></tr><tr><td>LinkedIn</td><td class="n" data-s="64">64</td><td class="n" data-s="72">72%</td><td class="n" data-s="198">$198</td></tr><tr><td>Event follow up</td><td class="n" data-s="31">31</td><td class="n" data-s="84">84%</td><td class="n" data-s="210">$210</td></tr></tbody></table></div></div></div>
-  <div class="flip b-3"><div class="fin"><div class="panel ff"><span class="label">Show rate</span><div class="big-n cu" data-to="81" data-suf="%"></div><p class="mute" style="margin-top:8px">of booked meetings took place, against 70% we planned for</p><div class="goal"><div class="track"><i style="--w:81%"></i></div></div><span class="fhint">Flip</span></div>
+  <div class="flip"><div class="fin"><div class="panel ff"><span class="label">Show rate</span><div class="big-n cu" data-to="81" data-suf="%"></div><p class="mute" style="margin-top:8px">of booked meetings took place, against 70% we planned for</p><div class="goal"><div class="track"><i style="--w:81%"></i></div></div><span class="fhint">Flip</span></div>
    <div class="panel fb"><span class="label">Why meetings were missed</span><div class="bk"><div><span>Rescheduled, not rebooked</span><b>44</b></div><div><span>No show</span><b>23</b></div><div><span>Cancelled by client</span><b>11</b></div></div><span class="fhint">Flip back</span></div></div></div>
+ </div>
  </div>
 </div></section>
 
@@ -97,9 +101,9 @@
 <section class="band" id="next" style="padding-top:0"><div class="wrap"><div class="callout" data-r>
  <span class="eyebrow">Next quarter</span><h2 style="margin-top:12px;max-width:20ch">Three changes we would make in Q1. Flip each for the reason.</h2>
  <div class="grid g3" style="margin-top:26px">
-  <div class="flip"><div class="fin"><div class="glass ff"><h3>Rewrite the finance message</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>Finance books at 3.8%, a third of the best segment.</p><span class="fhint">Flip back</span></div></div></div>
-  <div class="flip"><div class="fin"><div class="glass ff"><h3>Move budget from LinkedIn to calls</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>91% of call meetings took place against 72% for LinkedIn.</p><span class="fhint">Flip back</span></div></div></div>
-  <div class="flip"><div class="fin"><div class="glass ff"><h3>Add Texas and Ohio</h3><span class="fhint">Flip</span></div><div class="glass fb"><p>Both states are thin on today's target list.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="slab ff"><h3>Rewrite the finance message</h3><span class="fhint">Flip</span></div><div class="slab fb"><p>Finance books at 3.8%, a third of the best segment.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="slab ff"><h3>Move budget from LinkedIn to calls</h3><span class="fhint">Flip</span></div><div class="slab fb"><p>91% of call meetings took place against 72% for LinkedIn.</p><span class="fhint">Flip back</span></div></div></div>
+  <div class="flip"><div class="fin"><div class="slab ff"><h3>Add Texas and Ohio</h3><span class="fhint">Flip</span></div><div class="slab fb"><p>Both states are thin on today's target list.</p><span class="fhint">Flip back</span></div></div></div>
  </div></div></div></section>
 <section class="band" style="padding-top:0"><div class="wrap grid" style="gap:40px">
  <p class="closing" data-r>412 meetings against a target of 315, <span class="g">and the cost of each one fell by a fifth.</span></p>
@@ -113,8 +117,8 @@ K.$('#trendcard').addEventListener('xopen',e=>{const p=e.detail,fig=K.$('#xfig',
 const sfig=K.$('#sfig'),note=K.$('#snote'),v=[38,44,61,82,90,97],notes=['July: the first sequence goes live at 38 meetings.','August: replies keep asking about denial rates.','September: the rewrite lifts meetings by 17.','December: 97 meetings, against a target of 53.'],hiFor=[0,1,2,5];
 K.cols(sfig,{labels:L,v,hi:0,aria:'Meetings booked per month'});
 K.$('#ssteps').addEventListener('step',e=>{const i=e.detail;K.$$('rect',sfig).forEach((r,j)=>r.style.setProperty('fill',j===hiFor[i]?'var(--a)':j<hiFor[i]?'color-mix(in oklab,var(--a) 45%,var(--line2))':'color-mix(in oklab,var(--a) 18%,var(--line2))'));note.style.opacity=0;setTimeout(()=>{note.textContent=notes[i];note.style.opacity=1},150)});
-/* Scenes for the morph cards: drawn charts in brand colours on a dark ground */
-const scene=t=>{const bg=`<defs><radialGradient id="g" cx="70%" cy="20%" r="90%"><stop offset="0" style="stop-color:var(--a)" stop-opacity=".55"/><stop offset=".6" style="stop-color:var(--night)" stop-opacity="1"/></radialGradient></defs><rect width="400" height="300" fill="url(#g)"/>`;
+/* Scenes for the morph cards: drawn charts in flat brand colours on a dark ground */
+const scene=t=>{const bg=`<rect width="400" height="300" style="fill:var(--slab)"/>`;
  if(t==='area')return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}<path d="M0 250 C60 240 90 230 130 205 S200 150 250 120 330 70 400 55 L400 300 L0 300Z" style="fill:var(--a)" opacity=".35"/><path d="M0 250 C60 240 90 230 130 205 S200 150 250 120 330 70 400 55" fill="none" style="stroke:var(--g1)" stroke-width="3"/><circle cx="400" cy="55" r="6" style="fill:var(--g1)"/></svg>`;
  if(t==='bars')return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${[70,95,120,160,190,215].map((h,i)=>`<rect x="${40+i*56}" y="${260-h}" width="34" height="${h}" rx="5" style="fill:${i===5?'var(--g1)':'var(--a-hi)'}" opacity="${i===5?1:.55}"/>`).join('')}</svg>`;
  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}<circle cx="200" cy="150" r="84" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="22"/><circle cx="200" cy="150" r="84" fill="none" style="stroke:var(--g1)" stroke-width="22" stroke-dasharray="380 528" transform="rotate(-90 200 150)" stroke-linecap="round"/><circle cx="200" cy="150" r="52" fill="none" style="stroke:var(--a-hi)" stroke-width="14" stroke-dasharray="210 327" transform="rotate(-90 200 150)" stroke-linecap="round" opacity=".8"/></svg>`};

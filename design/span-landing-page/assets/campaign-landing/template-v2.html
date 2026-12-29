@@ -12,7 +12,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- TRACKING HOOK. Paste gtag or GTM container here. -->
 
@@ -97,7 +97,7 @@ p{margin:0 0 var(--s2)}
 .consent input{margin-top:1px;flex:none;width:24px;height:24px;font-size:16px;accent-color:var(--green)}
 .consent.bad{color:#B5233B}
 .submit{width:100%;padding:18px 20px;border:0;border-radius:10px;background-color:var(--green);
-  color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;
+  color:#fff;font-family:'Montserrat',sans-serif;font-weight:500;font-size:1rem;cursor:pointer;
   box-shadow:0 10px 24px rgba(27,107,58,.3);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(27,107,58,.38)}
 .form__foot{font-size:.8rem;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
@@ -146,20 +146,20 @@ p{margin:0 0 var(--s2)}
 .srcs__list b{display:block;font-size:.9rem;font-weight:600;line-height:1.35}
 .srcs__list small{display:block;font-size:.8rem;color:var(--dim);line-height:1.45;margin-top:2px}
 
-/* Bento. Vanilla port of the 21st.dev Draggable Widget Grid used on deependhq (THIRD_PARTY.md).
-   One board for both books. Tile size follows share of its own book, colour follows the book.
+/* Ranked books. Vanilla port of the 21st.dev Draggable Widget Grid used on deependhq (THIRD_PARTY.md).
+   The first tile runs the full width, every other tile sits in equal columns. Order follows share, colour follows the book.
    Drag to reorder (press and hold on touch, Alt plus arrows on a keyboard). Click pins a provider and
    every other tile shows its ratio to the pinned one; the strip below carries count, share, rank and the CTA. */
-.bento__head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.bento__totals{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.bento__totals li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--navy)}
-.bento__totals i{width:12px;height:12px;border-radius:3px;background:var(--green)} .bento__totals li.t i{background:#00A383} .bento__totals li.g i{background:color-mix(in srgb,var(--muted) 55%,var(--navy))}
-.bento__totals b{font-family:'Montserrat',sans-serif;font-weight:800}
-.bento__tools{display:flex;align-items:center;gap:12px;min-height:44px}
-.bento__tools p{margin:0;font-size:.85rem;color:var(--muted)}
-.bento__reset{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 .82rem 'Inter',sans-serif;cursor:pointer}
-.bento__reset[hidden]{display:none}
-.bentos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.books__head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.books__totals{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.books__totals li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--navy)}
+.books__totals i{width:12px;height:12px;border-radius:3px;background:var(--green)} .books__totals li.t i{background:#00A383} .books__totals li.g i{background:color-mix(in srgb,var(--muted) 55%,var(--navy))}
+.books__totals b{font-family:'Montserrat',sans-serif;font-weight:800}
+.books__tools{display:flex;align-items:center;gap:12px;min-height:44px}
+.books__tools p{margin:0;font-size:.85rem;color:var(--muted)}
+.books__reset{min-height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 .82rem 'Inter',sans-serif;cursor:pointer}
+.books__reset[hidden]{display:none}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .book{min-width:0;padding:10px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--line)}
 .book__h{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 4px;font-family:'Montserrat',sans-serif;font-size:.95rem;font-weight:700;color:var(--navy)}
 .book__h i{width:12px;height:12px;border-radius:3px;background:var(--green)} .book--eor .book__h i{background:#00A383}
@@ -205,7 +205,7 @@ p{margin:0 0 var(--s2)}
 .stat b i{font-style:normal;font-size:.85rem;font-weight:600;color:var(--teal);margin-left:4px}
 .strip__hint{grid-column:2 / span 3;font-size:.95rem;color:rgba(255,255,255,.78)}
 .strip__hint i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 6px 0 14px;background:var(--green-light)} .strip__hint i.t{background:#00A383}
-.strip__cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:9px;border:0;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.9rem;color:#fff;cursor:pointer;white-space:nowrap;
+.strip__cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:9px;border:0;font-family:'Montserrat',sans-serif;font-weight:500;font-size:.9rem;color:#fff;cursor:pointer;white-space:nowrap;
   background-color:var(--green);background-image:none}
 .strip__cta[hidden]{display:none}
 .strip:not(.has) .stat{display:none} .strip.has .strip__hint{display:none}
@@ -243,10 +243,9 @@ p{margin:0 0 var(--s2)}
 .faqwrap{margin-top:var(--s5)}
 .obj{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
 .rail{display:grid;gap:8px}
-.rail button{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;text-align:left;cursor:pointer;color:var(--text);transition:border-color .18s var(--ease),background-color .18s var(--ease)}
+.rail button{display:grid;align-items:start;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;text-align:left;cursor:pointer;color:var(--text);transition:border-color .18s var(--ease),background-color .18s var(--ease)}
 .rail button:hover{border-color:var(--green-mid)}
 .rail button[aria-selected="true"]{border-color:var(--green);background:var(--green-soft);box-shadow:inset 3px 0 0 var(--green)}
-.rail button i{font-style:normal;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:800;color:var(--green);letter-spacing:.06em;margin-top:2px}
 .rail button span{font-size:.97rem;font-weight:600;line-height:1.3}
 .rail .faq__ask{margin-top:8px;padding:22px;border-radius:var(--r-lg);background:var(--navy);color:#fff}
 .faq__ask h3{color:#fff;font-size:1.15rem;margin:0 0 8px}
@@ -337,7 +336,7 @@ p{margin:0 0 var(--s2)}
 .anatomy small{display:block;font-size:.75rem;margin-top:16px;line-height:1.5;color:var(--dim)}
 .hero__object{margin:8px 0 28px;max-width:560px}
 .hero__object .anatomy,.hero__object .anatomy small{color:#fff}
-.hero__object .anatomy__drawing::before{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);backdrop-filter:blur(10px)}
+.hero__object .anatomy__drawing::before{background:var(--navy-mid);border-color:rgba(255,255,255,.22)}
 .hero__object .anatomy__title{color:#fff}
 .hero__object .anatomy__row span{color:var(--teal)}
 .hero__object .anatomy__row b{background:rgba(61,190,110,.28)}
@@ -432,15 +431,13 @@ p{margin:0 0 var(--s2)}
   .narrow .diagram__node{font-size:.8rem;gap:8px;padding:14px 10px}
 }
 @media(prefers-reduced-motion:reduce){.hero__object *{animation:none!important}}
-@media(prefers-reduced-transparency:reduce){.hero__object .anatomy__drawing::before{background:var(--navy);backdrop-filter:none}}
-@supports not (backdrop-filter:blur(1px)){.hero__object .anatomy__drawing::before{background:var(--navy)}}
 
 /* Playable MSP surfaces. Existing 21st.dev Widget Grid port, shared spring. */
 :root{--spring:cubic-bezier(.2,.9,.25,1.15)}
 .picker{margin-top:64px;padding:36px;background:#F0F8F3;border:1px solid #D2E6DB;border-radius:20px}
 .picker__head{display:flex;justify-content:space-between;gap:24px;align-items:start;margin-bottom:24px}
 .picker__head p{font-size:.85rem;max-width:65ch;margin:0}
-.picker .bento__reset{min-height:44px;flex:none}
+.picker .books__reset{min-height:44px;flex:none}
 .picker .picker__board{--rowh:230px;--gap:16px}
 .picker .wg{transition:transform 420ms var(--spring),box-shadow .12s}
 .picker .wg__card{padding:24px;text-align:left;background:#fff;color:var(--navy);border:1px solid #C8DED2;box-shadow:var(--diagram-shadow)}
@@ -545,7 +542,7 @@ p{margin:0 0 var(--s2)}
 .closer h2{color:#fff}
 .closer p{max-width:32em;margin:0 auto var(--s3);font-size:1.05rem}
 .cta{display:inline-flex;align-items:center;justify-content:center;padding:18px 40px;border-radius:10px;
-  background-color:var(--green);color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;
+  background-color:var(--green);color:#fff;font-family:'Montserrat',sans-serif;font-weight:500;font-size:1rem;text-decoration:none;
   box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .cta:hover{transform:translateY(-2px);color:#fff}
 .closer small{display:block;margin-top:14px;font-size:.85rem;color:rgba(255,255,255,.55)}
@@ -576,7 +573,7 @@ p{margin:0 0 var(--s2)}
   .form{padding:22px 18px}
   .consent input{width:44px;height:44px;margin-top:-8px}
   .sticky{display:block}
-  .bentos{grid-template-columns:1fr}
+  .books{grid-template-columns:1fr}
   .board{--rowh:128px;--gap:10px}
   .wg__card{padding:11px 12px} .wg__name{margin-top:4px;font-size:.84rem} .wg__n{font-size:1.2rem} .wg__bar{display:none !important} .wg__share{margin-top:4px}
   .wg[data-size=wide] .wg__n{font-size:1.45rem} .wg[data-size=lg] .wg__n{font-size:2rem}
@@ -604,7 +601,7 @@ p{margin:0 0 var(--s2)}
 .hero:has(.sample-record) .eyebrow{color:rgba(255,255,255,.9)}
 .hero:has(.sample-record) .hero__lede{max-width:56ch;margin-bottom:24px}
 .hero__object--sample{margin:0 0 32px;max-width:100%}
-.sample-record{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px 20px;backdrop-filter:blur(10px);color:#fff}
+.sample-record{background:var(--navy-mid);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px 20px;color:#fff}
 .sample-record__heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#fff;font-size:14px}
 .sample-record__pause{min-height:44px;min-width:44px;padding:4px 8px;border:0;background:transparent;color:rgba(255,255,255,.85);font:500 12px 'Inter',sans-serif;cursor:pointer}
 .sample-record__panels{display:grid}
@@ -636,8 +633,6 @@ p{margin:0 0 var(--s2)}
 .sheet__unlock a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:10px 16px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
 @media(max-width:600px){.sample-record{padding:14px 12px}.sample-record__row{grid-template-columns:110px minmax(0,1fr);gap:8px;min-height:40px}.sample-record__row>span{font-size:14px;gap:6px}.sample-record__row>b{font-size:13px}.sample-record__pills{gap:6px}.sample-record__pills span{font-size:13px}.sheet__unlock{flex-direction:column;align-items:stretch;padding:16px}.sheet--records .sheet__label{font-size:12px;padding:10px 12px}.sheet--records td{padding:12px}.sheet--records td:first-child{padding-left:48px}}
 @media(prefers-reduced-motion:reduce){.sample-record__panel{transition:none}.sample-record__pause{display:none}}
-@media(prefers-reduced-transparency:reduce){.sample-record{background:var(--navy);backdrop-filter:none}}
-@supports not (backdrop-filter:blur(1px)){.sample-record{background:var(--navy)}}
 
 {{#orbit}}
 /* Orbit Timeline, 21st.dev, operator-supplied orbit-timeline.tsx. Vanilla port. */
@@ -648,34 +643,24 @@ p{margin:0 0 var(--s2)}
 .ot-root{position:relative;width:100%;height:540px;overflow:hidden;background:var(--ot-bg);color:rgb(var(--ot-fg));-webkit-tap-highlight-color:transparent;--ot-glow:.6;--ot-o1:#B7D99A;--ot-o2:#1B6B3A;--ot-o3:#00D4AA;--ot-ac:#1B6B3A;--ot-on-ac:#fff;--ot-bg:#F0F8F3;--ot-fg:15,43,60;--ot-year-font:'Inter',sans-serif;color-scheme:light}
 .ot-orbit{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;--ot-rw:1.25px;--ot-g0:0deg;--ot-g1:0deg;transform:translate(-50%,-50%) scale(var(--ot-s,1));opacity:var(--ot-o,1);transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .ot-orbit>i{position:absolute;inset:0;border-radius:50%;display:block;transition:opacity .45s;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--ot-rw)),#000 calc(100% - var(--ot-rw) + .25px),#000 100%),conic-gradient(from 0deg,transparent var(--ot-g0),#000 var(--ot-g1),#000 calc(360deg - var(--ot-g1)),transparent calc(360deg - var(--ot-g0)));-webkit-mask-composite:source-in;mask:radial-gradient(farthest-side,transparent calc(100% - var(--ot-rw)),#000 calc(100% - var(--ot-rw) + .25px),#000 100%),conic-gradient(from 0deg,transparent var(--ot-g0),#000 var(--ot-g1),#000 calc(360deg - var(--ot-g1)),transparent calc(360deg - var(--ot-g0)));mask-composite:intersect}
-.ot-orbit .ot-ln{background:conic-gradient(from -70deg,rgba(var(--ot-fg),.08),rgba(var(--ot-fg),.18) 25%,rgba(var(--ot-fg),.33) 50%,rgba(var(--ot-fg),.18) 75%,rgba(var(--ot-fg),.08));filter:drop-shadow(0 -.5px 0 rgba(255,255,255,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.09))}
-.ot-orbit .ot-ac{--ot-rw:1.75px;opacity:0;background:var(--ot-ac);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ot-ac) 60%,transparent))}
+.ot-orbit .ot-ln{background:rgba(var(--ot-fg),.24)}
+.ot-orbit .ot-ac{--ot-rw:1.75px;opacity:0;background:var(--ot-ac)}
 .ot-orbit.ot-on .ot-ac{opacity:1}.ot-orbit.ot-on .ot-ln{opacity:0}.ot-root.ot-focus .ot-orbit:not(.ot-on) .ot-ln{opacity:.35}
 .ot-orbit.ot-hidden{--ot-s:.2;--ot-o:0}
 .ot-year{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;background:none;border:0;padding:2px 4px;margin:0;min-height:44px;font:500 12px/1 var(--ot-year-font);letter-spacing:.02em;color:rgba(var(--ot-fg),.8);transition:color .35s,opacity .6s;z-index:2}
 .ot-year{min-width:45px;z-index:4}.ot-year::before{content:'';position:absolute;inset:12px 0;background:var(--ot-bg);z-index:-1}.ot-year:hover{color:rgb(var(--ot-fg))}.ot-year:focus-visible,.ot-node:focus-visible,.ot-card button:focus-visible{outline:2px solid var(--ot-ac);outline-offset:2px}
 .ot-year.ot-on{color:var(--ot-ac)}.ot-year.ot-hidden{opacity:0}
-.ot-core{position:absolute;left:50%;top:50%;border-radius:50%;z-index:1;animation:ot-breathe 5s ease-in-out infinite}
+.ot-core{position:absolute;left:50%;top:50%;border-radius:50%;z-index:1}
 .ot-core-fill{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;background:var(--ot-o2)}
-.ot-blob{position:absolute;width:70%;height:70%;border-radius:50%;filter:blur(calc(var(--ot-cs,28px) * .14));will-change:transform}
-.ot-b1{background:var(--ot-o1);left:-5%;top:-10%;animation:ot-d1 9s ease-in-out infinite}.ot-b2{background:var(--ot-o2);right:-10%;top:10%;animation:ot-d2 11s ease-in-out infinite}.ot-b3{background:var(--ot-o3);left:15%;bottom:-15%;animation:ot-d3 8s ease-in-out infinite}.ot-b4{background:#fff;width:36%;height:36%;left:28%;top:26%;opacity:.18;animation:ot-d4 7s ease-in-out infinite}
-.ot-core-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5) 0,rgba(255,255,255,0) 34%)}
-.ot-core-shine{position:absolute;left:18%;top:9%;width:40%;height:26%;border-radius:50%;transform:rotate(-20deg);filter:blur(1.5px);opacity:.35;background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.8) 0,rgba(255,255,255,.2) 50%,rgba(255,255,255,0) 75%)}
-.ot-emit{position:absolute;left:50%;top:50%;width:var(--ot-rr);height:var(--ot-rr);border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%);border:1px solid rgba(var(--ot-fg),.55);opacity:0;animation:ot-emit 4.2s cubic-bezier(.25,.6,.35,1) infinite}
-.ot-emit-2{animation-delay:1.4s}.ot-emit-3{animation-delay:2.8s}
-@keyframes ot-emit{0%{--ot-rr:var(--ot-from);opacity:0}30%{opacity:.38}75%{opacity:.08}100%{--ot-rr:var(--ot-to);opacity:0}}
-@keyframes ot-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-@keyframes ot-d1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30%,25%) scale(1.2)}66%{transform:translate(10%,45%) scale(.9)}}
-@keyframes ot-d2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-35%,30%) scale(1.1)}66%{transform:translate(-15%,-10%) scale(1.3)}}
-@keyframes ot-d3{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25%,-40%) scale(1.15)}66%{transform:translate(-20%,-20%) scale(.95)}}
-@keyframes ot-d4{0%,100%{transform:translate(0,0)}50%{transform:translate(-25%,-30%) scale(1.3)}}
-.ot-node{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;z-index:3;color:rgba(var(--ot-fg),.8);--ot-ring:conic-gradient(from -70deg,rgba(var(--ot-fg),.1),rgba(var(--ot-fg),.2) 25%,rgba(var(--ot-fg),.36) 50%,rgba(var(--ot-fg),.2) 75%,rgba(var(--ot-fg),.1));background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(0,0,0,.05),0 6px 14px -8px rgba(0,0,0,.14);transition:color .3s,opacity .35s,box-shadow .3s,background .3s,--ot-k .3s cubic-bezier(.2,.8,.2,1)}
+/* flat core: no moving blobs, gloss or rings sent outwards */
+.ot-blob,.ot-core-gloss,.ot-core-shine,.ot-emit{display:none}
+.ot-node{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;z-index:3;color:rgba(var(--ot-fg),.8);--ot-ring:conic-gradient(from -70deg,rgba(var(--ot-fg),.1),rgba(var(--ot-fg),.2) 25%,rgba(var(--ot-fg),.36) 50%,rgba(var(--ot-fg),.2) 75%,rgba(var(--ot-fg),.1));background:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(0,0,0,.05),0 6px 14px -8px rgba(0,0,0,.14);transition:color .3s,opacity .35s,box-shadow .3s,background .3s,--ot-k .3s cubic-bezier(.2,.8,.2,1)}
 .ot-node::before{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:var(--ot-ring);transition:opacity .3s;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.1px),#000 calc(100% - .85px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.1px),#000 calc(100% - .85px))}
 .ot-node{width:45px;height:45px;margin:-22.5px 0 0 -22.5px}.ot-node svg{width:18px;height:18px;position:relative;stroke:currentColor;stroke-width:1.5;fill:none}.ot-node:hover{color:rgb(var(--ot-fg))}.ot-node:hover::before{filter:brightness(1.6)}
 .ot-root .ot-node.ot-on{color:var(--ot-ac);--ot-ring:var(--ot-ac)}.ot-root.ot-focus .ot-node:not(.ot-on){opacity:.55}
 .ot-root .ot-node.ot-sel{--ot-k:1.12;background:var(--ot-ac);color:var(--ot-on-ac);--ot-ring:var(--ot-ac);box-shadow:0 0 0 6px color-mix(in srgb,var(--ot-ac) 10%,transparent),0 8px 18px -8px rgba(0,0,0,.35)}
 .ot-node.ot-hidden{opacity:0!important;--ot-k:.4}
-.ot-card{position:absolute;left:0;top:0;width:288px;padding:16px 16px 14px;border-radius:14px;z-index:4;text-align:left;background:color-mix(in srgb,var(--ot-bg) 96%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(var(--ot-fg),.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.ot-card{position:absolute;left:0;top:0;width:288px;padding:16px 16px 14px;border-radius:14px;z-index:4;text-align:left;background:var(--ot-bg);border:1px solid rgba(var(--ot-fg),.12);box-shadow:0 24px 60px -24px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(6px) scale(.98);pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .ot-card{z-index:5}.ot-card.ot-open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
 .ot-card-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 11px/1 'Inter',sans-serif;color:var(--ot-ac)}
 .ot-card-title{margin:8px 0 6px;font-size:17px;line-height:1.25;font-weight:600;color:rgb(var(--ot-fg))}
@@ -695,7 +680,7 @@ p{margin:0 0 var(--s2)}
    612 Hero 45 (shadcnblockscom) hero grid | 29368 Streaming Data Rows (rmahammad) hero table | 35089 Stats Band (kuratlielia) band
    4583 Scroll Progress (designali-in) beat rail | 37545 Single Open Accordion (ibrandify) FAQ | 18475 Call to Action (felipemenezes098) closer
    26908 Minimal Two-Column Footer (ln-dev7) footer */
-/* ================= v2 layer: calm data sheet. Overrides the v1 surface only; orbit, sheet, widget and bento internals keep their v1 rules. ================= */
+/* ================= v2 layer: calm data sheet. Overrides the v1 surface only; orbit, sheet, widget and ranked book internals keep their v1 rules. ================= */
 :root{--muted:#5C6F7E;--line-dk:rgba(255,255,255,.14);--ink-dk:rgba(255,255,255,.72);--shadow:0 10px 30px rgba(15,43,60,.12)}
 html{scroll-padding-top:16px}
 body{color:var(--dim);font-size:17px;line-height:1.6}
@@ -717,7 +702,7 @@ h2{font-weight:700;letter-spacing:-.015em}
   .beats{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:fixed;left:0;top:0;bottom:0;width:48px;z-index:30;background:#fff;border-right:1px solid var(--line)}
   .beats__line{position:absolute;left:23.5px;top:0;bottom:0;width:1px;background:var(--line)}
   .beats__line i{position:absolute;inset:0;background:var(--green);transform-origin:top;transform:scaleY(0)}
-  .beats a{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;font:500 12px/1 'Inter',sans-serif;letter-spacing:.04em;color:var(--dim);text-decoration:none;background:#fff;border-radius:6px}
+  .beats a{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;font:500 11px/1 'Inter',sans-serif;letter-spacing:0;color:var(--dim);text-decoration:none;background:#fff;border-radius:6px}
   .beats a:hover{color:var(--green)}
   .beats a[aria-current="true"]{color:var(--green);font-weight:700}
 }
@@ -753,7 +738,7 @@ h2{font-weight:700;letter-spacing:-.015em}
 .field input,.field select{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--text);background-color:#fff}
 .field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 2px var(--green);outline:none}
 .consent{font-size:14px;margin:14px 0 16px}
-.submit{height:52px;padding:0 20px;border-radius:8px;background:var(--green);background-image:none;font:600 16px 'Inter',sans-serif;box-shadow:none}
+.submit{height:52px;padding:0 20px;border-radius:8px;background:var(--green);background-image:none;font:500 16px 'Inter',sans-serif;box-shadow:none}
 .submit:hover{transform:none;box-shadow:none;background:#155A30}
 .form__foot{font-size:13px;color:var(--dim);margin-top:10px}
 .form__preview{margin-top:4px}
@@ -835,15 +820,14 @@ h2{font-weight:700;letter-spacing:-.015em}
 .acc{border-top:1px solid var(--line)}
 .acc__item{border-bottom:1px solid var(--line)}
 .acc__h{margin:0;font:inherit;letter-spacing:0}
-.acc__btn{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;min-height:48px;padding:18px 0;background:none;border:0;text-align:left;cursor:pointer;font:500 18px/1.35 'Inter',sans-serif;color:var(--text)}
-.acc__btn i{font:500 13px/1 'Inter',sans-serif;font-style:normal;letter-spacing:.04em;color:var(--green)}
+.acc__btn{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;min-height:48px;padding:18px 0;background:none;border:0;text-align:left;cursor:pointer;font:500 18px/1.35 'Inter',sans-serif;color:var(--text)}
 .acc__btn:hover span{color:var(--green)}
 .acc__chev{width:20px;height:20px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
 .acc__btn[aria-expanded="true"] .acc__chev{transform:rotate(180deg)}
 .acc__panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s var(--ease)}
 .js .acc__panel:not(.open){grid-template-rows:0fr}
 .acc__clip{overflow:hidden;min-height:0}
-.acc__body{padding:0 0 28px 44px}
+.acc__body{padding:0 0 28px}
 .acc .ans{padding:0 0 20px;max-width:68ch}
 .acc .ans .faq__lead{font-weight:500;color:var(--text);font-size:17px;margin:0 0 6px}
 .acc .ans p:last-child{font-size:16px;color:var(--dim);margin:0}
@@ -900,11 +884,11 @@ h2{font-weight:700;letter-spacing:-.015em}
 <!-- Beat rail. Scroll Progress (21st.dev designali-in/scroll-progress-1, id 4583) ported to a 1px vertical line. -->
 <nav class="beats" aria-label="Page sections">
   <span class="beats__line" aria-hidden="true"><i id="beatsFill"></i></span>
-  <a href="#top" aria-label="01, request a sample">01</a>
-  <a href="#who" aria-label="02, who this is for">02</a>
-  <a href="#sample" aria-label="03, what the sample may include">03</a>
-  <a href="#how" aria-label="04, how teams use it">04</a>
-  <a href="#start" aria-label="05, get started">05</a>
+  <a href="#top" aria-label="Request: request a sample">Request</a>
+  <a href="#who" aria-label="Who: who this is for">Who</a>
+  <a href="#sample" aria-label="Sample: what the sample may include">Sample</a>
+  <a href="#how" aria-label="How: how teams use it">How</a>
+  <a href="#start" aria-label="Start: get started">Start</a>
 </nav>
 
 <header class="bar" id="top">
@@ -964,7 +948,7 @@ h2{font-weight:700;letter-spacing:-.015em}
 
             <button type="submit" class="submit" aria-describedby="previewDisclosure">{{form.submit}}</button>
             <p class="form__foot">{{form.foot}}</p>
-            <p class="form__foot form__preview" id="previewDisclosure">Preview only. This form is not connected. Nothing will be sent.</p>
+            <p class="form__foot form__preview" id="previewDisclosure">This is a preview. The form is not connected, so nothing will be sent.</p>
           </form>
         </div>
 
@@ -1013,21 +997,21 @@ h2{font-weight:700;letter-spacing:-.015em}
       <p>{{compare.sub}}</p>
     </div>
 
-    <div class="bento rv">
-      <div class="bento__head">
-        <ul class="bento__totals" aria-label="{{compare.title}}">
+    <div class="books-wrap rv">
+      <div class="books__head">
+        <ul class="books__totals" aria-label="{{compare.title}}">
           <li class="g"><i></i>{{compare.bento.tailLabel}}</li>
         </ul>
-        <div class="bento__tools"><p id="bentoHint">{{compare.bento.hint}}</p><button type="button" class="bento__reset" id="bentoReset" hidden>{{compare.bento.reset}}</button></div>
+        <div class="books__tools"><p id="bookHint">{{compare.bento.hint}}</p><button type="button" class="books__reset" id="bookReset" hidden>{{compare.bento.reset}}</button></div>
       </div>
-      <div class="bentos">
+      <div class="books">
         <section class="book" aria-labelledby="bookPeo">
           <h3 class="book__h" id="bookPeo"><i></i>{{compare.left.name}} <b>{{compare.left.totalText}}</b></h3>
-          <div class="board" data-side="peo" role="group" aria-labelledby="bookPeo" aria-describedby="bentoHint"></div>
+          <div class="board" data-side="peo" role="group" aria-labelledby="bookPeo" aria-describedby="bookHint"></div>
         </section>
         <section class="book book--eor" aria-labelledby="bookEor">
           <h3 class="book__h" id="bookEor"><i></i>{{compare.right.name}} <b>{{compare.right.totalText}}</b></h3>
-          <div class="board" data-side="eor" role="group" aria-labelledby="bookEor" aria-describedby="bentoHint"></div>
+          <div class="board" data-side="eor" role="group" aria-labelledby="bookEor" aria-describedby="bookHint"></div>
         </section>
       </div>
     </div>
@@ -1060,7 +1044,7 @@ h2{font-weight:700;letter-spacing:-.015em}
       <p class="fit">{{account.fit}}</p>
     </section>{{/orbit}}
     {{#picker}}<section class="picker" id="picker" aria-labelledby="pickerTitle">
-      <div class="picker__head"><div><h2 id="pickerTitle">{{picker.title}}</h2><p id="pickerHint">{{picker.hint}}</p></div><button type="button" class="bento__reset" id="pickerReset">Reset</button></div>
+      <div class="picker__head"><div><h2 id="pickerTitle">{{picker.title}}</h2><p id="pickerHint">{{picker.hint}}</p></div><button type="button" class="books__reset" id="pickerReset">Reset</button></div>
       <div class="board picker__board" data-side="picker" role="group" aria-labelledby="pickerTitle" aria-describedby="pickerHint"></div>
       <p class="fit">{{account.fit}}</p>
     </section>{{/picker}}
@@ -1423,7 +1407,7 @@ h2{font-weight:700;letter-spacing:-.015em}
           var step = Math.min(3, Number(widget.dataset.step) + 1);
           widget.dataset.step = step; widget.style.setProperty('--progress', (step-1)/2);
           nodes.forEach(function(n,i){ n.setAttribute('aria-current', i === step-1 ? 'step' : 'false'); n.setAttribute('aria-pressed', String(i === step-1)); });
-          widget.querySelector('.widget__hint').textContent = nodes[step-1].textContent + '. Preview only, nothing sent.';
+          widget.querySelector('.widget__hint').textContent = nodes[step-1].textContent + '. This is a preview, so nothing was sent.';
           widget.querySelector('.widget__reset').hidden = step < 3;
         }
         explore();
@@ -1464,68 +1448,37 @@ h2{font-weight:700;letter-spacing:-.015em}
     });
   });
 
-{{#bento}}  /* ---- Bento. Vanilla port of the 21st.dev Draggable Widget Grid (deependhq island). ---- */
-  var BENTO_TILES = {{bento.tilesJson}};
-{{#compare}}  var TILES = BENTO_TILES.filter(function(t){ return t.side !== 'picker'; });
+{{#bento}}  /* ---- Ranked books. Vanilla port of the 21st.dev Draggable Widget Grid (deependhq island). ---- */
+  var BOARD_TILES = {{bento.tilesJson}};
+{{#compare}}  var TILES = BOARD_TILES.filter(function(t){ return t.side !== 'picker'; });
   var STRIP = {{compare.stripJson}};
-  var BENTO = {{compare.bentoJson}};
+  var BOARD_COPY = {{compare.bentoJson}};
 {{/compare}}
   var fmt = function(n){ return n.toLocaleString("en-US"); };
   var pinned = null;
   var reduced = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || /[?&]static=1/.test(location.search);
-  var SPANS = { sm:{w:1,h:1}, wide:{w:2,h:1}, tall:{w:1,h:2}, lg:{w:2,h:2} };
   var els = {};
-  function bento(board){
+  function rankedBoard(board){
   var side = board.getAttribute("data-side");
-  var isPicker = side === 'picker', TILES = BENTO_TILES;
+  var isPicker = side === 'picker', TILES = BOARD_TILES;
   var initial = TILES.map(function(t, i){ return i; }).filter(function(i){ return TILES[i].side === side; }).sort(function(a, b){ return TILES[b].count - TILES[a].count; });
   var order = initial.slice(), cols = 0, unit = 0, gap = 12, rowH = 150;
 
   function sizeOf(w, h){ return w >= 2 && h >= 2 ? "lg" : w >= 2 ? "wide" : h >= 2 ? "tall" : "sm"; }
-  function spanOf(id){ var sz = TILES[id].size; if(cols <= 2 && sz === "lg") sz = "wide"; var sp = SPANS[sz]; return { w:Math.min(sp.w, cols), h:sp.h }; }
+  /* first place runs the full width, the rest are equal columns; tiles keep no size of their own */
+  function spanAt(index){ return { w:index === 0 ? cols : 1, h:1 }; }
   var overlaps = function(a, b){ return a.col < b.col + b.w && b.col < a.col + a.w && a.row < b.row + b.h && b.row < a.row + a.h; };
   var contains = function(o, i){ return i.col >= o.col && i.row >= o.row && i.col + i.w <= o.col + o.w && i.row + i.h <= o.row + o.h; };
   function layout(items){
     if(cols < 1 || !items.length) return [];
-    return tile(items) || pack(items);
-  }
-  function tile(items){
-    var spans = items.map(spanOf), area = 0, k;
-    spans.forEach(function(sp){ area += sp.w * sp.h; });
-    if(isPicker && area % cols){
-      var last = spans[spans.length-1], extra = cols - area % cols;
-      if(last.h === 1 && last.w + extra <= cols){ last.w += extra; area += extra; }
-    }
-    for(k = 0; k < spans.length; k++){ if(area % cols && spans[k].w === 1 && spans[k].h === 1 && cols > 1){ spans[k].w++; area++; } }
-    var rows = Math.ceil(area / cols), grid = [], used = [], out = [], budget = 20000, n;
-    for(n = 0; n < rows * cols; n++) grid.push(false);
-    for(n = 0; n < items.length; n++) used.push(false);
-    function fits(w, h, r, c){ if(c + w > cols || r + h > rows) return false; for(var y = r; y < r + h; y++) for(var x = c; x < c + w; x++) if(grid[y * cols + x]) return false; return true; }
-    function mark(w, h, r, c, v){ for(var y = r; y < r + h; y++) for(var x = c; x < c + w; x++) grid[y * cols + x] = v; }
-    function place(count){
-      if(count === items.length) return grid.every(Boolean);
-      if(--budget < 0) return false;
-      var i = grid.indexOf(false); if(i < 0) return false;
-      var r = Math.floor(i / cols), c = i % cols, tried = {};
-      for(var k = 0; k < items.length; k++){
-        if(used[k]) continue;
-        var w = spans[k].w, h = spans[k].h, shape = w + "x" + h;
-        if(tried[shape] || !fits(w, h, r, c)) continue;
-        tried[shape] = true; used[k] = true; mark(w, h, r, c, true);
-        out.push({ id:items[k], col:c, row:r, w:w, h:h });
-        if(place(count + 1)) return true;
-        out.pop(); mark(w, h, r, c, false); used[k] = false;
-      }
-      return false;
-    }
-    return place(0) ? out : null;
+    return pack(items);
   }
   function pack(items){
     var out = [], row = 0, index = 0;
     while(index < items.length){
       var band = [], col = 0;
       while(index < items.length){
-        var sp = spanOf(items[index]); if(col + sp.w > cols) break;
+        var sp = spanAt(index); if(col + sp.w > cols) break;
         band.push({ id:items[index], col:col, row:row, w:sp.w, h:sp.h }); col += sp.w; index++;
       }
       var height = 1; band.forEach(function(p){ if(p.h > height) height = p.h; });
@@ -1603,11 +1556,11 @@ h2{font-weight:700;letter-spacing:-.015em}
       '<div class="wg__name"></div><div class="wg__n"></div><div class="wg__bar"><i></i></div><div class="wg__share"></div><div class="wg__all"></div></div>';
     var card = el.firstChild; card.style.setProperty("--t", (t.count / max).toFixed(3)); card.style.setProperty("--w", t.share + "%");
     card.querySelector(".wg__seg").textContent = t.sideShort;
-    card.querySelector(".wg__rank").textContent = t.all ? BENTO.tail : BENTO.rank.replace("{rank}", t.rank).replace("{n}", t.n);
+    card.querySelector(".wg__rank").textContent = t.all ? BOARD_COPY.tail : BOARD_COPY.rank.replace("{rank}", t.rank).replace("{n}", t.n);
     card.querySelector(".wg__pin").textContent = STRIP.pinned;
     card.querySelector(".wg__name").textContent = t.name; card.querySelector(".wg__n").textContent = fmt(t.count);
-    card.querySelector(".wg__share").textContent = BENTO.share.replace("{share}", t.share).replace("{book}", t.sideName);
-    card.querySelector(".wg__all").textContent = BENTO.all.replace("{share}", t.shareAll);
+    card.querySelector(".wg__share").textContent = BOARD_COPY.share.replace("{share}", t.share).replace("{book}", t.sideName);
+    card.querySelector(".wg__all").textContent = BOARD_COPY.all.replace("{share}", t.shareAll);
     els[i] = el; board.appendChild(el);
   });
   if(reduced) board.classList.add("static");
@@ -1615,8 +1568,8 @@ h2{font-weight:700;letter-spacing:-.015em}
   function measure(){
     var w = board.getBoundingClientRect().width; if(w < 1) return;
     var cs = getComputedStyle(board); rowH = parseFloat(cs.getPropertyValue("--rowh")) || 150; gap = parseFloat(cs.getPropertyValue("--gap")) || 12;
-    cols = Math.max(2, Math.min(4, Math.floor(w / 140))); /* 4 per board on desktop so a 2x2 plus 2x1 mix tiles exactly; 3 cannot */
-    if(isPicker) cols = w < 600 ? 1 : 4;
+    cols = Math.max(2, Math.min(4, Math.floor(w / 140)));
+    if(isPicker) cols = w < 600 ? 1 : Math.max(1, Math.min(4, initial.length - 1));
     unit = (w - gap * (cols - 1)) / cols;
   }
   var drag = null;
@@ -1632,7 +1585,7 @@ h2{font-weight:700;letter-spacing:-.015em}
     });
     board.style.height = (rows * (rowH + gap) - gap) + "px";
     board.dirty = !sameOrder(order, initial);
-    if(!isPicker) document.getElementById("bentoReset").hidden = !boards.some(function(b){ return b.dirty; });
+    if(!isPicker) document.getElementById("bookReset").hidden = !boards.some(function(b){ return b.dirty; });
   }
   measure(); render();
   var rsz = 0; window.addEventListener("resize", function(){ clearTimeout(rsz); rsz = setTimeout(function(){ measure(); render(); }, 120); });
@@ -1735,12 +1688,12 @@ h2{font-weight:700;letter-spacing:-.015em}
   }
   }
 {{#picker}}  var pickerBoard = document.querySelector('.picker__board');
-  bento(pickerBoard);
+  rankedBoard(pickerBoard);
   document.getElementById('pickerReset').addEventListener('click',function(){ pickerBoard.reset(); });
 {{/picker}}
 {{#compare}}  var boards = Array.prototype.slice.call(document.querySelectorAll(".board:not(.picker__board)"));
-  document.getElementById("bentoHint").textContent = reduced ? BENTO.hintStatic : BENTO.hint;
-  document.getElementById("bentoReset").addEventListener("click", function(){ boards.forEach(function(b){ b.reset(); }); });
+  document.getElementById("bookHint").textContent = reduced ? BOARD_COPY.hintStatic : BOARD_COPY.hint;
+  document.getElementById("bookReset").addEventListener("click", function(){ boards.forEach(function(b){ b.reset(); }); });
 
   /* pin and compare */
   var strip = document.getElementById("strip");
@@ -1787,7 +1740,7 @@ h2{font-weight:700;letter-spacing:-.015em}
   (function(){
     var m = /[?&]hl=([^&]+)/.exec(location.search), key = m ? decodeURIComponent(m[1]).toLowerCase() : "";
     TILES.forEach(function(t, i){ if(key && !t.all && t.name.toLowerCase().split(" ")[0] === key){ pinned = i; } });
-    boards.forEach(bento); paintPins(); idle();
+    boards.forEach(rankedBoard); paintPins(); idle();
   })();
 
 {{/compare}}{{/bento}}

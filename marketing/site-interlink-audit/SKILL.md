@@ -5,6 +5,8 @@ description: Use when auditing a site's internal linking and link gaps, or recon
 
 # Site Interlink Audit
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Point it at any domain. It produces a client-ready report of what exists, what is
 stranded, which entities the site has pages for, and a ranked list of link edits.
 

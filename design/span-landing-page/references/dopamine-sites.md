@@ -32,7 +32,7 @@ playful brand toy for any Champions brand.
 - MetricFox, endless runner: the terrain is a line chart drawing itself, and the score
   card redraws the run as a chart.
 - Champions Club, slot machine: three reels (place, ride, company), heavy pull lever,
-  gold jackpot confetti, result becomes a postcard. No prices, offers or availability
+  a solid gold stamp lands on a jackpot, result becomes a postcard. No prices, offers or availability
   claims anywhere.
 
 The metonym matters: when a brand has a family (Champions Club with Ranch and Yacht),

@@ -1,9 +1,9 @@
 Chunked as `references/` and `scripts/` files. Load only what the current task needs.
 
 Chunk index:
-- `references/connector-preflight.md` — Locate generation and meeting tools by capability, and decide preflight before intake.
-- `references/creative-generation.md` — Model choice, low-resolution-first video, cost preflight, reference media, brand accuracy, concurrency, motion QA.
-- `references/provocation-patterns.md` — The provocation structure, patterns that work, and the failure modes that deflate it.
+- `references/connector-preflight.md`: Locate generation and meeting tools by capability, and decide preflight before intake.
+- `references/creative-generation.md`: Model choice, low-resolution-first video, cost preflight, reference media, brand accuracy, concurrency, motion QA.
+- `references/provocation-patterns.md`: The provocation structure, patterns that work, and the failure modes that deflate it.
 
 Script: `scripts/build_creative_deck.py` builds the visual HTML version of the playbook.
 

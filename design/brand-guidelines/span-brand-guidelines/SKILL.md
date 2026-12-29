@@ -7,6 +7,8 @@ description: Brand guidelines and design system for SPAN Global Services, a B2B 
 
 Brand guidelines for SPAN Global Services, enabling creation of on-brand content, pages and internal tools. Read "Which dialect" first: SPAN has two page looks, and picking the wrong one is the most common mistake.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Brand Overview
 
 **Company:** SPAN Global Services (trading names: SPAN, SGS, Span Global)

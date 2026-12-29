@@ -25,7 +25,7 @@ async def main():
         has = lambda s: J(f"!!document.querySelector('{s}')")
         view = lambda s: J(f"document.querySelector('{s}').scrollIntoView({{block:'center'}})")
         sel = lambda: J("[...document.querySelectorAll('.ep-card.sel h3')].map(h=>h.textContent)")
-        order = lambda: J("[...document.querySelectorAll('#bento .btile')].map(t=>t.dataset.id)")
+        order = lambda: J("[...document.querySelectorAll('#rank .btile')].map(t=>t.dataset.id)")
         note = lambda: pg.inner_text('#back')
         done = []
 
@@ -70,16 +70,16 @@ async def main():
             assert await J("document.querySelectorAll('#lessons article').length") == len(C["lessons"]); done.append(f'lessons({len(C["lessons"])})')
 
         o0 = None
-        if await has('#bento'):  # keyboard swap keeps focus on the handle; mouse drag swaps; one tile per slot
-            await view('#bento'); await pg.wait_for_timeout(500); o0 = await order(); assert len(o0) >= 4, 'the bento needs at least four tiles'
-            await pg.focus('#bento .bslot:nth-child(1) .grip'); await pg.keyboard.press('ArrowRight'); o1 = await order()
+        if await has('#rank'):  # keyboard swap keeps focus on the handle; mouse drag swaps; one tile per slot
+            await view('#rank'); await pg.wait_for_timeout(500); o0 = await order(); assert len(o0) >= 4, 'the ranked board needs at least four tiles'
+            await pg.focus('#rank .bslot:nth-child(1) .grip'); await pg.keyboard.press('ArrowRight'); o1 = await order()
             assert o1[:2] == [o0[1], o0[0]] and o1[2:] == o0[2:], (o0, o1); assert await J("document.activeElement.closest('.btile').dataset.id") == o0[0]
-            box = lambda n: J(f"(()=>{{var r=document.querySelector('#bento .bslot:nth-child({n})').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})()")
+            box = lambda n: J(f"(()=>{{var r=document.querySelector('#rank .bslot:nth-child({n})').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})()")
             a, c = await box(4), await box(1)
             await pg.mouse.move(a[0], a[1] + 20); await pg.mouse.down(); await pg.mouse.move(a[0] - 40, a[1] - 10, steps=4); await pg.mouse.move(c[0], c[1], steps=12); await pg.mouse.up(); await pg.wait_for_timeout(450)
             o2 = await order(); assert o2[0] == o1[3] and o2[3] == o1[0] and sorted(o2) == sorted(o0), (o1, o2)
-            assert await J("[...document.querySelectorAll('#bento .bslot')].every(s=>s.querySelectorAll('.btile').length===1) && !document.querySelector('.btile.drag,.bslot.home')")
-            assert 'Where to show up first: 1.' in await note(); done.append('bento')
+            assert await J("[...document.querySelectorAll('#rank .bslot')].every(s=>s.querySelectorAll('.btile').length===1) && !document.querySelector('.btile.drag,.bslot.home')")
+            assert 'Where to show up first: 1.' in await note(); done.append('ranked board')
 
         tiers = await has('#tierrg')
         await pg.check('#ticks li:nth-child(1) input')
@@ -92,7 +92,7 @@ async def main():
         if await has('#cards'):
             assert sorted(await sel()) == sorted(expect_sel)
         if o0:
-            assert await order() == o2; await pg.click('#bento-reset'); await pg.wait_for_timeout(400); assert await order() == o0 and 'order not changed' in await note()
+            assert await order() == o2; await pg.click('#rank-reset'); await pg.wait_for_timeout(400); assert await order() == o0 and 'order not changed' in await note()
         done.append('note, copy, reload')
 
         pg2 = await (await b.new_context(viewport={'width': 1440, 'height': 900})).new_page(); await pg2.goto(PAGE, wait_until='networkidle'); await pg2.wait_for_timeout(600)

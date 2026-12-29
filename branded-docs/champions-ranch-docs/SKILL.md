@@ -5,6 +5,8 @@ description: Create polished, on-brand Champions Ranch documents as print-ready 
 
 # Champions Ranch Documents
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. The one exception is Ranch cream, which is an approved Ranch brand colour.
+
 Build warm, premium, print-ready Champions Ranch documents: corporate stay and
 offsite proposals, retreat and package quotes, one-pagers, itineraries, and rate
 cards. The output is a multi-page A4 PDF in the Ranch editorial style: green

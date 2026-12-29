@@ -5,6 +5,8 @@ description: "Create SPAN Google Display ad creatives (responsive display images
 
 # SPAN Display Ad Creatives
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Turns a campaign brief (keyword plan, landing page notes, audience) into a full set of Google Display creatives for SPAN Global Services: concepts, copy, responsive display ad (RDA) images and exact-pixel uploaded banners in every standard horizontal and vertical size.
 
 Always load `span-brand-guidelines` first. Run `no-ai-slop` on all copy before delivery. Never use em dashes or en dashes anywhere (copy, file names, captions, replies).

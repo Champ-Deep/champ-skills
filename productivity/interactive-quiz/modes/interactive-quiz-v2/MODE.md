@@ -2,6 +2,8 @@
 
 # Interactive Quiz V2, Extended Pattern Library
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 This extends the base `interactive-quiz` skill with 8 new interaction patterns. The base
 skill covers selection, input, quantitative, and binary patterns. This extension adds
 **relational**, **spatial**, and **nuanced input** patterns.
@@ -57,11 +59,11 @@ animation. Reordering is supported, drag a card out to return it to the pool.
   <div class="tl-slot" data-slot="5"><span class="tl-num">5</span></div>
 </div>
 <div class="tl-pool" id="timelinePool">
-  <div class="tl-card" draggable="true" data-value="check-inbox">📥 Check inbox</div>
-  <div class="tl-card" draggable="true" data-value="scan-graph">🕸️ Scan graph</div>
-  <div class="tl-card" draggable="true" data-value="daily-note">📝 Open daily note</div>
-  <div class="tl-card" draggable="true" data-value="review-efforts">🎯 Review efforts</div>
-  <div class="tl-card" draggable="true" data-value="triage-email">📧 Triage email</div>
+  <div class="tl-card" draggable="true" data-value="check-inbox">Check inbox</div>
+  <div class="tl-card" draggable="true" data-value="scan-graph">Scan graph</div>
+  <div class="tl-card" draggable="true" data-value="daily-note">Open daily note</div>
+  <div class="tl-card" draggable="true" data-value="review-efforts">Review efforts</div>
+  <div class="tl-card" draggable="true" data-value="triage-email">Triage email</div>
 </div>
 ```
 
@@ -108,7 +110,7 @@ to pool).
 The answer is about classification, not ranking.
 
 **Structure:** An unsorted pile of cards at the top and 2-4 labeled columns below. User
-drags cards from the pile into columns. Each column has a distinct color and emoji header.
+drags cards from the pile into columns. Each column has a distinct color and a plain text header.
 Shows count per column.
 
 **Key CSS:**
@@ -184,7 +186,7 @@ Closer dots = more related. Connection lines show relationship strength.
 }
 .cn-dot {
   width:16px; height:16px; border-radius:50%; background:var(--accent);
-  box-shadow:0 0 12px var(--accent-glow); transition:all 0.2s;
+  box-shadow:0 0 0 3px var(--accent-ring); transition:all 0.2s;
 }
 .constellation-node.selected .cn-dot {
   width:22px; height:22px; box-shadow:0 0 20px var(--accent);
@@ -192,7 +194,7 @@ Closer dots = more related. Connection lines show relationship strength.
 .cn-label { font-size:0.72rem; color:var(--text-dim); white-space:nowrap; }
 ```
 
-**Key JS:** Track node positions with mouse/touch drag. First tap selects a node (glow
+**Key JS:** Track node positions with mouse/touch drag. First tap selects a node (ring
 effect), second tap on a different node draws an SVG line between them. Store connections
 as pairs: `state.connections = [['champiq','gary'], ['gary','span']]`. Use `getBoundingClientRect()`
 to compute SVG line coordinates. Redraw lines on node drag.
@@ -296,7 +298,7 @@ are each of these to you?" where you CAN feel strongly about all of them. Unlike
 sliders (which sum to 100%), these are independent.
 
 **Structure:** Floating circles arranged in a loose grid. Each starts small and grows
-on tap (4 levels: dormant → interested → important → essential). Size and glow increase
+on tap (4 levels: dormant → interested → important → essential). Size and ring width increase
 with each level. No maximum total, all can be maxed out.
 
 **Key CSS:**
@@ -322,13 +324,13 @@ with each level. No maximum total, all can be maxed out.
 }
 .spectrum-bubble[data-level="3"] .sb-circle {
   width:100px; height:100px; border-color:var(--accent);
-  background:rgba(124,58,237,0.25); box-shadow:0 0 35px var(--accent-glow);
+  background:rgba(124,58,237,0.25); box-shadow:0 0 0 3px var(--accent-ring);
 }
 .sb-label { font-size:0.72rem; color:var(--text-dim); text-align:center; max-width:80px; }
 .sb-level { font-size:0.65rem; font-family:'Space Mono',monospace; color:var(--accent); }
 ```
 
-**Key JS:** Tap to cycle through levels 0→1→2→3→0. Update bubble size/glow/label.
+**Key JS:** Tap to cycle through levels 0→1→2→3→0. Update bubble size/ring/label.
 Level names: 0=·, 1="Interested", 2="Important", 3="Essential"
 
 **State shape:** `state.bubbles = { speed: 2, aesthetics: 3, automation: 3, simplicity: 1 }`

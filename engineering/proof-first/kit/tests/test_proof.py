@@ -101,6 +101,40 @@ class CheckModeTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("0 findings", out)
 
+    def test_slop_signs_page(self):
+        """Champ's 21 signs: one page that breaks them, the same page without them."""
+        bad = """<!DOCTYPE html><html><head><style>
+:root{--paper:#FAF6EE}body{background:var(--paper)}
+.hero{background:linear-gradient(135deg,#6D08BE,#DD1286)}
+.nav{backdrop-filter:blur(12px)}
+.live-dot{width:8px;height:8px;border-radius:50%;animation:pulse 2s infinite}
+.flow path{stroke:#F26722;filter:drop-shadow(0 0 6px #F26722)}
+</style></head><body><section class="hero"><h1>Data your team will <em>actually</em> use</h1>
+<p>Move fast. No clutter, just a quiet place to work.</p><div class="mock-dashboard"><p>Pipeline</p></div></section>
+<section><span>01</span><h2>🚀 Launch</h2></section><section><span>02</span><h2>Grow</h2></section>
+<div class="bento-grid"><i data-lucide="sparkles"></i><p>Everything in one tile grid.</p></div>
+<div class="logos"><span>Acme</span></div><blockquote>"It paid for itself."<cite>Sarah, Head of Sales</cite></blockquote>
+</body></html>"""
+        got = {r for r in self.rules_in(self.write("bad.html", bad)) if r.startswith("slop-")}
+        self.assertEqual({int(r[5:7]) for r in got}, {1, 2, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20})
+        good = """<!DOCTYPE html><html><head><style>
+body{background:#fff}.hero{background:#6D08BE}.nav{background:#fff}.flow path{stroke:#F26722}
+</style></head><body><section class="hero"><h1>Data your team will use</h1>
+<p>Send us the list on Monday and get it back checked on Wednesday.</p></section>
+<section><h2>What is in a record</h2></section><section><h2>How we check it</h2></section></body></html>"""
+        self.assertEqual(self.rules_in(self.write("good.html", good)), set())
+        cfg = proof.load_config(None)
+        cfg["rules"]["slop_signs"] = False
+        self.assertFalse([f for f in proof.check_rules("bad.html", bad, None, cfg, True) if f.rule.startswith("slop-")])
+
+    def test_template_library_passes_the_gate(self):
+        root = repo_root(KIT)
+        lib = os.path.join(root or "", "design/template-library/src")
+        if not root or not os.path.isdir(lib):
+            self.skipTest("template library not in this checkout")
+        code, out = run(["check", os.path.join(lib, "kit.css"), os.path.join(lib, "kit.js"), os.path.join(lib, "pages"), "--config", os.devnull])
+        self.assertEqual(code, 0, "Pages start from these templates, so they must be clean:\n" + out)
+
     def test_folder_is_walked_and_dependencies_skipped(self):
         self.write("site/index.html", BAD_PAGE)
         self.write("site/node_modules/pkg/readme.md", "Fast %s and cheap" % EM)

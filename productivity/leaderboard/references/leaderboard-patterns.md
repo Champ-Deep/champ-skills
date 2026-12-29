@@ -43,7 +43,7 @@ Use `lb` as the project prefix. Inherits the three-tier type system from css-sta
 
   /* Semantic */
   --lb-accent:       #9333ea;
-  --lb-accent-glow:  #c084fc;
+  --lb-accent-light:  #c084fc;
   --lb-positive:     #34d399;
   --lb-warning:      #fbbf24;
   --lb-negative:     #ef4444;
@@ -51,11 +51,11 @@ Use `lb` as the project prefix. Inherits the three-tier type system from css-sta
 
   /* Podium-specific */
   --lb-gold:         #fbbf24;
-  --lb-gold-glow:    rgba(251, 191, 36, 0.15);
+  --lb-gold-tint:    #372e20;
   --lb-silver:       #94a3b8;
-  --lb-silver-glow:  rgba(148, 163, 184, 0.10);
+  --lb-silver-tint:  #21222e;
   --lb-bronze:       #d97706;
-  --lb-bronze-glow:  rgba(217, 119, 6, 0.10);
+  --lb-bronze-tint:  #281e1c;
 
   /* Typography */
   --lb-display: 'Fraunces', Georgia, serif;
@@ -120,7 +120,7 @@ tallest, #2 flanks left, #3 flanks right. On mobile, stack vertically with #1 on
   order: 2;
   min-height: 240px;
   border-color: var(--lb-gold);
-  background: linear-gradient(180deg, var(--lb-gold-glow) 0%, var(--lb-surface) 60%);
+  background: var(--lb-gold-tint);
   transform: scale(1.08);
 }
 
@@ -129,7 +129,7 @@ tallest, #2 flanks left, #3 flanks right. On mobile, stack vertically with #1 on
   order: 1;
   min-height: 200px;
   border-color: var(--lb-silver);
-  background: linear-gradient(180deg, var(--lb-silver-glow) 0%, var(--lb-surface) 60%);
+  background: var(--lb-silver-tint);
 }
 
 /* #3: Right */
@@ -137,7 +137,7 @@ tallest, #2 flanks left, #3 flanks right. On mobile, stack vertically with #1 on
   order: 3;
   min-height: 180px;
   border-color: var(--lb-bronze);
-  background: linear-gradient(180deg, var(--lb-bronze-glow) 0%, var(--lb-surface) 60%);
+  background: var(--lb-bronze-tint);
 }
 ```
 
@@ -179,7 +179,7 @@ tallest, #2 flanks left, #3 flanks right. On mobile, stack vertically with #1 on
   font-family: var(--lb-display);
   font-weight: 500;
   font-size: clamp(28px, 8vw, 48px);
-  color: var(--lb-accent-glow);
+  color: var(--lb-accent-light);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
@@ -311,7 +311,7 @@ for completeness). Optimized for scan speed: position, name, score, delta, trend
   font-family: var(--lb-mono);
   font-weight: 700;
   font-size: 14px;
-  color: var(--lb-accent-glow);
+  color: var(--lb-accent-light);
 }
 
 /* Top 3 get colored rank numbers */
@@ -584,7 +584,7 @@ Shows how many spots a person moved since last period.
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.24em;
-  color: var(--lb-accent-glow);
+  color: var(--lb-accent-light);
   display: block;
   margin-bottom: 4px;
 }
@@ -847,7 +847,7 @@ Everything else (layout, type, patterns) stays identical.
 ```css
 .lb-root.lb-brand-lakeb2b {
   --lb-accent:       #6D08BE;
-  --lb-accent-glow:  #7A76DA;
+  --lb-accent-light:  #7A76DA;
   --lb-positive:     #0095A0;
   --lb-warning:      #FFB703;
   --lb-negative:     #E8033A;
@@ -859,7 +859,7 @@ Everything else (layout, type, patterns) stays identical.
 ```css
 .lb-root.lb-brand-span {
   --lb-accent:       #1E8C68;
-  --lb-accent-glow:  #60C8A0;
+  --lb-accent-light:  #60C8A0;
   --lb-positive:     #3D9648;
   --lb-warning:      #A07818;
   --lb-negative:     #c0392b;
@@ -872,7 +872,7 @@ Everything else (layout, type, patterns) stays identical.
 ```css
 .lb-root.lb-brand-ampliz {
   --lb-accent:       #0071EB;
-  --lb-accent-glow:  #0058B8;
+  --lb-accent-light:  #0058B8;
   --lb-positive:     #15803D;
   --lb-warning:      #FE7678;
   --lb-negative:     #B91C1C;
@@ -884,7 +884,7 @@ Everything else (layout, type, patterns) stays identical.
 ```css
 .lb-root.lb-brand-champions {
   --lb-accent:       #F26722;
-  --lb-accent-glow:  #FF8544;
+  --lb-accent-light:  #FF8544;
   --lb-positive:     #15803D;
   --lb-warning:      #D94F0A;
   --lb-negative:     #B91C1C;
@@ -1208,7 +1208,7 @@ Save as a single `.html` file in the workspace folder. Provide a `computer://` l
 
 /* Focus visible for keyboard navigation */
 .lb-table tbody tr:focus-visible {
-  outline: 2px solid var(--lb-accent-glow);
+  outline: 2px solid var(--lb-accent-light);
   outline-offset: -2px;
 }
 ```

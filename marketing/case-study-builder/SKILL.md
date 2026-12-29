@@ -5,6 +5,8 @@ description: "End-to-end case study pipeline: identify which clients deserve one
 
 # Case Study Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 A case study that moves the needle is not a description of what you sold. It is proof that you
 changed something specific for someone real. The prospect reading it should see themselves in the
 client, feel the friction the client felt, and believe — with evidence — that you can do the

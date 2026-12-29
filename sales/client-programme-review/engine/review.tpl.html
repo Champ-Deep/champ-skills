@@ -3,8 +3,8 @@
 <main>
 <!--@DRAFT@-->
 <section class="hero ep-hero">
-{{STARS}}
-{{CLOUDS}}
+{{FIELD}}
+{{HORIZON}}
 <div class="wrap hero-inner">
 <h1 class="display" data-words>{{c:hero_h1}}</h1>
 <p class="eyebrow-s fade" style="--fd:700ms">{{c:hero_eyebrow}}</p>
@@ -39,7 +39,7 @@
 <div class="ep-uni-stage">
 <canvas id="uni" role="img" aria-label="{{c:uni_aria}}"></canvas>
 <div class="ep-uni-key" aria-hidden="true">{{h:uni_key}}</div>
-<p class="fine">One dot is one contact. Lit dots show volume at each stage, not which individual was contacted.</p>
+<p class="fine">One dot is one contact. Coloured dots show volume at each stage, not which individual was contacted.</p>
 </div>
 </div></div></section>
 
@@ -102,7 +102,7 @@
 <div class="ep-dpanel" data-reveal style="--d:120">
 <div class="ep-dhead"><span class="mono" id="or-pan-k">The panel</span><h3 id="or-pan-h">How each persona reacted</h3></div>
 <div class="ep-personas" id="personas" role="group" aria-label="Simulated personas"></div>
-<div class="ep-or-scale" aria-hidden="true"><span>0, ignores it</span><i></i><span>{{x:ceil}}, the panel's ceiling</span></div>
+<div class="ep-or-scale" aria-hidden="true"><span>0, ignores it</span><i style="background:#5C4E80"></i><i style="background:#856861"></i><i style="background:#AE8341"></i><i style="background:#D69D22"></i><i style="background:#FFB703"></i><span>{{x:ceil}}, the panel's ceiling</span></div>
 <div class="ep-voice" id="voice" aria-live="polite"></div>
 </div>
 </div>
@@ -193,9 +193,9 @@
 </div>
 <div class="panel gc" data-reveal style="margin-top:clamp(16px,2vw,32px)">
 <div class="panel-head"><div><span class="mono">First pass from public sources, to be validated by the study</span><h3>Where this audience already gathers</h3></div><span class="scale-note">Dates as published by organisers</span></div>
-<p class="ep-bento-how">Drag a tile, or focus its handle and use the arrow keys, to put these in the order you would show up. The study validates the first three first.</p>
-<div class="ep-bento" id="bento" role="list" aria-label="Places this audience gathers, in your order of priority"></div>
-<div class="ep-bento-foot"><p id="bento-out" aria-live="polite"></p><button type="button" class="ep-reset" id="bento-reset">Reset the order</button></div>
+<p class="ep-rank-how">Drag a tile, or focus its handle and use the arrow keys, to put these in the order you would show up. The study validates the first three first.</p>
+<div class="ep-rank" id="rank" role="list" aria-label="Places this audience gathers, in your order of priority"></div>
+<div class="ep-rank-foot"><p id="rank-out" aria-live="polite"></p><button type="button" class="ep-reset" id="rank-reset">Reset the order</button></div>
 <p class="fine">{{c:bento_sources}}</p>
 </div>
 </div></section>
@@ -254,11 +254,10 @@ try{if(!isExport)ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
 var PAIR=(ST.pair&&ST.pair.slice().sort().join()===D.sends.map(function(_,i){return i}).join())?ST.pair.slice():D.sends.map(function(_,i){return i}), repair=function(){};
 function keep(k,v){ST[k]=v;try{if(!isExport)localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){} note()}
 function note(){var el=$('#back');if(!el)return;
-  var ld=$$('.ep-card.sel h3').map(function(h){return h.textContent}), tk=$$('#ticks input').filter(function(i){return i.checked}).map(function(i){return $('b',i.parentNode).textContent}), od=$$('#bento .btile b').slice(0,3).map(function(b,i){return (i+1)+'. '+b.textContent}), tr=$('#tierrg [aria-checked=true]');
-  el.textContent=[D.note_title,$('#cards')?'Leads marked as moving: '+(ld.join('; ')||'none yet'):null,'Agreed on this page: '+(tk.join('; ')||'nothing ticked yet'),$('#bento')?'Where to show up first: '+(ST.order?od.join(', '):'order not changed'):null,tr?'Tier of interest: '+(ST.tier!=null?$('.mono',tr).textContent+', '+$('b',tr).textContent:'not chosen yet'):null,ST.pair&&$('#emrg')?'Copy paired with each send: '+ST.pair.map(function(k,i){return D.sends[i][0]+' = '+MAIL[k].k}).join('; '):null].filter(function(x){return x}).join('\n')}
+  var ld=$$('.ep-card.sel h3').map(function(h){return h.textContent}), tk=$$('#ticks input').filter(function(i){return i.checked}).map(function(i){return $('b',i.parentNode).textContent}), od=$$('#rank .btile b').slice(0,3).map(function(b,i){return (i+1)+'. '+b.textContent}), tr=$('#tierrg [aria-checked=true]');
+  el.textContent=[D.note_title,$('#cards')?'Leads marked as moving: '+(ld.join('; ')||'none yet'):null,'Agreed on this page: '+(tk.join('; ')||'nothing ticked yet'),$('#rank')?'Where to show up first: '+(ST.order?od.join(', '):'order not changed'):null,tr?'Tier of interest: '+(ST.tier!=null?$('.mono',tr).textContent+', '+$('b',tr).textContent:'not chosen yet'):null,ST.pair&&$('#emrg')?'Copy paired with each send: '+ST.pair.map(function(k,i){return D.sends[i][0]+' = '+MAIL[k].k}).join('; '):null].filter(function(x){return x}).join('\n')}
 
 /* pointer spotlight on cards */
-if(!isStatic&&matchMedia('(hover:hover)').matches){document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.gc');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});}
 
 /* ================= universe canvas ================= */
 (function(){
@@ -279,7 +278,7 @@ if(!isStatic&&matchMedia('(hover:hover)').matches){document.addEventListener('po
       if(k<U.dialled&&e2>0){col='#DD1286';rad=base*(1.7+.3*e2);al=1}
       ctx.globalAlpha=al; ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,rad,0,6.2832); ctx.fill(); }
     var e3=Math.min(1,Math.max(0,s-2)); if(e3>0){ for(var ix in leadIx){ var q=pts[ix], gx=q[0]*W, gy=q[1]*W;
-      ctx.globalAlpha=.22*e3; ctx.fillStyle='#FFB703'; ctx.beginPath(); ctx.arc(gx,gy,base*13*e3,0,6.2832); ctx.fill();
+      ctx.globalAlpha=e3; ctx.strokeStyle='#FFB703'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(gx,gy,base*9*e3,0,6.2832); ctx.stroke();
       ctx.globalAlpha=1; ctx.fillStyle='#FFB703'; ctx.strokeStyle='#1A1230'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(gx,gy,base*(2+3.6*e3),0,6.2832); ctx.fill(); ctx.stroke(); } }
     ctx.globalAlpha=1;
   }
@@ -389,9 +388,9 @@ var MAIL=C.mail;
   if(!$('#dims'))return;
   var K=C.dims;
   $('#dims').innerHTML=K.map(function(k){return '<div class="dm'+(k[1]?' kn':'')+'"><b>'+k[0]+'</b><span>'+k[2]+'</span></div>'}).join('');
-  /* drag and swap bento: vanilla port of 21st.dev Draggable Grid Dashboard (id 30238, swapy hover mode). Slots keep their size and rank, tiles swap between them. */
+  /* drag and swap ranked board: vanilla port of 21st.dev Draggable Grid Dashboard (id 30238, swapy hover mode). Slots keep their size and rank, tiles swap between them. */
   var TL=C.tiles;
-  var grid=$('#bento'), out=$('#bento-out'), byId={}, def=TL.map(function(t){return t[0]}), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var grid=$('#rank'), out=$('#rank-out'), byId={}, def=TL.map(function(t){return t[0]}), reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   TL.forEach(function(t){byId[t[0]]=t});
   var start=(ST.order&&ST.order.length===def.length&&ST.order.every(function(i){return byId[i]}))?ST.order:def;
   grid.innerHTML=start.map(function(id,i){var t=byId[id];return '<div class="bslot" role="listitem"><span class="rk tnum" aria-hidden="true">'+(i+1)+(i===0?' · start here':'')+'</span><article class="btile gc" data-id="'+id+'"><header><button type="button" class="grip"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3h2v2H5zm4 0h2v2H9zM5 7h2v2H5zm4 0h2v2H9zm-4 4h2v2H5zm4 0h2v2H9z" fill="currentColor"/></svg></button><span class="mono">'+t[1]+(t[2]?' · '+t[2]:'')+'</span></header><b>'+esc(t[3])+'</b><span class="pl">'+esc(t[4])+'</span><em>'+t[5]+'</em><a href="'+t[6]+'" target="_blank" rel="noopener">'+t[7]+'</a></article></div>'}).join('');
@@ -416,7 +415,7 @@ var MAIL=C.mail;
     document.addEventListener('pointermove',move);document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)});
   grid.addEventListener('keydown',function(e){var g=e.target.closest('.grip');if(!g)return;var t=g.closest('.btile'),i=slots.indexOf(t.parentNode),j=e.key==='ArrowLeft'||e.key==='ArrowUp'?i-1:e.key==='ArrowRight'||e.key==='ArrowDown'?i+1:e.key==='Home'?0:e.key==='End'?slots.length-1:-9;
     if(j===-9)return;e.preventDefault();if(j<0||j>=slots.length||j===i)return;var o=$('.btile',slots[j]);put(o,slots[i]);put(t,slots[j]);g.focus();done()});
-  $('#bento-reset').onclick=function(){def.forEach(function(id,i){var t=$('.btile[data-id="'+id+'"]',grid);if(t.parentNode!==slots[i])put(t,slots[i])});label();delete ST.order;keep('reset',0)};
+  $('#rank-reset').onclick=function(){def.forEach(function(id,i){var t=$('.btile[data-id="'+id+'"]',grid);if(t.parentNode!==slots[i])put(t,slots[i])});label();delete ST.order;keep('reset',0)};
   label();
 })();
 

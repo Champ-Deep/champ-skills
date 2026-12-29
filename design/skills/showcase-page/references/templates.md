@@ -5,7 +5,7 @@ Propose one at the start, in a single AskUserQuestion with the recommended templ
 ## 1. Case Study (the LakeB2B v2 set)
 
 For: one client result a prospect should see themselves in.
-Order: sticky nav, progress bar, atmospheric hero (result as the headline), three floating stat cards, client strip, split sticky challenge and approach, main visual section (two panels plus a table or map), Paddle stat band, closing line, CTA, footer.
+Order: sticky nav, progress bar, flat-field hero with a solid horizon (result as the headline), three floating stat cards, client strip, split sticky challenge and approach, main visual section (two panels plus a table or map), Paddle stat band, closing line, CTA, footer.
 Components: floating stat cards, unit chart or before and after units, stacked bar or funnel on two scales, sortable table, timeline when there is a process, callout for any client-reported line.
 Budget: 4,500 to 6,500px at 1440.
 Reference build: `Atlas/Context Docs/Lake B2B/Case Studies/v2/` in the Celsus vault.
@@ -30,14 +30,14 @@ Owner skill: `visual-report-builder` (dark editorial default) or `campaign-visua
 
 For: a partner or prospect deciding whether to work with us.
 Order: split hero with a product card, logo marquee, three proof cards, how it works (timeline), story cards, comparison table, CTA.
-Components: split hero, story cards, comparison table, CTA with glow.
+Components: split hero, story cards, comparison table, CTA with a flat colour fill on hover.
 Budget: 5,000 to 7,000px at 1440.
 Owner skill: `frontend-design-pro` landing-page mode.
 
 ## 5. Event Recap
 
 For: attendees, sponsors and the team after an event.
-Order: atmospheric hero with the event name and one result, stat band (attendees, sessions, meetings), photo or quote strip, sessions timeline, sponsor marquee, what's next CTA.
+Order: flat-field hero with the event name and one result, stat band (attendees, sessions, meetings), photo or quote strip, sessions timeline, sponsor marquee, what's next CTA.
 Components: Paddle stat band, timeline, quote callouts (verbatim only), logo marquee.
 Budget: 4,000 to 6,000px at 1440.
 Owner skill: `showcase-page`.
@@ -60,11 +60,11 @@ Owner skill: `showcase-page`.
 ## Neutral theme (no brand named)
 
 ```css
-:root{--paper:#FBFAF7;--sand:#EFECE6;--ink:#17161A;--ink-2:#45434B;--mute:#85828C;
---purple:#3B4BD8;--red:#D9480F;--gold:#E8B400;--magenta:#8B5CF6;--teal:#0F8B8D;--lavender:#8E94F2;
---brand-grad:linear-gradient(100deg,#3B4BD8,#8B5CF6 50%,#D9480F)}
+:root{--paper:#FFFFFF;--sand:#F4F4F5;--ink:#17161A;--ink-2:#45434B;--mute:#6B6874;
+--purple:#3B4BD8;--red:#D9480F;--gold:#E8B400;--magenta:#0F8B8D;--teal:#0F8B8D;--lavender:#8E94F2;
+--brand-fill:#3B4BD8;--tint:#E0E3FA}
 ```
-Fonts: Fraunces display, Inter Tight body, IBM Plex Mono labels. Hero gradient stops shift to ink blue and amber.
+Fonts: Fraunces display, Inter Tight body, IBM Plex Mono labels. The hero is a flat ink blue field with a solid blue horizon and an amber line. No gradients.
 
 ## Brand locks
 

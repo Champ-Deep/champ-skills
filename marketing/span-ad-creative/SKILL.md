@@ -5,6 +5,8 @@ description: Use when SPAN needs campaign ad concepts or ad creative.
 
 # SPAN ad creative
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Concept to approval pipeline for SPAN Global Services campaign creative: seasonal offers, LinkedIn ads, website banners, display units. Load `span-brand-guidelines` first (palette, dialect, voice, people), `higgsfield-generate` for renders, `visual-verify` for the closing gate. For a broad multi format kit also read `viz-kit/references/campaign-creative.md`.
 
 ## 1. Offer before art

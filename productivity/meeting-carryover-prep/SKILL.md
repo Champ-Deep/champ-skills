@@ -12,6 +12,8 @@ metadata:
 
 # Meeting carry-over prep
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Recurring meetings (a venture's weekly, a club or team review, a leadership forum) lose items between sessions: an ask in a mail nobody answered, a commitment from a strategy session, a deadline someone mentioned in passing. Champ's ask for these preps is plain: **nothing dropped from earlier meetings and strategy sessions.**
 
 ## When to use

@@ -10,6 +10,8 @@ When a sales or BD rep needs a pitch document rather than a meeting brief (the a
 
 # Meeting Prep, SPIN-Driven, Client-First Preparation
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 > "Nobody ever lost a deal because they were too prepared. They lost it because
 > they showed up talking about themselves instead of the client's problems."
 

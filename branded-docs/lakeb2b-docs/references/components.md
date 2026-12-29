@@ -2,7 +2,7 @@
 
 Copy-paste HTML blocks for assembling [[Lake B2B|LakeB2B]] documents. The full stylesheet
 lives in the `<head>` of `assets/document_template.html`. Start from that
-template (it carries the CSS, the gradient cover, and the footer), then keep,
+template (it carries the CSS, the flat purple cover, and the footer), then keep,
 drop, or duplicate the body blocks below.
 
 ## How rendering works
@@ -31,7 +31,7 @@ on-brand default. Process flow and single-row chip strips (no wrap) work fine.
 
 ## Cover (tokenized)
 
-Keep the `<svg class="cover-bg">` network motif from the template. Snapshot rule:
+Keep the `<svg class="cover-bg">` drawn lake from the template. Snapshot rule:
 only show fields you have. Document, Verticals, and Prepared by are always safe.
 Add client name, contact, and date only when known. Never ship a visible
 `[bracket]` or empty `{{TOKEN}}`.
@@ -41,7 +41,7 @@ Add client name, contact, and date only when known. Never ship a visible
   <!-- keep <svg class="cover-bg"> ... </svg> from the template -->
   <div class="cover-inner">
     <div class="brandrow">
-      <!-- keep the <img class="brandlogo"> from the template: the real reversed logo file, never a redrawn mark or typed wordmark -->
+      <!-- keep the <img class="brandlogo"> from the template: the real all-white logo file, never a redrawn mark or typed wordmark -->
     </div>
     <div class="cover-eyebrow">{{EYEBROW}}</div>
     <h1 class="cover-h1">{{HEAD}} <span class="grad">{{HEAD_ACCENT}}</span></h1>
@@ -62,7 +62,7 @@ Add client name, contact, and date only when known. Never ship a visible
 ```
 
 Accent color on the cover headline span (`.grad`) is solid gold for contrast on
-the dark gradient. In section headings, `.grad` is solid magenta.
+the purple. In section headings, `.grad` is solid magenta.
 
 ## Section header
 
@@ -93,7 +93,7 @@ the dark gradient. In section headings, `.grad` is solid magenta.
 ## Vertical cards (color-coded, full width)
 
 Classes: `v-sales` (purple), `v-mar` (magenta), `v-rec` (teal), `v-growth`
-(orange to red).
+(red with an orange top line).
 
 ```html
 <div class="vgrid">
@@ -108,9 +108,9 @@ Classes: `v-sales` (purple), `v-mar` (magenta), `v-rec` (teal), `v-growth`
 
 ```html
 <div class="flow">
-  <div class="fstep"><div class="fi">01 · Source</div><div class="ft">Deep data reservoirs</div></div>
+  <div class="fstep"><div class="fi">Step 1 · Source</div><div class="ft">Deep data reservoirs</div></div>
   <div class="farrow">&rarr;</div>
-  <div class="fstep"><div class="fi">02 · Refine</div><div class="ft">Intelligence</div></div>
+  <div class="fstep"><div class="fi">Step 2 · Refine</div><div class="ft">Intelligence</div></div>
 </div>
 ```
 
@@ -125,7 +125,7 @@ Classes: `v-sales` (purple), `v-mar` (magenta), `v-rec` (teal), `v-growth`
 ## Engagement table, or pricing table with totals
 
 Use plain rows for engagement models. For a proposal with money, add `subtot` and
-`grand` rows (the grand row renders as a gradient band, the amount in gold). Add a
+`grand` rows (the grand row renders as a flat purple band, the amount in gold). Add a
 right-aligned `amt` cell for figures.
 
 ```html
@@ -173,5 +173,5 @@ shown on their own line, the total equals sub-total plus those lines.
 
 ## Motif SVGs
 
-For the cover background gradient and curved-line / network motif, copy the
+For the cover background and the drawn lake, copy the
 `<svg class="cover-bg">` block from `assets/document_template.html`.

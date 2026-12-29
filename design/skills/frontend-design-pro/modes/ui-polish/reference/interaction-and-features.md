@@ -19,7 +19,7 @@ Make the modal good:
 - **Lead with the one required field.** For a link tool, that is the destination URL. Everything else is optional and should look optional.
 - **Collapse advanced options by default.** Custom slug, tags, UTM parameters, expiry, password, device targeting: all of it lives behind a "Advanced options" disclosure that is closed on open. This is progressive disclosure. The common path is two clicks, the power path is one more.
 - **Show the result inline.** As the user fills the form, preview the short link or the outcome live so the modal feels responsive.
-- **Primary action is unmistakable.** One clear "Create" button, a quiet "Cancel," and keyboard support (Enter to submit, Escape to close).
+- **Primary action is unmistakable.** One clear "Create" button, a plain "Cancel," and keyboard support (Enter to submit, Escape to close).
 - **Do not trap the user.** Click-outside and Escape both close it. Focus moves into the first field on open and returns to the trigger on close.
 
 A creation modal with a clean primary field and a collapsed advanced section is in `assets/snippets.html`.

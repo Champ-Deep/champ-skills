@@ -5,6 +5,8 @@ description: "Make ASCII, block-letter and braille art (figlet logos, animated b
 
 # Text Art and Easter Eggs
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. Text art drawn from a real picture or a font passes. Random characters, dots or static do not.
+
 Fun that survives as plain text: a block-letter logo at the top of robots.txt the way Nike puts one in theirs, a galloping animal drawn in braille dots, a hello in the browser console, a comment for people who view source, and a small egg on the page that sets it all off. Done well, it is the detail people screenshot and share.
 
 ## The pieces

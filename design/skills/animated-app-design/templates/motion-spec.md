@@ -1,5 +1,7 @@
 # Motion Spec: [App name]
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Personality: [Calm / Energetic / Precise]
 Base durations: fast 120ms, normal 250ms, slow 400ms
 Easings: enter `cubic-bezier(0.16, 1, 0.3, 1)`, exit `cubic-bezier(0.7, 0, 0.84, 0)`, move `cubic-bezier(0.65, 0, 0.35, 1)`, spring `stiffness 400, damping 30, mass 1`
@@ -48,14 +50,15 @@ Reduced motion: feedback layer stays (opacity only), everything else off
 | Home | header, stat cards, list | top to bottom | 40ms | translateY 16px to 0, opacity 0 to 1 | cap at 8 list items |
 | Stats | numbers | together | 0 | count up 600ms ease-out | start from 0 |
 | Chart | line or bars | left to right | 0 | stroke draw or clip-path 500ms | once per mount |
-| Success | check mark, confetti, copy | check, confetti, copy | 150ms | scale spring, particle burst, fade up | confetti removed under reduced motion |
+| Success | check mark, copy | check, then copy | 150ms | stroke draw, fade up | check shown complete under reduced motion |
 
 ## Ambient layer
 
 | Screen | Element | Motion | Period | Amplitude | Pauses when |
 |---|---|---|---|---|---|
-| Home | hero gradient | hue drift | 12s | 10deg hue | tab hidden |
-| Card | glow | breathe opacity | 4s | 0.6 to 0.8 | tab hidden |
+| Home | hero illustration | slow drift | 12s | 6px | tab hidden |
+
+No pulsing dots, breathing glows or drifting gradients. If nothing on the screen needs to move at rest, leave this layer empty.
 
 ## Sensor layer (Pass 3)
 
@@ -71,7 +74,7 @@ Reduced motion: feedback layer stays (opacity only), everything else off
 
 | Layer | Depth | Direction |
 |---|---|---|
-| Background gradient | 0.0 | against tilt |
+| Background colour or photo | 0.0 | against tilt |
 | Mid illustration | 0.4 | against tilt |
 | Card | 0.7 | with tilt |
 | Card content | 1.0 | with tilt |

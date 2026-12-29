@@ -1,7 +1,7 @@
 <!--{"title":"Template library","brand":"cg","noswitch":true,"desc":"Gallery of page templates for Champions Group skills, batch 3 with eight switchable heroes per page, plus batch 1 options for Champions Group skills: counterparty meeting prep, team showcase slides, client results readout, partner pitch and decision one-pager, two options each. Live previews of every page, the 21st.dev components used, and a picker that builds a copyable list of choices.","idea":"a designer's contact sheet with a grease pencil for picks","picture":"two live page previews side by side for each template","voice":"a studio presenting options to the client"}-->
 <style>
+.ghero.hero{padding-bottom:clamp(56px,6vw,90px)}
 .ghero{background:var(--night);color:#fff;padding:clamp(120px,11vw,160px) 0 clamp(56px,6vw,90px);position:relative;overflow:hidden}
-.ghero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:90%;background:var(--halo);opacity:.6}
 .ghero .wrap{position:relative}
 .ghero h1{font-size:clamp(40px,5.4vw,84px);max-width:16ch}
 .ghero .lead{color:rgba(255,255,255,.8);margin-top:20px}
@@ -54,10 +54,10 @@
 </style>
 <header class="nav"><div class="wrap">{{LOGO}}<span class="occ">Template library, batch 2</span><nav class="links"><a href="#prep" data-ls>Prep</a><a href="#decks" data-ls>Decks</a><a href="#results" data-ls>Results</a><a href="#partner" data-ls>Partner</a><a href="#decision" data-ls>Decision</a></nav><a class="btn btn-pri sm" href="#picks"><span class="sw"><span>Your picks</span><span>Your picks</span></span></a></div></header>
 <section class="ghero hero"><div class="wrap">
- <span class="eyebrow">Batch 3, built 11 December 2026 from your batch 2 picks</span>
- <h1 data-words>Your picks locked in, and three new heroes that tell the story.</h1>
- <p class="lead">Prep keeps Beam, the visual deck is cleaned up, and there are three new heroes: Lift (Beam when still, Stack when you scroll), Radar (a sweep that finds signals) and Confluence (many sources flowing into one). Orbit and Radar now use icons that open into cards, so no text overlaps. Every page can switch between all eight with the bar in its corner. The numbers are sample content.</p>
- <div class="facts"><span class="chip dark">3 new heroes</span><span class="chip dark">Icons that open into cards</span><span class="chip dark">8 heroes on every page</span><span class="chip dark">Visual deck cleaned up</span></div>
+ <span class="eyebrow">Redrawn 30 December 2026, from your batch 3 picks</span>
+ <h1 data-words>Your picks, redrawn without the 21 signs of AI slop.</h1>
+ <p class="lead">Every hero is now flat colour and solid line. The glow, the blur, the purple fades, the cream, the tile mosaics and the icon cards are gone. The eight heroes keep their names and their motion, and every page can switch between them with the bar in its corner. The numbers are sample content.</p>
+ <div class="facts"><span class="chip dark">8 heroes on every page</span><span class="chip dark">Flat colour, solid line</span><span class="chip dark">Icons that open into cards</span></div>
 </div></section>
 <main id="tpls"></main>
 <section class="band" id="picks"><div class="wrap">
@@ -68,11 +68,11 @@
 <section class="band sand"><div class="wrap">
  <div class="sec-head"><span class="eyebrow">Where the ideas came from</span><h2>21st.dev components behind the heroes and cards, rebuilt in our kit.</h2></div>
  <div class="srcs">
-  <a href="https://21st.dev/@automateflows/components/data-confluence-hero">Data Confluence Hero<span>Confluence hero, ported to plain canvas</span></a>
+  <a href="https://21st.dev/@automateflows/components/data-confluence-hero">Data Confluence Hero<span>Confluence hero, redrawn as a flat transit map</span></a>
   <a href="https://21st.dev/@manuarora700/components/radar-effect">Radar Effect<span>Radar hero</span></a>
   <a href="https://21st.dev/@sarmaasis/components/aurora-hero">Aurora Hero<span>Aurora hero</span></a>
-  <a href="https://21st.dev/@minhxthanh/components/background-grid-beam">Background Grid Beam<span>Beam hero grid and rays</span></a>
-  <a href="https://21st.dev/@manuarora700/components/spotlight">Aceternity Spotlight<span>Beam hero light cone</span></a>
+  <a href="https://21st.dev/@minhxthanh/components/background-grid-beam">Background Grid Beam<span>Beam hero grid</span></a>
+  <a href="https://21st.dev/@manuarora700/components/spotlight">Aceternity Spotlight<span>first idea for the Beam hero, now a solid wedge</span></a>
   <a href="https://21st.dev/@jatin-yadav05/components/radial-orbital-timeline">Radial Orbital Timeline<span>Orbit hero and deck cover</span></a>
   <a href="https://21st.dev/@scrollxui/components/hero-with-cards">Hero Section with Cards<span>Stack hero</span></a>
   <a href="https://21st.dev/@skyleen77/components/flip-card">Flip Card<span>flip cards</span></a>
@@ -85,12 +85,12 @@
 </div></section>
 <footer class="foot"><div class="wrap">{{LOGO_FOOT}}<span>Champions template kit v2, sample content throughout</span></div></footer>
 <script>
-const H=[['lift','Lift'],['radar','Radar'],['confluence','Confluence'],['beam','Beam'],['stack','Stack'],['dusk','Dusk'],['aurora','Aurora'],['orbit','Orbit']],NEW={lift:'new',radar:'new',confluence:'new',orbit:'reworked'};
+const H=[['lift','Lift'],['radar','Radar'],['confluence','Confluence'],['beam','Beam'],['stack','Stack'],['dusk','Dusk'],['aurora','Aurora'],['orbit','Orbit']],NEW={};
 const T=[
- {id:'prep',f:'p1.html',name:'Counterparty meeting prep',what:'Locked to the Beam hero you picked. Agenda rail from A, the bento brief from B on a dusk gradient band.',hero:'beam',feeds:['meeting-prep','client-call-prep','showcase-page'],chg:['Opens with Beam, your pick','Bento brief from B now sits on a dusk gradient band that carries on from the hero','Figure cards and the what each side brings cards flip to their detail','The coverage card opens into a full table']},
+ {id:'prep',f:'p1.html',name:'Counterparty meeting prep',what:'Locked to the Beam hero you picked. Agenda rail from A, then the goal at full width on a dark band.',hero:'beam',feeds:['meeting-prep','client-call-prep','showcase-page'],chg:['Opens with Beam, your pick','The brief opens with their goal at full width, then two equal cards and a plain list','Figure cards and the what each side brings cards flip to their detail','The coverage card opens into a full table']},
  {id:'decks',name:'Team showcase decks',what:'You picked the visual deck. Its slides are cleaned up so nothing overlaps.',feeds:['showcase-page','clf-meeting-prep','strategy summit decks'],decks:[{f:'d1.html',n:'Rich deck',d:'Flip cards with numbers, a team adoption grid and gauge, a release chart with pinned notes, tools that open, problems that flip to their fix, a quarter rail.'},{f:'d2.html',n:'Visual deck',d:'One large picture per slide: an orbit of teams, usage rings, a full width release curve, a treemap of hours, a before and after flow, a rising staircase plan.'}],chg:['Usage rings rebuilt: the centre figure now sits inside the rings, with room to spare','Release pins stay inside the chart on narrow screens, and their pointers still hit the right month','Cover orbit uses the polished orbit','Opening slide stays clean, inner slides get one large visual each','Slides spring in when you arrive, and the deck nudges at either end','Slide index on G or the All slides button, from A']},
- {id:'results',f:'r1.html',name:'Client results readout',what:'New Lift hero: Beam\'s light when the page is still, and Stack\'s cards that rise and spread as you scroll.',hero:'lift',feeds:['showcase-page','visual-report-builder','campaign-visualization','b2b-growth-showcase'],chg:['Lift hero merges Beam and Stack, as you asked','Dusk, Aurora and Stack stay one click away in the corner bar','Trend chart is a small card that opens into a full chart you can switch, with the monthly table','Figure cards flip to their breakdown, channel card opens to a sortable table','Scroll story with the chart that re-highlights, from B','Your morph card, rebuilt for related results']},
- {id:'partner',f:'q1.html',name:'Partner and reseller pitch',what:'New Radar hero: a sweep finds buyers in the market one signal at a time, which is what partners sell.',hero:'radar',feeds:['showcase-page','frontend-design-pro','affiliate program pages'],chg:['Radar: each blip is an icon. When the sweep finds one, a small card pops out beside it, one at a time, so nothing overlaps','Confluence is the second new option here: every partner channel flows into one pipeline','Day 1 to week 3 timeline: the line now runs behind the dots and through their centres','Reasons to partner flip to prices and terms']},
+ {id:'results',f:'r1.html',name:'Client results readout',what:'New Lift hero: a ruled field when the page is still, and Stack\'s cards that rise and spread as you scroll.',hero:'lift',feeds:['showcase-page','visual-report-builder','campaign-visualization','b2b-growth-showcase'],chg:['Lift hero merges Beam and Stack, as you asked','Dusk, Aurora and Stack stay one click away in the corner bar','The trend chart leads at full width and opens into a full chart you can switch, with the monthly table','Figure cards flip to their breakdown, channel card opens to a sortable table','Scroll story with the chart that re-highlights, from B','Your morph card, rebuilt for related results']},
+ {id:'partner',f:'q1.html',name:'Partner and reseller pitch',what:'New Radar hero: a sweep finds buyers in the market one signal at a time, which is what partners sell.',hero:'radar',feeds:['showcase-page','frontend-design-pro','affiliate program pages'],chg:['Radar: each blip is an icon. When the sweep finds one, a small card pops out beside it, one at a time, so nothing overlaps','Confluence is the second new option here: every partner channel flows into one pipeline','Day 1 to week 3 timeline: the line now runs behind the dots and through their centres','Reasons to partner are three ruled rows with their prices and terms beside them']},
  {id:'decision',f:'x1.html',name:'Decision one-pager',what:'New Confluence hero: the options, costs and deadlines flow into one decision.',hero:'confluence',feeds:['executive-one-pager'],chg:['Confluence tags name what feeds the decision','Orbit reworked: icons on tilted orbits that keep moving. Hover an icon and it stops and opens into a card','Option cards from A now re-rank live with the weights from B, and flip to show each score','Docket line and status board from B, decision age bar from A','Figure cards flip to what each number covers']}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let picks={};try{picks=JSON.parse(localStorage.getItem('tl3-picks')||'{}')}catch(e){}

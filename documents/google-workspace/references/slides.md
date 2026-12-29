@@ -82,12 +82,12 @@ Other layouts are fine if they follow the deck's design standards. When the deck
 Do not default to a dark-blue background. Pick a palette that matches the content:
 
 - **Corporate neutral:** white or light gray background, one saturated accent, generous white space. For reports and proposals.
-- **Warm editorial:** cream background with terracotta or olive accents. For case studies and narratives.
+- **Warm editorial:** white or light neutral gray background with terracotta or olive accents. For case studies and narratives.
 - **Bold startup:** near-white background with one high-contrast accent. For launches and pitches.
 - **Academic muted:** paper-white background, steel blue and muted green, serif headings. For research and teaching.
-- **Playful bright:** warm light background with several saturated accents. For events and creative work.
+- **Playful bright:** white background with several saturated accents. For events and creative work.
 
-A cream or beige background (such as #F5F5DC, #FAF0E6, #FAEBD7 or #FFF8E1) belongs only to the warm editorial look; never use one as a default. A dark background suits the title slide and section dividers.
+Never pick a cream or beige background (such as #F5F5DC, #FAF0E6, #FAEBD7 or #FFF8E1) yourself; keep one only when it is already an approved brand colour in the deck or the user asks for it. A dark background suits the title slide and section dividers.
 
 **Finished slides and rough slides.** Not every existing slide is a style reference. What makes a slide rough is unfinished formatting, not its words: text boxes left empty or added in the stock font and size rather than the deck's, a bare box standing in for a chart, fonts and colors that match nothing else in the deck. A title that is just "draft", "WIP", "TBD" or "placeholder", or a sticky note on the slide ("update numbers before Friday"), is a reason to look closer, not proof. Filler text or an unfilled placeholder on a designed template slide does not make it rough, and a title slide or divider that is meant to look different is not rough either. Take the deck's conventions from the finished slides: the ones styled deliberately, that agree with each other when there is more than one. If every slide is rough, there is no deck style to match: take fonts and colors from the master when the deck has its own rather than the default one, follow this guide for the rest, and tell the user so in one line. Rough slides are still slides to fill in or fix when asked; they are just not the style to copy.
 

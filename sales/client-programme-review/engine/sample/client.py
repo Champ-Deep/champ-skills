@@ -127,7 +127,7 @@ COPY = {
     # universe: four stages, in this order: profile, emailed, dialled, delivered
     "uni_h": f"From about {UNIVERSE['contacts']:,} contacts to {n} delivered leads.",
     "beats": [[f"{UNIVERSE['contacts']:,}", "Contacts in your profile, approximately", "Fleet and operations leaders at freight operators in the three regions, as sized at kickoff, to be refreshed."],
-              [str(UNIVERSE["emailed"]), "On the email list", f"Three sends. {emails:,} emails, {clicks} clicks."],
+              [str(UNIVERSE["emailed"]), "On the email list", f"Three sends went out, with {emails:,} emails and {clicks} clicks."],
               [str(CALLS["dials"]), "Dials in one measured week", f"{CALLS['period']}. {CALLS['connected']} calls reached the prospect. One week measured, not the whole programme."],
               [str(n), "Leads delivered", "Each one handed over with the call summary and the recording."]],
     "uni_aria": f"About {UNIVERSE['contacts']:,} dots, one per contact in the profile. {UNIVERSE['emailed']} are lit as emailed, {CALLS['dials']} as dialled in the measured week, and {n} gold dots are the delivered leads.",

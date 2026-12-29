@@ -4,6 +4,8 @@ description: >-
   Unified B2B growth showcase generator (v3). From a prospect's website or domain, produces personalized sales assets: (A) 12 standalone premium images, (B) a '10 Ways [Client] Can Use B2B Data' PPTX deck, (C) both, or (D) meeting mode: 12 client-specific 16:9 visuals tied to a named meeting with a live showing order, for LakeB2B, CIPL, Ampliz or Champions Infratech. Optional autoplay HTML walkthrough. MANDATORY TRIGGER for: growth opportunity report, prospect showcase, '10 ways' deck, '12 visuals', '12 images', growth visuals for a meeting, B2B data activation proposal, personalized data pitch, client website to growth visuals, or showing a client what their campaigns could look like before they buy, even with only a company name or URL. Ask which brand if unclear. Replaces b2b-visuals, b2b-visuals-to-deck, client-to-12-growth-visuals, vk-b2b-visuals and meeting-growth-visuals.
 ---
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Mode D: meeting visuals (absorbed from meeting-growth-visuals)
 
 When the user names a specific meeting, or wants standalone images to walk through live rather than a deck, run Mode D: read `modes/meeting-growth-visuals/MODE.md` and follow it end to end. It adds the meeting context step and the live showing order on top of the Mode A image pipeline below. Everything else in this file (preflight, research, freshness rules, design guardrails) still applies.

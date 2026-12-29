@@ -5,6 +5,8 @@ description: Build a landing page or hero from one finished reference, real medi
 
 # Reference-first landing
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 AI pages look average when they start from a vague idea and no real media. This skill starts from one finished reference, makes it the brand's own, builds it, looks at the screenshot once and fixes what matters. The method comes from the MotionSites web builder skill (MIT). The house rules, templates and routing are Champ's.
 
 ## Where it sits
@@ -15,7 +17,7 @@ Start at `design-director`. Use this skill for the build itself when the ask is 
 |---|---|
 | Audit a live microsite, its pages and its buyer first | `site-intake`, then `refresh-site` |
 | Plan the visitor journey and scroll scenes | `scroll-craft` |
-| MicroKit micro-interactions and the glow opening | `scroll-journey-kit` |
+| MicroKit micro-interactions and scroll scenes (without its glow opening) | `scroll-journey-kit` |
 | A bespoke 3D or interactive object as the opening | `signature-hero` |
 | Copy | `vinh-copywriting` for scripts, `no-ai-slop` as the last gate on everything |
 | Full release gate before a page ships | `visual-verify` |
@@ -30,13 +32,14 @@ This skill adds three things to those: the reference-first habit, the recipe lib
    - Copy: new, short and specific. Every figure and claim comes from the live site or the client. Mark anything you could not verify.
    - Palette and type: the brand's own tokens. One accent, one or two families.
    - Media, in this order: the brand's own assets, generated assets, code as the media. See `references/assets.md`.
-   - Signature: one memorable move tied to what the page sells. Choose it with `references/techniques/INDEX.md`: one signature, two to four quiet supports, at most one heavy technique.
+   - Signature: one memorable move tied to what the page sells. Choose it with `references/techniques/INDEX.md`: one signature, two to four small supports, at most one heavy technique.
 4. **Build.** One self-contained `index.html` unless there is a project to build inside. Fonts and images inlined so it opens anywhere and passes the artifact content policy. First CSS rule sets the page background. Semantic HTML, focus states, reduced motion respected.
 5. **Look once, fix what matters.** Run `python scripts/shoot.py index.html shots/`, open the desktop and mobile shots, score them against `references/review.md`. Fix every blocking problem, then the two weakest scores, shoot once more. One round is normal. If you could not take screenshots, say so.
 6. **Deliver.** The page as an artifact plus the .html download, a before versus after picture, a short motion clip, and one line on the reference used. File them in Drive under Shared context, 02_Efforts, Microsite mockups, and add a row to its index.
 
 ## House rules that override the recipes
 
+- The 21 signs come first. Many recipes were written for frosted glass, grain, glow, italic accent words and shader backdrops. Use the solid version each recipe now names, and skip the recipes marked "Do not use".
 - Full width layouts. No narrow centered column on wide screens.
 - CTA buttons are rectangular and medium weight, never pills, never bold. Give each button role a different hover move.
 - No short rule before an eyebrow. No section sign. No long dashes anywhere, in copy or code comments.

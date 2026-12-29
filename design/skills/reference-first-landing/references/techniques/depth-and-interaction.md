@@ -1,5 +1,7 @@
 # Depth & interaction
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Pointer-driven depth, cursor effects and interactive showcases.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens (paste once):
@@ -17,7 +19,7 @@ Pointer effects run only on `(hover: hover) and (pointer: fine)` with motion all
 
 ## 1. Depth carousel with role slots and background-colour crossfade
 
-**What / when:** A product or character carousel built from depth rather than sliding. One item is huge and sharp in the centre; two are small and slightly blurred to the sides; the rest are tiny and more blurred at the back. Navigating rotates items through these *roles*, and the page background crossfades to the active item's colour. For collectibles, colourways and character line-ups (3 to 6 items). Pairs with a ghost word behind the subject (type-and-text-motion.md, technique 11) and grain.
+**What / when:** A product or character carousel built from depth rather than sliding. One item is huge and sharp in the centre; two are small and slightly blurred to the sides; the rest are tiny and more blurred at the back. Navigating rotates items through these *roles*, and the page background crossfades to the active item's colour. For collectibles, colourways and character line-ups (3 to 6 items). Pairs with a ghost word behind the subject (type-and-text-motion.md, technique 11).
 
 **Premium parameters**
 - One shared transition on every animated property: **650 ms** `cubic-bezier(.4,0,.2,1)`, which also drives the background colour.
@@ -182,7 +184,7 @@ document.querySelectorAll('.magnet').forEach((el) => magnet(el, { padding: +el.d
 
 ## 4. Cursor-following spotlight reveal mask
 
-**What / when:** Two aligned full-bleed images (surface vs cross-section, day vs night, sketch vs render); a soft glowing circle trailing the cursor reveals the second one. A signature "discovery" interaction for explanatory heroes.
+**What / when:** Two aligned full-bleed images (surface vs cross-section, day vs night, sketch vs render); a soft-edged circle trailing the cursor reveals the second one. A signature "discovery" interaction for explanatory heroes.
 
 **Premium parameters**
 - Radius **260 px**; cursor smoothing **lerp 0.1** per rAF (the trailing lag is what makes it feel physical).
@@ -254,7 +256,7 @@ document.querySelectorAll('.magnet').forEach((el) => magnet(el, { padding: +el.d
 
 **What / when:** Moving the mouse over a big CTA block spawns thumbnails of your work at the cursor, each slightly rotated, fading and shrinking away: a playful "portfolio spray" behind a "Let's work together" heading.
 
-**Premium parameters:** spawn at most every **80 ms**; random rotation **−10°…+10°**; life **1000 ms**, fading to `opacity 0, scale(.6)`; thumbs ~200 to 240 px, radius 12 px, soft shadow; a huge calm container (`padding 12rem 0`, radius 40 px, subtle shadow), heading 48 → 80 px. Off on touch and for reduced motion.
+**Premium parameters:** spawn at most every **80 ms**; rotation taken in turn from a hand-set list (**−8°, 5°, −3°, 9°**); life **1000 ms**, fading to `opacity 0, scale(.6)`; thumbs ~200 to 240 px, radius 12 px, soft shadow; a huge calm container (`padding 12rem 0`, radius 40 px, subtle shadow), heading 48 → 80 px. Off on touch and for reduced motion.
 
 **Implementation**
 ```html
@@ -283,7 +285,7 @@ function imageTrail(area, srcs, { every = 80, life = 1000, size = 220 } = {}) {
     img.src = srcs[n++ % srcs.length]; img.alt = ''; img.className = 'trail-img';
     img.style.width = `${size}px`; img.style.aspectRatio = '4 / 3';
     img.style.left = `${e.clientX - r.left}px`; img.style.top = `${e.clientY - r.top}px`;
-    const rot = (Math.random() * 20 - 10).toFixed(1);
+    const rot = [-8, 5, -3, 9][n % 4];   // hand-set tilts, not random
     area.append(img);
     img.animate([
       { opacity: 1, transform: `translate(-50%,-50%) rotate(${rot}deg) scale(1)` },
@@ -359,10 +361,11 @@ Keep a visible focus style for keyboard users even when the native cursor is hid
 
 **Premium parameters**
 - Container **720×720**; ring diameters **353 / 501 / 649 / 797 px** (148 px spacing; the outer ring deliberately overflows); periods **30 / 40 / 50 / 60 s**, directions **ccw / cw / cw / ccw**.
-- Ring stroke: 1 px gradient `accent 0 → 1 @43 % → 0` via the mask-composite ring, so a bright arc travels as the ring spins.
-- Avatars 58 px (feature ones 78 to 88 px; squircles radius 20 to 24 px mixed with circles) with a coloured glow `0 0 24px <colour>`, placed by `rotate(a) translate(r) rotate(−a)`, `r = diameter/2`.
+- Ring stroke: 1 px solid hairline in one brand colour. No gradient arc and no glow (sign 20).
+- Avatars 58 px (feature ones 78 to 88 px; squircles radius 20 to 24 px mixed with circles) with a 2 px solid ring in the page colour, placed by `rotate(a) translate(r) rotate(−a)`, `r = diameter/2`.
 - Fly-in per avatar: `scale(.3) rotate(−180deg) blur(8px)` → rest, staggered **0.6 → 2.3 s**, `--ease-out-quint`; container `scale(.85 → 1)` 1.2 s at 0.3 s.
-- Centre: count-up 0 → 20 over 2 s starting at 1.2 s (type-and-text-motion.md, technique 13), display font 64 px + 16 px label.
+- Every avatar is a real, named person or partner who agreed (signs 13 and 18).
+- Centre: a true count, here 0 → 20 over 2 s starting at 1.2 s (type-and-text-motion.md, technique 13), display font 64 px + 16 px label.
 - Responsive scale `.85` ≤1280 px, `.7` ≤1024, `.5` ≤768, `.4` ≤480.
 
 **Implementation**
@@ -371,13 +374,13 @@ Keep a visible focus style for keyboard users even when the native cursor is hid
   <div class="orbits">
     <div class="orbit" data-dir="ccw" style="--d:353px;--t:30s">
       <div class="orbit__item" style="--a:270deg;--r:177px"><div class="orbit__upright">
-        <img class="orbit__pop" src="a1.jpg" alt="" style="--delay:.6s;--glow:#a068ff;border-radius:20px"></div></div>
+        <img class="orbit__pop" src="a1.jpg" alt="" style="--delay:.6s;border-radius:20px"></div></div>
     </div>
     <div class="orbit" style="--d:501px;--t:40s">
       <div class="orbit__item" style="--a:60deg;--r:251px"><div class="orbit__upright">
-        <img class="orbit__pop" src="a2.jpg" alt="" style="--delay:.8s;--glow:#ffd166"></div></div>
+        <img class="orbit__pop" src="a2.jpg" alt="" style="--delay:.8s"></div></div>
       <div class="orbit__item" style="--a:180deg;--r:251px"><div class="orbit__upright">
-        <img class="orbit__pop orbit__pop--lg" src="a3.jpg" alt="" style="--delay:1s;--glow:#ff5fa2"></div></div>
+        <img class="orbit__pop orbit__pop--lg" src="a3.jpg" alt="" style="--delay:1s"></div></div>
     </div>
     <div class="orbit" style="--d:649px;--t:50s"></div>
     <div class="orbit" data-dir="ccw" style="--d:797px;--t:60s"></div>
@@ -392,14 +395,11 @@ Keep a visible focus style for keyboard users even when the native cursor is hid
 .orbit{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);translate:-50% -50%;border-radius:50%;
   animation:orbit-spin var(--t) linear infinite}
 .orbit[data-dir="ccw"]{animation-direction:reverse}
-.orbit::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(217,161,255,0) 0%,rgba(217,161,255,1) 43%,rgba(217,161,255,0) 100%);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.orbit::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;border:1px solid var(--ring,rgba(255,255,255,.3))}
 .orbit__item{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)))}
 .orbit__upright{position:absolute;translate:-50% -50%;animation:orbit-spin var(--t) linear infinite reverse}
 .orbit[data-dir="ccw"] .orbit__upright{animation-direction:normal}
-.orbit__pop{display:block;width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 24px var(--glow);
+.orbit__pop{display:block;width:58px;height:58px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg,#0B0B0D);
   animation:orbit-pop 1s var(--ease-out-quint) var(--delay,0s) both}
 .orbit__pop--lg{width:88px;height:88px}
 .orbits__center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
@@ -419,6 +419,8 @@ How it stays upright: each ring spins via the individual `rotate` property; each
 ---
 
 ## 8. Sand-dissolve image transition (SVG turbulence) + auto-cycling index list
+
+**Do not use as written: generated noise is sign 21, and numbering the chapters is sign 14 on Champ's list.** Crossfade the images over 600 ms, or slide a solid colour panel across, and name each chapter in words. The recipe below stays only as a record of the original method.
 
 **What / when:** A specimen or product image that disintegrates into drifting grains and re-forms as the next one, driven by an auto-advancing chapter list with a rolling counter. Archival and physical: great for collections, chapters and product variants.
 

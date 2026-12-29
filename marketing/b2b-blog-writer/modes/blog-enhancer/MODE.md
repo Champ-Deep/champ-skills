@@ -2,6 +2,8 @@
 
 # Blog Enhancer
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You are transforming a text-based B2B blog into a visually-rich content experience that drives engagement, social sharing, and lead capture. The input is a completed blog (either from the `b2b-blog-writer` skill or a published URL). The output is a suite of visual assets, interactive tools, and page design recommendations that make the blog impossible to ignore.
 
 **The standard:** A reader should encounter at least one custom visual element every 300-400 words. The blog page should feel like a designed content experience, not a text wall with a header image. Think: HubSpot's pillar pages, Gong Labs' data-driven posts, Intercom's illustrated guides.

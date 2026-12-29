@@ -1,6 +1,8 @@
 # HTML Structure Reference
 
-This file contains the full CSS scaffold and component patterns for the campaign plan document. Copy and adapt — do not reproduce verbatim; customize to the prospect's brand.
+This file contains the full CSS scaffold and component patterns for the campaign plan document. Copy and adapt. Do not reproduce verbatim; customize to the prospect's brand.
+
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
 
 ---
 
@@ -13,13 +15,13 @@ This file contains the full CSS scaffold and component patterns for the campaign
   --primary-light: #1a1f54;
   --accent:      #CAA05C;
   --accent-light: #e8c078;
-  --accent-pale: #f5e9d3;
+  --accent-pale: #E9EAF2;
   --white:       #FFFFFF;
-  --off-white:   #F8F7F4;
-  --grey-100:    #F2F1EE;
-  --grey-200:    #E5E3DC;
-  --grey-600:    #6B6759;
-  --grey-800:    #2C2A25;
+  --off-white:   #F4F4F5;
+  --grey-100:    #F1F1F2;
+  --grey-200:    #E1E1E4;
+  --grey-600:    #62626A;
+  --grey-800:    #26262B;
   --success:     #2D6A4F;
   --font-serif:  'Playfair Display', Georgia, serif;
   --font-sans:   'DM Sans', Arial, sans-serif;
@@ -54,16 +56,11 @@ body { font-family: var(--font-serif); background: var(--off-white); color: var(
 
 /* HERO */
 .hero {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #0a0d2a 100%);
+  background: var(--primary);
   padding: 80px 60px; position: relative; overflow: hidden;
 }
-.hero::before {
-  content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px;
-  border: 1px solid rgba(202,160,92,0.15); border-radius: 50%;
-}
 .hero::after {
-  content: ''; position: absolute; top: -20%; right: 10%; width: 400px; height: 400px;
-  border: 1px solid rgba(202,160,92,0.08); border-radius: 50%;
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--accent);
 }
 .hero-tag {
   display: inline-block; background: rgba(202,160,92,0.15); border: 1px solid rgba(202,160,92,0.4);
@@ -103,6 +100,7 @@ body { font-family: var(--font-serif); background: var(--off-white); color: var(
 .card-dark p { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.7; }
 
 /* EMAIL MOCK COMPONENTS */
+/* .em-testimonial only holds a real quote: full name, role and company of a person who agreed. No such quote, no block. */
 .email-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(14,18,56,0.08); margin-bottom: 48px; }
 .email-meta-row { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--grey-100); font-family: var(--font-sans); }
 .email-meta-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey-600); min-width: 90px; }
@@ -116,7 +114,7 @@ body { font-family: var(--font-serif); background: var(--off-white); color: var(
 .em-header-links { display: flex; gap: 16px; }
 .em-header-links a { color: rgba(255,255,255,0.5); font-family: var(--font-sans); font-size: 11px; text-decoration: none; }
 .em-header-main {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  background: var(--primary);
   padding: 48px 32px; text-align: center; border-bottom: 3px solid var(--accent);
 }
 .em-header-main h2 { color: var(--white); font-size: 26px; margin-bottom: 12px; font-weight: normal; }

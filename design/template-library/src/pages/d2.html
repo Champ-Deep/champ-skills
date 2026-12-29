@@ -30,7 +30,7 @@
 .flow .nd{opacity:0;transition:opacity .5s}
 .ds.cur .flow .nd,.static .flow .nd{opacity:1}
 .stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:min(50vh,430px)}
-.stairs div{position:relative;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--a),color-mix(in oklab,var(--a) 40%,var(--night)));padding:18px;height:0;transition:height 1.1s cubic-bezier(.34,1.3,.64,1);display:flex;flex-direction:column;justify-content:flex-start;color:var(--a-on)}
+.stairs div{position:relative;border-radius:14px 14px 4px 4px;background:var(--a);padding:18px;height:0;transition:height 1.1s cubic-bezier(.34,1.3,.64,1);display:flex;flex-direction:column;justify-content:flex-start;color:var(--a-on)}
 .ds.cur .stairs div,.static .stairs div{height:var(--h)}
 .stairs b{font:600 13px var(--f-m)}
 .stairs h3{margin-top:8px;font-size:clamp(16px,1.5vw,22px)}
@@ -40,19 +40,19 @@
 .bigq .hl2{color:var(--a-hi)}
 .tiles{display:grid;gap:18px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{position:relative;padding:clamp(26px,3vw,44px);border-radius:20px;min-height:300px;overflow:hidden;background:color-mix(in oklab,var(--a) 85%,#000);color:var(--a-on);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.tile{position:relative;padding:clamp(26px,3vw,44px);border-radius:20px;min-height:300px;overflow:hidden;background:var(--a);color:var(--a-on);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
 .tile:hover{transform:translateY(-6px) rotate(-.4deg)}
-.tile.b{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff}
+.tile.b{background:#fff;color:var(--ink)}
 .tile svg{position:absolute;right:-30px;bottom:-30px;width:220px;height:220px;opacity:.22}
 .tile h3{font-size:clamp(24px,2.4vw,36px);max-width:16ch}
 .tile p{margin-top:10px;opacity:.85}
 .tile .d{display:inline-block;margin-top:22px;font:700 clamp(36px,4vw,60px)/1 var(--f-d);letter-spacing:-.03em}
-.const{position:absolute;inset:0;opacity:.6}
+.ds.cover2:last-child{background:var(--a);color:var(--a-on)}.ds.cover2:last-child .kick{color:inherit}
 </style>
 <div class="dk-top">{{LOGO}}<button class="btn btn-ghost sm" type="button" data-open-idx style="color:#fff">All slides</button></div>
 <main class="dk" tabindex="0" aria-label="Slides, use the arrow keys to move">
  <section class="ds cover2"><div class="dsi two-col"><div><span class="kick rv">Accelerator, December 2026</span><h1 class="rv">A year in pictures.</h1><p class="sub rv" style="margin-top:16px">Nine teams now run on what we built. Press a team on the orbit.</p></div>
-  <div class="rv"><div class="orbit" data-center="9|teams on our tools" data-orbit='[{"t": "Sales", "d": "Lead scoring every morning.", "i": "trend"}, {"t": "Marketing", "d": "Link tracking on every campaign.", "i": "zap"}, {"t": "Finance", "d": "Weekly report pages.", "i": "coin"}, {"t": "Delivery", "d": "Link tracking and screens.", "i": "net"}, {"t": "Data", "d": "Lead scoring and list checks.", "i": "db"}, {"t": "HR", "d": "Onboarding plans.", "i": "userplus"}, {"t": "Support", "d": "Meeting notes to tasks.", "i": "help"}, {"t": "Video", "d": "Office screens.", "i": "screen"}, {"t": "Ranch", "d": "Report pages.", "i": "leaf"}]'></div></div></div></section>
+  <div class="rv"><div class="orbit" data-center="9|teams on our tools" data-orbit='[{"t": "Sales", "d": "Lead scoring every morning.", "i": "trend"}, {"t": "Marketing", "d": "Link tracking on every campaign.", "i": "zap"}, {"t": "Finance", "d": "Weekly report pages.", "i": "coin"}, {"t": "Delivery", "d": "Link tracking and screens.", "i": "net"}, {"t": "Data", "d": "Lead scoring and list checks.", "i": "db"}, {"t": "HR", "d": "Onboarding plans for new joiners.", "i": "userplus"}, {"t": "Support", "d": "Meeting notes to tasks.", "i": "help"}, {"t": "Video", "d": "What plays on the office screens.", "i": "screen"}, {"t": "Ranch", "d": "Report pages, new every Monday.", "i": "leaf"}]'></div></div></div></section>
 
  <section class="ds light"><div class="dsi two-col"><div><span class="kick rv">How much each team uses</span><h2 class="rv">Sales and data use our tools most, every working day.</h2><div class="rleg rv" id="rleg" style="margin-top:24px"></div>{{SAMPLE}}</div><div class="radial rv" id="radial"></div></div></section>
 
@@ -71,7 +71,7 @@
   <div class="tiles rv"><div class="tile"><h3>Send every request through the intake form</h3><p>Team leads, starting</p><span class="d">5 Jan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
    <div class="tile b"><h3>Name one tester per team</h3><p>One name per team, by</p><span class="d">20 Dec</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div></div></div></section>
 
- <section class="ds cover2"><svg class="const" id="const" aria-hidden="true"></svg><div class="dsi"><span class="kick rv">Thank you</span><h1 class="rv" style="font-size:clamp(40px,6vw,100px);max-width:14ch">What should we build for your team next?</h1></div></section>
+ <section class="ds cover2"><div class="dsi"><span class="kick rv">Thank you</span><h1 class="rv" style="font-size:clamp(40px,6vw,100px);max-width:14ch">What should we build for your team next?</h1></div></section>
 </main>
 <script>
 const NS='http://www.w3.org/2000/svg',cs=getComputedStyle(document.documentElement);
@@ -83,7 +83,7 @@ K.$('#rleg').innerHTML=use.map((u,i)=>`<div><i style="background:${cols[i]}"></i
 /* wide release curve with pins */
 const rel=[1,0,1,1,2,1,4,4,5,5,6,5],ml=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const drawWide=()=>{const el=K.$('#wide'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const PX=i=>Math.max(130,Math.min(W-130,X(i)));const X=i=>20+i*(W-40)/11,Y=v=>H-30-(v/7)*(H-60);let d='';rel.forEach((v,i)=>{const x=X(i),y=Y(v);if(!i)d=`M${x},${y}`;else{const px=X(i-1),py=Y(rel[i-1]),cx=(px+x)/2;d+=`C${cx},${py} ${cx},${y} ${x},${y}`}});
- el.innerHTML=`<svg aria-label="Releases per month"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--a);stop-opacity:0"/></linearGradient></defs><path class="area" d="${d}L${X(11)},${H-30}L${X(0)},${H-30}Z" fill="url(#wg)"/><path d="${d}" fill="none" style="stroke:var(--g1)" stroke-width="3"/>${rel.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" style="fill:var(--night);stroke:var(--g1)" stroke-width="2"/><text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax" style="fill:rgba(255,255,255,.55)">${ml[i]}</text>`).join('')}</svg>
+ el.innerHTML=`<svg aria-label="Releases per month"><path class="area" d="${d}L${X(11)},${H-30}L${X(0)},${H-30}Z" style="fill:var(--a)" fill-opacity=".32"/><path d="${d}" fill="none" style="stroke:var(--g1)" stroke-width="3"/>${rel.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="5" style="fill:var(--night);stroke:var(--g1)" stroke-width="2"/><text x="${X(i)}" y="${H-6}" text-anchor="middle" class="ax" style="fill:rgba(255,255,255,.55)">${ml[i]}</text>`).join('')}</svg>
  <div class="wpin" style="left:${PX(6)}px;--ax:${X(6)-PX(6)}px;top:${Y(4)}px;transition-delay:.6s"><b>July</b>Weekly releases start.</div><div class="wpin" style="left:${PX(10)}px;--ax:${X(10)-PX(10)}px;top:${Y(6)}px;transition-delay:1s"><b>November</b>Six releases, the year's high.</div><div class="wpin" style="left:${PX(1)}px;--ax:${X(1)-PX(1)}px;top:${Y(0)}px;transition-delay:.3s"><b>February</b>No release while we rebuilt the base.</div>`};
 drawWide();new ResizeObserver(drawWide).observe(K.$('#wide'));
 /* treemap of hours */
@@ -93,7 +93,5 @@ K.$('#tm').innerHTML=[['0%','0%','45%','100%'],['45.5%','0%','54.5%','55%'],['45
 const src=['Chat','Mail','Calls','Meetings','Hallway'];let f='';src.forEach((s,i)=>{const y=40+i*80;f+=`<g class="nd" style="transition-delay:${i*.08}s"><rect x="10" y="${y-22}" width="150" height="44" rx="8" style="fill:var(--sand);stroke:var(--line)"/><text x="85" y="${y+5}" text-anchor="middle" style="font:500 16px var(--f-b);fill:var(--ink)">${s}</text></g><path class="fp" style="--L:600;stroke:var(--a);transition-delay:${.3+i*.1}s" d="M160,${y} C330,${y} 330,200 470,200" fill="none" stroke-width="3"/>`});
 f+=`<g class="nd" style="transition-delay:.9s"><rect x="470" y="160" width="190" height="80" rx="12" style="fill:var(--a)"/><text x="565" y="207" text-anchor="middle" style="font:700 19px var(--f-d);fill:var(--a-on)">Intake form</text></g><path class="fp" style="--L:200;stroke:var(--ink);transition-delay:1.2s" d="M660,200 L760,200" fill="none" stroke-width="3"/><g class="nd" style="transition-delay:1.3s"><rect x="760" y="170" width="100" height="60" rx="10" style="fill:var(--ink)"/><text x="810" y="206" text-anchor="middle" style="font:600 16px var(--f-b);fill:#fff">Owner</text></g><path class="fp" style="--L:120;stroke:var(--ink);transition-delay:1.5s" d="M860,200 L930,200" fill="none" stroke-width="3"/><g class="nd" style="transition-delay:1.6s"><circle cx="960" cy="200" r="30" style="fill:#15803D"/><path d="M948 200l8 8 16-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 K.$('#flow').innerHTML=f;
-/* closing constellation */
-const cst=K.$('#const');let pts=[];for(let i=0;i<26;i++)pts.push([(i*37.3)%100,(i*53.9)%100]);cst.innerHTML=pts.map((p,i)=>`<circle cx="${p[0]}%" cy="${p[1]}%" r="${i%4?1.6:3}" fill="#fff" opacity=".7"/>`).join('')+pts.slice(1).map((p,i)=>i%3?'':`<line x1="${pts[i][0]}%" y1="${pts[i][1]}%" x2="${p[0]}%" y2="${p[1]}%" stroke="rgba(255,255,255,.18)"/>`).join('');
 const S=K.$$('.ds');const grow=()=>K.$$('#radial .seg').forEach(c=>c.style.strokeDashoffset=0);S[1].addEventListener('enter',()=>setTimeout(grow,250));if(K.isStatic)grow();
 </script>

@@ -12,6 +12,8 @@ metadata:
 
 # People Analytics
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Produce retention and attrition reviews for Champions Group: an aggregate metrics workbook plus an anonymous paper survey, both built locally and staged. Nothing is collected, distributed or sent without Deep's explicit approval.
 
 ## When to use

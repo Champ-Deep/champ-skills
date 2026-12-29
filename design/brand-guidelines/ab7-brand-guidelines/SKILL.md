@@ -5,6 +5,8 @@ description: "Brand guidelines for AB7 Solutions (Champions sub-vendor partner).
 
 # AB7 Solutions Brand Guidelines
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. The 01 to 07 service line numbers and the blue and green gradients below are AB7's own and stay.
+
 Use this skill whenever Champions Group produces a document, deck, page or asset that goes out under the AB7 Solutions brand (for example, proposals AB7 fronts while Champions delivers as a white-label sub-vendor, such as the KW Delhi NCR real estate requirement).
 
 These guidelines were reconstructed from the live styles of ab7solutions.com on 24 September 2026. They are NOT an official AB7 brand book. Treat the open items at the end as blockers for anything client-facing.

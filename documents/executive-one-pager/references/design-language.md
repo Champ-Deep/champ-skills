@@ -1,27 +1,29 @@
-# Warm Editorial Design Language (embedded reference)
+# Editorial Design Language (embedded reference)
+
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. On 30 December 2026 the parts of this language that were on the list came out: warm paper grounds, the italic pivot word, drifting specks, the aurora wash, pulsing dots and numbered sections.
 
 Self-contained implementation reference for the executive-one-pager skill. Extracted from independenceos.ai (2026-07-08) and refined through first-proof review. If a fuller local standard exists in the workspace, prefer it.
 
 ## The five moves
 
-1. **Warm paper, not white.** Canvas `#EDEBE1` with soft radial washes and drifting specks. Nothing pure white or black.
-2. **Serif voice, sans body, mono data.** Spectral speaks the big ideas (one italic emphasis word per headline), Hanken Grotesk carries reading, letterspaced uppercase mono labels every datum.
+1. **A plain white ground.** Canvas `#FFFFFF`, with `#F4F4F5` for a second section tone. No washes, no specks. Ink is a warm near-black.
+2. **Serif voice, sans body, mono data.** Spectral speaks the big ideas (upright; a key phrase may take the accent colour), Hanken Grotesk carries reading, letterspaced uppercase mono labels every datum.
 3. **Hairlines, not boxes.** 1px dividers at 7-12% ink alpha structure the page.
-4. **The page is alive.** Micro-UI vignettes, pulsing dots, steppers, typewriters. Ambient telemetry, not fireworks.
+4. **The page responds.** Micro-UI vignettes, steppers, typewriters and row hovers, each tied to real content.
 5. **One accent, generous space.** Accent at 100% and ~10% alpha does 90% of color work. Prose measure 620-680px.
 
 ## Tokens (copy verbatim, swap only --accent per brand)
 
 ```css
 :root {
-  --paper:#EDEBE1; --cream:#F6F4EC; --cream-2:#FBFAF4;
-  --ink:#1C1D16; --muted:#7C7B6B;
+  --paper:#FFFFFF; --cream:#F4F4F5; --cream-2:#FFFFFF;   /* old names, plain white and grey values */
+  --ink:#1C1D16; --muted:#66655A;
   --hairline:rgba(20,21,15,.12); --hairline-soft:rgba(20,21,15,.07);
   --accent:#2C8175;                      /* SWAP per brand; deepen if needed for paper contrast */
   --accent-soft:rgba(44,129,117,.10);    /* accent at ~10% alpha */
   --green:#2C8A5C; --green-soft:rgba(44,138,92,.11);
   --amber:#B08C46; --amber-soft:rgba(176,140,70,.13);
-  --shadow-card:0 18px 40px -22px rgba(28,52,44,.34), 0 6px 30px -8px rgba(44,129,117,.18); /* tint from accent */
+  --shadow-card:0 18px 40px -24px rgba(20,21,15,.28);
   --r-chip:2px; --r-ui:6px; --r-card:14px; --r-pill:999px;
   --serif:'Spectral',Georgia,serif;
   --sans:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif;
@@ -29,28 +31,24 @@ Self-contained implementation reference for the executive-one-pager skill. Extra
 }
 ```
 
-Fonts: `Spectral:ital,wght@0,400;0,500;1,400;1,500` + `Hanken+Grotesk:wght@400;500;600;700`.
+Fonts: `Spectral:wght@400;500` + `Hanken+Grotesk:wght@400;500;600;700`.
 
-Known brand accents: Champions Group `#E05A14` (from #F26722, deepened for paper), Lake B2B `#6D08BE` purple (+gold #FFB703 aurora), Ampliz per its guidelines. Always re-derive `--accent-soft` and the shadow tint.
+Known brand accents: Champions Group `#B8420A` for text and `#F26722` for fills with ink text, Lake B2B `#6D08BE` flat purple (gold #FFB703 as a second flat colour), Ampliz per its guidelines. Always re-derive `--accent-soft`.
 
 ## Typography
 
-h1: Spectral 500, 40-58px, lh 1.06, ls -0.018em, one `<em>` word, ends with period. h2: sans 600, 26-31px, ls -0.015em, ends with period. Serif tagline: Spectral 400 20-22px with italic pivot. Body: sans 400 17px lh 1.62. Micro-label: mono 10.5-11px uppercase ls .08-.14em muted. Prose max-width 620-680px.
+h1: Spectral 500, 40-58px, lh 1.06, ls -0.018em, one type style, ends with period. h2: sans 600, 26-31px, ls -0.015em, ends with period. Serif tagline: Spectral 400 20-22px, upright. Body: sans 400 17px lh 1.62. Micro-label: mono 10.5-11px uppercase ls .08-.14em muted. Prose max-width 620-680px.
 
-## Atmosphere
+## Hero ground
+
+The hero is flat. Pick one of these, drawn for the page: a solid accent band across the foot of the hero, a real photo, or one drawn SVG that explains the subject.
 
 ```css
-.aurora { position:fixed; inset:-15% -28%; z-index:0; pointer-events:none; filter:blur(30px);
-  background:
-    radial-gradient(40% 42% at 20% 24%, /*accent @ .08*/, transparent 72%),
-    radial-gradient(38% 40% at 82% 38%, /*secondary @ .09*/, transparent 72%),
-    radial-gradient(34% 36% at 55% 92%, /*tertiary @ .05*/, transparent 72%);
-  animation:aurora 34s ease-in-out infinite alternate; }
-@keyframes aurora { 0%{transform:translate3d(-2.5%,-2%,0) scale(1)} 50%{transform:translate3d(2%,1.5%,0) scale(1.06)} 100%{transform:translate3d(-1.5%,2.5%,0) scale(1.03)} }
+.hero { position:relative; background:var(--paper); padding-bottom:clamp(90px,10vw,150px); }
+.hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:clamp(28px,3vw,48px); background:var(--accent); }
 ```
 
-Hero particle field: `<canvas>` absolute over hero, ~40-60 specks (dots 1-2.5px + small `+` crosses, ink at 8-14% alpha, ~30% in accent), slow drift (0.05-0.2px/frame), twinkle via sin, wrap at edges, and critically:
-`mask-image:radial-gradient(130% 120% at 50% 28%, #000 45%, transparent 95%);`
+No canvas specks, no blurred colour washes, no noise.
 
 ## Reveal + progress
 
@@ -64,13 +62,10 @@ IntersectionObserver (threshold .12, rootMargin '0px 0px -6% 0px') adds `.in`. F
 ## The alive keyframe library
 
 ```css
-@keyframes pulse   {0%{transform:scale(1);opacity:.7} 80%,100%{transform:scale(3.4);opacity:0}}   /* live-dot ::after ring */
-@keyframes wavebob {from{transform:scaleY(.5)} to{transform:scaleY(1)}}                            /* waveform bars, alternate, random .5-1s */
+@keyframes wavebob {from{transform:scaleY(.5)} to{transform:scaleY(1)}}                            /* waveform bars, alternate, fixed .5-1s */
 @keyframes mstep   {0%,100%{opacity:.35} 5%,20%{opacity:1}}                                        /* pipeline nodes, shared duration, staggered delays */
 @keyframes mcaret  {0%,100%{opacity:1} 50%{opacity:0}}                                             /* typewriter caret */
 @keyframes mblink  {0%,100%{opacity:1} 50%{opacity:.3}}                                            /* syncing */
-@keyframes mscan   {from{transform:translateX(-130%)} to{transform:translateX(320%)}}              /* shimmer sweep */
-@keyframes mglow   {0%,100%{box-shadow:0 0 0 0 transparent} 50%{box-shadow:0 0 0 3px var(--accent-soft)}}
 @keyframes mreorder{0%,16%{opacity:0} 24%,72%{opacity:1} 82%,100%{opacity:0}}                      /* looping notification */
 @keyframes mbump   {0%,100%{transform:scale(1)} 40%{transform:scale(1.14)}}                        /* number update */
 @keyframes mrise   {from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:none}}        /* row entrance */
@@ -78,22 +73,22 @@ IntersectionObserver (threshold .12, rootMargin '0px 0px -6% 0px') adds `.in`. F
 @keyframes mqscroll{to{transform:translateX(-50%)}}                                                /* marquee */
 ```
 
-Discipline: waveforms/steppers may be dense; pulse rings max 3-4 visible; loops slow and low-contrast.
+Discipline: waveforms and steppers may be dense and must stand for something real; no pulsing dots; loops slow and low-contrast.
 
 ## Component recipes
 
 **Eyebrow**: 6px accent square + 13px semibold label, opens every section.
-**Section numbers**: bare mono `01`, never "§".
+**Section headings**: a plain sentence that says what the section is about. No numbers, never "§".
 **Card**: cream-2, 1px hairline, r-card 14px, tinted shadow, padding ~20px; hover translateY(-2px) + deeper shadow, transitions `box-shadow .3s, transform .3s`.
-**mock-head**: mono 11px uppercase ls .11em + live-dot + right context label.
+**mock-head**: mono 11px uppercase ls .11em + right context label (status in words).
 **Code rows**: cream bg, r-ui, mono 11.5px, accent keyword + value + right-aligned status; enter with mrise staggered.
 **Chips**: mono 10.5px, 2px radius, tinted bg. **Pills**: 999px, tinted bg + matching text.
 **Key-value rows**: label left, value right, hairline-soft dividers. INTERACTIVE: hover tints bg accent-soft, pads left 9px, reveals mono `✓ verified` glyph (opacity 0→1).
 **Stepper**: 11px circle nodes + hairline bars, mono labels, nodes animate mstep with staggered delays.
 **Vertical cadence timeline**: nodes on a hairline spine, mono date kicker in accent, title + muted line.
-**Horizontal numbered timeline**: outlined mono-number circles joined by a hairline, kicker + title + body.
+**Horizontal numbered timeline** (real steps in order only): outlined mono-number circles joined by a hairline, kicker + title + body.
 **Marquee**: duplicate children once, flex track, `mqscroll 52s linear infinite`, hairline top/bottom, serif 19-20px muted names, pause on hover.
-**Statement band**: Spectral 400 24-31px lh 1.42 with one italic pivot phrase.
+**Statement band**: Spectral 400 24-31px lh 1.42 with one key phrase in the accent colour.
 **Keyword highlight (.hl)**:
 ```css
 .hl { font-weight:600; padding:0 3px; border-radius:3px; position:relative;
@@ -101,21 +96,16 @@ Discipline: waveforms/steppers may be dense; pulse rings max 3-4 visible; loops 
   background-repeat:no-repeat; background-size:0% 82%; background-position:0 62%;
   transition:background-size .9s cubic-bezier(.2,.6,.2,1) .3s; }
 .in .hl { background-size:100% 82%; }
-.hl::after { content:''; position:absolute; inset:0; border-radius:3px; pointer-events:none;
-  background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
-  background-size:220% 100%; background-position:200% 0; }
-.hl:hover::after { animation:hlshine .9s ease forwards; }
-@keyframes hlshine { to{background-position:-20% 0} }
 ```
 
 ## Micro-visual vocabulary (for insight cards and stats)
 
 - **Channel/mix bars**: mono label (78px) + 5px track + fill (`display:block`!) animating to `var(--w)` on `.in`; dim fills `rgba(20,21,15,.20)` for the "missing" channels.
-- **Region/entity rows**: live-dot + name + right-aligned status pill, hairline-soft dividers.
+- **Region/entity rows**: name + right-aligned status in words, hairline-soft dividers.
 - **Rising spark**: flexed `<i>` bars (max-width ~300px), scaleY(0)→1 staggered via inline transition-delay, last bar full opacity.
 - **Before/after bars**: two labeled rows, dim fill for "before", accent for "after", widths derived from stated numbers only.
 - **Delta pill**: mono `↑ 25%` on green-soft.
-- **Dot grid**: 20-col grid of tiny circles, N lit in accent for a rate (4.2% → 4 of 100 lit), lit dots mblink.
+- **Dot grid**: 20-col grid of tiny circles, N filled in accent for a rate (4.2% → 4 of 100 filled), still.
 - **Compact stat grid**: 2x2 hairline grid nested into a column's dead space; num 25px + mono label. Full-width stat strips: one per page maximum.
 
 ## Binding rules (non-negotiable)
@@ -127,7 +117,7 @@ Discipline: waveforms/steppers may be dense; pulse rings max 3-4 visible; loops 
 5. Rows respond to hover individually; CSS-only, no layout shift.
 6. Stat visuals derive from stated numbers only; never invent benchmarks.
 7. Icons: inline stroke SVG (18/12px, stroke 1.5, currentColor). Never emoji, never icon fonts.
-8. Never pure #FFF/#000. Check contrast on every tinted surface. Text color always explicit.
+8. No pure #000 text. Check contrast on every tinted surface. Text color always explicit.
 9. Headlines end with a period.
 10. Bar/spark fills must be `display:block` (inline spans silently ignore width/height).
 11. `prefers-reduced-motion`: disable all animation, `.rise { opacity:1 }`.
@@ -146,7 +136,5 @@ const mq = document.getElementById('mq'); mq.innerHTML += mq.innerHTML;
 
 // typewriter: type 34-80ms/char, hold 2100ms, delete 13ms/char, loop lines
 
-// waveform: 14 bars, height 6-26px random, duration .5-1s, negative random delay
-
-// particle field: devicePixelRatio-aware canvas, see atmosphere section
+// waveform: 14 bars whose heights come from the real recording, or no waveform
 ```

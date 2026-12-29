@@ -1,5 +1,7 @@
 # Layout & UI patterns
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Hero compositions, navigation, menus, proof elements, carousels and other components.
 
 **Conventions.** Single-file, no build step, dark page unless stated. Shared tokens (paste once):
@@ -11,7 +13,7 @@ Hero compositions, navigation, menus, proof elements, carousels and other compon
   --ease-sheet:cubic-bezier(.32,.72,0,1);   /* iOS-like bottom sheets */
 }
 ```
-`.liquid-glass` / `.liquid-glass--strong` refer to the material in surfaces-and-buttons.md, technique 1.
+`.liquid-glass` / `.liquid-glass--strong` refer to the solid surface in surfaces-and-buttons.md, technique 1. No recipe here uses blur behind a panel.
 
 ---
 
@@ -21,12 +23,12 @@ Hero compositions, navigation, menus, proof elements, carousels and other compon
 
 **Patterns and their values**
 - **A. Bottom-anchored centre stack + stat footer.** Page grid `auto 1fr auto` (header / hero / stats). The hero uses `align-items:flex-end` with a large bottom gap (85 px → 36 px on phones), so the copy sits low and the top two-thirds of the video stay clean. Stats footer `space-between`, 72 px side padding, a column on phones.
-- **B. Bottom-left editorial.** Copy block `absolute; bottom:0; left:0`, `max-width 42rem`, padding 24/48 px, bottom 40 → 64 px. H1 36 → 60 px, medium, tight. Sub at 60 % white, 14 px, `max-width 28rem`. Buttons: white solid + glass ghost.
+- **B. Bottom-left editorial.** Copy block `absolute; bottom:0; left:0`, `max-width 42rem`, padding 24/48 px, bottom 40 → 64 px. H1 36 → 60 px, medium, tight. Sub at 60 % white, 14 px, `max-width 28rem`. Buttons: white solid + outline ghost.
 - **C. Split top/bottom (`justify-between`).** Badge and headline top-left; paragraph and CTA bottom-left; content height `calc(100vh − nav)`. Reads as a magazine cover.
 - **D. Swiss corner layout.** All uppercase, weight 600, wide tracking. Stats right-aligned in the vertical middle (`flex:1; align-items:center; justify-content:flex-end`). Bottom row 1: a small three-line tagline left, the accent CTA right. Bottom row 2: a fixed-width description (120 → 280 px, right-aligned on desktop) left, a giant three-word stacked heading right (`clamp(2rem, 9vw, 9rem)`, lh .88). One accent only: the logo dot, the "+" in stats (at .5 em) and the CTA.
-- **E. Four-corner HUD.** Nav top, centred headline in the top third, product blurb + CTAs bottom-left, a "▶ Watch the film · 1:35" link bottom-right (24 px glass play disc). Text colour flips per breakpoint to match what the video shows behind it.
+- **E. Four-corner HUD.** Nav top, centred headline in the top third, product blurb + CTAs bottom-left, a "▶ Watch the film · 1:35" link bottom-right (24 px solid play disc). Text colour flips per breakpoint to match what the video shows behind it.
 - **F. Framed hero card.** On a `#f9fafb` page the hero is a contained card: `max-width 1400px`, `height 600px`, radius 48 px, `1px solid rgb(226 232 240/.5)`, `0 40px 100px -20px rgba(0,0,0,.03)`, video at `scale(1.05)`, copy top-left, and a bottom-centred floating dock nav (technique 3d). A logo marquee (technique 10) follows 40 px below.
-- **G. Split glass panel.** Over one video: the left 52 % holds a strong-glass slab inset 16 to 24 px with radius 24 px (nav, logo, headline, CTA, feature pills, a quote); the right 48 % (desktop only) is a bento of small glass cards.
+- **G. Split solid panel.** Over one video: the left 52 % holds a solid slab in the brand's deepest colour, inset 16 to 24 px (nav, logo, headline, CTA, a quote); the right 48 % (desktop only) shows the video with one solid caption plate.
 - **H. Ghost-type stage.** A giant word behind a cut-out subject (type-and-text-motion.md, technique 11): label top-left, copy and round arrows bottom-left, a big condensed CTA word bottom-right.
 
 **Implementation (A, D, F, G)**
@@ -61,7 +63,7 @@ Hero compositions, navigation, menus, proof elements, carousels and other compon
 .frame-copy h1{margin:0;font:500 clamp(42px,4vw,56px)/1.05 Outfit,Inter,sans-serif;letter-spacing:-.03em;color:#0a1b33}
 .frame-copy p{font-size:15px;line-height:1.6;color:#64748b}
 
-/* G. Split glass panel */
+/* G. Split solid panel */
 .split-glass{position:relative;min-height:100dvh;display:flex}
 .split-glass>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .panel-left{position:relative;z-index:10;flex:0 0 100%;display:flex}
@@ -80,7 +82,7 @@ Hero compositions, navigation, menus, proof elements, carousels and other compon
   <video muted playsinline autoplay loop src="VIDEO_URL.mp4" aria-hidden="true"></video>
   <div class="panel-left"><div class="slab liquid-glass liquid-glass--strong" aria-hidden="true"></div>
     <div class="panel-content"><!-- nav · centred logo + h1 + CTA + pills · bottom quote --></div></div>
-  <aside class="panel-right"><!-- glass social pill · community card · bento cards --></aside>
+  <aside class="panel-right"><!-- one solid caption plate --></aside>
 </section>
 ```
 
@@ -143,15 +145,15 @@ Height-query token sets (alternative or complement):
 
 ## 3. Floating pill navigation
 
-**What / when:** Navigation as a floating object rather than a bar. Variants: (a) **balanced three-part header**: logo disc left, links in a centred glass pill with the CTA *inside* it, an invisible spacer right so the pill is truly centred; (b) **frosted white pill** whose dark CTA hugs the right edge; (c) **solid white pill** with a three-dot active indicator; (d) **bottom dock** floating near the bottom of a framed hero; (e) **editorial text nav** with comma-separated links.
+**What / when:** Navigation as a floating object rather than a bar. Variants: (a) **balanced three-part header**: logo disc left, links on a centred solid plate with the CTA *inside* it, an invisible spacer right so the pill is truly centred; (b) **solid white plate** whose dark CTA hugs the right edge; (c) **solid white pill** with a three-dot active indicator; (d) **bottom dock** floating near the bottom of a framed hero; (e) **editorial text nav** with comma-separated links.
 
 **Premium parameters**
 - Header grid `1fr auto 1fr` keeps the centre column centred whatever the sides hold. Fixed `top:16px`, side padding 32 → 64 px.
-- Glass pill `padding 6px`; links `8px 12px`, 14 px, 500, `rgba(255,255,255,.9)`; CTA inside the pill is white with black text plus an arrow-up-right.
-- Frosted pill: `rgb(255 255 255/.7)`, `blur(12px)`, `1px solid rgb(255 255 255/.6)`, asymmetric padding `4px 4px 4px 24px` so the CTA sits flush. Active link semibold dark, others medium muted.
+- Solid plate `padding 6px`; links `8px 12px`, 14 px, 500, `rgba(255,255,255,.9)`; CTA inside the pill is white with black text plus an arrow-up-right.
+- White plate: `#fff`, `1px solid rgb(0 0 0/.12)`, asymmetric padding `4px 4px 4px 24px` so the CTA sits flush. Active link semibold dark, others medium muted.
 - White pill: height `clamp(44px, 5.2vw, 48px)`, `max-width 430px`, `0 4px 14px rgba(0,0,0,.16)`. Links at opacity .5, hover .75, active 1; active marker = three 3 px dots 5 px apart, 5 px from the bottom. Companion dark pill (`#28282a`, text `#c8c8c8`) for "Sign in". A circular white logo disc holds the mark at 72 %.
-- Bottom dock: `bottom:40px`, centred, `rgb(255 255 255/.9)` + `blur(40px)`, `padding 6px`, `0 12px 40px rgba(0,0,0,.08)`; 36 px logo disc, 12 px semibold slate links, a white bordered CTA with a chevron; it enters after the hero copy.
-- Editorial nav: 23 px text links separated by commas at 40 % opacity, hover .6, an underlined "Get in touch" (`text-underline-offset:2px`); logo 21 → 26 px tight-tracked with ® and a decorative ✳︎.
+- Bottom dock: `bottom:40px`, centred, `#fff`, `padding 6px`, `0 12px 40px rgba(0,0,0,.08)`; 36 px logo disc, 12 px semibold slate links, a white bordered CTA with a chevron; it enters after the hero copy.
+- Editorial nav: 23 px text links separated by commas at 40 % opacity, hover .6, an underlined "Get in touch" (`text-underline-offset:2px`); logo 21 → 26 px tight-tracked with ®.
 - Centre with the individual `translate` property so entrance keyframes on `transform` don't break it.
 
 **Implementation**
@@ -168,7 +170,7 @@ Height-query token sets (alternative or complement):
 ```css
 .topbar{position:fixed;top:16px;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(16px,4vw,64px)}
 .logo-disc{justify-self:start;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;
-  font:italic 400 24px/1 'Instrument Serif',serif}
+  font:400 24px/1 'Instrument Serif',serif}
 .nav-pill{display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px}
 .nav-pill a{padding:8px 12px;border-radius:999px;font:500 14px/1 system-ui,sans-serif;color:rgb(255 255 255/.9);text-decoration:none}
 .nav-pill .nav-cta{margin-left:4px;padding:8px 14px;background:#fff;color:#000;white-space:nowrap}
@@ -186,7 +188,7 @@ Height-query token sets (alternative or complement):
 
 /* (d) bottom dock */
 .dock{position:absolute;left:50%;bottom:40px;translate:-50% 0;z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
-  background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);
+  background:#fff;
   border:1px solid rgb(226 232 240/.4);box-shadow:0 12px 40px rgba(0,0,0,.08);animation:dock-in .7s cubic-bezier(.22,1,.36,1) .5s both}
 @keyframes dock-in{from{opacity:0;transform:translateY(16px)}}
 .dock a{padding:8px 14px;font:600 12px/1 Inter,sans-serif;color:#64748b;text-decoration:none}
@@ -204,12 +206,12 @@ Height-query token sets (alternative or complement):
 
 ---
 
-## 4. Expanding glass capsule menu
+## 4. Expanding capsule menu (solid)
 
-**What / when:** The nav is part of the show: a 48 px glass square with a hamburger springs open sideways into a ~290 px capsule revealing 2 to 4 links, while the logo sits in its own glass pill beside it and a solid CTA pill sits right. For minimal heroes where a full link row would be noise.
+**What / when:** The nav is part of the show: a 48 px solid square with a hamburger springs open sideways into a ~290 px capsule revealing 2 to 4 links, while the logo sits on its own plate beside it and a solid CTA pill sits right. For minimal heroes where a full link row would crowd the frame.
 
 **Premium parameters**
-- Capsule 48 px tall, radius 14 px, `rgba(255,255,255,.15)` + `blur(12px)`; width `48 → 290px` with a spring (stiffness 350, damping 28 ≈ `cubic-bezier(.34,1.25,.64,1)` over ~0.55 s).
+- Capsule 48 px tall, radius 14 px, solid `#17181C` with a hairline edge; width `48 → 290px` with a spring (stiffness 350, damping 28 ≈ `cubic-bezier(.34,1.25,.64,1)` over ~0.55 s).
 - The toggle shrinks `48 → 36px`, radius `14 → 11px`, and gains `rgba(255,255,255,.1)`; links fade and slide `x 15 → 0` after ~120 ms.
 - Compact 3-bar icon: `18×12` box, 1.5 px bars, open offsets `±5.25px` + `±45deg`, slight overshoot.
 - Mobile: everything 36 px / radius 10 px; the logo pill collapses to width 0 while the capsule takes 100 %, or switch to the bottom sheet in technique 5.
@@ -230,9 +232,9 @@ Height-query token sets (alternative or complement):
 ```css
 .capnav{position:fixed;top:16px;left:16px;right:16px;z-index:50;display:flex;align-items:center;gap:8px}
 .cap{height:48px;border-radius:14px;display:flex;align-items:center;color:#fff;
-  background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  background:#17181C;border:1px solid rgba(255,255,255,.16)}
 .cap--logo{padding:0 20px;font-size:16px;font-weight:500;letter-spacing:-.02em;text-decoration:none;transition:transform .2s,background .2s}
-.cap--logo:hover{transform:scale(1.02);background:rgba(255,255,255,.22)}
+.cap--logo:hover{transform:scale(1.02);background:#26282E}
 .cap--menu{width:48px;overflow:hidden;transition:width .55s cubic-bezier(.34,1.25,.64,1)}
 .cap--menu[data-open="true"]{width:290px}
 .cap__toggle{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:transparent;color:inherit;display:grid;place-items:center;
@@ -275,11 +277,11 @@ Height-query token sets (alternative or complement):
 **What / when:** A mobile menu that feels designed rather than toggled. The burger folds into an X, a blurred overlay (or a side drawer, or a bottom sheet) fades in, and the links cascade in one after another. Use it on every page with navigation below 768 to 1024 px.
 
 **Premium parameters**
-- Burger: three bars 18 to 24 × 1.5 to 2 px, gap 5 px; open = top `translateY(bar + gap) rotate(45deg)` (7 px for 2 px bars), middle `opacity 0`, bottom mirrored; 0.25 to 0.3 s. The button is a 40 to 48 px circle (dark translucent or glass) above the overlay.
+- Burger: three bars 18 to 24 × 1.5 to 2 px, gap 5 px; open = top `translateY(bar + gap) rotate(45deg)` (7 px for 2 px bars), middle `opacity 0`, bottom mirrored; 0.25 to 0.3 s. The button is a 40 to 48 px circle (solid dark) above the overlay.
 - 2-line asymmetric burger (light pages): `32 × 1.5px`, gap 6 px; hover → 24 px / 40 px; open → `±3.75px` + `±45deg`.
 - Icon-crossfade alternative: stack Menu and X icons in one grid cell; the Menu icon goes to `rotate(90deg) scale(.5) opacity 0` while X arrives from `rotate(-90deg) scale(.5)`, 300 ms; press `scale(.9)`.
-- Full-screen overlay: `rgba(8,8,8,.42)` + `blur(24px)` (or `rgba(0,0,0,.95)` + 4 to 8 px), opacity .28-.5 s. Links 28 to 40 px, 500 to 600, rising `translateY(20px) → 0`, stagger `100 + i × 80 ms`; a trailing CTA at ~400 ms. On close, delays reset to 0 so the menu leaves at once.
-- Drawer: `width 85%; max-width 24rem`, `translateX(100%) → 0` over 500 ms `cubic-bezier(.22,1,.36,1)`, link stagger `150 + i × 70 ms`, a tinted scrim (`rgba(0,0,0,.4)` + `blur(4px)`) that closes on click.
+- Full-screen overlay: solid `#080808`, opacity .28-.5 s. Links 28 to 40 px, 500 to 600, rising `translateY(20px) → 0`, stagger `100 + i × 80 ms`; a trailing CTA at ~400 ms. On close, delays reset to 0 so the menu leaves at once.
+- Drawer: `width 85%; max-width 24rem`, `translateX(100%) → 0` over 500 ms `cubic-bezier(.22,1,.36,1)`, link stagger `150 + i × 70 ms`, a flat scrim (`rgba(0,0,0,.5)`, no blur) that closes on click.
 - Bottom sheet: white, `margin 12px`, radius 16 px, `translateY(100%) → 0` **500 ms** `--ease-sheet`, backdrop `rgba(0,0,0,.6)`, links 28 to 32 px with a 50 ms stagger.
 - Behaviour: `aria-expanded`, `aria-controls`, a label toggling "Open menu"/"Close menu"; Escape closes and returns focus to the burger; clicking a link or the backdrop closes; resizing to desktop closes; body scroll locked while open; the closed menu is `inert`; safe-area padding top and bottom.
 
@@ -304,7 +306,7 @@ Height-query token sets (alternative or complement):
 .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;justify-content:center;
   padding:max(96px,calc(env(safe-area-inset-top) + 88px)) 24px max(32px,env(safe-area-inset-bottom));
-  background:rgb(8 8 8/.42);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
+  background:#080808;
   opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
 .menu-open .menu{opacity:1;visibility:visible;transition:opacity .28s ease}
 .menu-links a{display:block;padding:12px 0;color:#fff;text-decoration:none;font-size:clamp(28px,8vw,40px);font-weight:500;letter-spacing:-.02em;
@@ -338,13 +340,13 @@ body.menu-open{overflow:hidden}
 **Drawer variant** (give the panel `id="mobile-menu"` and class `drawer`; add `<div class="drawer-scrim" data-menu-close></div>`):
 ```css
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:70;width:85%;max-width:24rem;padding:96px 32px 32px;
-  background:rgb(255 255 255/.95);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 25px 50px -12px rgb(0 0 0/.25);
+  background:#fff;box-shadow:0 25px 50px -12px rgb(0 0 0/.25);
   transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .menu-open .drawer{transform:none}
 .drawer a{display:block;padding:16px 0;border-bottom:1px solid rgb(0 0 0/.08);font-size:24px;font-weight:600;
   opacity:0;transform:translateX(32px);transition:opacity .5s,transform .5s}
 .menu-open .drawer a{opacity:1;transform:none;transition-delay:calc(150ms + var(--i) * 70ms)}
-.drawer-scrim{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+.drawer-scrim{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.5);
   opacity:0;pointer-events:none;transition:opacity .3s}
 .menu-open .drawer-scrim{opacity:1;pointer-events:auto}
 ```
@@ -392,7 +394,7 @@ body.menu-open{overflow:hidden}
 - Overlap `margin-left: −0.42 × --s`; z-order 1 / 2 / 4; the pill sits at z 3 so the last coin overlaps it.
 - Pill: same height and border, `margin-left: −0.42 × --s`, `padding-left: 0.58 × --s` so the text clears the coin; Inter 500, `#c4c2c3`, `clamp(12px, 1.4vw, 13.5px)`.
 - Hover lift −2 / −4 / −2 px over .35 s. Margin below `clamp(16px, 2.5vh, 26px)`.
-- Photo alternative: 3 × 32 px avatars, overlap −8 px, a 2 px ring in the page colour, + "7,000+ people already…" in 14 px muted. Cinematic alternative: a glass chip line ("Collaborating with …") over a row of partner names set in italic serif (24 → 30 px, gaps 48 → 64 px).
+- Photo alternative: 3 × 32 px avatars, overlap −8 px, a 2 px ring in the page colour, + one true count with its date in 14 px muted. Cinematic alternative: a solid chip line ("Collaborating with …") over a row of real partner names set in upright serif (24 → 30 px, gaps 48 → 64 px).
 
 **Implementation**
 ```html
@@ -493,14 +495,16 @@ body.menu-open{overflow:hidden}
 
 ## 8. In-page product UI mockup (app-window chrome)
 
-**What / when:** Instead of a screenshot, the hero continues into a live-coded, realistic product window: traffic lights, a three-pane layout, believable content and an AI summary card. Crisp at any DPI, theme-able and animatable. For SaaS, email, dev tools and dashboards, directly under the hero (optionally after an OS-style menu-bar strip).
+**An invented dashboard at the top of a page is sign 17 on Champ's list.** Use this only for a product that exists, with its real screens and data, or a clearly labelled sample. Otherwise use a real screenshot or a photo.
+
+**What / when:** Instead of a screenshot, the hero continues into a live-coded, realistic product window: traffic lights, a three-pane layout, the product's real content and a summary card. Crisp at any DPI, theme-able and animatable. For SaaS, email, dev tools and dashboards, directly under the hero (optionally after an OS-style menu-bar strip).
 
 **Premium parameters**
-- Window: radius 16 px, `1px solid rgba(255,255,255,.1)`, background `rgba(14,16,20,.9)` + `blur(40px)` so the page video glows through faintly.
+- Window: radius 16 px, `1px solid rgba(255,255,255,.1)`, background solid `#0E1014`.
 - Title bar 40 px, traffic lights (12 px dots `#ff5f57`, `#febc2e`, `#28c840`), a centred 12 px title at 50 % white.
 - Body: a fixed-height (~520 px) grid split 3 / 4 / 5 (sidebar / list / reader). The sidebar sits on `rgba(0,0,0,.3)` with hairline borders. Active row `rgba(255,255,255,.1)`, hover `.05`.
-- Realism cues: believable senders and subjects, timestamps ("9:41 AM", "Yesterday", "Mon"), unread dots, counts, coloured label dots, a gradient avatar bubble, an attachment pill and an "AI summary" card with a sparkle in the accent.
-- Optional OS menu-bar strip above it: 40 px, `rgba(0,0,0,.4)` + blur, hairlines top and bottom, 12 px items that progressively hide on small screens, a clock on the right.
+- Content: the product's real records or a labelled sample, timestamps, unread dots, counts, and a "Summary" card with a plain text label. No sparkle icon.
+- Optional OS menu-bar strip above it: 40 px, solid `#0B0B0D`, hairlines top and bottom, 12 px items that progressively hide on small screens, a clock on the right.
 - Entrance: `y 40` → 0 at ~1.1 s, after the hero copy.
 
 **Implementation**
@@ -512,7 +516,7 @@ body.menu-open{overflow:hidden}
   </div>
   <div class="app-body">
     <aside class="app-side">
-      <button class="app-compose">✦ Compose</button>
+      <button class="app-compose">Write a mail</button>
       <a class="app-nav is-active">Inbox <b>12</b></a><a class="app-nav">Starred <b>3</b></a><a class="app-nav">Sent</a>
     </aside>
     <section class="app-list">
@@ -520,7 +524,7 @@ body.menu-open{overflow:hidden}
       <!-- 5 more rows -->
     </section>
     <article class="app-reader">
-      <div class="ai-summary"><b>✦ Summary</b> Three decisions need your input; the rest is informational.</div>
+      <div class="ai-summary"><b>Summary</b> Three decisions need your input; the rest is informational.</div>
       <p>Hi all, a quick summary of the quarter…</p>
     </article>
   </div>
@@ -528,7 +532,7 @@ body.menu-open{overflow:hidden}
 ```
 ```css
 .app-window{max-width:72rem;margin:0 auto;border-radius:16px;overflow:hidden;color:#fff;font-size:13px;
-  border:1px solid rgb(255 255 255/.1);background:rgb(14 16 20/.9);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px)}
+  border:1px solid rgb(255 255 255/.1);background:#0E1014}
 .app-titlebar{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-bottom:1px solid rgb(255 255 255/.1)}
 .tl{width:12px;height:12px;border-radius:50%}
 .app-title{position:absolute;left:50%;translate:-50% 0;font-size:12px;color:rgb(255 255 255/.5)}
@@ -553,12 +557,12 @@ The mockup is decorative: give the window `aria-hidden="true"` (or `role="img"` 
 
 ## 9. Desktop grid that becomes a mobile scroll-snap rail
 
-**What / when:** Three to four large cards (pricing, plans, features) form a grid on desktop and a native, swipeable, snapping rail on tablet and phone. Beats stacking three 580 px-tall cards. Pairs with dark glass cards that lift on hover.
+**What / when:** Three to four large cards (pricing, plans, features) form a grid on desktop and a native, swipeable, snapping rail on tablet and phone. Beats stacking three 580 px-tall cards. Pairs with solid dark cards that lift on hover.
 
 **Premium parameters**
 - Desktop: 3 columns, 24 px gap, `max-width 1100px`.
 - ≤1024 px: `display:flex; overflow-x:auto; scroll-snap-type:x mandatory`, cards `flex: 0 0 min(320px, 82vw)`, `scroll-snap-align:center`, 16 px gap. The rail bleeds to the screen edges (negative inline margin equal to the gutter, plus `scroll-padding-inline`). Scrollbar hidden.
-- Cards: `linear-gradient(135deg, rgba(0,0,0,.7), rgba(0,0,0,.4))` + `blur(14px) brightness(.91)`, `1px solid #fff`, radius 44 px, `padding 50px 24px`, `min-height 580px`, a diagonal sheen `::before` (`rgba(255,255,255,.1)` → 0 at 50 %).
+- Cards: solid `#111214`, `1px solid rgba(255,255,255,.24)`, `padding 50px 24px`, `min-height 580px`.
 - Hover (desktop only): `translateY(-12px) scale(1.01)`, border switches to the accent, .6 s `cubic-bezier(.22,1,.36,1)`.
 - Internals: tier 1.1 rem at 60 % white; price 2.8 rem/500/−.02em; description .88 rem at 45 %; checklist rows with 28 px translucent circle checks; a white pill button pinned with `margin-top:auto`.
 - Billing toggle: 52 × 28 track, 20 px knob, `translateX(24px)`, .3 s `cubic-bezier(.4,0,.2,1)`, `role="switch"`.
@@ -567,11 +571,9 @@ The mockup is decorative: give the window `aria-hidden="true"` (or `role="img"` 
 ```css
 .plans{--gutter:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:60px auto 0}
 .plan{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:580px;padding:50px 24px;border-radius:44px;color:#fff;
-  border:1px solid #fff;background:linear-gradient(135deg,rgb(0 0 0/.7),rgb(0 0 0/.4));
-  -webkit-backdrop-filter:blur(14px) brightness(.91);backdrop-filter:blur(14px) brightness(.91);
+  border:1px solid rgb(255 255 255/.24);background:#111214;
   transition:transform .6s cubic-bezier(.22,1,.36,1),background .6s cubic-bezier(.22,1,.36,1),border-color .6s cubic-bezier(.22,1,.36,1)}
-.plan::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgb(255 255 255/.1) 0%,transparent 50%)}
-@media (hover:hover){.plan:hover{background:rgb(15 15 15/.6);border-color:rgb(34 211 238/.7);transform:translateY(-12px) scale(1.01)}}
+@media (hover:hover){.plan:hover{background:#1A1B1F;border-color:rgb(34 211 238/.7);transform:translateY(-12px) scale(1.01)}}
 .plan .btn-plan{margin-top:auto;align-self:center;padding:10px 32px;border:0;border-radius:100px;background:#fff;color:#000;font-weight:600}
 @media (max-width:1024px){
   .plans{display:flex;gap:16px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
@@ -697,7 +699,7 @@ document.querySelectorAll('.marquee').forEach((m) => {
   transform:translate3d(calc(var(--shift) + var(--peek,48px)),0,0);transition:transform 640ms var(--ease-out-quint);will-change:transform}
 .slider__track.is-jumping,.slider__track.is-jumping .slider__card{transition:none}
 .slider__card{position:relative;flex:0 0 clamp(300px,19.4vw,430px);height:220px;padding:24px;border-radius:24px;overflow:hidden;
-  background:#fdf1e1;color:#000;box-shadow:0 18px 52px rgba(2,47,64,.12);cursor:pointer;user-select:none;transition:opacity .5s ease,transform .5s ease}
+  background:#ffffff;color:#000;box-shadow:0 18px 52px rgba(2,47,64,.12);cursor:pointer;user-select:none;transition:opacity .5s ease,transform .5s ease}
 .slider__card.is-past{opacity:0;transform:scale(.9)}
 .slider__card:focus-visible{outline:2px solid #000;outline-offset:3px}
 .slider__nav{display:flex;gap:14px;margin:16px 0 0 48px}

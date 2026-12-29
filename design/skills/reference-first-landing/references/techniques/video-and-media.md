@@ -1,5 +1,7 @@
 # Video & media
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Background footage, loops, scrubbing and the overlays that keep text legible on top of it.
 
 **Conventions.** Every snippet runs in a single `index.html` with no build step. Code assumes `*,*::before,*::after{box-sizing:border-box}`, a dark page, and these shared tokens (paste once):
@@ -250,7 +252,7 @@ function FadingVideo({ src, className }: { src: string | string[]; className?: s
 - Portrait text scrim, left→right `.86 → .66 @42 % → .20 @78 % → .10`; top→bottom `.72 → .34 @24 % → .34 @56 % → .80 @82 % → .97 @94 % → 1`.
 - Media cards: `to top`, black 60 % → transparent at 50 %.
 - Use the exact page colour (e.g. `#050505`), never a different black, or the seam shows.
-- **No scrim at all** is often the strongest choice: the video at 100 %, contrast from glass chrome and from placing copy where the frame is naturally dark. Choose footage with a dark negative-space zone.
+- **No scrim at all** is often the strongest choice: the video at 100 %, contrast from solid nav plates and from placing copy where the frame is naturally dark. Choose footage with a dark negative-space zone.
 
 **Implementation**
 ```css
@@ -283,6 +285,8 @@ function FadingVideo({ src, className }: { src: string | string[]; className?: s
 ---
 
 ## 5. Progressive bottom blur (masked backdrop-filter)
+
+**Do not use as written: backdrop blur is sign 12 on Champ's list.** Use a flat scrim band in the page colour (technique 4), or a solid colour band at the foot of the hero that holds the title. The recipe below stays only as a record of the original method.
 
 **What / when:** Instead of darkening the footage, the bottom of the video goes out of focus and sharpens toward the middle: a camera-like depth-of-field band that protects bottom-aligned titles while keeping colours intact. Use it for bottom-anchored cinematic heroes.
 

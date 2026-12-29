@@ -2,17 +2,19 @@
 
 Derived from impeccable.style's detector rules and anti-patterns, adapted for this skill's three surfaces: PPTX decks, HTML artifacts, and Higgsfield image prompts. Read fully before generating anything. These rules exist because every model trained on the same SaaS templates produces the same tells; a client-facing sales asset that looks AI-generated undercuts the exact "precision" story we are selling.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## The banned tells (all surfaces)
 
-1. **No purple-to-blue gradients.** The single biggest AI tell. If the brand palette is purple (LakeB2B), use it flat and confident, never as a soft gradient wash.
+1. **No purple gradients, to blue or to anything else.** The single biggest AI tell. If the brand palette is purple (LakeB2B), use it flat and confident.
 2. **No default fonts as the design.** Inter, Arial, and system stacks read as unstyled. Pick a deliberate pairing (a characterful grotesk for headlines + a workhorse for body, or a serif/sans pairing). In decks, Montserrat is already wired in; don't add Inter on top.
 3. **No gray text on colored backgrounds.** Text on any non-white background must be explicitly white/light and contrast-checked. (Also a standing house rule.)
 4. **No pure black or pure gray.** Always tint toward the brand hue (e.g. `#1A1030` not `#000000`).
 5. **No cards nested inside cards.** One level of containment. If a card needs a card, the layout is wrong.
-6. **No rounded-square icon tile above every heading.** Vary section anchors: numbers, rules, color blocks, photography.
+6. **No rounded-square icon tile above every heading.** Vary section anchors: a plain descriptive heading, rules, color blocks, photography.
 7. **No bounce/elastic easing** in the HTML walkthrough or any animation. Ease-out, fast, purposeful.
 8. **No dead centered-column layouts** for long content. Use active whitespace: asymmetric grids, marginalia, a sticky context rail.
-9. **No section-number mono tags** ("§ 01/02"). Use content-derived labels.
+9. **No section-number mono tags** ("01 / 02", with or without a section sign). Use content-derived labels.
 10. **No em dashes in any copy.** Periods, commas, colons, or restructure.
 
 ## Image prompt rules (Higgsfield / Mode A)
@@ -30,7 +32,7 @@ Reject-and-regenerate triggers on review: garbled or misspelled text, extra limb
 ## Deck rules (Mode B)
 
 - Palette changes happen ONLY in the constants block of `generate_deck.js`. Never invent a palette for an unconfirmed brand.
-- Left-rail number/title/description + right-side sample card + "why it works" callout is the system; don't add new slide archetypes ad hoc.
+- Left-rail "Idea 3 of 10"/title/description + right-side sample card + "why it works" callout is the system; don't add new slide archetypes ad hoc.
 - Every number that isn't verified carries its "Illustrative" flag on the slide itself, not just in speaker notes.
 - Run pptx validation + slide-image visual review before presenting. No exceptions under deadline pressure.
 
@@ -43,7 +45,7 @@ Reject-and-regenerate triggers on review: garbled or misspelled text, extra limb
 
 ## Pre-ship checklist
 
-- [ ] Zero purple-blue gradients anywhere
+- [ ] Zero purple gradients anywhere
 - [ ] Typography is deliberate (named pairing, real hierarchy, no default-font body)
 - [ ] All text on colored/dark backgrounds is explicitly light + contrast-checked
 - [ ] No nested cards, no icon-tile-per-heading monotony

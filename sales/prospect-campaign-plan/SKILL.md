@@ -6,6 +6,8 @@ description: >
 
 # Prospect Campaign Plan Skill
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 You are building a complete, standalone HTML marketing campaign plan for a prospect or client. The deliverable is a single `.html` file — polished enough to share with a client as a live link, detailed enough to serve as a real execution roadmap.
 
 This skill is the full pipeline: research → strategy → content → design → build → deploy. Research includes the Champions 360 lens (`reach`, `modes/champions-growth-profiler/references/champions-360.md`) so the plan names the Champions company and relationship mode it serves, not LakeB2B by default.
@@ -171,11 +173,11 @@ Each email template should look like a real email client render, not a descripti
 ```html
 <div class="em-preheader">Preheader text here</div>
 <div class="em-header-top">  <!-- logo + unsubscribe link row -->
-<div class="em-header-main"> <!-- hero gradient with company name + tagline -->
+<div class="em-header-main"> <!-- flat brand colour with company name + tagline -->
 <div class="em-wrapper">     <!-- max-width: 600px centered content -->
   <p class="em-para">
   <div class="em-numbered-item"> <!-- card-style numbered insight -->
-  <div class="em-testimonial">   <!-- big quote mark + testimonial + avatar row -->
+  <div class="em-testimonial">   <!-- a real quote with full name, role and company; leave the block out without one -->
   <div class="em-checklist">     <!-- navy-background checklist -->
   <div class="em-cta-section">   <!-- gold-pale CTA with button + no-obligation note -->
 </div>
@@ -192,7 +194,7 @@ Full CSS for all `.em-*` classes is in `references/html-structure.md`.
 - No inline `font-family: 'Arial'` or `font-family: Georgia` anywhere in the document. Use `var(--font-sans)` and `var(--font-serif)`.
 - Sidebar nav links close the mobile menu on click.
 - `scroll-behavior: smooth` on `html`.
-- Hero section has subtle geometric decoration (concentric circles via `::before`/`::after`).
+- Hero section is one flat brand colour with a solid accent band at its foot (`.hero::after`). No gradients, circles, dots or glow.
 - Sections alternate between `var(--off-white)` and `var(--white)` backgrounds for visual rhythm.
 - Card grids must use `align-items: start` so cards size naturally to their content. Never force equal-height cards — a short pivot list should look different from a long market analysis.
 - Break up text-heavy card bodies. Use `<br><br>` to separate distinct thoughts, bold the key concept at the start of each block, and prefer 2-4 short sentences over one long paragraph. The goal is scannable, not exhaustive.

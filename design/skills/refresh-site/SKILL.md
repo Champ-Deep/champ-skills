@@ -5,6 +5,8 @@ description: Refreshes a Champions Group data-list microsite (homepage or list p
 
 # Refresh a microsite
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 > Vendored into champ-skills from Champ's microsite-refresh plugin (v0.4.0, repo Champ-Deep/microsite-refresh) so agents without the plugin can use it. Paths below are from the champ-skills repo root; inside the plugin they sit under the plugin root. When the plugin changes, copy the change here too.
 
 The reference run is Email Data Group (emaildatagroup.net), October 2026: brief, site files and catalog in `examples/emaildatagroup/`. Match that standard on every site.
@@ -81,7 +83,7 @@ Build the signature hero from step 3b to `signature-hero/references/build-contra
 ```bash
 python3 design/skills/refresh-site/scripts/build_site.py <build-folder> --out <build-folder>/dist
 ```
-This writes `dist/artifact.html` (the preview) and `dist/handoff/` (the full document, `index.md` twin, `robots.txt`, `llms.txt` and `sitemap.xml`). Design passes follow `frontend-design-pro`: 21st.dev components when connected, full-width layout and brand colours taken from the logo. Motion follows the `scroll-journey-kit` skill: the verify-skin keeps its drop-a-file hero as the interactive scene, add the LakeKit micro-interactions across nav, buttons, finder pills and cards (at least six distinct effects), split headlines, a count-up on the report numbers, the progress bar and a section rail. The opening glow-horizon scene is optional on list pages where the visitor arrives with a purpose; keep the drop box above the fold on phones.
+This writes `dist/artifact.html` (the preview) and `dist/handoff/` (the full document, `index.md` twin, `robots.txt`, `llms.txt` and `sitemap.xml`). Design passes follow `frontend-design-pro`: 21st.dev components when connected, full-width layout and brand colours taken from the logo. Motion follows the `scroll-journey-kit` skill: the verify-skin keeps its drop-a-file hero as the interactive scene, add the LakeKit micro-interactions across nav, buttons, finder pills and cards (at least six distinct effects), split headlines, a count-up on the report numbers, the progress bar and a section rail. Skip the kit's opening glow-horizon scene: list pages open on a flat ground with the drop box, and the glow is a banned sign. Keep the drop box above the fold on phones.
 
 ### 7. Gates (all must pass)
 1. `no-ai-slop` in Gate mode on every line of copy, plus `python3 documents/no-ai-slop/slop_lint.py <file>`.

@@ -5,6 +5,8 @@ description: "MetricFox brand guidelines and branded Word builder. Use for any M
 
 # MetricFox Brand Guidelines
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Source of truth: the live site www.metricfox.com (logo artwork and `assets/css/style.css`), extracted 24 September 2026. If the site changes, re-extract and update this file.
 
 ## Where the assets live

@@ -25,7 +25,7 @@ Never mix units on one scale. Accounts and contacts, dials and conversations, se
 - Values sit on or beside the mark. The reader never hunts an axis.
 - Bars are `display:block` with width from the stated number (`--w:65.04%`). Compute widths in code, never by eye.
 - Bubble and dot sizes scale by area (`r = rmax * sqrt(v / vmax)`), never by radius.
-- Colour encodes one thing per chart. Brand gradient for "ours" or "kept", neutral for "missing" or "to go", red outline for a risk.
+- Colour encodes one thing per chart. The flat brand colour for "ours" or "kept", neutral for "missing" or "to go", red outline for a risk.
 - Every chart has a one-line caption that says what a mark means ("1 dot = 1 account", "Bubble area = contacts").
 - A partial unit at the end of a unit chart is drawn at reduced opacity (`data-frac`).
 

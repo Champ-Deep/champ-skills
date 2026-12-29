@@ -9,6 +9,8 @@ description: "The locked design system for deependhq.com (Deep's personal build-
 
 The locked design language for deependhq.com, Sreedeep Surapaneni's ("Deep") public build-in-public site. Apply this to every surface of that site, and to any personal-brand surface built in the same language.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. What the live site already ships (the badge with its cream circle, Paper as a text colour, the light ground `#F6F5F2`) stays until Champ changes it. Do not add new cream grounds, bento boards, glow or random dot art.
+
 ## Before anything else
 
 1. Never use em dashes. Anywhere. Copy, code, comments, annotations. Periods, commas, colons, or restructure.
@@ -29,7 +31,7 @@ Every surface is either **editorial** or **operator**. Never both. The mode is s
 | Card padding | 24 to 32px | 16 to 20px |
 | Density | one idea per block | maximum information per 100px of scroll |
 
-Mode boundaries use one of two devices only: a 1px `--line` hairline with a 48px gold-to-green gradient at the content gutter, or an eyebrow handoff (editorial eyebrows are gold Inter 600 small caps, operator eyebrows are green mono uppercase with a leading dot).
+Mode boundaries use one of two devices only: a 1px `--line` hairline with a 48px flat segment in the new mode's accent at the content gutter, or an eyebrow handoff (editorial eyebrows are gold Inter 600 small caps, operator eyebrows are green mono uppercase with a leading dot).
 
 Not doing: gold everywhere, terminal everywhere, or a visible accent-theme switcher between dark looks.
 
@@ -106,7 +108,7 @@ Copy these verbatim. Do not invent new values. If something needs a value not on
 --{accent}-hover: color-mix(in oklab, var(--{accent}) 85%, white);
 --{accent}-dim:   color-mix(in oklab, var(--{accent}) 45%, var(--card));
 --{accent}-wash:  color-mix(in oklab, var(--{accent}) 12%, transparent);
---{accent}-glow:  0 0 20px color-mix(in oklab, var(--{accent}) 18%, transparent);
+--{accent}-glow:  0 0 20px color-mix(in oklab, var(--{accent}) 18%, transparent);  /* live site only, not for new work: use a 1px accent border */
 
 /* type */
 --font-display:'Fraunces',Georgia,serif;      /* editorial headings ONLY */
@@ -163,7 +165,7 @@ Five rules. A component failing any of them is not done.
 
 A line read verbatim from a record (a post title as proof, a quote) is sized by its data, not by the brief's word "line": measure its rendered line count at 375, 768 and 1440 before writing "one linked line" or "three lines or fewer" into acceptance, and say in the brief whether a long value is clamped or shown whole. The week 50 title (147 chars) wrapped to 4, 5 and 3 lines and took door 01 to 7 lines of prose at 375.
 
-Company cards must never look inactive. The phrase "quiet in the public log" is banned. Fallback order when there is no recent entry: product chips, then tags, then last-ship date. There is always something to show.
+Company cards must never look inactive. The word "quiet" is banned in copy, "quiet in the public log" included. Fallback order when there is no recent entry: product chips, then tags, then last-ship date. There is always something to show.
 
 ## Accessibility acceptance criteria
 

@@ -1,4 +1,4 @@
-# Pitch Deck / Proposal Outline Template — CHAMP Framework
+# Pitch Deck / Proposal Outline Template: CHAMP Framework
 
 Use this template when generating a sales pitch or customer proposal outline after a
 Sales Pitch-mode brainstorming session. This provides a slide-by-slide structure that
@@ -20,7 +20,7 @@ can be used to build a presentation deck or a written proposal document.
 Use their language. Make them feel seen.]
 
 ### Slide 2: The Cost of Inaction
-[Quantify what the problem is costing them — revenue lost, time wasted,
+[Quantify what the problem is costing them: revenue lost, time wasted,
 opportunity cost, competitive risk. Use data if available.]
 
 ### Slide 3: The Opportunity
@@ -53,11 +53,11 @@ mirror the prospect's situation as closely as possible.]
 Include projected ROI where possible.]
 
 ### Slide 9: The Ask
-[Clear, specific next step. Not "let us know" — instead,
+[Clear, specific next step. Not "let us know". Instead,
 "Here's what we propose as next steps" with a timeline.]
 
 ### Slide 10: Appendix / Deep Dive (Optional)
-[Additional detail for prospects who want to dig deeper —
+[Additional detail for prospects who want to dig deeper,
 team bios, methodology details, technical specs, etc.]
 
 ---
@@ -71,5 +71,5 @@ and a terms/next-steps section at the bottom.
 
 ---
 
-*Generated via CHAMP Framework — Champions Accelerator*
+*Generated via CHAMP Framework, Champions Accelerator*
 ```

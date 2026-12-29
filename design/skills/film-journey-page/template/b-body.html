@@ -25,16 +25,15 @@
     <div class="outro" id="outro" aria-hidden="true"></div>
     <div class="stage" id="stage">
       <canvas id="film" aria-hidden="true"></canvas>
-      <div class="grain" id="grain" aria-hidden="true"></div>
       <div class="copy">
         <div class="beat b-cold" data-beat="cold">
           <p class="lbl" data-l data-label="Champions Island"></p>
-          <h1 class="hd hd--cold"><span data-l data-split="The quiet side"></span><span data-l data-split="of *Goa.*"></span></h1>
+          <h1 class="hd hd--cold"><span data-l data-split="The green side"></span><span data-l data-split="of *Goa.*"></span></h1>
         </div>
         <div class="beat b-in" data-beat="inside"><p class="lbl" data-l data-label="On the machan"></p></div>
         <div class="beat b-dist" data-beat="distance">
           <p class="lbl" data-l data-label="Divar, on the Mandovi"></p>
-          <h2 class="hd hd--rise"><span data-l data-rise>Arrive</span><span data-l data-rise>by water.</span></h2>
+          <h2 class="hd hd--rise"><span data-l data-rise>Arrive</span> <span data-l data-rise>by water.</span></h2>
         </div>
         <div class="beat b-final" data-beat="final">
           <p class="lbl" data-l data-label="Champions Island, Goa"></p>
@@ -47,7 +46,7 @@
     </div>
   </section>
 
-  <div class="seam" aria-hidden="true"></div>
+  <div class="seam" style="--seam:#e7967e" aria-hidden="true"></div>
   <section class="pc" id="postcard" data-card="sunset" aria-label="A postcard from Champions Island">
     <div class="pc-zoom" aria-hidden="true"><img id="pcimg" src="assets/painting.jpg" alt="" decoding="async"></div>
     <div class="pc-shade" aria-hidden="true"></div>
@@ -84,7 +83,7 @@
         <button class="turn" id="turn" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-turn"/></svg><span class="tl" id="tl"></span></button>
         <div class="swatch" role="group" aria-label="Preview: pick the card colour"><span>Card</span>
           <button class="chip" type="button" data-c="sunset" aria-pressed="true" aria-label="Sunset card" style="background:#f2cfbd"></button>
-          <button class="chip" type="button" data-c="mangrove" aria-pressed="false" aria-label="Mangrove card" style="background:#e4e6d4"></button>
+          <button class="chip" type="button" data-c="mangrove" aria-pressed="false" aria-label="Mangrove card" style="background:#d5e6d9"></button>
         </div>
       </div>
       <div class="pc-side rv">
@@ -96,7 +95,7 @@
     </div>
   </section>
 
-  <div class="seam" aria-hidden="true"></div>
+  <div class="seam" style="--seam:#c9734f" aria-hidden="true"></div>
   <section class="col" id="island" aria-labelledby="h-island">
     <div class="col-bg" aria-hidden="true"><img src="assets/board-wash.jpg" alt="" loading="lazy"></div>
     <div class="col-head">
@@ -121,9 +120,9 @@
         <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Paddle the creek. Turn it over for what is on the dock.">
           <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
             <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/sup.jpg" alt="Someone on a paddle board in a calm mangrove creek at golden hour" style="object-position:50% 55%" loading="lazy"></div>
-            <div class="txt"><span class="n">i.</span><h3>Paddle the creek</h3><p class="scr">boards, kayaks, still water</p><p class="pl">On the water</p></div></div></div>
+            <div class="txt"><h3>Paddle the creek</h3><p class="scr">boards, kayaks, still water</p><p class="pl">On the water</p></div></div></div>
           <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
-            <div><h4>On the dock</h4><ul class="hand"><li>Stand-up paddle boards</li><li>Kayaks and pedal water bikes</li><li>A quiet creek lined with mangroves</li></ul></div>
+            <div><h4>On the dock</h4><ul class="hand"><li>Stand-up paddle boards</li><li>Kayaks and pedal water bikes</li><li>A calm creek lined with mangroves</li></ul></div>
             <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/jetty.jpg" alt="" style="object-position:72% 50%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">CREEK</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">4 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">HIGH TIDE</text></svg></div>
             <p class="fine">Time on the water depends on tide, weather and permits. Check with the Goa team.</p></div></div>
         </div>
@@ -133,14 +132,14 @@
         <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="The boat bar. Turn it over for who it suits.">
           <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
             <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/bar.jpg" alt="A bar made from an old blue boat hull under a thatched roof, lamps glowing at dusk" style="object-position:40% 50%" loading="lazy"></div>
-            <div class="txt"><span class="n">ii.</span><h3>The boat bar</h3><p class="scr">a drink under the thatch</p><p class="pl">Food and drink</p></div></div></div>
+            <div class="txt"><h3>The boat bar</h3><p class="scr">a drink under the thatch</p><p class="pl">Food and drink</p></div></div></div>
           <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
             <div><h4>Good for</h4><ul class="hand"><li>A drink as the light goes</li><li>Birthdays and small celebrations</li><li>Dinner by the river</li></ul></div>
             <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/bar.jpg" alt="" style="object-position:30% 30%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">BAR</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">7 PM</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">DUSK</text></svg></div>
             <p class="fine">Menu and timings to be confirmed with the team.</p></div></div>
         </div>
       </article>
-      <article class="pcard pt c-cream" style="--l:46%;--t:20%;--w:18%;--r:3deg;--tape:5deg">
+      <article class="pcard pt c-white" style="--l:46%;--t:20%;--w:18%;--r:3deg;--tape:5deg">
         <div class="sheet2" style="clip-path:url(#cp-card)" aria-hidden="true"></div>
         <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="The lawn postcard. Turn it over for who it suits.">
           <div class="face front" style="clip-path:url(#cp-card)"><div class="paper"><svg style="width:9cqw;height:9cqw" aria-hidden="true"><use href="#i-mark"/></svg>
@@ -157,7 +156,7 @@
         <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Getting there. Turn it over for how the day works.">
           <div class="face front" style="clip-path:url(#cp-land)"><div class="paper">
             <div class="winl" style="clip-path:url(#cp-winl)"><img src="assets/jetty.jpg" alt="A floating jetty with paddle boards and a blue railed gangway at the mouth of a mangrove creek" style="object-position:68% 50%" loading="lazy"></div>
-            <div class="txt"><span class="n">iii.</span><h3>Getting there</h3><p class="scr">by boat, across the Mandovi</p><p class="pl">Divar, Goa</p></div></div></div>
+            <div class="txt"><h3>Getting there</h3><p class="scr">by boat, across the Mandovi</p><p class="pl">Divar, Goa</p></div></div></div>
           <div class="face back" style="clip-path:url(#cp-land)"><div class="paper">
             <div><h4>How the day works</h4><ul class="hand"><li>You come across by boat</li><li>Step off at the floating jetty</li><li>Stay for the day, the evening, or both</li></ul></div>
             <div class="stamp"><div class="s" style="clip-path:url(#cp-stamp)"><div><img src="assets/film/final.jpg" alt="" style="object-position:52% 78%"></div></div><svg class="pmk" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor"/><text x="60" y="30" text-anchor="middle" fill="currentColor" font-size="10" letter-spacing="2.4" style="font-family:var(--serif)">MANDOVI</text><text x="60" y="64" text-anchor="middle" fill="currentColor" font-size="13" style="font-family:var(--serif)">BY BOAT</text><text x="60" y="98" text-anchor="middle" fill="currentColor" font-size="9" letter-spacing="1.6" style="font-family:var(--serif)">ARRIVE</text></svg></div>
@@ -171,7 +170,7 @@
     </div>
   </section>
 
-  <div class="seam" aria-hidden="true"></div>
+  <div class="seam" style="--seam:#2c2a36" aria-hidden="true"></div>
   <section class="band eq" id="enquire" aria-labelledby="h-enq">
     <div class="eq-bg" aria-hidden="true"><img id="eqimg" src="assets/eq-wash.jpg" alt="" loading="lazy"></div>
     <div class="enq">

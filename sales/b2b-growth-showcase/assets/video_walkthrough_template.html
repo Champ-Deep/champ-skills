@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>10 Ways [CLIENT_NAME] Can Use B2B Data — Walkthrough</title>
+<title>10 Ways [CLIENT_NAME] Can Use B2B Data: Walkthrough</title>
 <style>
   :root{
     --primary:#6D08BE; --deep:#3D0570; --accent:#FFB703; --alt:#E8033A;
@@ -16,11 +16,11 @@
     padding:6vw 8vw; opacity:0; transform:translateY(16px);
     transition:opacity .6s ease, transform .6s ease; background:var(--white);
   }
-  .frame.dark{background:linear-gradient(135deg,var(--deep),#1A1030); color:#fff;}
+  .frame.dark{background:var(--deep); color:#fff;}
   .frame.active{opacity:1; transform:translateY(0); z-index:2;}
   .eyebrow{color:var(--primary); font-weight:700; letter-spacing:2px; font-size:.8vw; text-transform:uppercase; margin-bottom:.6vw;}
   .frame.dark .eyebrow{color:var(--accent);}
-  .num{font-size:5vw; font-weight:800; color:var(--accent); line-height:1;}
+  .num{font-size:1.4vw; font-weight:700; color:var(--primary); line-height:1.2;}
   h1{font-size:2.6vw; margin:.4vw 0 1vw; color:var(--ink); font-weight:800; line-height:1.1;}
   .frame.dark h1{color:#fff;}
   p.desc{font-size:1.15vw; color:var(--gray); max-width:46vw; line-height:1.5;}
@@ -49,17 +49,17 @@
 const CLIENT = "[CLIENT_NAME]";
 const SLIDES = [
   { dark:true, eyebrow:"LakeB2B · Enabling Growth", title:`10 Ways Our B2B Data\nDrives Growth for ${CLIENT}`, desc:"A personalized data, campaign, and market-expansion blueprint." },
-  { num:"01", title:"Email Campaigns", desc:"A ready-to-send, personalized outreach template built from our contact and firmographic layers.", card:"<b>Sample subject:</b> Reducing operating costs at {{Company Name}}" },
-  { num:"02", title:"Social Campaign Outreach", desc:"LinkedIn and Meta creative built around lookalike audiences from our firmographic and intent data.", card:"<b>LinkedIn:</b> \"Is " + CLIENT + " losing revenue to disconnected data?\"" },
-  { num:"03", title:"Customer Acquisition — Telemarketing", desc:"An AI voice agent script generated from verified contact and firmographic data.", card:"<b>AI Agent:</b> \"Hi, calling on behalf of " + CLIENT + "...\"" },
-  { num:"04", title:"SEO Optimization / AEO", desc:"Where competitors are visible in Google and ChatGPT — and where " + CLIENT + " is missing.", card:"<b>Gap:</b> Competitors cited. " + CLIENT + " — not mentioned." },
-  { num:"05", title:"Talent Acquisition / Recruitment", desc:"Reaching experienced passive candidates who aren't on job boards at all.", card:"<b>85%</b> of great candidates aren't actively applying anywhere." },
-  { num:"06", title:"KOL & Buyer Committee Identification", desc:"Mapping who actually influences and signs off on a deal.", card:"Economic Buyer → Technical Evaluator → Champion → KOL/Influencer" },
-  { num:"07", title:"Data & Industry Analysis", desc:"The input-file and ICP analysis becomes a deliverable in itself.", card:"Match rate, ICP fit, and whitespace vs. TAM — quantified." },
-  { num:"08", title:"Company Org Chart / Profiles", desc:"Full account intelligence — org structure and role profiles.", card:"Reps walk in already knowing the map." },
-  { num:"09", title:"Powering LLM & API Infrastructure", desc:"The same dataset powers structured API and LLM/RAG pipelines.", card:"POST /v1/enrich → real-time firmographic + intent data" },
-  { num:"10", title:"A Platform Connecting You to Your TAM", desc:"A branded, always-on portal — not a one-time file drop.", card:CLIENT + " Connect — self-serve access to your total addressable market." },
-  { dark:true, title:"Ten channels. One dataset.", desc:"Every use case draws from the same verified B2B data reservoir, personalized for " + CLIENT + "." }
+  { num:"Idea 1 of 10", title:"Email Campaigns", desc:"A ready-to-send, personalized outreach template built from our contact and firmographic layers.", card:"<b>Sample subject:</b> Reducing operating costs at {{Company Name}}" },
+  { num:"Idea 2 of 10", title:"Social Campaign Outreach", desc:"LinkedIn and Meta creative built around lookalike audiences from our firmographic and intent data.", card:"<b>LinkedIn:</b> \"Is " + CLIENT + " losing revenue to disconnected data?\"" },
+  { num:"Idea 3 of 10", title:"Customer Acquisition: Telemarketing", desc:"An AI voice agent script generated from verified contact and firmographic data.", card:"<b>AI Agent:</b> \"Hi, calling on behalf of " + CLIENT + "...\"" },
+  { num:"Idea 4 of 10", title:"SEO Optimization / AEO", desc:"Where competitors are visible in Google and ChatGPT, and where " + CLIENT + " is missing.", card:"<b>Gap:</b> Competitors are cited and " + CLIENT + " is not mentioned." },
+  { num:"Idea 5 of 10", title:"Talent Acquisition / Recruitment", desc:"Reaching experienced passive candidates who aren't on job boards at all.", card:"<b>Passive candidates</b>, found by title, skill and tenure." },
+  { num:"Idea 6 of 10", title:"KOL & Buyer Committee Identification", desc:"Mapping who actually influences and signs off on a deal.", card:"Economic Buyer → Technical Evaluator → Champion → KOL/Influencer" },
+  { num:"Idea 7 of 10", title:"Data & Industry Analysis", desc:"The input-file and ICP analysis becomes a deliverable in itself.", card:"Match rate, ICP fit, and whitespace vs. TAM, quantified." },
+  { num:"Idea 8 of 10", title:"Company Org Chart / Profiles", desc:"Full account intelligence: org structure and role profiles.", card:"Reps walk in already knowing the map." },
+  { num:"Idea 9 of 10", title:"Powering LLM & API Infrastructure", desc:"The same dataset powers structured API and LLM/RAG pipelines.", card:"POST /v1/enrich → real-time firmographic + intent data" },
+  { num:"Idea 10 of 10", title:"A Platform Connecting You to Your TAM", desc:"A branded, always-on portal, not a one-time file drop.", card:CLIENT + " Connect: self-serve access to your total addressable market." },
+  { dark:true, title:"Ten channels, all fed by one dataset", desc:"Every use case draws from the same verified B2B data reservoir, personalized for " + CLIENT + "." }
 ];
 /* Timing per slide, ms. Tune to taste before recording. */
 const DURATION = 5200;

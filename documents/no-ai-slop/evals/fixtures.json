@@ -85,6 +85,17 @@
     "recap_ending"
    ],
    "text": "Hi team,\n\nThanks for the time today. The pilot window is Sep 3\u20139 and we will share the first 200 contacts on Monday.\n\nUltimately, this partnership plays a vital role in our shared vision for APAC growth."
+  },
+  {
+   "id": "S_signs_of_slop",
+   "channel": "landing_page",
+   "expect": [
+    "word_quiet",
+    "no_clutter_tagline",
+    "two_word_sentence",
+    "emoji_icon"
+   ],
+   "text": "\ud83d\ude80 Launch day\n\nA quiet place for your pipeline, with no clutter. Move fast. Your list is ready on Monday."
   }
  ],
  "clean": [
@@ -118,6 +129,11 @@
    "id": "C6_bad_news_plain",
    "channel": "email",
    "text": "We missed the September target by 6 SQLs. Two of the misses came from the Japan list, which we sourced before the switch in August. We are re-verifying those 900 records this week and will send the revised count on Friday."
+  },
+  {
+   "id": "C_signs_cleared",
+   "channel": "landing_page",
+   "text": "Your list is ready on Monday, sorted by reply date.\n\nTurn on quiet hours in Settings if you work late. Thank you."
   }
  ],
  "regression": [

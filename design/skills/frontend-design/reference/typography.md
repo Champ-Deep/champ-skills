@@ -4,7 +4,7 @@
 
 ### Vertical Rhythm
 
-Your line-height should be the base unit for ALL vertical spacing. If body text has `line-height: 1.5` on `16px` type (= 24px), spacing values should be multiples of 24px. This creates subconscious harmony—text and space share a mathematical foundation.
+Your line-height should be the base unit for ALL vertical spacing. If body text has `line-height: 1.5` on `16px` type (= 24px), spacing values should be multiples of 24px. This creates subconscious harmony: text and space share a mathematical foundation.
 
 ### Modular Scale & Hierarchy
 
@@ -24,7 +24,7 @@ Popular ratios: 1.25 (major third), 1.333 (perfect fourth), 1.5 (perfect fifth).
 
 ### Readability & Measure
 
-Use `ch` units for character-based measure (`max-width: 65ch`). Line-height scales inversely with line length—narrow columns need tighter leading, wide columns need more.
+Use `ch` units for character-based measure (`max-width: 65ch`). Line-height scales inversely with line length: narrow columns need tighter leading, wide columns need more.
 
 **Non-obvious**: Increase line-height for light text on dark backgrounds. The perceived weight is lighter, so text needs more breathing room. Add 0.05-0.1 to your normal line-height.
 
@@ -32,20 +32,20 @@ Use `ch` units for character-based measure (`max-width: 65ch`). Line-height scal
 
 ### Choosing Distinctive Fonts
 
-**Avoid the invisible defaults**: Inter, Roboto, Open Sans, Lato, Montserrat. These are everywhere, making your design feel generic. They're fine for documentation or tools where personality isn't the goal—but if you want distinctive design, look elsewhere.
+**Avoid the invisible defaults**: Inter, Roboto, Open Sans, Lato, Montserrat. These are everywhere, making your design feel generic. They're fine for documentation or tools where personality isn't the goal: but if you want distinctive design, look elsewhere.
 
 **Pick the font from the brief, not from a category preset.** The most common AI typography failure is reaching for the same "tasteful" font for every editorial brief, the same "modern" font for every tech brief, the same "elegant serif" for every premium brief. Those reflexes produce monoculture across projects. The right font is one whose physical character matches *this specific* brand, audience, and moment.
 
 A working selection process:
 
-1. Read the brief once. Write down three concrete words for the brand voice. Not "modern" or "elegant" — those are dead categories. Try "warm and mechanical and opinionated" or "calm and clinical and careful" or "fast and dense and unimpressed" or "handmade and a little weird."
+1. Read the brief once. Write down three concrete words for the brand voice. Not "modern" or "elegant": those are dead categories. Try "warm and mechanical and opinionated" or "calm and clinical and careful" or "fast and dense and unimpressed" or "handmade and a little weird."
 2. Now imagine the font as a physical object the brand could ship: a typewriter ribbon, a hand-lettered shop sign, a 1970s mainframe terminal manual, a fabric label on the inside of a coat, a museum exhibit caption, a tax form, a children's book printed on cheap newsprint. Whichever physical object fits the three words is pointing at the right *kind* of typeface.
 3. Browse a font catalog (Google Fonts, Pangram Pangram, Adobe Fonts, Future Fonts, ABC Dinamo) with that physical object in mind. **Reject the first thing that "looks designy."** That's your trained-everywhere reflex. Keep looking.
 4. Avoid your defaults from previous projects. If you find yourself reaching for the same display font you used last time, make yourself pick something else.
 
 **Anti-reflexes worth defending against**:
 - A technical/utilitarian brief does NOT need a serif "for warmth." Most tech tools should look like tech tools.
-- An editorial/premium brief does NOT need the same expressive serif everyone is using right now. Premium can be Swiss-modern, can be neo-grotesque, can be a literal monospace, can be a quiet humanist sans.
+- An editorial/premium brief does NOT need the same expressive serif everyone is using right now. Premium can be Swiss-modern, can be neo-grotesque, can be a literal monospace, can be a plain humanist sans.
 - A children's product does NOT need a rounded display font. Kids' books use real type.
 - A "modern" brief does NOT need a geometric sans. The most modern thing you can do in 2026 is not use the font everyone else is using.
 
@@ -95,11 +95,11 @@ Tools like [Fontaine](https://github.com/unjs/fontaine) calculate these override
 
 ### Fluid Type
 
-Fluid typography via `clamp(min, preferred, max)` scales text smoothly with the viewport. The middle value (e.g., `5vw + 1rem`) controls scaling rate—higher vw = faster scaling. Add a rem offset so it doesn't collapse to 0 on small screens.
+Fluid typography via `clamp(min, preferred, max)` scales text smoothly with the viewport. The middle value (e.g., `5vw + 1rem`) controls scaling rate: higher vw = faster scaling. Add a rem offset so it doesn't collapse to 0 on small screens.
 
 **Use fluid type for**: Headings and display text on marketing/content pages where text dominates the layout and needs to breathe across viewport sizes.
 
-**Use fixed `rem` scales for**: App UIs, dashboards, and data-dense interfaces. No major app design system (Material, Polaris, Primer, Carbon) uses fluid type in product UI — fixed scales with optional breakpoint adjustments give the spatial predictability that container-based layouts need. Body text should also be fixed even on marketing pages, since the size difference across viewports is too small to warrant it.
+**Use fixed `rem` scales for**: App UIs, dashboards, and data-dense interfaces. No major app design system (Material, Polaris, Primer, Carbon) uses fluid type in product UI: fixed scales with optional breakpoint adjustments give the spatial predictability that container-based layouts need. Body text should also be fixed even on marketing pages, since the size difference across viewports is too small to warrant it.
 
 ### OpenType Features
 
@@ -131,85 +131,85 @@ Name tokens semantically (`--text-body`, `--text-heading`), not by value (`--fon
 ## Curated Font Pairings (57 Pairings)
 
 ### Category 1: Editorial / Publishing
-1. **Playfair Display + Source Sans 3** — Classic editorial, magazine feel
-2. **Cormorant Garamond + Jost** — Luxury editorial, fashion
-3. **Libre Baskerville + Libre Franklin** — Newspaper authority
-4. **Lora + Nunito** — Warm editorial, blog
-5. **Merriweather + Open Sans** — Long-form reading
+1. **Playfair Display + Source Sans 3**: Classic editorial, magazine feel
+2. **Cormorant Garamond + Jost**: Luxury editorial, fashion
+3. **Libre Baskerville + Libre Franklin**: Newspaper authority
+4. **Lora + Nunito**: Warm editorial, blog
+5. **Merriweather + Open Sans**: Long-form reading
 
 ### Category 2: Tech / SaaS / Developer
-6. **Space Grotesk + Space Mono** — Developer tool, code-adjacent
-7. **DM Sans + DM Mono** — Clean SaaS, professional
-8. **IBM Plex Sans + IBM Plex Mono** — Enterprise tech
-9. **Geist + Geist Mono** — Modern dev tool (Vercel-style)
-10. **Inter + JetBrains Mono** — Functional dashboard
+6. **Space Grotesk + Space Mono**: Developer tool, code-adjacent
+7. **DM Sans + DM Mono**: Clean SaaS, professional
+8. **IBM Plex Sans + IBM Plex Mono**: Enterprise tech
+9. **Geist + Geist Mono**: Modern dev tool (Vercel-style)
+10. **Inter + JetBrains Mono**: Functional dashboard
 
 ### Category 3: Creative / Agency
-11. **Syne + Syne Mono** — Bold creative agency
-12. **Cabinet Grotesk + Satoshi** — Modern studio
-13. **Clash Display + Switzer** — Edgy creative
-14. **Bebas Neue + Barlow** — Bold branding
-15. **Neue Haas Grotesk + Helvetica Now** — Swiss minimalism
+11. **Syne + Syne Mono**: Bold creative agency
+12. **Cabinet Grotesk + Satoshi**: Modern studio
+13. **Clash Display + Switzer**: Edgy creative
+14. **Bebas Neue + Barlow**: Bold branding
+15. **Neue Haas Grotesk + Helvetica Now**: Swiss minimalism
 
 ### Category 4: Startup / Consumer
-16. **Outfit + Plus Jakarta Sans** — Friendly startup
-17. **Nunito + Mulish** — Approachable consumer app
-18. **Poppins + Hind** — Bright SaaS startup
-19. **Raleway + Lato** — Lifestyle brand
-20. **Quicksand + Source Sans 3** — Casual, welcoming
+16. **Outfit + Plus Jakarta Sans**: Friendly startup
+17. **Nunito + Mulish**: Approachable consumer app
+18. **Poppins + Hind**: Bright SaaS startup
+19. **Raleway + Lato**: Lifestyle brand
+20. **Quicksand + Source Sans 3**: Casual, welcoming
 
 ### Category 5: Luxury / Premium
-21. **Bodoni Moda + Montserrat** — High fashion
-22. **Canela + Aktiv Grotesk** — Premium brand
-23. **Freight Display + Freight Text** — Refined luxury
-24. **Ogg + Brown Pro** — Editorial luxury
-25. **Times New Roman + Gill Sans** — Institutional authority
+21. **Bodoni Moda + Montserrat**: High fashion
+22. **Canela + Aktiv Grotesk**: Premium brand
+23. **Freight Display + Freight Text**: Refined luxury
+24. **Ogg + Brown Pro**: Editorial luxury
+25. **Times New Roman + Gill Sans**: Institutional authority
 
 ### Category 6: Minimal / Functional
-26. **Helvetica Neue + Helvetica Neue** — Pure Swiss
-27. **Aktiv Grotesk + Aktiv Grotesk** — Single-family hierarchy
-28. **Neue Montreal + Neue Montreal** — Neo-grotesque
-29. **Graphik + Graphik** — Neutral workhorse
-30. **National 2 + National 2** — Humanist single-family
+26. **Helvetica Neue + Helvetica Neue**: Pure Swiss
+27. **Aktiv Grotesk + Aktiv Grotesk**: Single-family hierarchy
+28. **Neue Montreal + Neue Montreal**: Neo-grotesque
+29. **Graphik + Graphik**: Neutral workhorse
+30. **National 2 + National 2**: Humanist single-family
 
 ### Category 7: Warm / Humanist
-31. **Tiempos Headline + Tiempos Text** — Humanist editorial
-32. **Domaine Display + Domaine Text** — Elegant serif
-33. **Signifier + Söhne** — Literary warmth
-34. **Portrait + Calibre** — Editorial warmth
-35. **Garamond Premier + Gill Sans** — Classic academic
+31. **Tiempos Headline + Tiempos Text**: Humanist editorial
+32. **Domaine Display + Domaine Text**: Elegant serif
+33. **Signifier + Söhne**: Literary warmth
+34. **Portrait + Calibre**: Editorial warmth
+35. **Garamond Premier + Gill Sans**: Classic academic
 
 ### Category 8: Bold / Expressive
-36. **Anton + Roboto Condensed** — High-impact headlines
-37. **Oswald + Open Sans** — Sports/action
-38. **Fjalla One + Cantarell** — Bold utility
-39. **Alfa Slab One + Source Serif** — Retro bold
-40. **Righteous + Raleway** — Playful bold
+36. **Anton + Roboto Condensed**: High-impact headlines
+37. **Oswald + Open Sans**: Sports/action
+38. **Fjalla One + Cantarell**: Bold utility
+39. **Alfa Slab One + Source Serif**: Retro bold
+40. **Righteous + Raleway**: Playful bold
 
 ### Category 9: Retro / Vintage
-41. **Abril Fatface + Crimson Text** — Victorian editorial
-42. **Lobster + Lato** — Retro casual
-43. **Fredoka One + Nunito** — Playful retro
-44. **Pacifico + Quicksand** — Vintage friendly
-45. **Permanent Marker + Patrick Hand** — Handmade
+41. **Abril Fatface + Crimson Text**: Victorian editorial
+42. **Lobster + Lato**: Retro casual
+43. **Fredoka One + Nunito**: Playful retro
+44. **Pacifico + Quicksand**: Vintage friendly
+45. **Permanent Marker + Patrick Hand**: Handmade
 
 ### Category 10: Geometric / Modern
-46. **Futura + Georgia** — Mid-century modern
-47. **Circular + New York** — Premium geometric
-48. **Proxima Nova + Lora** — Neutral + warmth
-49. **Brandon Grotesque + Brandon Text** — Geometric family
-50. **Acumin Pro + Utopia** — Contemporary editorial
+46. **Futura + Georgia**: Mid-century modern
+47. **Circular + New York**: Premium geometric
+48. **Proxima Nova + Lora**: Neutral + warmth
+49. **Brandon Grotesque + Brandon Text**: Geometric family
+50. **Acumin Pro + Utopia**: Contemporary editorial
 
 ### Category 11: Monospace / Terminal
-51. **Fira Code + Fira Sans** — Developer-forward
-52. **Hack + Source Sans Pro** — Code-centric
-53. **Iosevka + Inter** — Dense code + clean UI
-54. **Berkeley Mono + Helvetica Now** — Premium mono
-55. **Commit Mono + DM Sans** — Minimal code aesthetic
+51. **Fira Code + Fira Sans**: Developer-forward
+52. **Hack + Source Sans Pro**: Code-centric
+53. **Iosevka + Inter**: Dense code + clean UI
+54. **Berkeley Mono + Helvetica Now**: Premium mono
+55. **Commit Mono + DM Sans**: Minimal code aesthetic
 
 ### Category 12: International / Multi-script
-56. **Noto Sans + Noto Serif** — Universal multi-language
-57. **Source Han Sans + Source Serif** — CJK-inclusive
+56. **Noto Sans + Noto Serif**: Universal multi-language
+57. **Source Han Sans + Source Serif**: CJK-inclusive
 
 ## Accessibility Considerations
 

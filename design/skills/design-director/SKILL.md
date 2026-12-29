@@ -11,8 +11,38 @@ One entry point for every design job: pages, one-pagers, meeting preps, showcase
 
 1. **Route.** Name the job, the reader and the format. Load the skills in the route table below.
 2. **Start from a template.** Begin from the template library, never a blank file, when a template fits.
-3. **Build and check.** Apply the house rules, then run the gates.
+3. **Build and check.** Apply the 21 no-nos and the house rules, then run the gates.
 4. **Deliver and ask.** Hand over the link and the file, then run the feedback step.
+
+## Absolute no-nos: the 21 signs of AI slop
+
+Champ's list, 30 December 2026. None of these goes on any page, deck, ad or app screen. The list beats every skill in the route table, vendor skills included, and every template or reference. What to do instead, what still passes and how to check: `references/ai-slop-signs.md`. Tick all 21 on the rendered page before you deliver.
+
+- [ ] 1. Cream backgrounds
+- [ ] 2. Emojis as icons
+- [ ] 3. Em dashes
+- [ ] 4. Three icon cards in a row
+- [ ] 5. The word "quiet"
+- [ ] 6. Pulsing green dots
+- [ ] 7. Taglines like "no clutter" and "no noise"
+- [ ] 8. Purple gradients
+- [ ] 9. Made-up stats
+- [ ] 10. Endless bento box grids
+- [ ] 11. Two-word sentences
+- [ ] 12. Frosted glass on everything
+- [ ] 13. Reviews with no last name
+- [ ] 14. Numbered sections
+- [ ] 15. One italicized word in the headline
+- [ ] 16. Sparkle icons
+- [ ] 17. Fake dashboards up top
+- [ ] 18. Logos of fake companies
+- [ ] 19. Dreamy AI photos
+- [ ] 20. Diagrams with glowing lines
+- [ ] 21. Anything procedurally generated
+
+An approved brand guide's own colour stays on that brand's pages (Champions Ranch cream, flat LakeB2B purple). Real steps in order may be numbered. Charts drawn from real data are not "procedurally generated".
+
+**Skills we did not write still teach some of these looks.** Load them for craft, never for the look: `genjutsu`, `impeccable`, `power-design`, `scroll-craft`, `apple-design`, `awwwards-inspiration`, `dembrandt-ux`, `app-store-screenshots`, `brag-slim`, `canvas-design`, `algorithmic-art`, `web-artifacts-builder`, `theme-factory`, `ten-out-of-ten` and the account `pptx` skill (its cream palettes). Where one of them asks for a sign on this list, this list wins.
 
 ## Step 1: Route
 
@@ -55,7 +85,7 @@ not to spend.
 
 **Copy.** Load `vinh-copywriting` for any script or speaker notes. Run `no-ai-slop` on every line a person will read, as the last copy step.
 
-**Generic look.** If the page starts to look like every other AI page, load `genjutsu` and `impeccable`.
+**Generic look.** If the page starts to look like every other AI page, tick the 21 no-nos again, then load `genjutsu` and `impeccable` for craft.
 
 ## Step 2: Start from the template library
 
@@ -88,15 +118,16 @@ The template library holds tested pages with a shared kit of heroes, cards, char
 
 | Hero | What it shows | Best when |
 |---|---|---|
-| Beam | Grid, light cone and running beams | The page should feel alive before anyone scrolls |
-| Lift | Beam's light, with cards that rise and spread on scroll | Results and proof pages |
+| Beam | Ruled grid, one solid wedge of brand colour, a short solid dash that runs along a rule | The page should feel alive before anyone scrolls |
+| Lift | Ruled grid, with cards that rise and spread on scroll | Results and proof pages |
 | Radar | A sweep that finds accounts or signals one by one; each is an icon that pops a small card when found | Prospecting, intent data, partner pitches |
-| Confluence | Many tagged streams merging into one | Decisions, data pipelines, many sources into one result |
+| Confluence | A transit map: each source is one solid, named line, and the lines join side by side into one trunk | Decisions, data pipelines, many sources into one result |
 | Stack | Light hero with fanned cards | Light pages and print friendly reads |
-| Dusk, Aurora | Atmospheric colour | Calm openers |
+| Dusk | Flat dark field, solid horizon bands and a half disc | Plain openers |
+| Aurora | Three solid discs that drift at the edges | Plain openers |
 | Orbit | Icons on tilted orbits around one figure that keep moving; hover an icon to stop it and open its card | Showing parts around a centre, deck covers |
 
-Each hero reads its labels from the page's data (`data-orbit`, `data-radar`, `data-flow`), so the visual always carries the page's own story. Orbit and Radar items take an `i` icon key (mail, phone, net, coin, cart, db, clock, cal, shield, check, users, userplus, pin, swap, tag, home, heart, layers, trend, zap, target, flag, help, screen, leaf); keep labels on icons short, since text sits in cards, never on the orbit itself. When no template fits, search 21st.dev (`find`) for one section per query, take structure and motion, keep our tokens, and link the source in the page notes.
+All eight are flat colour and solid line, redrawn on 30 December 2026 so that none breaks the list above. Each hero reads its labels from the page's data (`data-orbit`, `data-radar`, `data-flow`), so the visual always carries the page's own story. Orbit and Radar items take an `i` icon key (mail, phone, net, coin, cart, db, clock, cal, shield, check, users, userplus, pin, swap, tag, home, heart, layers, trend, zap, target, flag, help, screen, leaf); keep labels on icons short, since text sits in cards, never on the orbit itself. When no template fits, search 21st.dev (`find`) for one section per query, take structure and motion, keep our tokens, and link the source in the page notes.
 
 ## Step 2.5: The brief gate (before any build)
 
@@ -124,7 +155,7 @@ These come from Champ's own corrections. They override any craft skill that says
 - Logos sit on the page with no white box. Use transparent logo files.
 - CTA buttons are rectangular, text not bold. Vary button animations across roles; never one magnetic effect on every button.
 - Pages move: scroll reveals, charts and tables, MicroKit style micro-interactions, components from 21st.dev.
-- Richness goes into one or two signature moments (a hero collage, a route map, an interactive scene). Every other section stays plain and quiet. A page where every section performs reads as cheaper than one that holds back.
+- Richness goes into one or two signature moments (a hero collage, a route map, an interactive scene). Every other section stays plain. A page where every section performs reads as cheaper than one that holds back.
 - Cards flip or expand most of the time. A clean opening is fine; inner sections and slides are rich and easy to digest, never stuffed.
 - Content a team will present or consume becomes interactive slides. A scroll page is the reference copy.
 - Present two or three options when the direction is open, ask what to keep from each, then combine the picks.
@@ -153,7 +184,7 @@ Taken from pikvita.com, which Champ rated as a great site for three reasons: rea
 
 Also from Pikvita, as a warning: it repeats its stat strip and closing CTA band at the end, and the last third loses discipline. Never repeat a section to fill length.
 
-**Gates before delivery:** The one-sentence test on every section (write the sentences in the page notes). `visual-verify` (or `responsive-viewport-qa`) at phone, tablet and laptop sizes, both themes where the page has them. A dash and section sign scan over the final file. `no-ai-slop` over the copy. If no browser is available, say plainly that the look was not checked.
+**Gates before delivery:** The 21 no-nos, ticked on the rendered page, with `python3 .proof/proof.py check <page>` for the ones a script can catch. The one-sentence test on every section (write the sentences in the page notes). `visual-verify` (or `responsive-viewport-qa`) at phone, tablet and laptop sizes, both themes where the page has them. A dash and section sign scan over the final file. `no-ai-slop` over the copy. If no browser is available, say plainly that the look was not checked.
 
 ## Step 4: Deliver, then ask for feedback
 

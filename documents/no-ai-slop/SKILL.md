@@ -16,6 +16,34 @@ Adapted from github.com/petergyang/no-ai-slop (MIT License, Copyright (c) 2026 P
 - The first two lines must carry the whole message. Many readers stop there.
 - These rules sit beside the vault's `_config/conduct.md` (vendor firewall, entity separation, claims and evidence). Conduct rules always win. Slop editing never re-introduces a vendor name, a competing entity, or an unverified number.
 
+## Absolute no-nos: the 21 signs of AI slop
+
+Champ's list, 30 December 2026, in his order. Nothing we make carries one of these. The writing ones (2, 3, 5, 7, 9, 11, 13, 14) are yours to clear in every draft, even when the source had them. If you see one of the look ones on the page the copy sits on, say so. What to do instead and what still passes: `design/skills/design-director/references/ai-slop-signs.md`.
+
+- [ ] 1. Cream backgrounds
+- [ ] 2. Emojis as icons (in copy: an emoji standing in for a bullet or a label)
+- [ ] 3. Em dashes
+- [ ] 4. Three icon cards in a row
+- [ ] 5. The word "quiet" (say "plain", "no alerts", "few leads", whatever is true)
+- [ ] 6. Pulsing green dots
+- [ ] 7. Taglines like "no clutter" and "no noise" (say what the thing does)
+- [ ] 8. Purple gradients
+- [ ] 9. Made-up stats (a figure has a source or it goes)
+- [ ] 10. Endless bento box grids
+- [ ] 11. Two-word sentences ("Move fast." becomes a whole sentence or goes)
+- [ ] 12. Frosted glass on everything
+- [ ] 13. Reviews with no last name (full name, role and company, or no review)
+- [ ] 14. Numbered sections (01, 02, 03 before a heading; real steps in order may be numbered)
+- [ ] 15. One italicized word in the headline
+- [ ] 16. Sparkle icons
+- [ ] 17. Fake dashboards up top
+- [ ] 18. Logos of fake companies
+- [ ] 19. Dreamy AI photos
+- [ ] 20. Diagrams with glowing lines
+- [ ] 21. Anything procedurally generated
+
+`slop_lint.py` catches 2, 3, 5, 7 and 11. It cannot tell a made-up figure from a real one, or an invented reviewer from a real person, so check 9 and 13 against the source. A short reply in a chat or a mail, like "Sounds good.", is a person talking and may stay; the rule is for pages, decks, ads, posts and scripts.
+
 ## Three jobs
 
 **Gate (called by another skill).** A writing skill has produced copy for a client, prospect, vendor, partner, the public, or the sales team. Run the Patterns and Words sections on it, then the Eval. Fix silently. Do not add a What changed section unless the calling skill or the user asks. Brand voice from the brand skill (Champions Group, LakeB2B, SPAN, Ampliz, Ranch) is the voice to preserve.

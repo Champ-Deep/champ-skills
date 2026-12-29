@@ -1,6 +1,8 @@
 # Surfaces & buttons
 
-Materials (glass, frost, grain) and the button and card finishes built on them.
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
+Materials and the button and card finishes built on them. The old glass and frost classes keep their names, because other recipes call them, but they are solid surfaces now.
 
 **Conventions.** Single-file, no build step, `*,*::before,*::after{box-sizing:border-box}`, dark page unless stated. Shared tokens (paste once):
 ```css
@@ -10,48 +12,29 @@ Materials (glass, frost, grain) and the button and card finishes built on them.
   --ease-standard:cubic-bezier(.25,.1,.25,1);
 }
 ```
-Always keep the `-webkit-` prefixes shown (`backdrop-filter`, `mask`, `mask-composite`, `background-clip`).
+Always keep the `-webkit-` prefixes shown (`mask`, `mask-composite`, `background-clip`).
 
 ---
 
-## 1. Liquid-glass surface (gradient hairline rim)
+## 1. Solid floating surface (was liquid glass)
 
-**What / when:** An almost-invisible frosted surface whose "edge" is a gradient hairline: bright at the top and bottom, fading to nothing at the sides, like light catching the rim of a lens. The signature chrome for UI floating over cinematic video: nav pills, logo discs, badges, secondary CTAs, email inputs, stat and feature cards. It replaces borders completely. Pair it with **one** solid white primary button.
+**What / when:** The one surface for UI that floats over video or photos: nav, logo discs, badges, secondary CTAs, email inputs, stat and feature plates. A solid fill with a hairline edge. Pair it with **one** solid primary button. The class is still called `.liquid-glass` so the other recipes keep working. Frosted glass itself is sign 12 and does not ship.
 
 **Premium parameters**
-- Fill `rgba(255,255,255,.01)` + `background-blend-mode: luminosity`. The look comes from the blur and the rim, not the fill.
-- **Subtle tier** (nav, chips, cards): `blur(4px)` (heavier blur kills the glass read on small chips), `inset 0 1px 1px rgba(255,255,255,.1)`, rim stops `.45 / .15 / 0 / 0 / .15 / .45` at `0 / 20 / 40 / 60 / 80 / 100 %`.
-- **Strong tier** (primary glass CTA, big panels): `blur(50px)`, `4px 4px 4px rgba(0,0,0,.05), inset 0 1px 1px rgba(255,255,255,.15)`, rim `.5 / .2 / 0 / 0 / .2 / .5`. For menus and sheets you can drop the rim.
-- **Dark tier** (bright footage): fill `rgba(0,0,0,.4)`, rim `.3 / .1 / 0 / 0 / .1 / .3`.
-- Rim 1.4 px, drawn on `::before` with padding plus mask compositing (content-box XOR border-box). No `border` anywhere; `border-radius: inherit` on the pseudo-element.
-- Sizes: 48×48 logo disc; nav pill `padding 6px` with `8px 12px` 14 px links; pills `10px 24px`; 40×40 icon circles; stat cards `p 20px, w 220px, radius 1.25rem`; feature cards `p 24px, min-h 360px, radius 1.25rem` with a nested 44×44 icon tile (radius .75rem); tags `4px 12px`, 11 px. Hover `scale(1.03)`.
-- On a flat black background glass reads only as a hairline outline: it needs moving footage behind it.
+- Fill: one step lighter than the page on dark (`#17181C` on `#0B0B0D`), or pure white on light. Fully opaque, so contrast never depends on the footage.
+- Edge: `1px solid rgba(255,255,255,.16)` on dark, `1px solid rgba(0,0,0,.12)` on light. No blur and no glow.
+- **Strong tier** (big panels): the brand's deepest colour. **Light tier**: white fill, ink text.
+- Sizes: 48×48 logo disc; nav plate `padding 6px` with `8px 12px` 14 px links; buttons `10px 24px`; stat plates `p 20px, w 220px`; feature plates `p 24px, min-h 360px`; tags `4px 12px`, 11 px. Hover changes the border to the accent.
 
 **Implementation**
 ```css
-.liquid-glass{position:relative;overflow:hidden;border:none;
-  background:rgba(255,255,255,.01);background-blend-mode:luminosity;
-  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.1)}
-.liquid-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;
-  background:linear-gradient(180deg,
-    rgba(255,255,255,var(--rim-a,.45)) 0%,rgba(255,255,255,var(--rim-b,.15)) 20%,
-    rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,
-    rgba(255,255,255,var(--rim-b,.15)) 80%,rgba(255,255,255,var(--rim-a,.45)) 100%);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;          /* Chrome/Safari legacy keyword */
-          mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-          mask-composite:exclude}      /* standard */
-.liquid-glass--strong{-webkit-backdrop-filter:blur(50px);backdrop-filter:blur(50px);
-  box-shadow:4px 4px 4px rgba(0,0,0,.05),inset 0 1px 1px rgba(255,255,255,.15)}
-.liquid-glass--strong::before{--rim-a:.5;--rim-b:.2}
-.liquid-glass--dark{background:rgba(0,0,0,.4)}
-.liquid-glass--dark::before{--rim-a:.3;--rim-b:.1}
-.liquid-glass--norim::before{content:none}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .liquid-glass{background:rgba(255,255,255,.08)}}
+.liquid-glass{position:relative;overflow:hidden;color:var(--surface-ink,#fff);
+  background:var(--surface,#17181C);border:1px solid var(--surface-line,rgba(255,255,255,.16));transition:border-color .25s}
+.liquid-glass:hover{border-color:var(--accent,#fff)}
+.liquid-glass--strong{--surface:var(--brand-deep,#0E1B4D)}
+.liquid-glass--dark{--surface:#0B0B0D}
+.liquid-glass--light{--surface:#FFFFFF;--surface-ink:#17161A;--surface-line:rgba(0,0,0,.12)}
 ```
-Keep the exact three-line mask form: it is the cross-browser-safe one. The rim covers the element, but the mask removes its content box, so only the 1.4 px ring paints and clicks pass through.
 
 Applications:
 ```html
@@ -67,52 +50,46 @@ Applications:
   <button style="background:#fff;color:#000;border:0;border-radius:999px;padding:12px 28px;font-weight:500">Join</button>
 </form>
 
-<!-- Capability card: nested icon tile, right-aligned tags, flex spacer, serif-italic title -->
+<!-- Capability plate: right-aligned tags, flex spacer, serif title. Never three of these in a row with icons -->
 <article class="liquid-glass" style="border-radius:1.25rem;padding:24px;min-height:360px;display:flex;flex-direction:column">
   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
-    <span class="liquid-glass" style="width:44px;height:44px;border-radius:.75rem;display:grid;place-items:center"><!-- svg --></span>
     <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:70%">
       <span class="liquid-glass" style="border-radius:999px;padding:4px 12px;font-size:11px;white-space:nowrap">Tag one</span>
     </div>
   </div>
   <div style="flex:1"></div>
-  <h3 style="font:italic 400 clamp(30px,3vw,36px)/1 'Instrument Serif',serif;letter-spacing:-1px">Card title</h3>
+  <h3 style="font:400 clamp(30px,3vw,36px)/1.05 'Instrument Serif',serif;letter-spacing:-1px">Card title</h3>
   <p style="margin-top:12px;font-size:14px;font-weight:300;line-height:1.35;max-width:32ch;color:rgb(255 255 255/.9)">Short supporting sentence.</p>
 </article>
 ```
 
-**Light-surface sibling ("frosted white"):** on bright footage use `background: rgb(255 255 255/.7); backdrop-filter: blur(12px); border: 1px solid rgb(255 255 255/.6); box-shadow: 0 1px 2px rgb(0 0 0/.05)`. A floating dock uses `.9` alpha, `blur(40px)` and `0 12px 40px rgba(0,0,0,.08)`.
-
-**Perf:** `backdrop-filter` re-samples the moving video every frame. Use at most a few large `blur(50px)` surfaces; use the 4 px tier for repeated chips.
+**Light-surface sibling:** on bright footage use `background:#fff; color:#17161A; border:1px solid rgba(0,0,0,.12)`.
 
 ---
 
-## 2. Frosted glass UI kit over video (chips, accent badge, numbered panel, contact card)
+## 2. Solid UI kit over video (chips, label badge, list panel, contact card)
 
-**What / when:** A consistent token set for an editorial page over moving footage: frosted chips, a left-accent label badge, a frosted list panel with numbered rows, and a "talk to a human" contact card. Heavier frost than liquid glass: use it where text *on* the glass must be legible.
+**What / when:** A consistent token set for an editorial page over moving footage: solid chips, a label badge, a list panel with ruled rows, and a "talk to a human" contact card. Everything sits on an opaque plate, so the text stays legible over any frame.
 
 **Premium parameters**
-- Frost `rgba(255,255,255,.15)` (small chips) / `.10` (large panels), `blur(12px)`, border `1px rgba(255,255,255,.15-.25)`.
-- Dark frosted pill (bright footage): `rgba(23,23,23,.9)` + `blur(8px)`; bright frosted pill: `rgba(255,255,255,.2)` + `blur(12px)` + border `rgba(255,255,255,.3)`.
-- Left-accent badge: `border-left: 2px solid #fff`, `padding 6px 12px`, mono 11 px uppercase, tracking `.15em`.
+- Plates `#17181C`, border `1px rgba(255,255,255,.16)`. On bright footage use the same dark plate or a white one.
+- Label badge: solid plate, `padding 6px 12px`, mono 11 px uppercase, tracking `.15em`.
 - Text over video: white + layered `drop-shadow` (no box); mono labels 10 to 12 px, `.15em`, 55 to 60 % white.
-- Numbered rows: mono index 11 px at 55 %; title 16 to 18 px medium; body 14 px at 70 %; dividers `rgba(255,255,255,.15)`; row padding 20 px; chevron nudges 2 px right on hover.
+- Ruled rows, not numbered: title 16 to 18 px medium; body 14 px at 70 %; dividers `rgba(255,255,255,.15)`; row padding 20 px; chevron nudges 2 px right on hover.
 - Contact card: radius 12 px, padding 12 px, portrait **80×96** radius 8 px, name 14 px medium, role mono 10 px, mini white pill CTA 12 px with chevron.
 
 **Implementation**
 ```css
-.frost{background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.frost--panel{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);border-radius:16px}
-.frost--dark{background:rgba(23,23,23,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.frost{background:#17181C;color:#fff;border:1px solid rgba(255,255,255,.16)}   /* solid; the name stays for other recipes */
+.frost--panel{border-radius:6px}
+.frost--dark{background:#0B0B0D}
 .on-video{color:#fff;filter:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}
 .on-video--lg{filter:drop-shadow(0 10px 8px rgba(0,0,0,.04)) drop-shadow(0 4px 3px rgba(0,0,0,.1))}
 .mono-label{font:500 11px/1.2 ui-monospace,'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.15em}
-.accent-badge{display:inline-block;border-left:2px solid #fff;padding:6px 12px;
-  background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.accent-badge{display:inline-block;padding:6px 12px;background:#17181C;color:#fff;border:1px solid rgba(255,255,255,.16)}
 .rows{max-width:28rem;padding:0 24px}
 .row{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .row:last-child{border-bottom:0}
-.row__idx{font:11px/1.6 ui-monospace,monospace;letter-spacing:.15em;color:rgba(255,255,255,.55)}
 .row__title{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:500}
 .row__title svg{color:rgba(255,255,255,.4);transition:transform .3s,color .3s}
 .row:hover .row__title svg{transform:translateX(2px);color:#fff}
@@ -126,10 +103,10 @@ Applications:
 ```html
 <span class="accent-badge mono-label">Short proof statement</span>
 <div class="frost frost--panel rows">
-  <div class="row"><span class="row__idx">01</span><div>
+  <div class="row"><div>
     <div class="row__title">Capability <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></div>
     <p class="row__body">One-line explanation.</p></div></div>
-  <!-- 02, 03 … -->
+  <!-- more rows … -->
 </div>
 <div class="frost contact-card">
   <img src="portrait.jpg" alt="Team member">
@@ -142,17 +119,17 @@ Applications:
 
 ## 3. Premium button finishes (liquid-metal + sweep shine, halo pill, jewel pill)
 
-**What / when:** Finishes that make a CTA feel machined rather than flat. **(a) Liquid-metal** brushed gradients with a light sweep on hover, for monochrome or tech brands. **(b) Halo-glow white pill**, the single bright object on a dark video. **(c) Jewel-gradient pill**, saturated multi-stop gradient with inner shadow and an inset white ring, for creator or portfolio pages.
+**Do not use the halo pill, the jewel pill or the frosted ghost: they are glow, a purple gradient and glass (signs 8, 12, 20) on Champ's list.** The sweep shine on a solid button is fine. For the bright CTA use a solid white rectangle; for a saturated one use a flat brand colour. Buttons are rectangles, regular weight.
+
+**What / when:** Finishes that make a CTA feel machined rather than flat. **(a) Liquid-metal** brushed gradients with a light sweep on hover, for monochrome or tech brands. **(b)** and **(c)**, the halo and jewel pills, were removed.
 
 **Premium parameters**
 - **Sweep shine:** a 115° band `transparent 20 to 30 % → rgba(255,255,255,.16-.45) ~50 % → transparent 70 to 76 %`, from `translateX(-120…-130%)` to `+120…130%` over 0.6 to 0.65 s ease on hover. `isolation:isolate` + `z-index:-1` makes it pass between the fill and the label.
-- **Chrome solid:** `linear-gradient(180deg,#fff 0%,#e7e7e7 48%,#cfcfcf 100%)`, text `#111`, `1px solid #fff`, `inset 0 1px 0 rgba(255,255,255,.95)`. Hover `#fff → #f3f6ff 42% → #d5def2` with glow `0 0 22px rgba(186,208,255,.35), 0 8px 18px rgba(255,255,255,.12)`.
-- **Frosted ghost:** `linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.5) 46%, rgba(150,170,200,.1))`, `1px solid rgba(198,198,198,.55)`, `blur(16px)`. Hover border `rgba(220,230,255,.8)`, glow `0 0 24px rgba(170,200,255,.28)`.
-- **Metal nav tab:** `linear-gradient(105deg,#050505 0%,#2a2a2a 48%,#4a4a4a 100%)`, `1px solid rgba(198,198,198,.55)`, radius 7 px, height 40 px, padding 0 18 px. Hover `#111 → #3a3a3a 45% → #6a6a6a`, border `rgba(235,235,235,.9)`, glow `0 0 18px rgba(200,210,230,.18)`.
-- **Metal badge:** `linear-gradient(90deg,#7d7d7d 0%,#2a2a2a 52%,#0a0a0a 100%)`, radius 5 px, padding 9×15 px, a 4-point sparkle icon with `drop-shadow(0 0 3px rgba(255,255,255,.45))`.
+- **Chrome solid:** `linear-gradient(180deg,#fff 0%,#e7e7e7 48%,#cfcfcf 100%)`, text `#111`, `1px solid #fff`, `inset 0 1px 0 rgba(255,255,255,.95)`. Hover `#fff → #f3f6ff 42% → #d5def2`.
+- **Outline ghost:** transparent fill, `1px solid rgba(198,198,198,.55)`. Hover border white with a 10 % white fill.
+- **Metal nav tab:** `linear-gradient(105deg,#050505 0%,#2a2a2a 48%,#4a4a4a 100%)`, `1px solid rgba(198,198,198,.55)`, radius 7 px, height 40 px, padding 0 18 px. Hover `#111 → #3a3a3a 45% → #6a6a6a`, border `rgba(235,235,235,.9)`.
+- **Metal badge:** `linear-gradient(90deg,#7d7d7d 0%,#2a2a2a 52%,#0a0a0a 100%)`, radius 5 px, padding 9×15 px, no sparkle icon.
 - Geometry: height 40 to 42 px, radius 6 px (crisp) or 999 px (pill), weight 500, `letter-spacing:-.02em`, `line-height:1`, 0.35 s transitions on background, border, shadow, colour, filter.
-- **Halo pill:** white, black text, weight 600, `0 0 0 1px rgba(255,255,255,.15), 0 0 22px rgba(255,255,255,.32), 0 0 44px rgba(255,255,255,.12)`; hover `translateY(-2px) scale(1.02)` with a stronger glow.
-- **Jewel pill:** `linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%)` (near-black → magenta → violet → burnt orange), `0 4px 4px rgba(181,1,167,.25), inset 4px 4px 12px #7721B1`, `outline: 2px solid #fff; outline-offset: -3px`, uppercase, wide tracking.
 - Icon nudge: arrow-up-right `translate(2px,-2px)`, chevron `+1px` x. Press `scale(.98)`.
 
 **Implementation**
@@ -169,11 +146,10 @@ Applications:
 .btn--chrome{color:#111;border:1px solid #fff;background:linear-gradient(180deg,#fff 0%,#e7e7e7 48%,#cfcfcf 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
 .btn--chrome:hover{border-color:#f2f6ff;background:linear-gradient(180deg,#fff 0%,#f3f6ff 42%,#d5def2 100%);
-  box-shadow:inset 0 1px 0 #fff,0 0 22px rgba(186,208,255,.35),0 8px 18px rgba(255,255,255,.12)}
+  box-shadow:inset 0 1px 0 #fff}
 .btn--ghost{color:#fff;border:1px solid rgba(198,198,198,.55);
-  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.5) 46%,rgba(150,170,200,.1));
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.btn--ghost:hover{border-color:rgba(220,230,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px rgba(170,200,255,.28)}
+  background:transparent}
+.btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 .btn .icon{transition:transform .25s ease}
 .btn:hover .icon{transform:translate(2px,-2px)}
 
@@ -184,23 +160,9 @@ Applications:
 .tab-metal::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
   transform:translateX(-120%);transition:transform .6s ease}
-.tab-metal:hover{border-color:rgba(235,235,235,.9);background:linear-gradient(105deg,#111 0%,#3a3a3a 45%,#6a6a6a 100%);box-shadow:0 0 18px rgba(200,210,230,.18)}
+.tab-metal:hover{border-color:rgba(235,235,235,.9);background:linear-gradient(105deg,#111 0%,#3a3a3a 45%,#6a6a6a 100%)}
 .tab-metal:hover::before{transform:translateX(120%)}
 
-.btn-halo{display:inline-flex;align-items:center;border-radius:999px;background:#fff;color:#000;font:600 14.5px/1 Inter,sans-serif;
-  padding:13px 28px;border:0;cursor:pointer;
-  box-shadow:0 0 0 1px rgba(255,255,255,.15),0 0 22px rgba(255,255,255,.32),0 0 44px rgba(255,255,255,.12);
-  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
-.btn-halo:hover{transform:translateY(-2px) scale(1.02);
-  box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 30px rgba(255,255,255,.45),0 0 64px rgba(255,255,255,.18)}
-
-.btn-jewel{display:inline-flex;align-items:center;border-radius:999px;border:0;color:#fff;cursor:pointer;
-  padding:16px 48px;font:500 16px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;
-  background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);
-  box-shadow:0 4px 4px rgba(181,1,167,.25),inset 4px 4px 12px #7721B1;
-  outline:2px solid #fff;outline-offset:-3px;transition:transform .2s ease,filter .2s ease}
-.btn-jewel:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.btn-jewel:focus-visible{outline-width:3px}
 @media (prefers-reduced-motion:reduce){.btn::after,.tab-metal::before{transition:none}}
 ```
 
@@ -287,10 +249,12 @@ Applications:
 
 ## 6. Animated gradient border ring (@property conic spin · hover ring)
 
+**Do not use the spinning ring: it is a purple gradient and a glowing line (signs 8 and 20) on Champ's list.** The hover ring works in one flat brand colour.
+
 **What / when:** A thin conic-gradient border that endlessly travels around a pill (draws the eye to the one CTA that matters), and a calmer variant where a gradient ring appears only on hover.
 
 **Premium parameters**
-- Spinning ring: `inset:-3px; padding:3px`, `conic-gradient(from var(--border-angle), accent, deep, accent, deep, accent)` (e.g. `#A068FF / #070319`), **3 s linear infinite** via a registered `@property`.
+- Spinning ring: `inset:-3px; padding:3px`, `conic-gradient(from var(--border-angle), accent, deep, accent, deep, accent)` (two steps of the brand colour, never purple), **3 s linear infinite** via a registered `@property`.
 - Hover ring: `inset:-2px`, `linear-gradient(90deg, #89AACC, #4E85BF)` fading in over 0.3 s, background-position drifting over **6 s**; the inner surface keeps the page colour; the button scales 1.05 on hover.
 - Logo variant: 36 px circle with a 2 px gradient ring, `scale(1.1)` on hover with the gradient direction reversed.
 - `@property` works in Chrome/Edge 85+, Safari 16.4+, Firefox 128+; elsewhere the ring renders static, an acceptable fallback.
@@ -301,37 +265,31 @@ Applications:
 <a class="ring-hover" href="#"><span>See works</span></a>
 ```
 ```css
-@property --border-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
 .ring-spin{position:relative;display:inline-block;border-radius:50px}
 .ring-spin::before{content:"";position:absolute;inset:-3px;padding:3px;border-radius:inherit;pointer-events:none;
-  background:conic-gradient(from var(--border-angle),#A068FF,#070319,#A068FF,#070319,#A068FF);
+  background:var(--accent,#fff);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
-  animation:border-spin 3s linear infinite}
-@keyframes border-spin{to{--border-angle:360deg}}
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
 
 .ring-hover{position:relative;display:inline-block;border-radius:999px;isolation:isolate;text-decoration:none;transition:transform .3s var(--ease-out-expo)}
 .ring-hover::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;opacity:0;
-  background:linear-gradient(90deg,#89AACC,#4E85BF,#89AACC);background-size:200% 100%;
-  transition:opacity .3s;animation:gradient-shift 6s ease infinite}
+  background:var(--accent,#4E85BF);transition:opacity .3s}
 .ring-hover>span{display:block;border-radius:inherit;padding:14px 28px;background:#141414;color:#f5f5f5;font-size:14px}
 .ring-hover:hover{transform:scale(1.05)}
 .ring-hover:hover::before,.ring-hover:focus-visible::before{opacity:1}
-@keyframes gradient-shift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@media (prefers-reduced-motion:reduce){.ring-spin::before,.ring-hover::before{animation:none}}
 ```
 
 ---
 
-## 7. Media card hover: icon-to-label pill, zoom, frosted veil
+## 7. Media card hover: icon-to-label pill, zoom, solid veil
 
-**What / when:** Case-study cards with muted autoplay video or images. On hover a small circular icon in the corner stretches into a labelled pill ("View case study"), the media zooms 5 %, and (bento variant) a frosted veil fades over the image with a centred label. Clean at rest, expressive on hover.
+**What / when:** Case-study cards with muted autoplay video or images. On hover a small circular icon in the corner stretches into a labelled pill ("View case study"), the media zooms 5 %, and (two-column variant) a dark veil fades over the image with a centred label. Clean at rest, expressive on hover.
 
 **Premium parameters**
 - Pill: 36×36 circle → width **148 to 168 px**, `width .3s ease-in-out`; label fades in with a **100 ms** delay; icon `rotate(-45deg) → 0`. Light pill on dark media, dark (`#111`) on light media.
 - Media: `aspect-ratio` per card (e.g. `329/246`, `1/1`), radius 16 px, a placeholder background close to the media's average colour; zoom `scale(1.05)` over 0.7 s expo.
 - Below the card: description 13 to 14 px grey, title 14 to 15 px semibold, `margin-top 16px / 4px`.
-- Bento variant: 12-column grid, spans **7/5/5/7**, cards radius 24 px with a 1 px stroke; a halftone overlay (technique 8) at 20 %; hover veil `rgba(10,10,10,.7)` + `blur(16px)`; white label pill with a gradient ring, "View, *Title*" (title in italic serif).
+- Two-column variant: equal columns, cards with a 1 px stroke; hover veil `rgba(10,10,10,.8)`, no blur; a solid white label, "View" and the title in one upright style.
 
 **Implementation**
 ```html
@@ -360,14 +318,11 @@ Applications:
 .mcard:hover .mcard__icon,.mcard:focus-visible .mcard__icon{transform:none}
 .mcard__desc{margin:16px 0 0;font-size:14px;line-height:1.6;color:#4b5563}
 .mcard__title{margin:4px 0 0;font-size:15px;font-weight:600;color:#111}
-/* bento variant */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.bento>*:nth-child(4n+1),.bento>*:nth-child(4n+4){grid-column:span 7}
-.bento>*:nth-child(4n+2),.bento>*:nth-child(4n+3){grid-column:span 5}
-@media (max-width:767px){.bento>*{grid-column:1 / -1}}
+/* two equal columns, never a bento grid */
+.work-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:767px){.work-cols{grid-template-columns:1fr}}
 .bcard{position:relative;border:1px solid #1f1f1f;border-radius:24px;overflow:hidden;background:#141414}
-.bcard__veil{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,10,10,.7);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .4s ease}
+.bcard__veil{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,10,10,.8);opacity:0;transition:opacity .4s ease}
 .bcard:hover .bcard__veil,.bcard:focus-within .bcard__veil{opacity:1}
 @media (hover:none){.mcard__pill{width:148px}.mcard__label{opacity:1}}   /* touch: show the affordance */
 ```
@@ -377,6 +332,8 @@ Applications:
 ---
 
 ## 8. Texture overlays: film grain, noise inside type, halftone, dot grid
+
+**Do not use as written: generated noise and dot patterns are sign 21 on Champ's list.** If a page looks too flat, use a real photo, a drawing made for the page or a second solid colour. Halftone is fine only inside one printed-style picture. The recipe below stays only as a record of the original method.
 
 **What / when:** A barely-there texture that kills the "flat digital" look of video, solid colour fields and gradients, and removes compression banding: a fixed page-wide grain, fractal noise blended over a hero video, an animated grain, noise *inside* glyphs for poster type, a halftone screen over project images, a faint dot grid behind tech heroes.
 

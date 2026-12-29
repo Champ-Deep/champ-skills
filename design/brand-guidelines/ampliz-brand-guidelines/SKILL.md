@@ -5,6 +5,8 @@ description: Brand guidelines for Ampliz, a B2B and Healthcare Data Intelligence
 
 # Ampliz Brand Guidelines
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Brand guidelines for Ampliz, enabling creation of on-brand content and materials.
 
 
@@ -36,15 +38,15 @@ Ampliz is the APAC B2B and Healthcare Data Intelligence platform powered by Cont
 
 | Color | Name | Hex | RGB | Usage |
 |-------|------|-----|-----|-------|
-| 🔵 | Ampliz Blue | #0071EB | 0, 113, 235 | THE brand color: CTAs, headers, links, primary buttons |
-| ⚫ | Ampliz Black | #000000 | 0, 0, 0 | Body text, headlines, logo on light backgrounds |
-| ⚪ | Ampliz White | #FFFFFF | 255, 255, 255 | Backgrounds, reversed text, whitespace |
+| Blue | Ampliz Blue | #0071EB | 0, 113, 235 | THE brand color: CTAs, headers, links, primary buttons |
+| Black | Ampliz Black | #000000 | 0, 0, 0 | Body text, headlines, logo on light backgrounds |
+| White | Ampliz White | #FFFFFF | 255, 255, 255 | Backgrounds, reversed text, whitespace |
 
 ### Accent Color
 
 | Color | Name | Hex | RGB | Usage |
 |-------|------|-----|-----|-------|
-| 🔴 | Ampliz Coral | #FE7678 | 254, 118, 120 | Accent only: max 15% of composition. Highlights, hover states, badges. |
+| Coral | Ampliz Coral | #FE7678 | 254, 118, 120 | Accent only: max 15% of composition. Highlights, hover states, badges. |
 
 ### Extended Palette
 

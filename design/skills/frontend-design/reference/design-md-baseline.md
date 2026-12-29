@@ -16,13 +16,13 @@ Captures mood, density, and design philosophy. Describes the *feeling* of the in
 ## Visual Theme & Atmosphere
 - **Overall Mood**: Professional yet approachable; clean information density
 - **Design Philosophy**: Content-first, invisible chrome, functional elegance
-- **Visual Density**: Medium — generous whitespace with compact data areas
+- **Visual Density**: Medium; generous whitespace with compact data areas
 - **Key Aesthetic**: Muted palette with one bold accent; no decoration for decoration's sake
 ```
 
 ### Section 2: Color Palette & Roles
 
-Semantic color names with hex values and functional roles. Not just a list of colors — each must have a *job*.
+Semantic color names with hex values and functional roles. Not just a list of colors: each must have a *job*.
 
 ```markdown
 ## Color Palette & Roles
@@ -61,7 +61,7 @@ Font families and a complete hierarchy table with sizes, weights, and line heigh
 
 ### Section 4: Component Stylings
 
-Buttons, cards, inputs, navigation — with ALL states (default, hover, active, disabled, focus).
+Buttons, cards, inputs, navigation: with ALL states (default, hover, active, disabled, focus).
 
 ```markdown
 ## Component Stylings
@@ -93,7 +93,7 @@ Spacing scales, grid systems, whitespace philosophy.
 - **Max Content Width**: 1200px
 - **Grid**: 12-column, 24px gutter, fluid within max-width
 - **Section Spacing**: 64px between major sections, 32px within
-- **Whitespace Philosophy**: Generous — let content breathe
+- **Whitespace Philosophy**: Generous; let content breathe
 ```
 
 ### Section 6: Depth & Elevation
@@ -118,7 +118,7 @@ Design guardrails and anti-patterns specific to this design system.
 ```markdown
 ## Do's and Don'ts
 ### Do
-- Use the spacing scale consistently — no magic numbers
+- Use the spacing scale consistently: no magic numbers
 - Keep CTAs visually distinct from secondary actions
 - Use border-radius consistently (one value for cards, one for buttons, one for inputs)
 
@@ -138,7 +138,7 @@ Breakpoints, touch targets, and collapsing strategies.
 | Breakpoint | Width | Layout Changes |
 |-----------|-------|---------------|
 | Mobile | < 640px | Single column, bottom nav, stacked cards |
-| Tablet | 640–1024px | Two columns, side nav collapses |
+| Tablet | 640 to 1024px | Two columns, side nav collapses |
 | Desktop | > 1024px | Full layout, side nav visible |
 
 - Touch targets: 44px minimum
@@ -193,9 +193,9 @@ How to produce a DESIGN.md during Step 0 of the frontend-design skill:
 
 ### From Scratch (no brand skill, no analog)
 
-1. Complete Steps 0.2–0.6 of the main skill (product type → style → palette → fonts → spacing).
+1. Complete Steps 0.2 to 0.6 of the main skill (product type → style → palette → fonts → spacing).
 2. Populate each of the 9 sections using your generated tokens.
-3. Write the Agent Prompt Guide last — it's a summary of what you just defined.
+3. Write the Agent Prompt Guide last: it's a summary of what you just defined.
 4. Save as `DESIGN.md` alongside your output files.
 
 ### From one upstream reference
@@ -212,7 +212,7 @@ Precedence: applicable venture brand skill (then Group fallback), then project `
 ### Integration Checklist
 
 - [ ] Brand skill loaded and tokens extracted?
-- [ ] DESIGN.md sections 2–4 reflect brand tokens, not analog defaults?
+- [ ] DESIGN.md sections 2 to 4 reflect brand tokens, not analog defaults?
 - [ ] Agent Prompt Guide references correct brand colors?
 - [ ] Do's and Don'ts include brand-specific guardrails (e.g., "Don't use gradients on the Champions orange")?
 - [ ] Final output spot-checked against brand skill for 3+ components?

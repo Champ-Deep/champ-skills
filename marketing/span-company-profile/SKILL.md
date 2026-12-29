@@ -5,6 +5,8 @@ description: "Build a SPAN company profile page (for example Zoho, HubSpot, NetS
 
 # SPAN Company Profile
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 One page per company that answers "who is this company, what do they run, who uses their products" and links to every SPAN list that mentions them. Reference prototype: the Zoho Company Profile artifact (Oct 2026). Pages live at `/companies/<slug>/` on spanglobalservices.com; the platform sits on its own subdomain.
 
 Load first: `span-brand-guidelines` (use its Content dialect, `references/design-system.md`) and `frontend-design-pro` for the visual build.

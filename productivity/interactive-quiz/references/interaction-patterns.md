@@ -1,5 +1,7 @@
 # Interaction Pattern Implementation Reference
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Full CSS/JS implementation details for every interaction pattern. Read this when building a
 specific pattern. Patterns are organized by category.
 
@@ -18,11 +20,11 @@ These reusable animations and utilities make interactions feel alive. Include th
   100% { transform:scale(1); opacity:1; }
 }
 
-/* Glow pulse: used on state changes */
-@keyframes glowPulse {
+/* Ring flash: used once on a state change */
+@keyframes ringFlash {
   0% { box-shadow:0 0 0 transparent; }
-  50% { box-shadow:0 0 25px var(--accent-glow); }
-  100% { box-shadow:0 0 12px var(--accent-glow); }
+  50% { box-shadow:0 0 0 5px var(--accent-ring); }
+  100% { box-shadow:0 0 0 3px var(--accent-ring); }
 }
 
 /* Fade + slide up: used for card entrance stagger */
@@ -52,18 +54,10 @@ These reusable animations and utilities make interactions feel alive. Include th
   100% { transform:translateY(0); opacity:1; }
 }
 
-/* Ambient glow drift: used for background blobs */
-@keyframes ambientDrift {
-  0%, 100% { transform:translate(0, 0) scale(1); }
-  33% { transform:translate(30px, -20px) scale(1.05); }
-  66% { transform:translate(-20px, 15px) scale(0.95); }
-}
-
 /* Success flash: used on progress milestones */
 @keyframes successFlash {
-  0% { background-position:0% 50%; }
-  50% { background-position:100% 50%; }
-  100% { background-position:0% 50%; }
+  0%, 100% { background-color:var(--accent); }
+  50% { background-color:var(--green); }
 }
 
 /* Bubble inflate with overshoot */
@@ -86,18 +80,16 @@ These reusable animations and utilities make interactions feel alive. Include th
   --smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Micro-particle burst (attach to ::after pseudo-element on selected items) */
+/* Selection ring (attach to ::after pseudo-element on selected items) */
 .micro-burst::after {
   content:''; position:absolute; inset:-4px; border-radius:inherit;
-  background:radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  opacity:0; animation:glowPulse 0.4s var(--bounce) forwards;
-  pointer-events:none; z-index:-1;
+  animation:ringFlash 0.4s var(--bounce) forwards;
+  pointer-events:none;
 }
 
 /* Progress bar celebration at milestones */
 .progress-bar.milestone {
   animation:successFlash 0.8s ease;
-  background-size:200% 100%;
 }
 ```
 
@@ -147,15 +139,15 @@ in a column: `.sort-item.just-landed { animation: landBounce 0.3s var(--smooth);
 
 **When to use:** Multi-select from 4-20 predefined categories (industries, TOOLS, skills, topics).
 
-**Structure:** Grid of rounded cards, each with an emoji icon and a label. Tapping toggles
-selection with a satisfying scale + glow animation. Shows a count badge ("3 selected") and
+**Structure:** Grid of rounded cards, each with a line icon from one set and a label. Tapping toggles
+selection with a satisfying scale + ring animation. Shows a count badge ("3 selected") and
 supports an "Other" text input.
 
 **Key HTML:**
 ```html
 <div class="icon-chip-grid">
   <div class="icon-chip" data-value="IT/ITES">
-    <span class="ic-emoji">💻</span>
+    <svg class="ic-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H5zM2 19h20l-3-4H5z"/></svg>
     <span class="ic-label">IT / ITES</span>
   </div>
   <!-- more chips... -->
@@ -176,9 +168,9 @@ supports an "Other" text input.
 .icon-chip:hover { border-color:var(--border-accent); transform:translateY(-2px); }
 .icon-chip.selected {
   border-color:var(--green); background:rgba(34,197,94,0.08);
-  box-shadow:0 0 20px var(--green-glow); transform:scale(1.03);
+  box-shadow:0 0 0 3px var(--green-ring); transform:scale(1.03);
 }
-.ic-emoji { font-size:1.6rem; }
+.ic-icon { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.75; }
 .ic-label { font-size:0.78rem; color:var(--text-dim); text-align:center; }
 .chip-count {
   font-family:'Space Mono',monospace; font-size:0.75rem; color:var(--green);
@@ -239,11 +231,11 @@ Tap a third time = back to unselected (level 0). Each tile shows its current lev
 }
 .priority-tile[data-level="1"] {
   border-color:var(--rose); background:rgba(244,63,94,0.1);
-  box-shadow:0 0 15px rgba(244,63,94,0.2);
+  box-shadow:0 0 0 3px rgba(244,63,94,0.2);
 }
 .priority-tile[data-level="2"] {
   border-color:var(--amber); background:rgba(245,158,11,0.1);
-  box-shadow:0 0 15px rgba(245,158,11,0.15);
+  box-shadow:0 0 0 3px rgba(245,158,11,0.15);
 }
 .pt-title { font-weight:600; font-size:0.95rem; }
 .pt-level { font-size:0.7rem; margin-top:6px; min-height:1.2em; }
@@ -256,7 +248,7 @@ document.querySelectorAll('.priority-tile').forEach(tile => {
     let level = parseInt(tile.dataset.level);
     level = (level + 1) % 3;
     tile.dataset.level = level;
-    const labels = ['', '🔥 MUST HAVE', '⚡ NICE TO HAVE'];
+    const labels = ['', 'Must have', 'Nice to have'];
     tile.querySelector('.pt-level').textContent = labels[level];
     state.titles_must = [...document.querySelectorAll('.priority-tile[data-level="1"]')]
       .map(t => t.dataset.value);
@@ -286,7 +278,7 @@ approach options.
 .concept-card:hover { border-color:var(--border-accent); transform:translateY(-3px); }
 .concept-card.selected {
   border-color:var(--accent); background:var(--accent-soft);
-  box-shadow:0 0 25px var(--accent-glow);
+  box-shadow:0 0 0 3px var(--accent-ring);
 }
 .cc-icon { font-size:2rem; margin-bottom:8px; }
 .cc-title { font-weight:600; font-size:0.9rem; }
@@ -337,7 +329,7 @@ on scope level (1 ring for narrow, all 3 for widest scope).
 visual weight than a standard radio button. Good for preference questions, strategy choices.
 
 **Structure:** Vertical stack of cards with icon, title, and short description. Selected card
-expands slightly and glows with accent color. Unselected cards dim.
+expands slightly and takes the accent border. Unselected cards dim.
 
 **Key CSS:**
 ```css
@@ -350,7 +342,7 @@ expands slightly and glows with accent color. Unselected cards dim.
 .radio-card:hover { border-color:var(--border-accent); }
 .radio-card.selected {
   border-color:var(--accent); background:var(--accent-soft);
-  box-shadow:0 0 20px var(--accent-glow); transform:scale(1.02);
+  box-shadow:0 0 0 3px var(--accent-ring); transform:scale(1.02);
 }
 .radio-card:not(.selected) { opacity:0.6; }
 .rc-icon { font-size:1.5rem; flex-shrink:0; }
@@ -456,7 +448,7 @@ need free-form text. One per quiz is fine; more than two starts feeling lazy.
 }
 .styled-textarea:focus {
   outline:none; border-color:var(--accent);
-  box-shadow:0 0 20px var(--accent-glow);
+  box-shadow:0 0 0 3px var(--accent-ring);
 }
 ```
 
@@ -521,7 +513,7 @@ thumb that updates as you drag. Track has a CSS gradient matching the semantic m
 }
 .gradient-slider input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance:none; width:28px; height:28px; border-radius:50%;
-  background:white; box-shadow:0 2px 10px rgba(0,0,0,0.3), 0 0 20px var(--accent-glow);
+  background:white; box-shadow:0 2px 10px rgba(0,0,0,0.3);
   cursor:grab;
 }
 ```
@@ -579,7 +571,7 @@ the levels.
 .heatmap-cell[data-intensity="1"] { background:rgba(99,102,241,0.2); }
 .heatmap-cell[data-intensity="2"] { background:rgba(99,102,241,0.4); }
 .heatmap-cell[data-intensity="3"] { background:rgba(99,102,241,0.6); color:white; }
-.heatmap-cell[data-intensity="4"] { background:rgba(99,102,241,0.85); color:white; box-shadow:0 0 15px var(--accent-glow); }
+.heatmap-cell[data-intensity="4"] { background:rgba(99,102,241,0.85); color:white; box-shadow:0 0 0 3px var(--accent-ring); }
 ```
 
 **Legend guidance:** The legend should clearly explain what each level means in context. For a
@@ -636,7 +628,7 @@ are each of these to you?" where you CAN feel strongly about all of them. Unlike
 sliders (which sum to 100%), these are independent.
 
 **Structure:** Floating circles arranged in a loose grid. Each starts small and grows
-on tap (4 levels: dormant -> interested -> important -> essential). Size and glow increase
+on tap (4 levels: dormant -> interested -> important -> essential). Size and ring width increase
 with each level. No maximum total: all can be maxed out.
 
 **Key CSS:**
@@ -662,13 +654,13 @@ with each level. No maximum total: all can be maxed out.
 }
 .spectrum-bubble[data-level="3"] .sb-circle {
   width:100px; height:100px; border-color:var(--accent);
-  background:rgba(124,58,237,0.25); box-shadow:0 0 35px var(--accent-glow);
+  background:rgba(124,58,237,0.25); box-shadow:0 0 0 3px var(--accent-ring);
 }
 .sb-label { font-size:0.72rem; color:var(--text-dim); text-align:center; max-width:80px; }
 .sb-level { font-size:0.65rem; font-family:'Space Mono',monospace; color:var(--accent); }
 ```
 
-**Key JS:** Tap to cycle through levels 0->1->2->3->0. Update bubble size/glow/label.
+**Key JS:** Tap to cycle through levels 0->1->2->3->0. Update bubble size/ring/label.
 Level names: 0=dot, 1="Interested", 2="Important", 3="Essential"
 
 **State shape:** `state.bubbles = { speed: 2, aesthetics: 3, automation: 3, simplicity: 1 }`
@@ -694,11 +686,11 @@ animation. Reordering is supported: drag a card out to return it to the pool.
   <div class="tl-slot" data-slot="5"><span class="tl-num">5</span></div>
 </div>
 <div class="tl-pool" id="timelinePool">
-  <div class="tl-card" data-value="check-inbox">📥 Check inbox</div>
-  <div class="tl-card" data-value="scan-graph">🕸️ Scan graph</div>
-  <div class="tl-card" data-value="daily-note">📝 Open daily note</div>
-  <div class="tl-card" data-value="review-efforts">🎯 Review efforts</div>
-  <div class="tl-card" data-value="triage-email">📧 Triage email</div>
+  <div class="tl-card" data-value="check-inbox">Check inbox</div>
+  <div class="tl-card" data-value="scan-graph">Scan graph</div>
+  <div class="tl-card" data-value="daily-note">Open daily note</div>
+  <div class="tl-card" data-value="review-efforts">Review efforts</div>
+  <div class="tl-card" data-value="triage-email">Triage email</div>
 </div>
 <div class="tl-instructions">Click a card, then click a slot to place it. Click a placed card to return it.</div>
 ```
@@ -716,7 +708,7 @@ animation. Reordering is supported: drag a card out to return it to the pool.
   justify-content:center; position:relative; transition:all 0.3s;
   cursor:pointer;
 }
-.tl-slot.awaiting { border-color:var(--accent); background:var(--accent-soft); animation:pulse 1.5s infinite; }
+.tl-slot.awaiting { border-color:var(--accent); background:var(--accent-soft); }
 .tl-slot.filled { border-style:solid; border-color:var(--green); background:rgba(34,197,94,0.06); }
 .tl-num {
   position:absolute; top:4px; left:8px; font-family:'Space Mono',monospace;
@@ -730,11 +722,10 @@ animation. Reordering is supported: drag a card out to return it to the pool.
 }
 .tl-card.selected {
   border-color:var(--accent); background:var(--accent-soft);
-  box-shadow:0 0 15px var(--accent-glow); transform:scale(1.05);
+  box-shadow:0 0 0 3px var(--accent-ring); transform:scale(1.05);
 }
 .tl-card.in-slot { cursor:pointer; } /* Placed cards are clickable to return to pool */
 .tl-instructions { font-size:0.72rem; color:var(--text-dim); margin-top:8px; text-align:center; }
-@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.6; } }
 ```
 
 **Key JS (CLICK-TO-PLACE, not HTML5 drag-and-drop):**
@@ -810,7 +801,7 @@ function updateTimelineState() {
 The answer is about classification, not ranking.
 
 **Structure:** An unsorted pile of cards at the top and 2-4 labeled columns below. User
-drags cards from the pile into columns. Each column has a distinct color and emoji header.
+drags cards from the pile into columns. Each column has a distinct color and a plain text header.
 Shows count per column.
 
 **Key CSS:**
@@ -839,7 +830,7 @@ Shows count per column.
 }
 .sort-item.selected {
   border-color:var(--accent); background:var(--accent-soft);
-  box-shadow:0 0 12px var(--accent-glow); transform:scale(1.05);
+  box-shadow:0 0 0 3px var(--accent-ring); transform:scale(1.05);
 }
 .sort-instructions { font-size:0.72rem; color:var(--text-dim); margin-top:8px; text-align:center; }
 ```
@@ -882,7 +873,7 @@ document.querySelectorAll('.sort-column').forEach(col => {
     if (!selectedSortItem) return;
     const itemsArea = col.querySelector('.sort-column-items') || col;
     itemsArea.appendChild(selectedSortItem);
-    // Dopamine: brief glow pulse on the column border
+    // Dopamine: brief flash of the column border
     col.classList.add('just-received');
     setTimeout(() => col.classList.remove('just-received'), 400);
     selectedSortItem.classList.remove('selected');
@@ -985,7 +976,7 @@ Closer dots = more related. Connection lines show relationship strength.
 }
 .cn-dot {
   width:16px; height:16px; border-radius:50%; background:var(--accent);
-  box-shadow:0 0 12px var(--accent-glow); transition:all 0.2s;
+  box-shadow:0 0 0 3px var(--accent-ring); transition:all 0.2s;
 }
 .constellation-node.selected .cn-dot {
   width:22px; height:22px; box-shadow:0 0 20px var(--accent);
@@ -1081,7 +1072,7 @@ overlap zone belong to both categories.
 
 **Implementation (click-to-place):** For 2-circle Venn, render three clickable zones as
 positioned divs: left-only, overlap, right-only. A pool of item chips sits below. User clicks
-a chip to select it (glow), then clicks a zone to place it. Clicking a placed chip returns it
+a chip to select it (accent ring), then clicks a zone to place it. Clicking a placed chip returns it
 to the pool. Same click-to-place pattern as Card Sorting and Timeline Sequencer.
 
 For 3-circle Venn, create 7 zones. Use CSS for the visual overlap effect but use simple

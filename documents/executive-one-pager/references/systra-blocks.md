@@ -9,14 +9,14 @@ Used by `executive-one-pager`, `client-call-prep`, `meeting-prep` (counterparty 
 | Block | Use it for | Leave it out when |
 |---|---|---|
 | Animated highlight text | One summary paragraph near the top with 3 or 4 key phrases: the target, the rule or bar, the ask with its date, the go-live. Each phrase draws its icon on hover or focus, shows a one-line fact, and jumps to the section behind it on Enter or click. | A phrase has no fact behind it. More than one paragraph. More than 4 highlights, or a highlight over 28 characters. |
-| Floating cluster stat | The page's one headline number, with a claim line under it and its source in small type. Four clusters (a picture plus a small card) spread from the centre and drift as you scroll. Cards show real state only: a tick for done, a hollow ring for next, a breathing dot for waiting on someone. | The headline number is only a projection. There is no real progress to show on the cards. |
+| Floating cluster stat | The page's one headline number, with a claim line under it and its source in small type. Four clusters (a picture plus a small card) spread from the centre and drift as you scroll. Cards show real state only: a tick for done, a hollow ring for next, the word "Waiting" with a name for waiting on someone. | The headline number is only a projection. There is no real progress to show on the cards. |
 | Photo metric cards | Three numbers that each have a series behind them. Number and unit top left, tag top right, a self-drawing curve, one plain sentence at the foot. | A metric has no series. A plan curve is fine only when the sentence says it is the plan; swap in actuals once results exist. |
 
 ## Rules for all three
 
 - **Sourcing.** Every number has a source you can name (deck slide, work order, dated mail, CRM). Simple sums on stated figures are allowed; projections are not. No real figure, no block. Counts made stale by later news stay off the page.
 - **Client pages.** No vendor names, internal issues, unagreed pricing or figures the counterparty has not already seen. On a counterparty page the highlight line speaks to them ("your questions by Tue 15 Dec").
-- **Images.** The counterparty's own photos only when we are cleared to use them. Otherwise generated images in brand style (quote the credit cost and get Champ's yes first) or drawn SVG in brand colours. Inline everything: Artifacts block remote images.
+- **Images.** The counterparty's own photos only when we are cleared to use them. Otherwise drawn SVG in brand colours, or generated images in brand style (quote the credit cost and get Champ's yes first). Never a dreamy AI photo passed off as a real place or person. Inline everything: Artifacts block remote images.
 - **Never fake progress.** A card never changes state on a timer.
 - **Readable at rest.** Hidden or offset starting states apply only once the script has run, motion is allowed and `?static=1` is absent. Count-ups end on the number already in the HTML.
 - **Reduced motion.** All animation off under `prefers-reduced-motion: reduce`.
@@ -75,7 +75,7 @@ Structure: a stage with the statement in the centre (eyebrow-free claim line, th
 
 - Below 1024px, or without a fine pointer, the clusters are a still two-column grid under the number.
 - At 1024px and up with a fine pointer, the statement is centred absolutely and the clusters sit at the four corners. On scroll they move from their start offsets out to their corners and drift; the pointer nudges them a few pixels.
-- Card rows use real state marks: `.mk.done` (filled tick), `.mk.next` (hollow ring), `.breathe` (pulsing dot for waiting on someone).
+- Card rows use real state marks: `.mk.done` (filled tick), `.mk.next` (hollow ring), `.wait` (a still word label, "Waiting on Priya").
 
 ```js
 var stage=document.querySelector('.fcs'),cls=[].slice.call(stage.querySelectorAll('.cl'));
@@ -103,7 +103,7 @@ Print: `.cl{transform:none!important}` and every card at full opacity.
 ```html
 <article class="pmc rv" style="--i:0">
   <div class="pmc-img"><!-- inline SVG or base64 image --></div>
-  <div class="pmc-shade" aria-hidden="true"></div>
+  <div class="pmc-shade" aria-hidden="true"></div><!-- solid dark panel behind the text -->
   <div class="pmc-frame" aria-hidden="true"></div>
   <div class="pmc-body">
     <div class="pmc-top">
@@ -118,6 +118,6 @@ Print: `.cl{transform:none!important}` and every card at full opacity.
 </article>
 ```
 
-- Three cards per row from 860px, one per row on a phone. `aspect-ratio:4/5`, a dark shade gradient over the picture, a thin inset frame that brightens on hover, the picture lifts 8px on hover.
+- Three cards per row from 860px, one per row on a phone. `aspect-ratio:4/5`, a solid dark panel behind the text over the lower part of the picture, a thin inset frame that turns white on hover, the picture lifts 8px on hover.
 - The curve is a clamped smooth path (Catmull-Rom to Bezier, control points clamped inside the chart box so the line never overshoots) with `pathLength="1"`; it draws once from `stroke-dashoffset:1` to `0` when the card enters view.
 - Count-ups end on the value already in the HTML (`data-count`), staggered by `--i`.

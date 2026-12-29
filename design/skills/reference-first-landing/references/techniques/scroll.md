@@ -1,5 +1,7 @@
 # Scroll
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Reveals, pinned stages, parallax and scroll-linked motion. (Scroll-scrubbed video lives in video-and-media.md; the scroll-linked word reveal in type-and-text-motion.md.)
 
 **Conventions.** Single-file, no build step. Shared tokens (paste once):
@@ -126,7 +128,7 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 .cine__shade{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(var(--tint),calc(var(--shade) * .465)) 0%,rgba(var(--tint),calc(var(--shade) * .42)) 48%,rgba(var(--tint),calc(var(--shade) * .51)) 100%)}
 .cine__title{position:absolute;left:50%;top:clamp(122px,19vh,205px);z-index:3;width:min(94vw,1780px);margin:0;text-align:center;
-  font:500 14rem/.78 Georgia,serif;color:#fdf1e1;
+  font:500 14rem/.78 Georgia,serif;color:#ffffff;
   transform:translate3d(-50%,var(--title-y),0) scale(var(--title-s));opacity:var(--title-o);will-change:transform,opacity}
 .cine__subject{left:50%;bottom:var(--subj-b);width:min(var(--subj-w),2140px);height:auto;z-index:4;transform-origin:50% 48%;
   transform:translate3d(calc(-50% + var(--mx) * 18px),var(--subj-y),0) scale(var(--subj-s))}
@@ -139,14 +141,14 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
   transform:translate3d(calc(-50% + var(--split-x) + var(--mx) * 22px),calc(var(--split-y) + var(--my) * 10px),0) scale(var(--split-s))}
 .cine__intro{position:absolute;left:50%;bottom:clamp(56px,28vh,400px);z-index:9;width:min(560px,calc(100vw - 40px));text-align:center;
   transform:translate3d(-50%,var(--intro-y),0);opacity:var(--intro-o)}
-.cine__intro p{margin:0;color:#fdf1e1;font-size:1.18rem;font-weight:500;line-height:1.18;text-shadow:0 2px 18px rgba(0,0,0,.42)}
+.cine__intro p{margin:0;color:#ffffff;font-size:1.18rem;font-weight:500;line-height:1.18;text-shadow:0 2px 18px rgba(0,0,0,.42)}
 .cine__tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-.cine__tags span{min-height:42px;display:inline-flex;align-items:center;padding:0 25px;border-radius:999px;background:#fdf1e1;
+.cine__tags span{min-height:42px;display:inline-flex;align-items:center;padding:0 25px;border-radius:999px;background:#ffffff;
   color:#111411;font-size:.98rem;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .cine__panel{position:absolute;left:50%;top:60%;z-index:10;width:min(760px,calc(100vw - 42px));text-align:center;pointer-events:none;
   opacity:var(--panel-o);transform:translate3d(-50%,calc(-50% + var(--panel-y)),0)}
-.cine__panel h2{margin:0;color:#fdf1e1;font:500 4.75rem/.95 Georgia,serif;text-shadow:0 16px 38px rgba(0,0,0,.32)}
-.cine__panel p{width:min(520px,100%);margin:26px auto 0;color:#fdf1e1;font-size:1.14rem;font-weight:500;line-height:1.18;text-shadow:0 2px 18px rgba(0,0,0,.42)}
+.cine__panel h2{margin:0;color:#ffffff;font:500 4.75rem/.95 Georgia,serif;text-shadow:0 16px 38px rgba(0,0,0,.32)}
+.cine__panel p{width:min(520px,100%);margin:26px auto 0;color:#ffffff;font-size:1.14rem;font-weight:500;line-height:1.18;text-shadow:0 2px 18px rgba(0,0,0,.42)}
 @media (max-width:1500px){.cine__title{font-size:11rem}.cine__panel h2{font-size:4.1rem}}
 @media (max-width:1100px){.cine__title{top:15vh;font-size:7.5rem}.cine__subject{width:138vw}.cine__closeup{width:132vw}.cine__panel h2{font-size:3.2rem}}
 @media (max-width:640px){.cine__stage{min-height:640px}.cine__title{top:16vh;font-size:4.5rem}
@@ -218,7 +220,7 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 **Extra tricks**
 - *Screen-true UI inside a zooming layer:* a card row inside the scaling back stack gets `scale(1 / backScale)` with `transform-origin:0 0`, and its top solves `parentTop = vh − (vh − screenTop) / backScale` (back stack origin `50% 100%`), so cards stay pixel-stable while the world zooms.
 - *Hide, don't just fade:* off-stage interactive elements use `visibility:hidden` + an off-screen X (`420vw`); controls get `pointer-events:auto` only once their enter value passes **0.98**.
-- *Glow layer:* a duplicate background at `opacity .72; mix-blend-mode: screen` adds atmospheric light.
+- *No glow layer:* do not screen a duplicate background over the scene. Pick a brighter photo.
 - Asset prep: export each depth plane as transparent PNG/WebP at ~2× viewport width; cut the foreground into a left and a right file (each keeps one half, the other half transparent).
 
 **Reduced motion / mobile:** smoothing and pointer parallax are bypassed (values snap, `--mx/--my = 0`); the composition still scrubs because it's user-driven. Mobile widens subject and close-up (`138vw → 190vw`) so planes still cover, and shrinks the title `14rem → 11 → 7.5 → 4.5rem`.
@@ -333,7 +335,7 @@ document.querySelectorAll('[data-reveal]').forEach((el) => revealIO.observe(el))
 **Implementation**
 ```html
 <section class="pp">
-  <div class="pp__pin"><div><p class="eyebrow">Explorations</p><h2>Visual <em>playground</em></h2></div></div>
+  <div class="pp__pin"><div><p class="eyebrow">Explorations</p><h2>Pictures from the last year of work</h2></div></div>
   <div class="pp__cols">
     <div class="pp__col" data-speed="-0.6"><figure class="pp__card">…</figure><figure class="pp__card">…</figure><figure class="pp__card">…</figure></div>
     <div class="pp__col" data-speed="0.3"><figure class="pp__card">…</figure><figure class="pp__card">…</figure><figure class="pp__card">…</figure></div>

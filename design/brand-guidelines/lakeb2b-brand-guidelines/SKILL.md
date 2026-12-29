@@ -7,6 +7,8 @@ description: "Brand guidelines for Lake B2B: colours, fonts, transparent full-co
 
 Brand guidelines for Lake B2B, enabling creation of on-brand content and materials.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Brand Overview
 
 **Company:** LakeB2B  
@@ -35,7 +37,7 @@ The name "LakeB2B" symbolizes depth (data reservoirs) and collaborative B2B part
 
 ### Primary Colors (80% of designs)
 
-| Color | Hex | RGB | Gradient % |
+| Color | Hex | RGB | Share |
 |-------|-----|-----|------------|
 | Gold | #FFB703 | 255, 183, 3 | 20% |
 | Red | #E8033A | 232, 3, 58 | 20% |
@@ -54,6 +56,8 @@ The name "LakeB2B" symbolizes depth (data reservoirs) and collaborative B2B part
 
 ### Typography
 
+**Flat colour on every page.** The gold to red to purple gradient lives inside the logo file and nowhere else. Heroes, bands, buttons, rules, chart fills and table rows use flat Purple #6D08BE, flat Navy #011A6B or flat Gold #FFB703.
+
 - **Primary:** Montserrat (Light, Regular, Bold, Extra Bold)
 - **Secondary:** Alata
 - **Fallback:** Arial
@@ -68,7 +72,7 @@ The name "LakeB2B" symbolizes depth (data reservoirs) and collaborative B2B part
 | `assets/LakeB2B_Logo_Transparent.png` (2042 x 579, transparent) | master for decks, documents and print-ready PDFs on light grounds |
 | `assets/LakeB2B_Logo_Transparent_720.png` (720 x 204, transparent, about 60KB) | web pages, Artifacts and single-file HTML on white or light grounds, embedded as a base64 data URI |
 | `assets/LakeB2B_Logo_Reversed.png` and `_720.png` | dark grounds (navy, night heroes, dark photos): white wordmark, full-colour mark and B2B, as on brand book page 5 |
-| `assets/LakeB2B_Logo_White.png` and `_720.png` | purple or brand-gradient grounds: all-white logo, as on brand book page 5 |
+| `assets/LakeB2B_Logo_White.png` and `_720.png` | purple grounds: all-white logo, as on brand book page 5 |
 
 Vault copies sit in `Atlas/Context Docs/Lake B2B/Brand Assets/` in the Celsus vault. The old `LakeB2B_Logo_Square.png` has a white box baked in and is low resolution; do not use it for new work.
 
@@ -78,7 +82,7 @@ Vault copies sit in `Atlas/Context Docs/Lake B2B/Brand Assets/` in the Celsus va
 - Minimum print: 30mm width
 - Clear space: width of the letter 'B' on all sides (16px or more around a 180px logo)
 - Approved backgrounds: white, light gray, purple (#6D08BE), navy (#011A6B)
-- Match the version to the ground: full colour on white or light grey; reversed (white wordmark) on navy and dark heroes; all-white on purple and the brand gradient. Never put the full-colour version, with its navy wordmark, on a dark ground, and never box it in a white panel to force it onto one
+- Match the version to the ground: full colour on white or light grey; reversed (white wordmark) on navy and dark heroes; all-white on purple. Never put the full-colour version, with its navy wordmark, on a dark ground, and never box it in a white panel to force it onto one
 - On a web page whose nav moves from a dark hero onto a light page, swap reversed to full colour as the nav changes ground
 - `alt="LakeB2B, Enabling Growth"`; keep the 3.53 to 1 proportion
 
@@ -86,9 +90,9 @@ Vault copies sit in `Atlas/Context Docs/Lake B2B/Brand Assets/` in the Celsus va
 
 ## Image Guidelines
 
-Use imagery implying: Human-Technology intersection, Innovation, Data visualization, Digital platforms.
+Use real photos of real people and places at work with data, real product screens, charts of real data, or a drawn picture made for the page. No dreamy AI photos, neon, glow or glowing line networks.
 
-Apply brand color tints (purple, pink, orange neons) and curved line graphics.
+Brand colour tints (purple, magenta, orange) are flat, and curved line graphics are solid lines.
 
 ## Before writing any CSS for a LakeB2B page
 
@@ -107,7 +111,7 @@ Apply brand color tints (purple, pink, orange neons) and curved line graphics.
 ## Detailed References
 
 - **Logo specifications and files:** See [references/logo-usage.md](references/logo-usage.md)
-- **Color values (CMYK/RGB) and gradients:** See [references/colors.md](references/colors.md)
+- **Color values (CMYK/RGB) and flat fills:** See [references/colors.md](references/colors.md)
 - **Web, case study and Artifact tokens:** See [references/web-and-digital.md](references/web-and-digital.md)
 - **Brand book:** See [assets/Lake_B2B_Brand_Book.pdf](assets/Lake_B2B_Brand_Book.pdf)
 - **Ready-made premium page kit on this brand:** the `showcase-page` skill

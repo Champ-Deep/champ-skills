@@ -13,10 +13,10 @@ and the common failure modes to head off before they happen.
 
 The design handoff package has four parts:
 
-1. **Brief overview** — one paragraph summary for the designer
-2. **Copy deck** — all approved copy, formatted as designer-ready annotations
-3. **Asset specs** — format requirements for each deliverable
-4. **Brand reference** — where to find the visual system for the relevant brand
+1. **Brief overview**: one paragraph summary for the designer
+2. **Copy deck**: all approved copy, formatted as designer-ready annotations
+3. **Asset specs**: format requirements for each deliverable
+4. **Brand reference**: where to find the visual system for the relevant brand
 
 Generate all four in a single formatted document the user can copy directly.
 
@@ -25,7 +25,7 @@ Generate all four in a single formatted document the user can copy directly.
 ## Part 1: Brief Overview Template
 
 ```
-DESIGN BRIEF — [Client Name] Case Study
+DESIGN BRIEF: [Client Name] Case Study
 Brand: [Lake B2B / SPAN / Ampliz / Champions Group]
 Date: [Handoff date]
 Designer: [Name if known, or "TBD"]
@@ -34,11 +34,11 @@ We are producing two case study assets for [Client Name], a [industry] company b
 The purpose is [primary use: landing page credibility / sales email attachment / event leave-behind].
 The primary audience is [buyer bucket from Phase 3 audience mapping].
 
-The tone should be [authoritative / energetic / precise — from the brand voice table].
+The tone should be [authoritative / energetic / precise, from the brand voice table].
 The visual hierarchy should lead with [headline metric / client quote / challenge statement].
 
 Deliverables needed by [date]:
-- PDF case study (one-pager or two-pager — specify)
+- PDF case study (one-pager or two-pager; say which)
 - Landing page on-page component (web-ready)
 - Social proof card (LinkedIn / email signature size)
 
@@ -71,7 +71,7 @@ Constraint: Small caps or label style. Upper right or lower left. Not prominent.
 
 --- COPY BLOCK: Stat Callouts (3) ---
 Callout 1: 378 / CXO Contacts Delivered / Verified, Bangalore-based, tech sector
-Callout 2: 2 Weeks / Sample to Client Approval / "Solid — we can move ahead"
+Callout 2: 2 Weeks / Sample to Client Approval / "Solid, we can move ahead"
 Callout 3: May 14 / Event Confirmed / Conrad, Bangalore
 
 Constraint: Numbers at 48-64px. Labels at 12-14px. Must be readable at half-size.

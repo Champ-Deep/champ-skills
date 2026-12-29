@@ -1,5 +1,7 @@
 # Component library
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 The pieces a premium page is built from. Each entry says when to use it, the 21st.dev query that finds a good base, the MicroKit micro-interaction that pairs with it, and the tested vanilla fallback in the showcase kit (`Other/Skills/showcase-page/kit/core.css` and `core.js` in the Celsus vault). The kit classes are the default build. 21st.dev is where you look for a better base before building; MicroKit is where the hover and focus details come from.
 
 Rules that apply to every component: brand colours come from the brand skill and override everything here; layout uses the full width (`--maxw:1600px`, gutter `clamp(16px,4.2vw,72px)`); nothing ships with an em dash or en dash; every number on a component comes from the evidence.
@@ -18,13 +20,13 @@ Connection: Cowork reads the MCP as a custom connector (`https://21st.dev/api/mc
 
 | Component | Use when | 21st.dev query (ids seen Oct 2026) | MicroKit pairing | Kit fallback |
 |---|---|---|---|---|
-| Sticky blurred nav | every page | `sticky header blur navbar` (27109, 8137) | glow follow on the primary button | `.nav` + `.nav-pill` (reversed logo on the hero, full colour on the page) + `.btn.btn-dark.mk-glow`; turns light past the hero via `.nav.light` |
+| Sticky solid nav | every page | `sticky header navbar` (27109, 8137; drop their blur) | flat colour wipe on the primary button | `.nav` + `.nav-pill` (reversed logo on the hero, full colour on the page) + `.btn.btn-dark.mk-glow`; turns light past the hero via `.nav.light` |
 | Scroll progress bar | any page over two screens | `scroll progress` | none | `.progress > i`, width from `--p` |
-| Hero: atmospheric gradient | case studies, recaps, anything with one result to state | `hero gradient night sky`, `hero dithering card` (9940) | none | `.hero` with `{{STARS}}` and `{{CLOUDS}}` (SVG feTurbulence clouds, CSS twinkle stars), headline split by `data-words` |
-| Hero: split with product card | product or partner pitch with a UI to show | `split hero product screenshot` (19078, 4710) | label swap on the CTA | grid 6/6, text left, `.panel` with the live UI right, deep soft shadow |
-| Hero: editorial | reports and one-pagers where restraint wins | `editorial hero serif` | none | paper ground, mono docket line, big serif `h1`, no image |
+| Hero: flat brand colour | case studies, recaps, anything with one result to state | `hero section large headline` | none | `.hero` on one flat brand colour with a solid contrasting band at its foot, headline split by `data-words`. Leave `{{STARS}}` and `{{CLOUDS}}` empty if an older kit still has them |
+| Hero: split with product card | product or partner pitch with a UI to show | `split hero product screenshot` (19078, 4710) | label swap on the CTA | grid 6/6, text left, `.panel` with a real screenshot or a working part of the product on the right, hairline edge |
+| Hero: editorial | reports and one-pagers where restraint wins | `editorial hero serif` | none | white ground, mono docket line, big upright serif `h1`, no image |
 | Floating stat cards | the three numbers that carry the story | `stat card`, `tilt card` (27139, 12244) | pointer tilt and sheen (from 27139) | `.floaters .row > .fcard` with `--tilt`, `--lift`, `data-count`, comparator `.cmp`, `.mini` bar or `.flags` |
-| Client strip | anonymized client facts | `badge pills tags` | top rail glow on hover (social-highlight-cards) | `.client .pills > .pill > b` |
+| Client strip | anonymized client facts | `badge pills tags` | solid top rail on hover (social-highlight-cards) | `.client .pills > .pill > b` |
 | Split sticky section | challenge and approach, how it works | `scroll sticky section` | spotlight rail (spotlight-indicator) | `.split .stick` left, `.steps > .step` right; JS adds the scroll-spy rail |
 | Paddle stat band | results, 3 or 4 headline numbers | `stats section` (29870, 1195) | none | `.band` with `.num` (Fraunces light) and `.lab` (mono uppercase) on hairlines |
 | Story cards | a grid of customer stories or case links | `case study customer story card metrics` (5574, 2201) | arrow slide-through on the card link | `.panel` with logo, serif headline, two stat rows on hairlines (see snippet) |
@@ -34,14 +36,14 @@ Connection: Cowork reads the MCP as a custom connector (`https://21st.dev/api/mc
 | Funnel, two scales | stages with different units (accounts, then people) | `funnel chart` (10127, 2398) | none | two `.panel`s side by side, each with `.scale-note`; never one bar chart mixing units |
 | Unit or dot chart | a count the reader should feel (691 accounts, 1 dot each) | `dot matrix chart` | none | `[data-waffle]` with `data-total`, `data-on`, `data-cols`, `data-cols-sm`, `data-frac` |
 | Before and after units | small vs large on one unit scale (394 vs 14,662) | `before after comparison` | none | `.ucompare` with two `.waffle.fixed`, same `--dot` |
-| Heat tiles | one tile per account or market | `bento grid` (9594) | lift on hover | `{{TILES}}` from build.py, `.tile.thin` flags a risk |
+| Heat tiles | one tile per account or market | `heat map table` | lift on hover | `{{TILES}}` from build.py, `.tile.thin` flags a risk |
 | Stacked bar | parts of one whole (fit, borderline, out) | `stacked bar` | none | `.stack > div[--v,--c]` plus `.stack-key` |
 | Big unit dots | under 20 things (leads, meeting slots) | none needed | scale on hover | `.udots`, `.udots.ten`, `.udots.sm`, `.pend` for dashed |
 | Dot map | contacts or accounts by country | `world map dots` | ring grows on hover | `sea_map()` in build.py; rasterize Natural Earth to dots, bubbles by area |
-| Callout or quote | a client-reported line, labeled as such | `editorial testimonial` (9637) | none | `.callout` with `.mono` label and `small` source note |
+| Callout or quote | a client-reported line, labeled as such, with full name, role and company | `editorial testimonial` (9637) | none | `.callout` with `.mono` label and `small` source note |
 | Closing line | the last concrete fact, large | `centered testimonial` (18914) | none | `.closing blockquote` with the final clause in `span` (greyed) |
-| CTA panel | every external page | `gradient cta section` (28147) | label swap, arrow slide-through, glow follow, edge shine on the ghost button | `.cta` with `.btn-light.mk-glow` and `.btn-ghost.mk-shine` |
-| Logo marquee | partner or client logos the reader may see | `logo marquee` (18221, 20147) | pause on hover | snippet below; logos via 21st.dev `search_logo` (svgl.app) |
+| CTA panel | every external page | `cta section` (28147; use a flat brand colour in place of its gradient) | arrow slide-through, flat colour wipe, border colour change on the ghost button | `.cta` with `.btn-light.mk-glow` and `.btn-ghost.mk-shine` |
+| Logo marquee | real partner or client logos who agreed to be shown | `logo marquee` (18221, 20147) | pause on hover | snippet below; logos via 21st.dev `search_logo` (svgl.app) |
 
 ## Snippets for pieces not in the kit page
 
@@ -73,4 +75,4 @@ Logo marquee:
 </style>
 ```
 
-Logo on dark grounds: use the brand's reversed logo (white wordmark) on dark heroes and the all-white logo on purple or gradient grounds; never box a full-colour logo in a white panel. The kit nav carries the reversed and full-colour files and swaps them when the nav moves onto the light page (`.nav.light`). 180px minimum width.
+Logo on dark grounds: use the brand's reversed logo (white wordmark) on dark heroes and the all-white logo on flat purple grounds; never box a full-colour logo in a white panel. The kit nav carries the reversed and full-colour files and swaps them when the nav moves onto the light page (`.nav.light`). 180px minimum width.

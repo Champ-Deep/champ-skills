@@ -42,11 +42,11 @@ button:focus-visible {
 
 ## Form Design: The Non-Obvious
 
-**Placeholders aren't labels**—they disappear on input. Always use visible `<label>` elements. **Validate on blur**, not on every keystroke (exception: password strength). Place errors **below** fields with `aria-describedby` connecting them.
+**Placeholders aren't labels**: they disappear on input. Always use visible `<label>` elements. **Validate on blur**, not on every keystroke (exception: password strength). Place errors **below** fields with `aria-describedby` connecting them.
 
 ## Loading States
 
-**Optimistic updates**: Show success immediately, rollback on failure. Use for low-stakes actions (likes, follows), not payments or destructive actions. **Skeleton screens > spinners**—they preview content shape and feel faster than generic spinners.
+**Optimistic updates**: Show success immediately, rollback on failure. Use for low-stakes actions (likes, follows), not payments or destructive actions. **Skeleton screens > spinners**: they preview content shape and feel faster than generic spinners.
 
 ## Modals: The Inert Approach
 
@@ -89,12 +89,12 @@ For tooltips, dropdowns, and non-modal overlays, use native popovers:
 Dropdowns rendered with `position: absolute` inside a container that has `overflow: hidden` or `overflow: auto` will be clipped. Use CSS Anchor Positioning, the Popover API (top layer), or `position: fixed` with JavaScript-calculated coordinates.
 
 **Anti-Patterns**:
-- `position: absolute` inside `overflow: hidden` — dropdown will be clipped
-- Arbitrary z-index values like `z-index: 9999` — use a semantic scale: dropdown (100) → sticky (200) → modal-backdrop (300) → modal (400) → toast (500) → tooltip (600)
+- `position: absolute` inside `overflow: hidden`: dropdown will be clipped
+- Arbitrary z-index values like `z-index: 9999`: use a semantic scale: dropdown (100) → sticky (200) → modal-backdrop (300) → modal (400) → toast (500) → tooltip (600)
 
 ## Destructive Actions: Undo > Confirm
 
-**Undo is better than confirmation dialogs**—users click through confirmations mindlessly. Remove from UI immediately, show undo toast, actually delete after toast expires. Use confirmation only for truly irreversible actions (account deletion) or batch operations.
+**Undo is better than confirmation dialogs**: users click through confirmations mindlessly. Remove from UI immediately, show undo toast, actually delete after toast expires. Use confirmation only for truly irreversible actions (account deletion) or batch operations.
 
 ## Keyboard Navigation Patterns
 

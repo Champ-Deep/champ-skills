@@ -5,6 +5,8 @@ description: "Use when building a visual ID, brand board or logo system."
 
 # Visual identity board
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Triggers: visual identity, brand board, visual ID, logo system, mascot set,
 wordmark set, brand guidelines board, identity system, design system board.
 

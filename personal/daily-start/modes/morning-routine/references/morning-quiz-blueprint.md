@@ -4,12 +4,14 @@ This is the specification for the interactive HTML quiz generated during Phase 3
 morning routine. The quiz serves as a "morning interviewer" that helps the user think
 through their day while collecting structured data for the Day Planner.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Quiz Metadata
 
 - **Title:** "Daily Kickoff, {date}"
 - **Subtitle:** "Your afternoon interviewer. ~2 minutes to a focused day."
 - **Layout:** Scrollable (6-7 questions = all visible)
-- **Theme:** Dark with glassmorphism, accent color `#7c3aed` (purple)
+- **Theme:** Dark flat ground `#0a0a0f`, solid cards `#12121a` with a hairline border, flat accent color `#7c3aed` (purple). No glass, glow or gradient
 - **Time estimate badge:** "~2 min"
 
 ## Questions & Interaction Patterns
@@ -18,16 +20,16 @@ through their day while collecting structured data for the Day Planner.
 **Question:** "How's your energy right now?"
 **Pattern:** Animated Radio Cards
 **Options:**
-- 🔴 High Energy, "Ready to crush it. Deep work mode."
-- 🟡 Moderate, "Solid. Can handle focused work with breaks."
-- 🟠 Low, "Running on fumes. Keep it light."
-- 🔵 Recovering, "Need a gentle day. Review and organize."
+- High Energy, "Ready to crush it. Deep work mode."
+- Moderate, "Solid. Can handle focused work with breaks."
+- Low, "Running on fumes. Keep it light."
+- Recovering, "Need a gentle day. Review and organize."
 **Priority tag:** Critical (red)
 **State key:** `energy`
 
 ### Q2: Priority Ranking
 **Question:** "What matters most today?"
-**Pattern:** Priority Ranking Tiles (tap-to-cycle: Skip → 🔥 Must Do → ⚡ Nice to Have)
+**Pattern:** Priority Ranking Tiles (tap-to-cycle: Skip → Must Do → Nice to Have)
 **Options:** Dynamically populated from:
 - Active efforts in `Efforts/Active/` (e.g., "[[ChampIQ Experiment]]", "[[Email Outreach Engine]]")
 - Phase 2 inbox priorities (e.g., "Reply to [[Gary]] re: pipeline")
@@ -50,10 +52,10 @@ through their day while collecting structured data for the Day Planner.
 **Question:** "How do you want to work today?"
 **Pattern:** Concept Cards (single-select with illustration)
 **Options:**
-- 🎯 **Deep Dive**, "Long focused blocks on 1-2 priorities. Minimize context-switching."
-- ⚡ **Power Bursts**, "45-min sprints with breaks. Mix of deep and light work."
-- 🔀 **Variety Pack**, "Jump between tasks. Good for admin-heavy or meeting-heavy days."
-- 🌊 **Flow State**, "No fixed schedule. Work on whatever pulls you in."
+- **Deep Dive**, "Long focused blocks on 1-2 priorities. Minimize context-switching."
+- **Power Bursts**, "45-min sprints with breaks. Mix of deep and light work."
+- **Variety Pack**, "Jump between tasks. Good for admin-heavy or meeting-heavy days."
+- **Flow State**, "No fixed schedule. Work on whatever pulls you in."
 **Priority tag:** Important (amber)
 **State key:** `focus_mode`
 

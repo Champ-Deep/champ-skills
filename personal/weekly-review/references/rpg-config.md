@@ -46,7 +46,7 @@ score.
 | Deal Closer | sales meetings and deal deliverables | `#FFB703` |
 | Growth Hacker | marketing efforts and content deliverables | `#0095A0` |
 | Ops Commander | ops meetings, operational tasks, vault maintenance | `#FF6903` |
-| Multi-Class | no single category above 40% | gradient |
+| Multi-Class | no single category above 40% | `#7A76DA` |
 
 ## Streak bonuses
 
@@ -55,8 +55,8 @@ Consecutive completed reviews: 1-3 weeks +50 XP, 4 weeks +75, 8 weeks +100,
 
 ## Lake B2B brand colours for the HTML report
 
-Header gradient `#FFB703` to `#E8033A` to `#6D08BE`. Body `#0F0F1A`. Card
-`rgba(18,18,30,0.9)` with border `rgba(109,8,190,0.3)`. Text `#E4E4EB`, dim
+Header flat `#6D08BE` with a 4px `#FFB703` rule under it. Body `#0F0F1A`. Card
+`#12121E` with border `rgba(109,8,190,0.3)`. Text `#E4E4EB`, dim
 `#8888A0`, accent `#6D08BE`. Complete: `#22C55E`, carried: `#F59E0B`. Font
 Montserrat (300/400/600/800), fallback Arial.
 

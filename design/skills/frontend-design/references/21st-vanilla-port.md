@@ -21,7 +21,7 @@ Keep the component's **behaviour variables** (`--p`, `--gx`, `--ry`) with their 
 
 Any branch driven by an effect needs all three paths, in this order:
 
-1. `prefers-reduced-motion: reduce`: end state, no particles, no pointer tracking, a flat ground where a canvas would have drawn.
+1. `prefers-reduced-motion: reduce`: end state, no pointer tracking, a flat ground where a canvas would have drawn.
 2. The static export flag (`?static=1`): the same end state, so `?static=1` screenshots show what ships, not an empty or mid-animation frame.
 3. The `IntersectionObserver` fallback: if the observer is missing or the flag is set, add the visible class immediately. CSS must have its own branch too, because JS that only skips the observer leaves an `opacity: 0` element hidden.
 
@@ -29,7 +29,7 @@ A canvas-driven component is the case that fails loudest: reduced motion must st
 
 ## 4. Size the canvas from its container, once and on change
 
-Canvas effects (halftone wordmarks, particle fields, glow layers) size themselves in device pixels and will stretch or blur on resize unless every draw reads a fresh box. Use `ResizeObserver` on the wrapper (`devicePixelRatio` scaled, `ctx.setTransform`), ignore the `?static=1` flag for the observer (the flag disables interaction, not layout), and bail to a flat fill when `prefers-reduced-motion` is set.
+Canvas effects (a halftone wordmark drawn from the real logo, a chart drawn from real data) size themselves in device pixels and will stretch or blur on resize unless every draw reads a fresh box. Use `ResizeObserver` on the wrapper (`devicePixelRatio` scaled, `ctx.setTransform`), ignore the `?static=1` flag for the observer (the flag disables interaction, not layout), and bail to a flat fill when `prefers-reduced-motion` is set.
 
 Fit the drawn motif to **both** axes of its box, not width alone. A wordmark or glyph scaled from the container's width ignores its height: on a wide, short container the glyph box is taller than its box, so the pattern overflows the edge or crowds the content sitting on top of it and reads as noise. Scale from `min(width fit, height fit)`, then assert the drawn bounds lie inside the container rect before calling the port done.
 

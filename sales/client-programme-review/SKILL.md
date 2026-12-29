@@ -12,6 +12,8 @@ metadata:
 
 # Client programme review
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## When to Use
 
 - A renewal, upsell or review meeting with a live client, where we show what the programme did and propose what comes next.
@@ -159,14 +161,14 @@ Interaction rules:
 - The client marks, we do not guess. The lead board opens empty. Pre-mark only leads the client has already named, labelled as theirs with the date. A shortlist of ours frames the conversation around our guess, and the guess can be wrong.
 - The win profile panel separates "no pattern" from "not on record". Missing data reported as no pattern hides the question we should be asking.
 - Every mark the reader makes (leads, order, ticks, tier, pairing) is kept in their browser and nothing is sent. The send-back note turns the marks into text they can copy. A default selection is never reported as the reader's choice.
-- Where the audience gathers is a drag-and-swap bento: a vanilla port of 21st.dev Draggable Grid Dashboard (id 30238). Slots keep their size and rank, tiles swap. Arrow keys on the handle reorder, and touch drags from the handle only so the page still scrolls.
+- Where the audience gathers is a drag-and-swap ranked board: a vanilla port of 21st.dev Draggable Grid Dashboard (id 30238). The first place runs the full width, the rest sit in equal columns. Slots keep their size and rank, tiles swap. Arrow keys on the handle reorder, and touch drags from the handle only so the page still scrolls.
 - Lessons compute their numbers from the data table. A lesson states the evidence, shows it as bars, and ends with what changes next.
 - Tiers carry no prices. Each tier includes the one before it, and the case for the top tier is made from the programme's own numbers.
 
 ## 6. Verify
 
 1. `python3 pr/make.py pr/<client> --final` exits 0: no open entries, every caveat on the page, every `shown` present.
-2. `python3 pr/probe.py pr/<client>` drives every control in a real browser and asserts the result: the board opens on the named leads or empty, holds three, filters; the bento swaps by keyboard and by mouse and resets; the pairing swap moves the real click rates; marks survive a reload; a fresh visitor sees no claimed choices; zero console errors. It needs Playwright with Chromium. Where there is no browser (most team Claude sessions), say so in the handoff: the engine's controls were proven on the sample and only the data changed, but this build was not re-driven. Never report the probe as run when it was not.
+2. `python3 pr/probe.py pr/<client>` drives every control in a real browser and asserts the result: the board opens on the named leads or empty, holds three, filters; the ranked board swaps by keyboard and by mouse and resets; the pairing swap moves the real click rates; marks survive a reload; a fresh visitor sees no claimed choices; zero console errors. It needs Playwright with Chromium. Where there is no browser (most team Claude sessions), say so in the handoff: the engine's controls were proven on the sample and only the data changed, but this build was not re-driven. Never report the probe as run when it was not.
 3. `python3 pr/kit/shoot.py "<slug>"` writes 1440 and 390 screenshots when a browser is available: no overflow, no small targets, and the screenshots read (`visual-verify`).
 4. Search the built page and the PDF text for the tool name, partner names, prices and dashes.
 5. Copy to the delivery folder and assert the SHA-256 matches the audited build.
@@ -193,7 +195,7 @@ An internal page for the presenter, never shared and marked so.
 - A class that sets `display` beats the `hidden` attribute. Add `[hidden]{display:none}` for any styled control you hide, and assert the computed display in the probe, not the property.
 - Moving a node in the DOM drops its pointer capture. During a drag, listen on `document`, leave the dragged tile where it is, and move the other tile.
 - Compare page text with whitespace removed. Markup inside a phrase otherwise hides it from a text check.
-- A hero tile twice the height of its neighbours needs a larger title, or it reads as empty.
+- A full-width first tile needs a larger title, or it reads as empty.
 - `pdftotext` is not always installed. Read the PDF with `pypdf` under `uv run --with pypdf`.
 
 ## Files

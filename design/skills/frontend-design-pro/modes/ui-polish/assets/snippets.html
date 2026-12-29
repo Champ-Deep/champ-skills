@@ -18,7 +18,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:radial-gradient(1200px 600px at 80% -10%,#13291e 0%,var(--bg) 55%);
+    background:var(--bg);
     color:var(--text);font-family:var(--font);line-height:1.5;
     -webkit-font-smoothing:antialiased;padding:48px 24px 96px;
   }
@@ -32,7 +32,6 @@
   section{margin-top:40px}
   .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
   .sec-head h2{font-size:18px;font-weight:620;letter-spacing:-.01em}
-  .sec-head .num{color:var(--accent-bright);font-variant-numeric:tabular-nums;font-weight:650;font-size:14px}
   .sec-note{color:var(--muted);font-size:13.5px;margin-bottom:18px;max-width:640px}
   .panel{background:linear-gradient(180deg,var(--panel) 0%,#0e1d16 100%);
     border:1px solid var(--line);border-radius:var(--r);padding:22px}
@@ -57,7 +56,7 @@
   .delta svg{width:13px;height:13px}
 
   /* buttons */
-  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13.5px;font-weight:600;
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13.5px;font-weight:500;
     border-radius:var(--r-sm);padding:9px 14px;border:1px solid transparent;cursor:pointer;color:var(--text)}
   .btn.primary{background:var(--accent);color:#fff;border-color:rgba(0,0,0,.2)}
   .btn.primary:hover{background:var(--accent-hover)}
@@ -123,7 +122,7 @@
 
   /* segmented control */
   .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:3px}
-  .seg button{font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:none;
+  .seg button{font:inherit;font-size:12.5px;font-weight:500;color:var(--muted);background:none;border:none;
     padding:7px 13px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:7px}
   .seg button.on{background:var(--accent);color:#fff}
   .seg button svg{width:14px;height:14px}
@@ -147,7 +146,7 @@
 
   /* modal */
   dialog{border:none;padding:0;background:transparent;color:var(--text);max-width:480px;width:92vw}
-  dialog::backdrop{background:rgba(5,12,9,.66);backdrop-filter:blur(3px)}
+  dialog::backdrop{background:rgba(5,12,9,.8)}
   .modal{background:linear-gradient(180deg,var(--panel-2),#0f1e17);border:1px solid var(--line-strong);
     border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
   .modal header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
@@ -181,14 +180,14 @@
 <div class="wrap">
 
   <div class="lede">
-    <div class="kicker"><svg data-lucide="sparkles" style="width:14px;height:14px"></svg> UI Polish Kit</div>
+    <div class="kicker">UI Polish Kit</div>
     <h1>Paste-ready components, post-polish</h1>
-    <p>Each block is the "after" state from a polish pass: no emojis, one icon family (Lucide), a cohesive forest-green palette, functional micro-charts, and calm hierarchy. Lift what you need. The theme is driven by CSS variables at the top of this file, so it re-skins to any DESIGN.md by changing the tokens.</p>
+    <p>Each block is the "after" state from a polish pass: no emojis, one icon family (Lucide), a cohesive forest-green palette, functional micro-charts, and calm hierarchy. Every figure here is a sample, so swap in real ones. Lift what you need. The theme is driven by CSS variables at the top of this file, so it re-skins to any DESIGN.md by changing the tokens.</p>
   </div>
 
   <!-- 1. Micro-charts -->
   <section>
-    <div class="sec-head"><span class="num">01</span><h2>Micro-charts, not decorative icons</h2></div>
+    <div class="sec-head"><h2>Micro-charts, not decorative icons</h2></div>
     <p class="sec-note">A stat card should make its number mean something. Each card below carries a sparkline or a trend delta instead of a corner icon, so the recent story is visible at a glance.</p>
     <div class="grid g-3">
       <div class="stat">
@@ -217,8 +216,8 @@
 
   <!-- 2. Optimized list cards -->
   <section>
-    <div class="sec-head"><span class="num">02</span><h2>Optimized list card</h2></div>
-    <p class="sec-note">Actions collapse into one kebab menu. Metadata becomes icons with tooltips. The date is quiet and centered. The short link leads. Click the triple-dot to open the menu.</p>
+    <div class="sec-head"><h2>Optimized list card</h2></div>
+    <p class="sec-note">Actions collapse into one kebab menu. Metadata becomes icons with tooltips. The date is muted and centered. The short link leads. Click the triple-dot to open the menu.</p>
     <div>
       <div class="row">
         <div class="favi"><svg data-lucide="link-2"></svg></div>
@@ -276,13 +275,13 @@
 
   <!-- 3. Account card -->
   <section>
-    <div class="sec-head"><span class="num">03</span><h2>Account card</h2></div>
+    <div class="sec-head"><h2>Account card</h2></div>
     <p class="sec-note">The popover that replaces a bare gradient avatar. It pulls billing, team switching, and secondary links out of the sidebar into one consistent home.</p>
     <div class="acct">
       <div class="id">
         <div class="avatar">SS</div>
         <div>
-          <div class="name">Sreedeep S.</div>
+          <div class="name">Sreedeep Surapaneni</div>
           <div class="email">deep@championsmail.com</div>
         </div>
       </div>
@@ -302,7 +301,7 @@
 
   <!-- 4. Billing two-column -->
   <section>
-    <div class="sec-head"><span class="num">04</span><h2>Humane billing</h2></div>
+    <div class="sec-head"><h2>Humane billing</h2></div>
     <p class="sec-note">Usage shown as donuts so people see how close they are to the ceiling. Plans on the right with a recommended tier, the annual saving stated, and legible feature differentials.</p>
     <div class="grid g-2">
       <div class="panel">
@@ -368,7 +367,7 @@
 
   <!-- 5. Rich analytics control -->
   <section>
-    <div class="sec-head"><span class="num">05</span><h2>Comparative analytics control</h2></div>
+    <div class="sec-head"><h2>Comparative analytics control</h2></div>
     <p class="sec-note">Instead of one static aggregate, a toggle splits the view into individual links for the comparison people actually want. The segmented control is the pattern.</p>
     <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
       <div class="seg" role="tablist" aria-label="Analytics view">
@@ -381,7 +380,7 @@
 
   <!-- 6. Creation modal -->
   <section>
-    <div class="sec-head"><span class="num">06</span><h2>Creation modal</h2></div>
+    <div class="sec-head"><h2>Creation modal</h2></div>
     <p class="sec-note">A focused modal beats a sparse page. The required field leads, the live preview reassures, and the advanced options stay collapsed until needed.</p>
     <button class="btn primary" onclick="document.getElementById('createDlg').showModal()"><svg data-lucide="plus"></svg> New link</button>
 

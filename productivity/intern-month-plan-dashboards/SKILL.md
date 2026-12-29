@@ -12,6 +12,8 @@ metadata:
 
 # Per-Intern Month Plan Dashboards
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 The monthly process behind a standing intern cohort: every intern gets their own private dashboard, their own handover email, and a 1:1 with a fixed agenda. Used for Champions Accelerator. Built once in Oct 2026 and rerun each month.
 
 ## When to Use

@@ -17,6 +17,8 @@ description: >
 
 > Ranking is a language everyone speaks. Make it beautiful, make it live, make it competitive.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## What This Skill Does
 
 Takes any metric and any group of people, figures out the right way to rank them, and
@@ -187,7 +189,7 @@ Same approach as visual-report-builder. Brand is a color swap, not a design deci
 
 1. Check if a brand skill is loaded or if the user specified a brand
 2. Read `references/leaderboard-patterns.md` for the brand color mappings
-3. Swap `--accent` and `--accent-glow` custom properties
+3. Swap `--lb-accent` and `--lb-accent-light` custom properties
 4. Everything else (layout, typography hierarchy, patterns) stays identical
 
 If no brand is specified and the context is Champions Group internal, default to

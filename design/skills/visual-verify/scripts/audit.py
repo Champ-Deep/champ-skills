@@ -369,6 +369,7 @@ def main() -> int:
     ap.add_argument("--theme", default="light", choices=["light", "dark"])
     ap.add_argument("--wait", type=int, default=800)
     ap.add_argument("--json", default=None, help="also write findings to this JSON file")
+    ap.add_argument("--save-dom", default=None, help="write the page as drawn, scripts included, so proof.py can check it")
     ap.add_argument("--quiet-info", action="store_true", help="hide INFO findings")
     args = ap.parse_args()
 
@@ -390,6 +391,9 @@ def main() -> int:
             page.goto(url, wait_until="load", timeout=30000)
         page.wait_for_timeout(args.wait)
         findings = page.evaluate(PROBE)
+        if args.save_dom:
+            with open(args.save_dom, "w", encoding="utf-8") as fh:
+                fh.write(page.content())
         browser.close()
 
     # dedupe: same rule + same message collapses, keeping a count

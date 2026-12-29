@@ -13,7 +13,7 @@
    ripple rings, an equalizer, a turning disc, colour bands, a row of dots. Type is sized to the square (cqw).
    LakeB2B rules: grounds are night, purple, navy, gold and paper. Gold carries dark ink only. Small text never
    sits on orange or gold shapes in white. Red is never used for "not yet". The logo sits on night, reversed. */
-:root{--night:#0C0420;--purple:#6D08BE;--red:#E8033A;--gold:#FFB703;--magenta:#DD1286;--lavender:#7A76DA;--navy:#011A6B;--orange:#FF6903;--paper:#FDFCF8;--ink:#1A1230;
+:root{--night:#0C0420;--purple:#6D08BE;--red:#E8033A;--gold:#FFB703;--magenta:#DD1286;--lavender:#7A76DA;--navy:#011A6B;--orange:#FF6903;--paper:#FFFFFF;--ink:#1A1230;
   --f:"Montserrat",Arial,Helvetica,sans-serif;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit}
 .t-purple{--bg:#6D08BE;--fg:#fff;--acc:#FFB703;--line:rgba(255,255,255,.32)}
 .t-navy{--bg:#011A6B;--fg:#fff;--acc:#FFB703;--line:rgba(255,255,255,.26)}
 .t-gold{--bg:#FFB703;--fg:#0C0420;--acc:#0C0420;--line:rgba(12,4,32,.3)}
-.t-paper{--bg:#FDFCF8;--fg:#1A1230;--acc:#6D08BE;--line:rgba(26,18,48,.16)}
+.t-paper{--bg:#FFFFFF;--fg:#1A1230;--acc:#6D08BE;--line:rgba(26,18,48,.16)}
 
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:12cqw 7cqw 8cqw;background:var(--bg);color:var(--fg);visibility:hidden;overflow:hidden;isolation:isolate}
 .slide.on{visibility:visible;z-index:2}
@@ -117,9 +117,10 @@ button{font:inherit;color:inherit}
 
 /* shape 3: the turning disc */
 .disc{position:absolute;aspect-ratio:1;border-radius:50%;z-index:-1;pointer-events:none}
-.disc.grad{background:conic-gradient(from 0deg,#6D08BE,#A10FA8,#E8033A,#FF6903,#FFB703,#6D08BE)}
-.disc.grad::after{content:"";position:absolute;inset:30%;border-radius:50%;background:var(--bg)}
-.disc.vinyl{background:radial-gradient(circle,#FFB703 0 11%,#0C0420 11.5% 15%,#2a1650 15.5% 16.5%,#0C0420 17% 30%,#2a1650 30.5% 31.5%,#0C0420 32% 45%,#2a1650 45.5% 46.5%,#0C0420 47% 100%)}
+/* a ring of four flat brand colours, one per quarter */
+.disc.grad{border:13.8cqw solid;border-color:#FFB703 #6D08BE #E8033A #FF6903}
+.disc.vinyl{background:#0C0420}
+.disc.vinyl::before{content:"";position:absolute;inset:39%;border-radius:50%;background:#FFB703;box-shadow:0 0 0 3cqw #0C0420,0 0 0 3.7cqw #3D2A66,0 0 0 14cqw #0C0420,0 0 0 14.7cqw #3D2A66,0 0 0 25cqw #0C0420,0 0 0 25.7cqw #3D2A66}
 .disc.vinyl::after{content:"";position:absolute;left:50%;top:6%;width:1.6%;height:22%;border-radius:9cqw;background:rgba(255,255,255,.5)}
 .motion .slide.on .disc{animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -130,8 +131,7 @@ button{font:inherit;color:inherit}
 .pulse .dots:empty::before{content:"";display:block;width:3cqw;height:max(2px,.4cqw);border-radius:9cqw;background:var(--line)}
 .pulse i{display:block;width:3.6cqw;aspect-ratio:1;border-radius:50%;background:#fff}
 .pulse .hi i{background:var(--gold)}
-.motion .slide.on .pulse .hi i{animation:beat .9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * 160ms)}
-@keyframes beat{to{transform:scale(1.25)}}
+.motion .slide.on .pulse i{animation:popin .6s var(--ease) both;animation-delay:calc(var(--i) * 60ms + 500ms)}
 .pulse span{font-weight:700;font-size:max(8.5px,1.75cqw);text-transform:uppercase}
 .pulse .hi span{color:var(--gold)}
 .rule{font-size:max(9.5px,2.2cqw);font-weight:600;line-height:1.3;opacity:.85;margin:2cqw 0 0;max-width:80%}

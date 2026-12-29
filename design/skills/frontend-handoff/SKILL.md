@@ -5,6 +5,8 @@ description: "Turns a backend into a frontend. Ingests routes, endpoints, schema
 
 # Frontend Handoff
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Takes what the backend team has built and turns it into something a frontend designer or builder can act on: every route mapped, every screen derived, every state enumerated, and a design brief that gives the frontend a real point of view.
 
 This skill runs in the opposite direction to `design-trends`. That one goes design to developer. This one goes **backend to frontend design**, and then hands to `design-trends` to make the result good rather than merely correct.

@@ -20,7 +20,9 @@ Load span-brand-guidelines, frontend-design and visual-verify. Main owns content
 <!-- ui-library-picker -->
 **Component libraries.** Before sourcing or hand-building any component, load the `ui-library-picker` skill and follow its `references/component-adoption.md`: reuse the host's existing kit, run `scripts/pick.py "<task>" --all` from that skill's directory, search 21st.dev for the structural regions, write the chosen libraries and component ids into the brief, and prove mounted use in a browser. Read `get_usage` live: there is no fixed code-pull cap.
 
-Keep the established Dither Grid hero, prominent offer line, four primary fields, visual question rail and halftone footer behind the links. Verified count comparisons use separate adjustable bento boards, not one combined board or a reveal slider.
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
+Use `template-v2.html`, which `build.py` now builds by default: a flat navy hero, prominent offer line, four primary fields, visual question rail and a plain footer. The pixel (Dither Grid) hero and halftone footer live only in the retired `template.html`. Verified count comparisons use separate ranked boards, one per book, with the largest provider at full width and the rest in equal columns, not one combined board or a reveal slider.
 
 A stat band after the dark hero is always white with SPAN Green figures, readable muted labels and hairlines. Preserve this inverse scheme across future skins. If source counts are absent, omit the band, do not invent figures to fill it.
 
@@ -38,7 +40,7 @@ Start here if you are Harsha or any builder new to SPAN. The Kanban and "route t
 2. Practice page: copy `assets/campaign-landing/examples/span-msp-us` to your work folder, change only `site.json` and the logo, build, open it, and review with Deep before touching a real brief.
 3. Content comes from the SPAN team as structured fields. You structure, design and deploy. Do not write claims, counts or client names yourself.
 4. Approval: Preeti or Manu approves the first two or three pages before any deployment, then review is weekly. Pallab reviews paid pages, budget and banners. Preeti deploys until a deployment path is agreed.
-5. Ad landing pages are ad-only and non-indexed: keep `robots noindex, follow` (already in `template.html`) on every variant. The main SPAN site stays technology focused. One page can yield about ten industry variants (for example recruiting MSP, healthcare MSP). The builder swaps the headline from `?hl=<key>` using `headlines.variants` in `site.json` (the MSP example ships `mssp`, `cloud`, `partner`); anything beyond the headline, such as offer or FAQ copy, is a separate `site.json`.
+5. Ad landing pages are ad-only and non-indexed: keep `robots noindex, follow` (already in both templates) on every variant. The main SPAN site stays technology focused. One page can yield about ten industry variants (for example recruiting MSP, healthcare MSP). The builder swaps the headline from `?hl=<key>` using `headlines.variants` in `site.json` (the MSP example ships `mssp`, `cloud`, `partner`); anything beyond the headline, such as offer or FAQ copy, is a separate `site.json`.
 6. Interactive pieces come from 21st.dev, ported to vanilla for a static file (see `references/workflow.md`).
 
 ## Variant families: generate, switch, prove

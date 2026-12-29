@@ -11,18 +11,18 @@
 <style>
   :root {
     /* QuickAppend skin, light. SPAN palette is a placeholder until brand is confirmed. */
-    --ground: #F6F5F1;
-    --paper: #FCFBF8;
-    --rule: #C9C6BC;
-    --rule-soft: #E4E1D7;
+    --ground: #F4F4F5;
+    --paper: #FFFFFF;
+    --rule: #C6C7CB;
+    --rule-soft: #E2E3E6;
     --ink: #15171B;
     --ink-2: #454A54;
     --muted: #7A7F8A;
     --accent: #0F6E56;
-    --accent-ink: #F6F5F1;
+    --accent-ink: #FFFFFF;
     --accent-soft: #DCEBE3;
     --cta: #0F6E56;
-    --cta-ink: #F6F5F1;
+    --cta-ink: #FFFFFF;
     --good: #1E7F4F;
     --warn: #A15E00;
     --crit: #B4232F;
@@ -120,9 +120,9 @@
   .slot strong { display: block; font-family: var(--head); font-variation-settings: 'wdth' var(--head-wdth); font-weight: 700; font-size: 20px; margin-top: 6px; letter-spacing: -0.01em; }
   .slot p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
   .slot .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-  .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--ground); border-radius: 3px; padding: 11px 16px; font-weight: 600; font-size: 14px; min-height: 44px; }
+  .btn { border: 1px solid var(--ink); background: var(--ink); color: var(--ground); border-radius: 3px; padding: 11px 16px; font-weight: 500; font-size: 14px; min-height: 44px; }
   .btn.cta { background: var(--cta); border-color: var(--cta); color: var(--cta-ink); }
-  .btn.quiet { background: transparent; color: var(--ink); }
+  .btn.plain { background: transparent; color: var(--ink); }
   .btn.small { padding: 7px 12px; min-height: 36px; font-size: 13px; }
   .btn:disabled { opacity: 0.5; cursor: default; }
   .terms { margin-top: 14px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); display: grid; gap: 3px; }
@@ -273,7 +273,7 @@
       <p>Up to 50,000 rows, any column names. The audit below rewrites itself for your file.</p>
       <div class="actions">
         <button type="button" class="btn" id="choose">Choose a file</button>
-        <button type="button" class="btn quiet" id="reload-sample">Reload sample</button>
+        <button type="button" class="btn plain" id="reload-sample">Reload sample</button>
       </div>
       <input type="file" id="file" class="sr" accept=".csv,.tsv,.txt,.xlsx,.xls">
       <div class="slot-err" id="slot-err" hidden></div>
@@ -292,9 +292,9 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><span class="lab">01 Drop</span><p>CSV, TSV or Excel. Columns map to standard fields, and you correct any mapping in place.</p></div>
-    <div><span class="lab">02 Audit and preview</span><p>Fill rates, duplicates, role and free mail addresses, all in the browser. A work email unlocks 25 enriched rows so you can judge match quality yourself.</p></div>
-    <div><span class="lab" id="step3-l">03 Append</span><p id="step3-p">Pay per appended field, download the enriched file, re-audit it free any time.</p></div>
+    <div><span class="lab">Drop</span><p>CSV, TSV or Excel. Columns map to standard fields, and you correct any mapping in place.</p></div>
+    <div><span class="lab">Audit and preview</span><p>Fill rates, duplicates, role and free mail addresses, all in the browser. A work email unlocks 25 enriched rows so you can judge match quality yourself.</p></div>
+    <div><span class="lab" id="step3-l">Append</span><p id="step3-p">Pay per appended field, download the enriched file, re-audit it free any time.</p></div>
   </div>
 </footer>
 
@@ -340,14 +340,14 @@
       h1: 'Drop your list. See what it is missing in ten seconds.',
       lede: 'QuickAppend reads the file in your browser, grades every field against our master database, and shows what we can add. Nothing uploads until you ask for the 25-row preview.',
       trust3: 'Matched against ' + MASTER.contacts + ' contacts',
-      step3l: '03 Append', step3p: 'Pay per appended field, download the enriched file, re-audit it free any time.',
+      step3l: 'Append', step3p: 'Pay per appended field, download the enriched file, re-audit it free any time.',
       gateBtn: 'Preview 25 enriched rows', finalBtn: 'Append my full file', finalGhost: 'Talk to a data specialist', nextLab: 'Append package' },
     ppl: { brand: 'prepackagelists', sub: 'LakeB2B', nav: ['Healthcare', 'Technology installs', 'Executives', 'Guarantee'],
       kicker: 'Pre-packaged B2B lists from $500',
       h1: 'Find out what your list is missing before you buy another one.',
       lede: 'Drop a CSV. We grade it in your browser against ' + MASTER.contacts + ' contacts, then show the segment that fills the gaps. Every list ships with a quality guarantee.',
       trust3: 'Every segment carries a quality guarantee',
-      step3l: '03 Buy the segment', step3p: 'Fixed segments with counts, fields and a 25-row sample. Card checkout, no sales call unless you want one.',
+      step3l: 'Buy the segment', step3p: 'Fixed segments with counts, fields and a 25-row sample. Card checkout, no sales call unless you want one.',
       gateBtn: 'Preview 25 rows from the segment', finalBtn: 'Buy this segment', finalGhost: 'Append my file instead', nextLab: 'Segments' }
   };
   var skin = 'qa';
@@ -596,7 +596,7 @@
     var s = SKINS[skin];
     if (!state.gated) return '<div class="ctas"><button type="button" class="btn cta" id="gate-btn">' + esc(s.gateBtn) + '</button><span class="hint">Work email required. Only the 25 preview rows are sent to us.</span></div>';
     if (state.gated === 'form') return '<form id="gate-form" novalidate><label><span class="lab">Work email</span><input type="email" id="gate-email" placeholder="you@company.com" autocomplete="email" required></label><button type="submit" class="btn cta">Send the preview</button></form><div class="err" id="gate-err" hidden></div><span class="hint">We email all 25 rows and show the first 10 here.</span>';
-    return renderPreview() + '<div class="ctas" style="margin-top:14px"><button type="button" class="btn cta">' + esc(s.finalBtn) + '</button><button type="button" class="btn quiet">' + esc(s.finalGhost) + '</button><span class="hint">Preview values are simulated in this prototype.</span></div>';
+    return renderPreview() + '<div class="ctas" style="margin-top:14px"><button type="button" class="btn cta">' + esc(s.finalBtn) + '</button><button type="button" class="btn plain">' + esc(s.finalGhost) + '</button><span class="hint">Preview values are simulated in this prototype.</span></div>';
   }
   function renderPreview() {
     var a = state.a, map = state.mapping.map, rows = state.table.data.slice(0, 10);

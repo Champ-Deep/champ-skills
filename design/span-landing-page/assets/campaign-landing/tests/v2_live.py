@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
             pg.wait_for_timeout(1900)
             check(pg.evaluate('[...document.querySelectorAll(".rv")].every(e => getComputedStyle(e).opacity === "1")'), tag + ': every reveal ends at opacity 1')
             seen = [x for i, x in enumerate(beats) if x and x not in beats[:i]]
-            check(seen == ['01', '02', '03', '04', '05'], tag + ': beat rail walks 01..05 %s' % seen)
+            check(seen == ['Request', 'Who', 'Sample', 'How', 'Start'], tag + ': beat rail walks every section %s' % seen)
             check(pg.evaluate('getComputedStyle(document.getElementById("beatsFill")).transform') == 'matrix(1, 0, 0, 1, 0, 0)', tag + ': progress line full at bottom')
             check(pg.evaluate('[...document.querySelectorAll(".band__n b")].map(b => b.textContent)') == band_markup, tag + ': band figures end at markup values %s' % band_markup)
             # accordion keyboard

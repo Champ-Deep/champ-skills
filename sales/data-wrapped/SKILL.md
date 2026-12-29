@@ -12,6 +12,8 @@ metadata:
 
 # Data Wrapped
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 A Spotify Wrapped for a client's year with us, as a deck of square slides. Triggers: "Wrapped", "data wrapped", "year in review for a client", "account year recap", "a carousel of what this account bought".
 
 It is a carousel, never a web page. Deep rejected a scroll page for this job: a recap the client is meant to enjoy has to play like a story and travel like a post. If you catch yourself adding sections, a nav or a footer, stop.
@@ -130,9 +132,9 @@ The member who owns the account watches the deck before it leaves. Nothing in th
 |---|---|---|---|---|
 | Cover | night | ripple rings in the brand colours swell from the corner | logo, account, "Your 2026, wrapped." | never |
 | Your year in contacts | purple | the count slides in from both sides | the total, split over two lines to fill the square | never |
-| Number one audience | paper | a gold "On repeat" badge floats, bars draw | top audience share, then the next three | hidden |
+| Number one audience | white | a gold "On repeat" badge floats, bars draw | top audience share, then the next three | hidden |
 | Biggest month | navy | an equalizer that keeps breathing | twelve months of contacts, the biggest in gold | hidden |
-| Buying style | night | a brand-gradient ring turns, the busy months beat | the style, the sentence that earned it, the rule | hidden |
+| Buying style | night | a ring of four flat brand colours turns, the orders pop in month by month | the style, the sentence that earned it, the rule | hidden |
 | Chart-topper | gold | a record turns | best campaign, its click rate, ranks two and three | no campaigns, or hidden |
 | Also this year | night | three colour bands slide in from alternate sides | creatives, landing pages, fastest turnaround | no creative data, or hidden |
 | Lists at work | purple | dots pop in, the idle ones bob | lists with a campaign behind them, out of all lists | `campaign_run` not recorded, or hidden |
@@ -144,7 +146,7 @@ The player and every shape are hand-written in `assets/carousel.html`: one font 
 
 ## Brand and naming rules
 
-- LakeB2B grounds are night, purple, navy, gold and paper. Gold carries dark ink only. White text never sits on an orange or gold shape. Red is the risk colour, so "not yet" is never red.
+- LakeB2B grounds are night, purple, navy, gold and white (the class is still called `t-paper`). Gold carries dark ink only. White text never sits on an orange or gold shape. Red is the risk colour, so "not yet" is never red.
 - The logo appears once, reversed, on the night cover. It is not approved on gold.
 - A client sees one selling brand. LakeB2B or SPAN, never both.
 - Creative work is "our creative team" on a slide. Whether MetricFox is named to a data client is an open ruling of Deep's (standalone or tied to the group, raised 23 Oct 2026). Do not name it until he rules.

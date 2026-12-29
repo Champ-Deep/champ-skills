@@ -5,6 +5,8 @@ description: "Write short, answer-first SPAN pages (users lists, customers lists
 
 # SPAN Answer Page
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Turns one compact-keywords brief into a short page that answers the search in the first fold and sends the reader to the next page. Model page: "Companies That Use Zoho CRM" in the SPAN Content Playbook doc (Oct 2026). Writer: Aishwarya; reviewer: Preeti.
 
 Load first: `span-brand-guidelines` (Content dialect in its `references/design-system.md`: Mulish, heading #2e4a3a, 18px answer text, title case headings, no eyebrows), `vinh-copywriting`.

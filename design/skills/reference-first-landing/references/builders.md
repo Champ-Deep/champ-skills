@@ -14,6 +14,6 @@ When the user wants a prompt to paste into another AI builder, the spec **is** t
 1. **Exact media URLs.** Paste every URL in full, with what it's for and how it's positioned. Builders invent media if you're vague.
 2. **Exact copy.** Spell out every headline, nav label and CTA. Left alone, builders write bland copy.
 3. **Numbers, not adjectives:** sizes per breakpoint, tracking, durations, easing, opacities.
-4. **Constraints last:** finish with "Do not add…" lines, e.g. "No extra sections, no decorative blobs, no placeholder images, no emoji." Builders respect what comes last.
+4. **Constraints last:** finish with "Do not add…" lines, e.g. "No extra sections, no decorative blobs, no placeholder images, no emoji, no frosted glass, no glow, no grain, no purple gradient, no cream background, no bento grid, no numbered sections, no single italic word." Builders respect what comes last.
 5. **Length:** 3 to 15k characters is normal for a gallery-grade hero. Don't trim precision to save space.
 6. **If the result drifts:** send one focused fix per message ("make the H1 clamp(56px,8vw,120px) with -0.04em tracking"), not a long list.

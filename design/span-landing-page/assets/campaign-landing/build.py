@@ -401,16 +401,16 @@ def render(site, source, template_path=None):
     for n, item in enumerate(site['faq']['items'], 1):
         vis = visual(item, interactive=True)
         tabs += ('          <button type="button" role="tab" id="tab%d" aria-controls="pane%d" aria-selected="false">'
-                 '<i>%02d</i><span>%s</span></button>\n') % (n, n, n, E(item['q']))
+                 '<span>%s</span></button>\n') % (n, n, E(item['q']))
         panes += ('          <div class="pane2" id="pane%d" role="tabpanel" aria-labelledby="tab%d" hidden>\n'
                   '            <div class="vis">%s</div>\n            <div class="ans"><h3>%s</h3>\n'
                   '            <p class="faq__lead">%s</p>\n            <p>%s</p></div>\n          </div>\n') % (
             n, n, vis, E(item['q']), E(item['lead']), E(item['detail']))
         accordion += ('          <div class="acc__item">\n            <h3 class="acc__h"><button type="button" class="acc__btn" id="accb%d" aria-expanded="false" aria-controls="accp%d">'
-                      '<i>%02d</i><span>%s</span>%s</button></h3>\n'
+                      '<span>%s</span>%s</button></h3>\n'
                       '            <div class="acc__panel" id="accp%d" role="region" aria-labelledby="accb%d"><div class="acc__clip"><div class="acc__body">'
                       '<div class="ans"><p class="faq__lead">%s</p><p>%s</p></div><div class="vis">%s</div></div></div></div>\n          </div>\n') % (
-            n, n, n, E(item['q']), CHEVRON, n, n, E(item['lead']), E(item['detail']), vis)
+            n, n, E(item['q']), CHEVRON, n, n, E(item['lead']), E(item['detail']), vis)
     fcols = ''
     for col in site['footer']['columns']:
         lis = ''.join('<li>%s</li>' % (
@@ -497,7 +497,7 @@ def render(site, source, template_path=None):
     if diagram:
         v['dossier.sheet'] = sheet(d)
         v['account.diagram'] = market(site['account']['diagram'])
-    template = Path(template_path or ROOT / 'template.html').read_text(encoding='utf-8')
+    template = Path(template_path or ROOT / 'template-v2.html').read_text(encoding='utf-8')
     sections = {key: key in site for key in ('band', 'clients', 'compare')}
     sections.update(market=diagram and not picker and not orbit, orbit=bool(orbit), sheet='sheet' in d, picker=bool(picker), bento='compare' in site or bool(picker), legacy='sheet' not in d)
     for key, enabled in sections.items():
@@ -523,7 +523,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source', type=Path, help='Directory holding site.json and the PNG logo')
     p.add_argument('--out', type=Path, required=True, help='Path of the HTML file to write')
-    p.add_argument('--template', type=Path, default=ROOT / 'template.html', help='Template to render (default template.html; template-v2.html for the v2 look)')
+    p.add_argument('--template', type=Path, default=ROOT / 'template-v2.html', help='Template to render (default template-v2.html; template.html is the retired pixel look)')
     a = p.parse_args()
     build(a.source, a.out, a.template)
     print('built', a.out)

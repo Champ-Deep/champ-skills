@@ -5,6 +5,8 @@ description: "Build interview prep materials for a job candidate before you talk
 
 # Interview Prep
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Turns a resume plus whatever you already know about the role into two things a hiring manager can actually use in the room: a written prep note, and a live-scoring HTML sheet to click through during the call. The goal is not a generic question bank, it's a prep grounded in the specific tension between what this candidate actually is and what this specific seat, on this specific team, at this specific stage, actually needs.
 
 ## Why the two-document split

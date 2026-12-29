@@ -5,6 +5,8 @@ description: "Build a full visual identity at studio depth: brandmark, wordmark,
 
 # Identity Kit
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Build a visual identity the way a studio presents one: a system of marks at different registers that all tell one story, held together by a few constants, shown on a labelled marks sheet and an applications sheet. A logo plus a palette is not an identity. If the user asks for "a logo", build the kit anyway and lead with the logo.
 
 The bar has two halves. **Depth** is a studio identity sheet: a monogram badge, an expressive wordmark, a character with a personal prop, a matching icon set, a tagline with a double meaning, ornaments, stripes along the bottom. **Breadth** is a brand kit in use: posts, stories, highlights, avatars, business card, letterhead, email signature, cover, patterns, palette, type.
@@ -57,7 +59,7 @@ One paragraph each: metaphor, three colours, type pairing, mascot, brandmark ide
 | Mascot 1 | the warm one | solid silhouette, one gesture, one personal prop, readable at 32 px |
 | Alternate mascot 2 | the night or event version | the same drawing, inverted fill, inside concentric rings; the only place a fourth colour may appear |
 | Icon set | utility | eight filled glyphs, one weight, one accent detail each, one perspective (flat front views) |
-| Type + tagline | the voice | heaviest display weight, stacked, one word in the accent colour or italic |
+| Type + tagline | the voice | heaviest display weight, stacked, all upright, one phrase in the accent colour |
 | Ornaments | rhythm | a divider row built from one brand glyph; four equal band blocks: solid, stripes at -45 degrees, solid, stripes (`repeating-linear-gradient(-45deg, var(--accent) 0 9px, var(--ink) 9px 18px)`) |
 
 ## Step 3: Render the brainstorm in Higgsfield
@@ -66,7 +68,7 @@ Use Recraft V4.1 in vector mode. It returns a real SVG (`result_url` ends in `.s
 
 ```
 model: recraft_v4_1   model_type: vector   resolution: 2k   (10 credits each)
-colors: ["#0E1A33", "#F4A62A", "#F4EBD9"]   background_color: "#F4EBD9"
+colors: ["#0E1A33", "#F4A62A", "#FFFFFF"]   background_color: "#FFFFFF"
 aspect_ratio: 1:1 for marks and mascots, 4:3 for icon sets and wordmarks
 ```
 
@@ -77,10 +79,10 @@ aspect_ratio: 1:1 for marks and mascots, 4:3 for icon sets and wordmarks
 
 Prompt recipes that worked (describe qualities, never name a designer or a reference brand):
 
-- **Mascot:** "Mascot logo: [animal] [pose] in profile. Solid [colour] silhouette with one uniform extra thick [navy] outline, a shaggy jagged hand-cut edge on the [mane and tail] only. Interior detail kept to a small dot eye, a nostril and [the personal prop]. Bold, minimal, confident, premium sports-team mascot quality, readable at 32 pixels. Flat vector, crisp, no gradients, no shading, plain [cream] background, no text."
-- **Icon set:** "Icon set of eight bold solid glyph icons in a 4 by 2 grid with generous spacing: [eight subjects]. Every icon is a chunky filled shape with negative-space cutouts, no thin lines, one consistent heavy weight, rounded corners, flat [navy] on [cream] with one small [marigold] detail each. Flat vector, minimal, stamp-like, no text."
+- **Mascot:** "Mascot logo: [animal] [pose] in profile. Solid [colour] silhouette with one uniform extra thick [navy] outline, a shaggy jagged hand-cut edge on the [mane and tail] only. Interior detail kept to a small dot eye, a nostril and [the personal prop]. Bold, minimal, confident, premium sports-team mascot quality, readable at 32 pixels. Flat vector, crisp, no gradients, no shading, plain [white] background, no text."
+- **Icon set:** "Icon set of eight bold solid glyph icons in a 4 by 2 grid with generous spacing: [eight subjects]. Every icon is a chunky filled shape with negative-space cutouts, no thin lines, one consistent heavy weight, rounded corners, flat [navy] on [white] with one small [marigold] detail each. Flat vector, minimal, stamp-like, no text."
 - **Brandmark:** "Primary brandmark styled like [object]: [container] with a thick outer frame and a thin inner keyline, [fill], and in the centre a heavy geometric capital letter [X] [the construction]. Flat vector, bold, minimal, crisp, plain background, no text."
-- **Wordmark:** "Wordmark logo that reads exactly \"[Name]\". Heavy, soft, rounded italic brush script in [cream] with a thick [navy] keyline and a wide [marigold] die-cut sticker outline. [One custom flourish]. Flat vector, no other text."
+- **Wordmark:** "Wordmark logo that reads exactly \"[Name]\". Heavy, soft, rounded brush script in [white] with a thick [navy] keyline and a wide [marigold] die-cut sticker outline. [One custom flourish]. Flat vector, no other text."
 
 Known failure modes to check for: garbled letters in anything longer than one short word, colours drifting off the palette (a "pool blue" came back electric), constructions that misread (a horseshoe plus bar read as a trident, not a D), parts that float loose (a lamp detached from its lure), icon subjects that do not read at size (a pool ladder, goggles), and a second round that adds unwanted decoration. Regenerate those; keep the winners untouched.
 
@@ -98,7 +100,7 @@ The picks become a system in Python (`svgkit.py` and `marks.py` in the worked ex
 
 ```svg
 <path d="SIL" fill="#0E1A33" stroke="#0E1A33" stroke-width="130" stroke-linejoin="round"/>  <!-- keyline edge -->
-<path d="SIL" fill="#F4EBD9" stroke="#F4EBD9" stroke-width="104" stroke-linejoin="round"/>  <!-- die-cut ring -->
+<path d="SIL" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="104" stroke-linejoin="round"/>  <!-- die-cut ring -->
 MARK PATHS
 ```
 
@@ -146,7 +148,7 @@ Every item fails the kit if it fails:
 - **High-res, minimal, bold.** Zoom the 2x render: crisp vector edges, solid fills, one outline weight, no thin lines in icons, no stray specks.
 - **Cookie-cutter tells:** initials in a plain circle, a gradient blob, library icons, an unaltered script font, more than four colours, clip-art mascots, a tagline that names a category.
 - **Constants hold** in every mark; name them and point at them.
-- **Small sizes:** favicon cut at 16 and 32, mascot at 32, icons at 24, on both grounds. Render every mark on the real light ground before showing it: a cream badge on cream vanishes, so it needs a one-pixel ink ring (flood the outside from the corners, outline every outside cell touching a paper cell).
+- **Small sizes:** favicon cut at 16 and 32, mascot at 32, icons at 24, on both grounds. Render every mark on the real light ground before showing it: a white badge on white vanishes, so it needs a one-pixel ink ring (flood the outside from the corners, outline every outside cell touching a paper cell).
 - **One geometry per mark, all schemes.** Ship a single badge file that survives every ground it will meet: white and navy browser tab bars, light and dark pages, an app icon mask. The ring above is what buys that. A separate "light version" traced from an inverted render is a second drawing that drifts: it was traced around the art instead of sharing the circle, and the silhouette came out ragged with the shoulders hanging outside the badge. Derive light from the same vector path, then verify on every ground at 16 and 32 before shipping.
 - **Collisions:** nothing touches a frame or label; text on covers and posts clears the mascot.
 - **Legibility:** every icon nameable at 24 px without a caption; marigold or other accent never used for body text on the light ground.

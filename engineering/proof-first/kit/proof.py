@@ -32,7 +32,9 @@ Config lives in .proof/config.json next to this file. See DEFAULTS below.
 
 import argparse
 import bisect
+import colorsys
 import fnmatch
+import html.parser
 import json
 import os
 import re
@@ -62,6 +64,7 @@ DEFAULTS = {
         "narrow_page": True,
         "slop_words": True,
         "vary_button_motion": True,
+        "slop_signs": True,
         "deploy_only": None,
     },
     "vendored_markers": ["UPSTREAM.md"],
@@ -428,6 +431,9 @@ def check_rules(path, text, wanted, cfg, new_file):
     if on.get("vary_button_motion") and ext in PAGE_EXT | {".js", ".ts", ".mjs"} and not is_test:
         out += motion_rules(path, text, lines, wanted)
 
+    if on.get("slop_signs") and (ext in STYLE_EXT or cfg.get("_office")) and not is_test:
+        out += sign_rules(path, text, lines, wanted, cfg)
+
     if on.get("slop_words") and ext in COPY_EXT and not is_test and not agent_doc:
         words = cfg.get("slop_words") or []
         pat = re.compile(r"(?<![\w-])(%s)(?![\w-])" % "|".join(re.escape(w) for w in words), re.I)
@@ -681,6 +687,495 @@ def style_rules(path, text, lines, wanted, cfg):
                 out.append(Finding("no-rule-before-eyebrow", path, i,
                     "A short rule sits right before an eyebrow or label. Champ reads this as an AI design tell. Drop the line."))
     return out
+
+
+# ---------------------------------------------------------------------------
+# The 21 AI slop signs (Champ, 30 Dec 2026)
+#
+# Numbers follow his list in design/skills/design-director/references/ai-slop-signs.md.
+# A script reads code, not taste, so this covers the signs that leave a trace in
+# the file. LOOK_YOURSELF names what a person still has to check by eye.
+# ---------------------------------------------------------------------------
+SIGN_NAMES = {
+    1: "cream-background", 2: "emoji-icon", 4: "three-icon-cards", 5: "word-quiet",
+    6: "pulsing-dot", 7: "no-clutter-tagline", 8: "purple-gradient", 10: "bento-grid",
+    11: "two-word-sentence", 12: "frosted-glass", 13: "review-no-last-name",
+    14: "numbered-sections", 15: "italic-headline-word", 16: "sparkle-icon",
+    17: "fake-dashboard", 18: "fake-company-logo", 19: "ai-photo", 20: "glowing-lines",
+    21: "procedural",
+}
+LOOK_YOURSELF = (
+    "The script cannot judge these signs, so look at the rendered page: 9 made-up stats (trace every "
+    "figure to a source), 13 reviews (is the person real), 17 a mocked-up dashboard with no telltale "
+    "name, 18 invented logos drawn as images, 19 dreamy AI photos, 21 patterns generated outside the "
+    "page. It also cannot see what a script draws at run time: save the rendered page and check that too.")
+
+# Approved brand colours that sit in the cream range: Champions Ranch, Champions Group peach.
+BRAND_CREAMS = {"f5efe0", "fffdf8", "f4f1e6", "fff4ec", "ffe8d6"}
+NAMED_CREAMS = {"ivory", "linen", "cornsilk", "floralwhite", "oldlace", "antiquewhite", "papayawhip",
+                "blanchedalmond", "beige", "seashell", "bisque"}
+NAMED_PURPLES = {"purple", "violet", "indigo", "rebeccapurple", "blueviolet", "darkviolet", "darkorchid",
+                 "mediumpurple", "orchid", "plum", "mediumorchid", "darkmagenta", "slateblue",
+                 "mediumslateblue", "darkslateblue"}
+COLOR_TOKEN = re.compile(r"#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^()]*\)|oklch\([^()]*\)|(?<![\w-])[a-z]{4,16}(?![\w(-])", re.I)
+ZERO_BLUR = re.compile(r"blur\(\s*0(?:px)?\s*\)")
+
+EMOJI_RANGES = "\U0001F000-\U0001FAFF\u2614\u2615\u26A1\u26BD\u26BE\u26C4\u26D4\u26EA\u26F2-\u26FD\u2705\u270A\u270B\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u2B50\u2B55\uFE0F"
+EMOJI = re.compile("[%s]" % EMOJI_RANGES)
+SPARKLE_CHAR = re.compile("[\u2726\u2727\u2728\u2747\u274A]")
+SPARKLE_NAME = re.compile(r"""(?:data-lucide|data-icon|class(?:Name)?|icon|name|href|id)\s*=\s*\{?\s*["'`][^"'`]*\bsparkles?\b|<(?:Wand)?Sparkles?\b|\bimport\b[^;]*\bSparkles?\b""", re.I)
+QUIET = re.compile(r"\bquiet(?:ly|er|est|ness)?\b(?!\s+hours\b)", re.I)
+TAGLINE = re.compile(r"\b(?:no|zero|without the|minus the|none of the)\s+(?:more\s+)?(?:clutter|noise|fluff|fuss|bloat|nonsense|filler|hassle|gimmicks|jargon|bs)\b", re.I)
+TWO_WORDS = re.compile(r"^[\"'\u201c\u2018(]*[A-Za-z][\w'\u2019-]*\s+[\w'\u2019-]*[A-Za-z][\w'\u2019-]*[.!][\"'\u201d\u2019)]*$")
+TWO_WORDS_OK = re.compile(r"^(?:thank you|(?:mr|mrs|ms|dr|prof|st|no|vs)\b.*|.*\b(?:inc|ltd|co|corp|llc|jr|sr|etc|a\.m|p\.m))[.!]$", re.I)
+FIRST_NAME_ONLY = re.compile(r"^[^A-Za-z]*[A-Z][a-z'\u2019]{1,14}(?:\s+[A-Z]\.?)?$")
+FAKE_COMPANIES = re.compile(r"\b(?:acme|globex|initech|hooli|contoso|fabrikam|northwind|umbrella corp|stark industries|wayne enterprises|soylent|vandelay|pied piper|logoipsum|boltshift|featherdev|spherule|globalbank|nietzsche|sisyphus|circooles|your logo|company name|logo \d)\b", re.I)
+AI_IMAGE = re.compile(r"midjourney|dall-?e\b|higgsfield|stable-?diffusion|ai[-_ ]generated|(?<![a-z])(?:flux|imagen|firefly|sora|nano-?banana)(?![a-z])", re.I)
+PROCEDURAL = re.compile(r"\b(?:simplex-?noise|perlin|createNoise[234]D|feTurbulence|tsparticles|particlesJS|particles\.js|vanta(?:\.\w+)?\.min|VANTA|curlNoise|voronoi|fbm)\b|fract\(\s*sin\(\s*dot\(", re.I)
+FAKE_DASH_CLASS = re.compile(r"^(?:.*[-_])?(?:dashboard|mock|mockup|traffic-?lights?)(?:[-_].*)?$|browser[-_](?:bar|frame|chrome|window)|window[-_](?:bar|dots|chrome)|app[-_]frame", re.I)
+PULSE_NAME = re.compile(r"puls|ping|blink|beat|breath|heartbeat|ripple", re.I)
+DOT_WORD = re.compile(r"(?:^|[\s.#_-])(?:dot|live|status|ping|pulse|online|indicator|beacon)(?=$|[\s.:#,_-])", re.I)
+LINE_WORD = re.compile(r"(?:^|[\s.#_>-])(?:path|line|lines|edge|edges|connector|connectors|beam|beams|wire|wires|route|flow|link-line|polyline)(?=$|[\s.:#,_>-])", re.I)
+PAGE_SURFACE = re.compile(r"(?:^|[\s.#_>-])(?:html|body|main|section|header|footer|page|wrap|wrapper|hero|band|paper|sheet|slide|deck|canvas|stage|layout|root|card|panel|article)(?=$|[\s.:#,_>\[-])", re.I)
+SMALL_THING = re.compile(r"chip|pill|badge|btn|button|\bmark\b|highlight|\btag\b|callout|swatch|::?(?:before|after|hover|focus|selection)|:hover|tr\b|td\b|th\b", re.I)
+SEQUENCE_WORD = re.compile(r"step|phase|stage|week|timeline|agenda|pager|slide|count|rank|day|time|date|swim|lane|score", re.I)
+
+
+def color_hls(tok):
+    """(hue 0-360, lightness, chroma, alpha, hex or name) for a CSS colour, or None."""
+    t = tok.strip().lower()
+    m = re.match(r"#([0-9a-f]{3,8})$", t)
+    if m:
+        h = m.group(1)
+        if len(h) in (3, 4):
+            h = "".join(c * 2 for c in h)
+        if len(h) not in (6, 8):
+            return None
+        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        a = int(h[6:8], 16) / 255 if len(h) == 8 else 1.0
+        hh, l, _s = colorsys.rgb_to_hls(r, g, b)
+        return hh * 360, l, max(r, g, b) - min(r, g, b), a, h[:6]
+    m = re.match(r"(rgb|hsl|oklch)a?\((.*)\)$", t)
+    if m:
+        parts = [p for p in re.split(r"[\s,/]+", m.group(2).strip()) if p]
+        nums = []
+        for p in parts[:4]:
+            pm = re.match(r"(-?[\d.]+)(%|deg)?$", p)
+            if not pm:
+                return None
+            nums.append((float(pm.group(1)), pm.group(2)))
+        if len(nums) < 3:
+            return None
+        a = 1.0 if len(nums) < 4 else nums[3][0] / (100 if nums[3][1] == "%" else 1)
+        if m.group(1) == "rgb":
+            r, g, b = (min(1.0, n / (100 if u == "%" else 255)) for n, u in nums[:3])
+        elif m.group(1) == "hsl":
+            r, g, b = colorsys.hls_to_rgb(nums[0][0] % 360 / 360, nums[2][0] / 100, nums[1][0] / 100)
+        else:
+            L = nums[0][0] / (100 if nums[0][1] == "%" else 1)
+            C, H = nums[1][0], nums[2][0] % 360
+            # OKLCH hues run about 25 to 35 degrees ahead of HSL for warm colours and 30 for purples.
+            hue = H - 35 if 60 <= H <= 110 else H - 28 if 280 <= H <= 335 else H
+            return hue, L, C * 2.2, a, t
+        hh, l, _s = colorsys.rgb_to_hls(r, g, b)
+        return hh * 360, l, max(r, g, b) - min(r, g, b), a, "%02x%02x%02x" % tuple(round(v * 255) for v in (r, g, b))
+    if t in NAMED_CREAMS:
+        return 40.0, 0.95, 0.1, 1.0, t
+    if t in NAMED_PURPLES:
+        return 280.0, 0.45, 0.5, 1.0, t
+    return None
+
+
+def is_cream(tok):
+    c = color_hls(tok)
+    if not c or c[4] in BRAND_CREAMS:
+        return False
+    hue, light, chroma, alpha, _ = c
+    return 20 <= hue <= 70 and light >= 0.86 and chroma >= 0.016 and alpha >= 0.5
+
+
+def is_purple(tok):
+    c = color_hls(tok)
+    if not c:
+        return False
+    hue, light, chroma, alpha, _ = c
+    return 250 <= hue <= 318 and 0.1 <= light <= 0.95 and chroma >= 0.08 and alpha >= 0.08
+
+
+def css_vars(text):
+    """Every value each custom property takes anywhere in the file (brands and themes set several)."""
+    out = {}
+    for m in re.finditer(r"(--[\w-]+)\s*:\s*([^;{}]+)", text):
+        out.setdefault(m.group(1), []).append(m.group(2).strip())
+    return out
+
+
+def expand(value, table, depth=0):
+    """A CSS value with each var() replaced by every value it can take."""
+    if depth > 4 or "var(" not in value:
+        return value
+    def sub(m):
+        vals = table.get(m.group(1))
+        return " ".join(vals[:6]) if vals else (m.group(2) or "")
+    return expand(re.sub(r"var\(\s*(--[\w-]+)\s*(?:,([^()]*(?:\([^()]*\)[^()]*)*))?\)", sub, value), table, depth + 1)
+
+
+def css_functions(value, pat):
+    """Yield the argument text of each function whose name matches pat, brackets balanced."""
+    for m in re.finditer(pat, value, re.I):
+        depth, i = 1, m.end()
+        while i < len(value) and depth:
+            depth += {"(": 1, ")": -1}.get(value[i], 0)
+            i += 1
+        yield value[m.end():i - 1]
+
+
+def split_args(args):
+    out, depth, cur = [], 0, ""
+    for ch in args:
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()]
+
+
+def hard_stops(stops):
+    """True when every colour starts where the last one ends, so the bands are flat (stripes, pie slices)."""
+    spans = []
+    for s in stops:
+        nums = re.findall(r"(?:^|\s)(-?[\d.]+)(?:%|px|deg|turn|rem|em)?(?=\s|$)", re.sub(r"\([^()]*(?:\([^()]*\)[^()]*)*\)", "", s))
+        if color_words(s):
+            spans.append([float(n) for n in nums])
+    return len(spans) > 1 and all(a and b and b[0] <= a[-1] for a, b in zip(spans, spans[1:]))
+
+
+def color_words(s):
+    return bool(re.search(r"#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch|oklab|color-mix|var)\(|transparent|currentcolor", s, re.I)
+                or re.search(r"\b(?:white|black|" + "|".join(NAMED_PURPLES) + r")\b", s, re.I))
+
+
+def purple_gradient(value, table):
+    """The purple colour in a gradient that blends, or None. Flat fills and hard stops pass."""
+    for args in css_functions(value, r"(?:linear|radial|conic)-gradient\("):
+        stops = split_args(args)
+        if len(stops) > 1 and re.search(r"(?:^|\s)0(?:%|px|deg)?$", stops[-1]):
+            continue  # "purple 60%, grey 0" is a hard edge, as in a slider track
+        if hard_stops(stops):
+            continue
+        full = [expand(s, table) for s in stops]
+        colours = [s for s in full if COLOR_TOKEN.search(s) and re.search(r"#|rgb|hsl|oklch|transparent", s, re.I)
+                   or any(w in NAMED_PURPLES for w in re.findall(r"[a-z]+", s.lower()))]
+        if len(set(colours)) < 2:
+            continue
+        for s in colours:
+            share = re.search(r"color-mix\([^%]*?\s(\d+)%\s*,\s*transparent", s)
+            if share and int(share.group(1)) < 8:
+                continue
+            for tok in COLOR_TOKEN.findall(s):
+                if is_purple(tok):
+                    return tok
+    return None
+
+
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+        "path", "circle", "rect", "line", "polyline", "polygon", "ellipse", "stop", "use"}
+INLINE = {"a", "b", "strong", "em", "i", "span", "small", "sup", "sub", "mark", "u", "s", "br", "wbr", "abbr",
+          "time", "q", "code", "kbd", "var", "font"}
+NO_COPY = {"script", "style", "svg", "code", "pre", "kbd", "template", "noscript", "textarea", "title", "option", "head"}
+
+
+class Node:
+    __slots__ = ("tag", "attrs", "line", "kids", "parent", "parts")
+
+    def __init__(self, tag, attrs, line, parent):
+        self.tag, self.attrs, self.line, self.parent = tag, attrs, line, parent
+        self.kids, self.parts = [], []
+
+    @property
+    def cls(self):
+        return (self.attrs.get("class") or "").split()
+
+    def walk(self):
+        yield self
+        for k in self.kids:
+            yield from k.walk()
+
+    def up(self):
+        n = self.parent
+        while n is not None:
+            yield n
+            n = n.parent
+
+    def text(self):
+        out = []
+        for p in self.parts:
+            if isinstance(p, Node):
+                out.append(p.text() if p.tag not in NO_COPY else "")
+            else:
+                out.append(p)
+        return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+class Tree(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("#root", {}, 1, None)
+        self.cur = self.root
+
+    def handle_starttag(self, tag, attrs):
+        n = Node(tag, {k: v or "" for k, v in attrs}, self.getpos()[0], self.cur)
+        self.cur.kids.append(n)
+        self.cur.parts.append(n)
+        if tag not in VOID:
+            self.cur = n
+
+    def handle_startendtag(self, tag, attrs):
+        n = Node(tag, {k: v or "" for k, v in attrs}, self.getpos()[0], self.cur)
+        self.cur.kids.append(n)
+        self.cur.parts.append(n)
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self.cur = n.parent
+
+    def handle_data(self, data):
+        self.cur.parts.append(data)
+
+
+def sign_rules(path, text, lines, wanted, cfg):
+    """The 21 AI slop signs, as far as a script can see them."""
+    ext = os.path.splitext(path)[1].lower()
+    found = {}
+
+    def add(no, line, message):
+        if in_scope(line, wanted):
+            found.setdefault((no, line), Finding("slop-%02d-%s" % (no, SIGN_NAMES[no]), path, line,
+                "AI slop sign %d of 21. %s" % (no, message)))
+
+    page = ext in PAGE_EXT
+    table = css_vars(text)
+
+    # --- styles -----------------------------------------------------------
+    blocks = list(css_blocks(text)) if ext in STYLE_EXT and ext not in (".js", ".ts", ".mjs") else []
+    row_spans, col_spans, italic_cls, flat_em = [], set(), set(), False
+    endless = {}
+    for sel, body, start, end, parent in blocks:
+        low = body.lower()
+        if sel.lstrip().startswith("@"):
+            continue
+        subject_small = SMALL_THING.search(sel)
+        m = re.search(r"(?<![-\w])background(?:-color)?\s*:\s*([^;]+)", body, re.I)
+        if m and PAGE_SURFACE.search(" " + sel) and not subject_small and "gradient(" not in m.group(1):
+            for tok in COLOR_TOKEN.findall(expand(m.group(1), table)):
+                if is_cream(tok):
+                    add(1, start, "Cream background (%s) on '%s'. Use white, a true grey or a real brand colour." % (tok, sel.strip()[:50]))
+                    break
+        if re.search(r"backdrop-filter\s*:\s*(?!none)[^;]*blur\(", low) and not ZERO_BLUR.search(low):
+            add(12, start, "Frosted glass on '%s'. Give it a solid fill and a hairline border." % sel.strip()[:50])
+        if "gradient(" in low:
+            # Only what is painted here: a gradient held in a token is caught where the token is set.
+            hit = purple_gradient(body, table)
+            if hit:
+                add(8, start, "Purple gradient (%s) on '%s'. Use the brand purple flat, or no purple." % (hit, sel.strip()[:50]))
+        anim = re.search(r"animation(?:-name)?\s*:\s*([^;]+)", body, re.I)
+        if anim and PULSE_NAME.search(anim.group(1)) and ("infinite" in low or "-name" in anim.group(0)):
+            wd = re.search(r"(?<![-\w])width\s*:\s*([\d.]+)px", low)
+            tiny_round = bool(wd and float(wd.group(1)) <= 14 and re.search(r"border-radius\s*:\s*(?:50%|9+px|100%)", low))
+            if tiny_round or DOT_WORD.search(" " + sel):
+                add(6, start, "Pulsing status dot on '%s'. Say the status in words with its date, or show a still mark." % sel.strip()[:50])
+        if re.search(r"(?:^|[.\s_-])bento", sel, re.I) and 10 not in endless:
+            endless[10] = start
+        rm = re.search(r"grid-row\s*:[^;]*span\s+([2-9])", low)
+        cm = re.search(r"grid-column\s*:[^;]*span\s+(\d+)", low)
+        if rm:
+            row_spans.append(start)
+        if cm:
+            col_spans.add(cm.group(1))
+        if re.search(r"font-style\s*:\s*italic|font\s*:\s*italic", low):
+            for part in sel.split(","):
+                toks = re.findall(r"\.([\w-]+)", part.strip().split(" ")[-1] if part.strip() else "")
+                italic_cls.update(toks)
+        if re.search(r"font-style\s*:\s*normal", low) and re.search(r"(?:^|[\s>,])(?:em|i)(?:$|[\s,:.])", sel):
+            flat_em = True
+        if re.search(r"drop-shadow\(\s*0(?:px)?\s+0(?:px)?\s+(?!0(?:px)?[\s)])[\d.]", low) and ("stroke" in low or LINE_WORD.search(" " + sel)):
+            add(20, start, "Glowing line on '%s'. Draw it as a plain solid stroke." % sel.strip()[:50])
+        if re.search(r"counter\([^)]*decimal-leading-zero", low) and not re.search(r"\bli\b|\bol\b", sel) and not SEQUENCE_WORD.search(sel):
+            add(14, start, "CSS numbers these sections 01, 02, 03 on '%s'. Name the section, drop the number." % sel.strip()[:50])
+    if row_spans and len(col_spans) >= 2 and 10 not in endless:
+        endless[10] = row_spans[0]
+
+    # --- scripts and markup, line by line -----------------------------------
+    canvas = "getContext(" in text or "WebGLRenderer" in text
+    blur_ids = {m.group(1) for m in re.finditer(r"<filter\b[^>]*\bid\s*=\s*[\"']([\w-]+)[\"'](?:(?!</filter).)*?feGaussianBlur", text, re.S | re.I)}
+    random_seen = False
+    for i, line in enumerate(lines, 1):
+        if len(line) > 200000 or is_comment(line, ext):
+            continue
+        if SPARKLE_NAME.search(line) or (page and SPARKLE_CHAR.search(line)):
+            add(16, i, "Sparkle icon. Use an icon of the thing itself, or none.")
+        if re.search(r"shadowBlur\s*=\s*(?!0\b)[\w(]", line):
+            add(20, i, "Canvas glow (shadowBlur). Draw lines and marks with solid strokes.")
+        for m in re.finditer(r"<(?:path|line|polyline)\b[^>]*filter\s*=\s*[\"']url\(#([\w-]+)\)", line, re.I):
+            if m.group(1) in blur_ids:
+                add(20, i, "Glowing line drawn with an SVG blur. Draw it as a plain solid stroke.")
+        m = PROCEDURAL.search(line)
+        if m:
+            add(21, i, "Procedurally generated visual (%s). Use a real photo, a drawn asset or a chart of real data." % m.group(0)[:40])
+        elif canvas and not random_seen and "Math.random(" in line and not re.search(r"getChannelData|createBuffer|toString\(36\)", line):
+            random_seen = True
+            add(21, i, "Canvas art placed by Math.random. Use a real photo, a drawn asset or a chart of real data.")
+        if page:
+            for cm in list(CLASS_ATTR.finditer(line)) + list(CLASS_FN.finditer(line)):
+                cls = cm.group(1)
+                if re.search(r"(?<![\w-])backdrop-blur(?!-none)", cls):
+                    add(12, i, "Frosted glass (backdrop-blur). Give it a solid fill and a hairline border.")
+                if re.search(r"(?<![\w-])bg-(?:gradient|linear|radial|conic)", cls) and re.search(r"(?<![\w-])(?:from|via|to)-(?:purple|violet|indigo|fuchsia)-\d", cls):
+                    add(8, i, "Purple gradient classes. Use the brand purple flat, or no purple.")
+                if re.search(r"(?<![\w-])animate-(?:ping|pulse)\b", cls) and "rounded-full" in cls:
+                    add(6, i, "Pulsing status dot. Say the status in words with its date, or show a still mark.")
+                if re.search(r"(?:^|[\s_-])bento", cls, re.I) and 10 not in endless:
+                    endless[10] = i
+                if re.search(r"(?<![\w-])row-span-[2-9]", cls) and "row-span" not in " ".join(endless.get("tw", [])):
+                    endless.setdefault("tw", []).append("row-span")
+                    endless["tw_line"] = i
+                if re.search(r"(?<![\w-])col-span-[2-9]", cls):
+                    endless["tw_col"] = i
+                tag = line[:cm.start()].rsplit("<", 1)[-1].split(" ")[0].lower()
+                cream = re.search(r"(?<![\w:-])bg-(?:amber|orange|yellow)-50(?![\w/])|(?<![\w:-])bg-\[(#[0-9a-fA-F]{6})\]", cls)
+                if cream and tag in ("body", "main", "section", "header", "footer") and (not cream.group(1) or is_cream(cream.group(1))):
+                    add(1, i, "Cream background class (%s). Use white, a true grey or a real brand colour." % cream.group(0))
+            for sm in re.finditer(r"style\s*=\s*\{?\s*[\"'{]([^\"}]*gradient\([^\"}]*)", line):
+                hit = purple_gradient(sm.group(1), table)
+                if hit:
+                    add(8, i, "Purple gradient (%s) in an inline style. Use the brand purple flat, or no purple." % hit)
+            if re.search(r"<(?:img|source|video)\b", line, re.I):
+                for am in re.finditer(r"<(?:img|source|video)\b[^>]*", line, re.I):
+                    tagtext = re.sub(r"data:[^\"']*", "", am.group(0))
+                    if AI_IMAGE.search(tagtext):
+                        add(19, i, "The image name says it is AI-made. Use a real photo of the real place, product or person.")
+    for gm in re.finditer(r"<(?:linear|radial)Gradient\b.*?</(?:linear|radial)Gradient>", text, re.S | re.I):
+        cols = [expand(c, table) for c in re.findall(r"stop-color\s*[=:]\s*[\"']?\s*([^\"';>/]+)", gm.group(0), re.I)]
+        if len({c.strip().lower() for c in cols}) > 1 and any(is_purple(t) for c in cols for t in COLOR_TOKEN.findall(c)):
+            add(8, text.count("\n", 0, gm.start()) + 1, "Purple gradient in an SVG. Use the brand purple flat, or no purple.")
+    if 10 in endless:
+        add(10, endless[10], "Bento grid. Give the main point a full section and put the rest in a list or a table.")
+    elif endless.get("tw") and "tw_col" in endless:
+        add(10, endless["tw_line"], "Bento grid built from row and column spans. Give the main point a full section and put the rest in a list or a table.")
+
+    # --- copy ----------------------------------------------------------------
+    if page or cfg.get("_office"):
+        if ext in (".html", ".htm"):
+            tree = Tree()
+            try:
+                tree.feed(text)
+                tree.close()
+            except Exception:  # malformed markup: the line checks above still ran
+                pass
+            tree_signs(tree.root, add, italic_cls, flat_em)
+        else:
+            for i, line in enumerate(lines, 1):
+                segs = [line] if cfg.get("_office") else re.findall(r">([^<>{}]+)<", line)
+                for s in segs:
+                    copy_signs(s.strip(), i, add)
+                if re.search(r"<h[1-3]\b[^>]*>[^<]*(?:<(?!/h)[^>]*>[^<]*)*<(?:em|i)\b[^>]*>[^<{]*\w", line):
+                    add(15, i, "One italic word in a headline. Set the whole headline in one style.")
+    return [found[k] for k in sorted(found, key=lambda k: (k[1], k[0]))]
+
+
+def copy_signs(s, line, add):
+    if not s:
+        return
+    if EMOJI.search(s):
+        add(2, line, "Emoji used as an icon ('%s'). Use one drawn icon set, or plain words." % s[:30])
+    m = QUIET.search(s)
+    if m:
+        add(5, line, "The word '%s'. Say what you mean plainly." % m.group(0))
+    m = TAGLINE.search(s)
+    if m:
+        add(7, line, "'%s' tagline. Say what the page or product does." % m.group(0))
+    for sent in re.split(r"(?<=[.!?])\s+", s):
+        if TWO_WORDS.match(sent) and not TWO_WORDS_OK.match(sent):
+            add(11, line, "Two-word sentence ('%s'). Write a full sentence, or drop the full stop if it is a label." % sent[:40])
+            break
+
+
+def tree_signs(root, add, italic_cls, flat_em):
+    numbered, first_section = [], None
+    for n in root.walk():
+        if n.tag in NO_COPY or any(u.tag in NO_COPY for u in n.up()):
+            continue
+        quoted = n.tag in ("blockquote", "q") or any(u.tag in ("blockquote", "q") for u in n.up())
+        # A block of copy: an element whose children are all inline.
+        if n.tag not in INLINE | {"#root"} or n.tag == "a":
+            if n.parts and all(not isinstance(p, Node) or p.tag in INLINE or p.tag in NO_COPY for p in n.parts):
+                if not quoted:
+                    copy_signs(n.text(), n.line, add)
+        # 4: exactly three matching cards, each an icon, a heading and a line of copy
+        if n.tag not in ("ol", "table", "nav", "form", "tr", "select") and len(n.kids) == 3:
+            tags = {(k.tag, (k.cls or [""])[0]) for k in n.kids}
+            if len(tags) == 1 and n.kids[0].tag not in ("li", "option", "td", "th", "button", "a") or \
+                    (len(tags) == 1 and n.kids[0].tag in ("li", "a") and n.kids[0].cls):
+                def icon_card(card):
+                    first = next((c for c in card.walk() if c is not card and (c.tag in ("svg", "img", "i") or c.tag[0:1] == "h" and c.tag[1:].isdigit())), None)
+                    head = any(c.tag in ("h2", "h3", "h4", "h5") for c in card.walk())
+                    copy = any(c.tag == "p" for c in card.walk())
+                    box = re.findall(r"[\d.]+", first.attrs.get("viewbox", "")) if first is not None else []
+                    if len(box) == 4 and float(box[2]) > 64:
+                        return False  # a drawn chart or picture, not an icon
+                    icon = first is not None and (first.tag in ("svg", "i") or first.tag == "img" and "icon" in str(first.attrs).lower())
+                    return icon and head and copy
+                if all(icon_card(k) for k in n.kids):
+                    add(4, n.line, "Three icon cards in a row. Lead with the one that matters, or write them as a list or a table.")
+        # 13: a review signed with a first name only
+        hint = " ".join([n.tag] + n.cls).lower()
+        if re.search(r"\b(?:cite|figcaption)\b|author|reviewer|(?:^|[\s_-])(?:by|person|who|attribution)(?:$|[\s_-])", hint):
+            around = " ".join(" ".join([u.tag] + u.cls) for u in list(n.up())[:4]).lower()
+            if re.search(r"blockquote|testimonial|review|quote|figure", around):
+                name = next((c.text() for c in n.walk() if c.tag in ("b", "strong") and c.text()), n.text())
+                name = re.split(r"[,|\u00b7/(]|\s-\s", name)[0].strip()
+                if FIRST_NAME_ONLY.match(name):
+                    add(13, n.line, "Review signed '%s' with no last name. Use the full name, role and company, or leave the review out." % name[:30])
+        # 14: 01, 02, 03 in front of sections
+        own = re.sub(r"\s+", " ", "".join(p for p in n.parts if isinstance(p, str))).strip()
+        m = re.match(r"^0(\d)(?:$|[\s./:|)])", own)
+        if m and not any(u.tag in ("ol", "table", "time", "svg") or u.tag == "button" and u.text() == own or any(SEQUENCE_WORD.search(c) for c in u.cls) for u in [n] + list(n.up())[:3]):
+            numbered.append((int(m.group(1)), n.line))
+        # 15: part of a headline in italics
+        if n.tag in ("h1", "h2", "h3"):
+            whole = n.text()
+            for c in n.walk():
+                if c is n:
+                    continue
+                slant = (c.tag in ("em", "i") and not flat_em) or any(k in italic_cls or k == "italic" for k in c.cls) \
+                    or re.search(r"font-style\s*:\s*italic", c.attrs.get("style", ""))
+                part = c.text()
+                if slant and re.search(r"\w", part) and part != whole:
+                    add(15, c.line, "Italic '%s' inside a headline. Set the whole headline in one style." % part[:30])
+                    break
+        if first_section is None and (n.tag in ("section", "header") and not any(u.tag in ("section", "nav") for u in n.up())
+                                      and any(c.tag == "h1" for c in n.walk())):
+            first_section = n
+        # 18: placeholder companies in a logo strip
+        if any(re.search(r"logos?$|logo-|clients?$|brands?$|trusted|marquee|partners$", c, re.I) for c in n.cls):
+            words = " ".join([k.text() for k in n.walk()] + [c.attrs.get("alt", "") + " " + re.sub(r"data:.*", "", c.attrs.get("src", "")) for c in n.walk() if c.tag == "img"])
+            fm = FAKE_COMPANIES.search(words)
+            if fm:
+                add(18, n.line, "Made-up company in a logo strip ('%s'). Show real clients who agreed to it, or drop the strip." % fm.group(0))
+    seen = {k for k, _ in numbered}
+    if {1, 2} <= seen:
+        add(14, numbered[0][1], "Sections numbered 01, 02, 03. Name the section, drop the number. Real ordered steps go in an <ol>.")
+    if first_section is not None:
+        for c in first_section.walk():
+            if any(FAKE_DASH_CLASS.search(k) for k in c.cls):
+                if not any(k.tag in ("img", "video", "iframe") for k in c.walk()):
+                    add(17, c.line, "A dashboard built out of divs in the opening screen. Show a real screenshot of the real product, or lead with the result.")
+                break
 
 
 DEPLOY_HOSTS = {
@@ -1049,12 +1544,14 @@ def run_check(args, cfg):
             findings.append(Finding("not-checked", path, 1, "NOT CHECKED: could not be read (%s)." % err.__class__.__name__))
             continue
         read += 1
-        for f in check_rules(as_name, text, None, cfg, True):
+        for f in check_rules(as_name, text, None, dict(cfg, _office=ext in OFFICE_PARTS), True):
             f.path = path
             findings.append(f)
     if skipped:
         print("Not read (file types proof.py does not check): " + ", ".join("%d %s" % (n, e) for e, n in sorted(skipped.items())))
     report(findings, "Champ's rules", "%d file%s read whole" % (read, "" if read == 1 else "s"), args.gh)
+    if cfg["rules"].get("slop_signs"):
+        print("\n" + LOOK_YOURSELF)
     return findings
 
 
@@ -1167,6 +1664,47 @@ SAMPLES = [
     ("vary-button-motion", "ad.html",
      '<a class="btn" data-mk="magnetic">Book</a>\n<a class="btn" data-mk="magnetic">Pricing</a>\n<button data-mk="magnetic">Send</button>',
      '<a class="btn" data-mk="magnetic">Book</a>\n<a class="btn" data-mk="swap">Pricing</a>\n<button data-mk="shine">Send</button>'),
+    # The 21 AI slop signs, one planted case each for the ones a script can see
+    ("slop-01-cream-background", "s1.css", "body { background: #FAF6EE; }", "body { background: #F4F4F5; }"),
+    ("slop-01-cream-background", "s1b.css", ":root { --paper: #FFFBF7; }\nmain { background: var(--paper); }",
+     ":root { --paper: #FFFFFF; }\nmain { background: var(--paper); }"),
+    ("slop-02-emoji-icon", "s2.html", "<h3>\U0001F680 Launch faster</h3>", "<h3>Launch in a week</h3>"),
+    ("slop-04-three-icon-cards", "s4.html",
+     '<div class="row">' + '<div class="card"><svg></svg><h3>Name</h3><p>Some copy about it.</p></div>' * 3 + "</div>",
+     '<div class="row">' + '<div class="card"><h3>Name</h3><p>Some copy about it.</p></div>' * 3 + "</div>"),
+    ("slop-05-word-quiet", "s5.html", "<p>A quiet way to grow your list.</p>", "<p>A steady way to grow your list.</p>"),
+    ("slop-06-pulsing-dot", "s6.css", ".live-dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 2s infinite; }",
+     ".live-dot { width: 8px; height: 8px; border-radius: 50%; }"),
+    ("slop-06-pulsing-dot", "s6.tsx", '<span className="h-2 w-2 animate-ping rounded-full bg-green-500" />',
+     '<span className="h-2 w-2 rounded-full bg-green-500" />'),
+    ("slop-07-no-clutter-tagline", "s7.html", "<p>All your leads in one place, with no clutter and no noise.</p>",
+     "<p>All your leads in one place, sorted by reply date.</p>"),
+    ("slop-08-purple-gradient", "s8.css", ".hero { background: linear-gradient(135deg, #6D08BE, #DD1286); }", ".hero { background: #6D08BE; }"),
+    ("slop-08-purple-gradient", "s8.tsx", '<div className="bg-gradient-to-r from-purple-600 to-pink-500">Hi there all</div>',
+     '<div className="bg-purple-700">Hi there all</div>'),
+    ("slop-10-bento-grid", "s10.html", '<div class="bento-grid"><p>One thing we did.</p></div>', '<div class="ledger"><p>One thing we did.</p></div>'),
+    ("slop-11-two-word-sentence", "s11.html", "<p>Move fast. Your list is ready on Monday.</p>", "<p>Your list is ready on Monday.</p>"),
+    ("slop-12-frosted-glass", "s12.css", ".panel { backdrop-filter: blur(12px); background: rgba(255,255,255,.1); }", ".panel { background: #1D1433; }"),
+    ("slop-13-review-no-last-name", "s13.html", '<blockquote>"It paid for itself in a month."<cite>Sarah, Head of Sales</cite></blockquote>',
+     '<blockquote>"It paid for itself in a month."<cite>Sarah Lindqvist, Head of Sales</cite></blockquote>'),
+    ("slop-14-numbered-sections", "s14.html",
+     "<section><span>01</span><h2>What we heard</h2></section><section><span>02</span><h2>What we did</h2></section>",
+     "<section><h2>What we heard</h2></section><section><h2>What we did</h2></section>"),
+    ("slop-14-numbered-sections", "s14b.html",
+     "<h3><button><i>01</i><span>Who is on the list</span></button></h3><h3><button><i>02</i><span>What it costs</span></button></h3>",
+     "<h3><button><span>Who is on the list</span></button></h3><h3><button><span>What it costs</span></button></h3>"),
+    ("slop-15-italic-headline-word", "s15.html", "<h1>Data your team will <em>actually</em> use</h1>", "<h1>Data your team will use</h1>"),
+    ("slop-16-sparkle-icon", "s16.html", '<i data-lucide="sparkles"></i>', '<i data-lucide="pencil"></i>'),
+    ("slop-17-fake-dashboard", "s17.html",
+     '<section><h1>See every lead</h1><div class="mock-dashboard"><p>Pipeline this month</p></div></section>',
+     '<section><h1>See every lead</h1><img src="crm-screen.png" alt="Our lead list"></section>'),
+    ("slop-18-fake-company-logo", "s18.html", '<div class="logos"><span>Acme</span><span>Globex</span></div>',
+     '<div class="logos"><span>Epicor</span><span>Infobip</span></div>'),
+    ("slop-19-ai-photo", "s19.html", '<img src="midjourney-founders-golden-hour.png" alt="Team">', '<img src="hsr-office-dec-2026.jpg" alt="Team">'),
+    ("slop-20-glowing-lines", "s20.css", ".flow path { stroke: #F26722; filter: drop-shadow(0 0 6px #F26722); }", ".flow path { stroke: #F26722; stroke-width: 2; }"),
+    ("slop-21-procedural", "s21.html", '<svg><filter id="n"><feTurbulence baseFrequency=".8"/></filter></svg>', '<img src="island-map.png" alt="Map">'),
+    ("slop-21-procedural", "s21b.js", "const g = c.getContext('2d'); for (let i = 0; i < 90; i++) { g.fillRect(Math.random() * W, 0, 1, 1); }",
+     "const g = c.getContext('2d'); rows.forEach((r, i) => g.fillRect(i * 20, 0, 12, r.v));"),
 ]
 DOOR_SAMPLES = [
     ("send", "mailer.py", "server = smtplib.SMTP(host)", "server = make_client(host)"),
@@ -1196,6 +1734,16 @@ CLEAN_SAMPLES = [
     ("ap.js", "document.querySelectorAll('.btn-primary').forEach(b => b.dataset.mk = 'magnetic');"),
     ("aq.css", ".cta{border-radius:36px;padding:clamp(36px,5vw,80px);display:grid;gap:32px}\n@media(max-width:700px){.cta{border-radius:24px}}"),
     ("ae.html", '<a class="btn" data-mk="magnetic">Book a call</a>\n<a class="btn" data-mk="magnetic">Book a call</a>\n<a class="btn" data-mk="swap">Pricing</a>'),
+    # Not slop: an approved brand cream, flat bands, real steps, real settings, a drawn sound, a pager
+    ("sc1.css", "body { background: #F5EFE0; }"),
+    ("sc2.css", ".bar { background: linear-gradient(90deg, #6D08BE 60%, #EEE 0); }"),
+    ("sc3.css", ".mark { background: repeating-linear-gradient(135deg, #6D08BE 0 6px, #ECDDF9 6px 11px); }"),
+    ("sc4.html", "<ol><li><span>01</span> Send the list</li><li><span>02</span> Check the match</li></ol>"),
+    ("sc5.html", "<p>Turn on quiet hours in Settings.</p>"),
+    ("sc6.html", "<script>const x = c.getContext('2d'); d = b.getChannelData(0); for (let i = 0; i < n; i++) b.getChannelData(0)[i] = Math.random() * 2 - 1;</script>"),
+    ("sc7.html", "<nav><button>01</button><button>02</button><button>03</button></nav>"),
+    ("sc8.html", "<p>Thank you.</p>"),
+    ("sc9.html", '<div class="row">' + '<div class="card"><svg viewBox="0 0 400 300"></svg><h3>Name</h3><p>Some copy about it.</p></div>' * 3 + "</div>"),
 ]
 MISSED_SAMPLES = [
     ("rectangular-cta", "w.css", ".btn-checkout { border-radius: 999px; }"),

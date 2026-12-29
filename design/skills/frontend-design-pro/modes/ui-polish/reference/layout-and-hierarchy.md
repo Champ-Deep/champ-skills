@@ -47,14 +47,14 @@ List and grid cards are where visual noise accumulates. A link row that shows th
 
 The moves:
 - **Collapse actions into a kebab menu.** One triple-dot button opens Copy, Edit, QR, Delete, and the rest. Keep at most one inline quick-action (often Copy) if it is used constantly. This alone removes most of the clutter.
-- **Center and quiet the dates.** A created or updated date should be secondary: smaller, muted, and aligned consistently (often centered in its column) so it never competes with the title.
+- **Center and mute the dates.** A created or updated date should be secondary: smaller, muted, and aligned consistently (often centered in its column) so it never competes with the title.
 - **Icons with tooltips instead of text chips.** A globe icon for the destination domain, a lock for password protection, a clock for expiry. Each carries the same meaning as a text chip in a fraction of the width, with a tooltip for the full label.
 - **One strong title, everything else subordinate.** The short link or the name is the hero of the row. Destination URL, tags, and metadata sit beneath it in muted type.
 - **Consistent column rhythm.** Align the same fields to the same positions across every row so the eye can scan a single vertical line for clicks, for date, for actions.
 
 The principle underneath all of this: a card should have one clear focal point and a predictable place for everything else. Buttons and chips are the usual offenders because each one demands attention. Demote them.
 
-An optimized list card with a kebab menu, icon-plus-tooltip metadata, and a quiet centered date is in `assets/snippets.html`.
+An optimized list card with a kebab menu, icon-plus-tooltip metadata, and a muted centered date is in `assets/snippets.html`.
 
 ---
 
@@ -62,4 +62,4 @@ An optimized list card with a kebab menu, icon-plus-tooltip metadata, and a quie
 1. Cut the sidebar to 5 to 7 items, move settings-type routes into a Settings area.
 2. Replace the avatar circle with the account-card popover and relocate billing, team, and links into it.
 3. Collapse per-row buttons into a kebab menu, keeping at most one inline quick-action.
-4. Swap text chips for icon-plus-tooltip, quiet the dates, lock column alignment.
+4. Swap text chips for icon-plus-tooltip, mute the dates, lock column alignment.

@@ -5,6 +5,8 @@ description: "Build or update any plan for an intern or junior team member (onbo
 
 # Intern and Team Plan Builder
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Covers every plan for an intern or junior team member, not only onboarding: first-month onboarding plans, monthly plans ("October plan for Prudhvi"), quarterly and KRA plans, re-plans after a check-in, and updates when a new project lands mid-month. Onboarding is one plan type; the language, layout and hosting rules below apply to all of them.
 
 ## Plan types

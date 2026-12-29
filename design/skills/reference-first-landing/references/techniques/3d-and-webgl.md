@@ -1,5 +1,7 @@
 # 3D & WebGL
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Real-time 3D models and shader backdrops. Both are **heavy**: use one per page, as the signature, and always ship a static fallback.
 
 **Conventions.** Single-file, no build step. Pin library versions (`three@0.170.0`). Clamp the device pixel ratio, pause rendering off-screen, and render a still frame for `prefers-reduced-motion`. Opening the page over `file://` blocks model fetches, so serve it (`npx serve .` or `python3 -m http.server`) when testing; the fallback image appears otherwise.
@@ -337,6 +339,8 @@ modelHero(document.querySelector('.hero3d'));
 ---
 
 ## 2. Animated shader backdrop (swirl + pointer chroma blob + fluted glass + grain)
+
+**Do not use as written: a generated swirl, glass and grain are signs 12 and 21 on Champ's list.** Use one flat brand colour with a drawn object or a real photo on it, or the 3D model in technique 1. The recipe below stays only as a record of the original method.
 
 **What / when:** A light, almost-white hero whose background is alive: a slow marble swirl between two near-whites, a saturated accent blob that lazily follows the cursor, all seen through vertical **fluted (reeded) glass** with slight chromatic aberration and ridge highlights, plus film grain. For agency and studio heroes on light themes; dark text sits on top with no scrim.
 

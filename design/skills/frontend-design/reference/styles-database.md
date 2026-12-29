@@ -1,5 +1,9 @@
 # Styles Database
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
+So no style here gets a cream page, frosted glass, a purple gradient, grain, one italic word in a headline or sparkles. Entries that used to call for one now name what to use in its place.
+
 ## Product Type → Style Mapping
 
 Match the product type to a recommended style before picking anything else. These mappings are starting points, not rules.
@@ -38,13 +42,13 @@ Match the product type to a recommended style before picking anything else. Thes
 **2. Neo-Grotesque**
 - Hallmarks: Tight letter-spacing on headlines, asymmetric layout, restrained palette
 - When to use: Agency sites, premium SaaS, editorial products
-- Color: Off-whites, cool grays, one bold accent
+- Color: White, cool grays, one bold accent
 - Typography: Condensed grotesque + body weight contrast
 
 **3. Warm Tech**
-- Hallmarks: Cream/tan backgrounds, humanist typefaces, rounded corners, warm shadows
+- Hallmarks: White backgrounds, humanist typefaces, rounded corners, warm brand accents
 - When to use: Consumer AI, productivity apps, friendly SaaS
-- Color: Warm neutrals (amber-tinted), soft accent
+- Color: White and true grey grounds, warm brown-black text, one amber or clay accent at full strength
 - Typography: Humanist sans + slab or transitional serif
 
 **4. Clean Corporate**
@@ -77,8 +81,8 @@ Match the product type to a recommended style before picking anything else. Thes
 **8. Maximalist**
 - Hallmarks: Layered elements, mixed fonts, complex grids, rich textures
 - When to use: Fashion, music, entertainment, creative campaigns
-- Color: Multiple accents, gradients allowed, chromatic complexity
-- Typography: Mixed typefaces intentionally — contrast is the point
+- Color: Multiple flat accents, chromatic complexity, no purple gradient
+- Typography: Mixed typefaces intentionally, because contrast is the point
 
 **9. Bold Editorial**
 - Hallmarks: Full-bleed images, massive type, two-column editorial grid
@@ -97,7 +101,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **11. Dark Mode Native**
 - Hallmarks: Dark gray (not black) surfaces, elevation via lightness, muted accents
 - When to use: Developer tools, code editors, night-mode apps
-- Color: Dark surface scale (oklch 10–25%), desaturated accents
+- Color: Dark surface scale (oklch 10 to 25%), desaturated accents
 - Typography: Reduce weight vs light mode equivalent
 
 **12. Cyberpunk**
@@ -119,10 +123,10 @@ Match the product type to a recommended style before picking anything else. Thes
 - Typography: Elegant serif or refined sans
 
 **15. Dark Glass**
-- Hallmarks: Translucent panels on dark gradients, subtle blur, depth
-- When to use: Dashboard hero states, loading screens — not full interfaces
-- Color: Dark gradient base, glass panels with 10-20% opacity
-- CAUTION: Overuse creates visual noise. Use sparingly.
+- Status: banned as named (sign 12). Build it as **Dark Layered** instead
+- Hallmarks: Solid panels in three steps of dark lightness, 1px hairline edges, depth from overlap
+- When to use: Dashboard hero states, loading screens
+- Color: Flat dark base, each panel 5 to 8 points lighter than the one under it
 
 ### Group 4: Retro / Nostalgic
 
@@ -133,15 +137,15 @@ Match the product type to a recommended style before picking anything else. Thes
 - Typography: Geometric sans or rounded display
 
 **17. Vaporwave**
-- Hallmarks: Pink/purple gradients, grid horizons, chrome text, retrofuturist nostalgia
+- Hallmarks: Flat hot pink and teal blocks, drawn 80s objects, hard horizon stripes, retrofuturist nostalgia
 - When to use: Music, nightlife, retro gaming, creative projects
-- Color: Gradient from hot pink to purple/teal
-- Typography: Italic display + 80s-feel fonts
+- Color: Flat hot pink, teal and black. No purple gradient (sign 8)
+- Typography: One upright 80s-feel display face
 
 **18. Analog / Paper**
-- Hallmarks: Textured backgrounds, ink-bleed effects, print-inspired layouts
+- Hallmarks: White stock, visible rules and crop marks, print-inspired layouts
 - When to use: Publishing, notes apps, indie products, writing tools
-- Color: Cream/parchment + ink black + aged paper tones
+- Color: White + ink black + one spot colour. No cream or parchment ground (sign 1)
 - Typography: Old-style serif or monolinear hand-drawn
 
 **19. Retro Pixel**
@@ -153,13 +157,13 @@ Match the product type to a recommended style before picking anything else. Thes
 **20. Art Deco**
 - Hallmarks: Geometric ornament, gold accents, symmetry, luxury verticality
 - When to use: Hotels, jewelry, luxury fashion, premium events
-- Color: Black + gold + cream. Deep jewel tones.
+- Color: Black + gold + white. Deep jewel tones.
 - Typography: Tall, condensed display serif
 
 ### Group 5: Organic / Natural
 
 **21. Organic**
-- Hallmarks: Flowing shapes, earthy palette, imperfect textures, nature motifs
+- Hallmarks: Flowing hand-drawn shapes, earthy palette, real nature photography
 - When to use: Wellness, food, sustainability brands, yoga
 - Color: Earth tones (ochre, moss, terra cotta, sage)
 - Typography: Humanist serif or handwritten display
@@ -167,17 +171,17 @@ Match the product type to a recommended style before picking anything else. Thes
 **22. Scandinavian**
 - Hallmarks: Light woods, muted naturals, functional minimalism, cozy warmth
 - When to use: Home goods, furniture, lifestyle, health
-- Color: White/cream + pale wood tones + one warm accent
+- Color: White + pale wood tones in photos and trim + one warm accent
 - Typography: Clean sans with humanist character
 
 **23. Tropical / Vibrant**
 - Hallmarks: Bold botanical patterns, vivid accent colors, energetic layouts
 - When to use: Food & drink, tourism, lifestyle events
-- Color: High-saturation tropical — coral, lime, yellow, azure
+- Color: High-saturation tropical; coral, lime, yellow, azure
 - Typography: Bold display + clean body
 
 **24. Earthy Craft**
-- Hallmarks: Kraft textures, hand-lettered type, rustic details
+- Hallmarks: Photographed craft materials, hand-lettered type, rustic details
 - When to use: Coffee shops, artisan food, indie brands
 - Color: Browns, tans, forest greens, muted reds
 - Typography: Hand-drawn display + body serif
@@ -187,7 +191,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **25. Luxury Minimal**
 - Hallmarks: Extreme whitespace, thin weights, restrained typography, no decoration
 - When to use: Fashion, jewelry, premium consumer goods
-- Color: White/cream + black + one precious metal accent
+- Color: White + black + one precious metal accent
 - Typography: Elegant serif display + neutral sans body
 
 **26. High Fashion**
@@ -199,7 +203,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **27. Auction House**
 - Hallmarks: Serif-forward, catalog aesthetic, white backgrounds, formal hierarchy
 - When to use: Art galleries, auctions, rare collectibles
-- Color: White + black + aged paper tones
+- Color: White + black + one oxblood or bottle green accent
 - Typography: Old-style serif throughout
 
 **28. Premium Dark**
@@ -223,7 +227,7 @@ Match the product type to a recommended style before picking anything else. Thes
 - Typography: Google fonts, type scale
 
 **31. iOS Human Interface**
-- Hallmarks: Translucent navigation, SF Symbols, system fonts, springs
+- Hallmarks: Solid navigation bars with a hairline edge, SF Symbols, system fonts, springs
 - When to use: iOS native apps, Apple-ecosystem products
 - Color: SF Color palette, semantic system colors
 - Typography: SF Pro, dynamic type
@@ -243,7 +247,7 @@ Match the product type to a recommended style before picking anything else. Thes
 - Typography: Rounded sans or friendly display
 
 **34. Memphis**
-- Hallmarks: Geometric patterns, mixed colors, random shapes, 80s-90s energy
+- Hallmarks: Geometric patterns, mixed colors, shapes drawn and placed by hand, 80s-90s energy
 - When to use: Creative agencies, trendy consumer brands, events
 - Color: Primary colors + black + pattern fills
 - Typography: Mixed, expressive
@@ -251,7 +255,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **35. Soft Pastel**
 - Hallmarks: Low-contrast pastels, rounded everything, gentle shadows
 - When to use: Mental health, women's health, children, wellness
-- Color: Pastel pink, lavender, mint, peach — low chroma
+- Color: Pastel pink, lavender, mint, peach; low chroma
 - Typography: Rounded sans, gentle weights
 
 **36. Hand-Drawn**
@@ -263,14 +267,12 @@ Match the product type to a recommended style before picking anything else. Thes
 ### Group 9: Experimental
 
 **37. Glassmorphism**
-- Hallmarks: Frosted glass panels, blur effects, light border
-- When to use: Hero sections, modals — NOT full interfaces
-- Color: Color underneath shows through glass
-- CAUTION: Accessibility risk. Test contrast carefully.
+- Status: banned (sign 12). Do not build it, even when a brief names it
+- Use instead: solid panels with a 1px hairline edge, overlapped for depth, on one flat brand colour
 
 **38. Neumorphism**
 - Hallmarks: Extruded/inset shapes same color as background, soft dual shadows
-- When to use: Specific UI controls — NOT full interfaces
+- When to use: Specific UI controls, NOT full interfaces
 - CAUTION: Accessibility risk. Very low contrast by design.
 
 **39. Duotone**
@@ -279,9 +281,10 @@ Match the product type to a recommended style before picking anything else. Thes
 - Color: Two complementary or analogous hues for images
 
 **40. Gradient Mesh**
-- Hallmarks: Complex mesh gradients as backgrounds, color aurora effects
-- When to use: AI/tech marketing, hero sections
-- Color: Multi-stop mesh gradients — avoid default AI cyan+purple
+- Status: banned as a background (signs 8 and 21). Build it as **Colour Block** instead
+- Hallmarks: One to three large flat fields of brand colour meeting on hard edges
+- When to use: Hero sections, launch pages
+- Color: Brand colours at full strength, one of them dominant
 
 **41. Data Ink**
 - Hallmarks: Data IS the design. Charts, numbers, and tables as primary visual elements.
@@ -293,7 +296,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **42. East Asian Minimal**
 - Hallmarks: CJK-aware spacing, vertical rhythm option, ink aesthetic
 - When to use: Products for Japanese, Chinese, Korean markets
-- Color: White/paper + black ink + single seasonal accent
+- Color: White + black ink + single seasonal accent
 - Typography: Variable-weight CJK-compatible typefaces
 
 **43. South Asian Vibrant**
@@ -305,7 +308,7 @@ Match the product type to a recommended style before picking anything else. Thes
 **44. Latin Energy**
 - Hallmarks: Bold warm colors, expressive type, kinetic layouts
 - When to use: Latin music, food, events, lifestyle brands
-- Color: Warm saturated palette — terracotta, lime, vivid coral
+- Color: Warm saturated palette; terracotta, lime, vivid coral
 - Typography: Expressive display + clean body
 
 **45. Nordic Dark**
@@ -335,9 +338,9 @@ Match the product type to a recommended style before picking anything else. Thes
 - Typography: Technical sans, tabular numerals
 
 **49. Warm Analog**
-- Hallmarks: Grain textures, warm off-whites, imperfect details, tactile feel
+- Hallmarks: Real photographs of the object, white ground, hand-set details, tactile feel
 - When to use: Photography, music, artisan products
-- Color: Warm neutrals, photographic tones
+- Color: White, warm brown-black text, colour carried by the photographs
 - Typography: Slightly imperfect serif or humanist sans
 
 **50. Industrial**
@@ -349,37 +352,37 @@ Match the product type to a recommended style before picking anything else. Thes
 **51. Academic**
 - Hallmarks: Footnotes, endnotes, wide margins, scholarly hierarchy
 - When to use: Research tools, textbooks, academic publishing
-- Color: White + cream + black + one conservative accent
+- Color: White + black + one conservative accent
 - Typography: Old-style serif throughout
 
 **52. Broadsheet**
 - Hallmarks: Multi-column newspaper grid, headline hierarchy, bylines, section rules
 - When to use: News, journalism, commentary, longform
-- Color: Black + newsprint cream + accent (editorial color)
+- Color: Black + white or light grey (#F4F4F5) + accent (editorial color)
 - Typography: Strong display + text-optimized body serif
 
 **53. Cinematic Light**
-- Hallmarks: Full-bleed photography (light), minimal UI, film-grain texture
+- Hallmarks: Full-bleed photography (light), minimal UI, wide crops
 - When to use: Film festivals, photography portfolios, premium lifestyle
-- Color: Warm whites, film tones, photography-dominant
+- Color: White, film tones inside the photographs, photography-dominant
 - Typography: Elegant display + refined body
 
 **54. Augmented Reality**
 - Hallmarks: Wireframe overlays, targeting UI, HUD elements, technical precision
 - When to use: AR apps, spatial computing, gaming HUDs
-- Color: Translucent overlays on real-world backdrop, accent glow
+- Color: Solid label plates and 1px accent lines over the real-world backdrop
 - Typography: Technical condensed
 
 **55. Kawaii**
-- Hallmarks: Pastel + cream, chibi characters, excessive roundness, sparkles
+- Hallmarks: Pastel + white, chibi characters, excessive roundness
 - When to use: Japanese-inspired consumer apps, stationery, cute brands
-- Color: Sakura pink, cream, baby blue, lavender
+- Color: Sakura pink, white, baby blue, flat lavender
 - Typography: Rounded, bubble-like
 
 **56. Cottagecore**
 - Hallmarks: Floral patterns, linen textures, warm pastoral palette
 - When to use: Lifestyle brands, sustainable products, rural aesthetics
-- Color: Dusty rose, sage green, linen cream, terracotta
+- Color: White ground, dusty rose, sage green, terracotta
 - Typography: Handwritten or slab serif with character
 
 **57. Solarpunk**

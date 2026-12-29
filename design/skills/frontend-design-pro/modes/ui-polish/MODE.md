@@ -2,6 +2,8 @@
 
 # UI Polish
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 The job of this skill is to take an interface that *works* and make it look like a team of professionals shipped it, not an AI on its first pass. It is the refinement layer that runs after `frontend-design` has produced the structure and the first cut of styling.
 
 Most AI-built UIs fail in the same predictable ways: emoji standing in for icons, the default bright palette, decorative graphics where data should be, a sidebar stuffed with everything, and pricing pages that are three dead cards in a row. Each of those is a recognizable "tell." This skill is a checklist and a kit for hunting those tells and replacing them with the choices a senior product designer would make.
@@ -58,7 +60,7 @@ Work cheapest-to-most-impactful so the UI improves visibly at every step.
 ### Pillar 1: Visual and aesthetic refinements
 - **Replace hand-built specialists with the library for the job.** Toasts, bottom sheets, command menus, animated numbers and 1,000+ row lists each have a specialist (`ui-library-picker`). Swap, retheme from the DESIGN.md, and keep one animated accent per page.
 - **Replace emojis with a real icon library.** Pick one family (Lucide or Phosphor) and use it everywhere at a consistent size and stroke weight. Emojis render differently on every OS and read as amateur. Icons are semantic, not decorative.
-- **Use purposeful color theory.** Abandon the AI-default palette: cyan-on-dark, purple-to-blue gradients, neon accents. Choose one considered, cohesive direction instead (for example a deep forest green rather than a harsh dark blue). Apply 60-30-10 and tint your neutrals toward the brand hue.
+- **Use purposeful color theory.** Abandon the AI-default palette: cyan-on-dark, any purple gradient, neon accents, cream page backgrounds. Choose one considered, cohesive direction instead (for example a deep forest green rather than a harsh dark blue). Apply 60-30-10 and tint text, borders and dark surfaces toward the brand hue. Light page grounds stay white or a true grey.
 - **Increase data density.** Where a card holds a decorative icon, put a functional micro-chart instead: a sparkline, a trend delta, a mini bar. The graphic should carry information, not fill space.
 
 → `reference/aesthetic-refinements.md`
@@ -99,11 +101,14 @@ If you see the thing on the left, do the thing on the right. This is the fastest
 | Full-page sparse "create" form | Creation modal with advanced options collapsed |
 | Three static pricing cards in a row | Two-column billing, donut usage charts, plan differentials |
 | Identical repeated KPI tiles | Comparative toggles, interactive maps, detail-on-demand |
-| Generic icon hero on the landing page | Real, stylized product screenshots |
-| Pure black (#000) or pure white (#fff) surfaces | Near-black and off-white, neutrals tinted toward brand hue |
+| Generic icon hero on the landing page | Real product screenshots, never an invented dashboard |
+| Pure black (#000) surfaces, or a cream page ground | Near-black with a trace of the brand hue; light grounds white (#FFFFFF) or true grey (#F4F4F5) |
+| Frosted glass, `backdrop-filter: blur()` on a nav, card or modal | Solid fill with a 1px hairline edge; a flat dark scrim behind a modal |
+| Sparkle icon on an AI feature | The action in words: "Write a draft", "Find accounts" |
+| Pulsing status dot | The status in words with its date, and a still mark if it needs one |
 | Colored `border-left`/`border-right` side-tab stripe on cards, list items, or alerts | Per Impeccable (github.com/pbakaus/impeccable), this is the single most recognizable AI-dashboard tell. Signal status with fill, weight, or a leading icon instead |
 | Rounded-square icon tile sitting above every section heading | Vary the treatment per section, or drop the tile and let the heading carry the weight |
-| Soft colored glow (dark box-shadow bloom) behind cards or text | Remove it, or reserve it for one load-bearing hero moment, never repeated per-section decoration |
+| Soft colored glow (dark box-shadow bloom) behind cards or text | Remove it. Separate surfaces with lightness and a hairline edge |
 | Hedging UI copy ("maybe consider", "could be helpful", "this might help") | Decisive, expert-voice copy that states the recommendation plainly |
 | Every section built to the same shape: heading, subhead, then a grid | Vary the section architecture. One full-bleed, one two-column, one narrow and centred, one dense. Sameness across sections is the strongest structural tell. |
 | An eyebrow label above every single heading ("PLATFORM", "WHY US") | At most one per three sections, and only where it genuinely disambiguates |

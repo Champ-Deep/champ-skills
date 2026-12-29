@@ -45,7 +45,7 @@ Built on the `showcase-page` kit (`core.css`, `core.js`, `build.py`, `shoot.py`)
 | Lead board and win profile | Who the leads are, and what the progressing ones share | The lead table; which leads the client named, by whom, when | Mark up to three as moving; filter pills with counts; a profile panel that recomputes on every mark and lists the closest matches among the other leads. |
 | What we learned | Each lesson changes how the next phase runs | Aggregates from the lead table and the send reports | Bars animate to value |
 | What we need | The outcomes only the client can see | The asks | Tick list; the send-back note |
-| Win profile study | What we will research once they name their wins | Dimensions known today and added by the study; public first pass on where the audience gathers | Drag-and-swap bento |
+| Win profile study | What we will research once they name their wins | Dimensions known today and added by the study; public first pass on where the audience gathers | Drag-and-swap ranked board |
 | Tiers | Three ways forward, each including the last | Tier contents; three numbers from the programme that make the case for the top tier | Radiogroup; detail panel |
 | Closing line | The most concrete fact on the page | Computed | None |
 
@@ -57,7 +57,7 @@ Built on the `showcase-page` kit (`core.css`, `core.js`, `build.py`, `shoot.py`)
 
 **Pairing selector.** Choosing a copy for a send swaps it with the send that held it. The simulation's real click rates and the per-send simulated rank read the pairing. When the pairing is not the default, the comparison sentence in the simulation section is replaced by one that says the pairing was changed.
 
-**Bento.** Vanilla port of 21st.dev Draggable Grid Dashboard (id 30238, swapy hover mode). Seven slots on a twelve-column grid: one double-height slot, four standard, two wide. The slot owns the rank badge and the size; the tile owns the content. Dragging over another slot moves that slot's tile into the dragged tile's home. The first three slots are the reader's priority and are read out in a live line. Arrow keys, Home and End on the handle reorder. Touch drags from the handle only. One column below 760px.
+**Ranked board.** Vanilla port of 21st.dev Draggable Grid Dashboard (id 30238, swapy hover mode). Seven slots: the first runs the full width, the other six sit in equal columns of three. The slot owns the rank badge and the size; the tile owns the content. Dragging over another slot moves that slot's tile into the dragged tile's home. The first three slots are the reader's priority and are read out in a live line. Arrow keys, Home and End on the handle reorder. Touch drags from the handle only. One column below 760px.
 
 **State and the send-back note.** One object in `localStorage`, keyed by the page slug, skipped in static export. The note lists the marked leads, the ticked asks, the first three in the order (only when the reader changed it), the tier (only when the reader chose it) and the pairing (only when changed). Copy uses the clipboard and falls back to selecting the text, with a status line that says nothing was sent.
 
@@ -65,4 +65,4 @@ Built on the `showcase-page` kit (`core.css`, `core.js`, `build.py`, `shoot.py`)
 
 ## Probe checklist
 
-Every item is an assertion, not a screenshot: universe stages in order; board opens on the named leads or empty; a fourth mark keeps three; clear and restore; filter count; pairing swap changes the email shown, the real click rates and the note, and reset restores them; bento swap by keyboard keeps focus on the handle; bento swap by mouse leaves one tile per slot; reset restores the order; ticks, tier and copy write the note; a reload restores every mark; a fresh visitor's note claims nothing; no in-page anchor opens a new tab; zero console errors.
+Every item is an assertion, not a screenshot: universe stages in order; board opens on the named leads or empty; a fourth mark keeps three; clear and restore; filter count; pairing swap changes the email shown, the real click rates and the note, and reset restores them; ranked board swap by keyboard keeps focus on the handle; ranked board swap by mouse leaves one tile per slot; reset restores the order; ticks, tier and copy write the note; a reload restores every mark; a fresh visitor's note claims nothing; no in-page anchor opens a new tab; zero console errors.

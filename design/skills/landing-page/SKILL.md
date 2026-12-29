@@ -5,6 +5,8 @@ description: "Design and build landing pages, marketing sites, product pages, ca
 
 # Landing Page
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 **Design references (Champ).** Before you pick a hero, effect, component, library or style, open the Design Reference Library in Notion (search for that title, it sits under Mission Control). Read its house rules, query its "Design references" database by product, type and Champ's verdict, and check "Code reuse" before you copy anything. If you cannot open it, use the `design-director` house rules and say the library was not checked.
 
 A landing page is not a website that happens to be short. It is an argument, delivered in a fixed order, to a person who has already decided to leave. Everything about it is downstream of one question: **what does this person need to believe, and in what sequence, before acting?**
@@ -93,7 +95,7 @@ Pricing or scope            the risk, made concrete
 Close                       the same CTA, restated
 ```
 
-Then give each one a **different shape**: one full-bleed, one narrow and centred, one asymmetric two-column, one dense table, one large quiet number. Alternating image-left and image-right more than twice reads as a template. Vary the background surface between sections rather than tinting every second one grey.
+Then give each one a **different shape**: one full-bleed, one narrow and centred, one asymmetric two-column, one dense table, one large plain number. Alternating image-left and image-right more than twice reads as a template. Vary the background surface between sections rather than tinting every second one grey.
 
 **Use-case rows (onboarding section).** The strongest onboarding pattern we have seen (pikvita.com, "One app for every kind of day"). Instead of explaining features, show three or four moments in the buyer's week, one per row:
 
@@ -104,13 +106,13 @@ Then give each one a **different shape**: one full-bleed, one narrow and centred
 
 Each row carries a time stamp (small caps), a scenario name in the buyer's words, the actual ingredients the product combines, and a CTA worded for that moment. The visitor finds themselves in one row and knows what to do without being taught the product. B2B works the same way: "Monday, 10 AM: the board wants a TAM number" with the datasets named. Rows, not cards, so each scenario reads as a line in a diary.
 
-**Signature diagram.** Give the page one custom visual that explains the business model in a glance, for example Pikvita's isometric city map where store pins join with a glowing route at a "You" pin. It replaces the features grid. One per page, on its own dark or tinted band.
+**Signature diagram.** Give the page one custom visual that explains the business model in a glance, for example Pikvita's isometric city map where store pins join with one solid 2px route, each stop named, at a "You" pin. It replaces the features grid. One per page, on its own dark or tinted band.
 
 **Working-maths sample.** A sample cart, quote or report with numbers that actually add up (Pikvita: 3 stores, 6 items, one delivery fee, one total) explains pricing faster than a pricing table. Check the arithmetic and label it as sample.
 
 **The one-sentence test.** Before building a section, write its job in one sentence. If it needs two, split it or cut it. This is why pages built this way stay light on text: they do not trim paragraphs, they never need them.
 
-**On feature grids.** Three identical cards in a row is the default AI layout and the audit flags it. If you use a grid, break its uniformity deliberately: make one card wider, give the most important one a real screenshot while the others carry text, or replace the grid entirely with a numbered sequence when the features have an order. If three features genuinely matter equally, a grid is honest, but check that assumption first.
+**On feature grids.** Three identical cards in a row is the default AI layout and the audit flags it. If you use a grid, break its uniformity deliberately: give the most important feature its own full-width band with a real screenshot and list the others as ruled rows, or replace the grid entirely with a numbered sequence when the features have an order. If three features genuinely matter equally, use three plain columns of text or three ruled rows. Three icon cards in a row (sign 4) and bento grids (sign 10) do not ship.
 
 **Length.** Higher price and higher risk means longer page: an enterprise contract needs the objections handled, a $9 tool does not. A free signup can convert in one screen. Length is a function of what has to be believed, never a target.
 
@@ -160,7 +162,7 @@ Port rules:
 - Source structure and behaviour from 21st.dev or Systra Tools, then rebuild in plain HTML, CSS and vanilla JS unless the site already runs React. Keep the brand's own fonts, colours and tokens.
 - Never hotlink systra.tools or reuse its images.
 - Content reads at rest; motion is added only when JS runs and reduced motion is off.
-- Vary motion by role (glow, arrow slide, underline sweep, press); never the same magnetic button everywhere. CTAs rectangular, text not bold. Full-width layouts, no narrow centred column.
+- Vary motion by role (colour wipe, arrow slide, underline sweep, press); never the same magnetic button everywhere. CTAs rectangular, text not bold. Full-width layouts, no narrow centred column.
 - A live component counts only once it renders: check each one in `visual-verify` at 1440 and 390, with motion on and with reduced motion.
 
 ---
@@ -172,7 +174,7 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | Tell | Fix |
 |---|---|
 | Headline that any competitor could claim | The swap test. Rewrite until it becomes false for them. |
-| Three identical feature cards | Break the uniformity or replace with a sequence |
+| Three identical feature cards | Ruled rows, a table, or one main point with its evidence under it. Not a bento grid |
 | Every section the same shape | Vary the architecture: full-bleed, narrow, asymmetric, dense |
 | Stock illustration or abstract 3D blob in the hero | Real product, real screenshot, or nothing at all |
 | A fake dashboard built out of divs | An actual screenshot of the actual product |
@@ -183,7 +185,7 @@ Beyond the general tells in `ui-polish`, these are specific to marketing pages:
 | Section numbers as decoration | Cut them |
 | Fake ambient detail: live clocks, locale strips, unset version badges | Cut. Texture pretending to be information. |
 | Two CTAs meaning the same thing | One intent per screen |
-| Gradient text, purple-to-blue, cyan on dark | One considered palette, emphasis via weight and size |
+| Gradient text, any purple gradient, glow, cyan on dark | One considered palette, emphasis via weight and size |
 | Feature list where a benefit belongs | Say what it does for them, then how it works |
 | "Trusted by teams worldwide" with no names | Name three, or say nothing |
 | Copy that hedges: helps you to potentially improve | State the claim |

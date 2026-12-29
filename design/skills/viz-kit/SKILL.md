@@ -5,6 +5,8 @@ description: "Use when building a viz kit, ad kit, or data visual. Create varied
 
 # Viz Kit
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 ## Mechanism figure: the Anatomy skill (verified 2026-10-26)
 
 When a page must explain HOW something works and the idea has a physical mechanism (rate limiter, cache, pipeline, deploy flow, verification gate), an `anatomy` isometric figure can replace a whole paragraph: a real object built from shaded parts, SVG output, optional WebGL, one HTML file the reader can poke.
@@ -59,7 +61,7 @@ Every component reads only these tokens. Fill all of them, light and dark.
 | `--bg`, `--surface`, `--surface-alt` | Page, card, alternate band |
 | `--ink`, `--body`, `--muted`, `--line`, `--grid` | Headings, text, captions, borders, hero grid |
 | `--accent`, `--accent-soft` | Primary brand colour, its tint for fills and table heads |
-| `--panel`, `--on-panel`, `--on-panel-dim`, `--panel-texture` | Dark proof panel (hero stats, countdowns, builder results) and its texture (`background-image` value) |
+| `--panel`, `--on-panel`, `--on-panel-dim`, `--panel-texture` | Dark proof panel (hero stats, countdowns, builder results) and its texture (`background-image` value). Leave the texture at `none`, or point it at a motif drawn for the brand. No generated dots |
 | `--hl`, `--hl-bg` | Highlight for "us" in comparisons, callouts, placeholders, data-needs pills. Reserved: never a data series colour |
 | `--s0` to `--s5`, `--s-ink-lo`, `--s-ink-hi` | One-hue sequential ramp, light to dark (dark mode reverses lightness so high values stay prominent), and label ink on light or dark steps |
 | `--tip-bg`, `--tip-fg` | Tooltip |
@@ -71,7 +73,7 @@ Neutral defaults (light, with both dark blocks). Paste, then overwrite values fo
 :root{
   --bg:#FFFFFF; --surface:#FFFFFF; --surface-alt:#F6F7F9; --ink:#15181D; --body:#3B4350; --muted:#69717E; --line:#E2E5EA; --grid:rgba(21,24,29,.045);
   --accent:#2457D6; --accent-soft:#EAF1FF; --panel:#14213D; --on-panel:#FFFFFF; --on-panel-dim:rgba(255,255,255,.7);
-  --panel-texture:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);
+  --panel-texture:none;
   --hl:#B45309; --hl-bg:#FEF3E2;
   --s0:#EAF1FF; --s1:#C3D6FF; --s2:#8DB0FF; --s3:#4F82F7; --s4:#2457D6; --s5:#163A94; --s-ink-lo:#15181D; --s-ink-hi:#FFFFFF;
   --tip-bg:#15181D; --tip-fg:#FFFFFF;

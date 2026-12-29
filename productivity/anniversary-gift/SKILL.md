@@ -5,6 +5,8 @@ description: Build a personalized, single-file HTML gift page for a work anniver
 
 # Anniversary Gift Skill
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Build a deeply personal, single-file HTML gift page for a specific person's work anniversary, birthday, or milestone. The goal is something that feels like it was made *for them* — not a branded template with their name dropped in.
 
 The Sundar Raj 23-year anniversary page is the reference implementation. Read it if you need structural or code patterns: `/sessions/friendly-quirky-allen/mnt/Celsus/sundar-raj-23-years.html`
@@ -132,7 +134,7 @@ Build a single-file HTML page with this section order. Sections can be renamed, 
 
 - Name prominently displayed
 - Occasion line: "23 Years of [Name]" or "Happy 40th, [Name]"
-- Optional: animated particle effect, gradient background, or hand-drawn SVG element
+- Optional: a hand-drawn SVG scene or object from this person's own story, or a real photo of them, on a flat colour. No particles, stars, glows or gradient washes
 - Brief tagline that captures their essence in one phrase
 
 ### Timeline / Stats
@@ -342,7 +344,7 @@ Use these to verify the skill works end-to-end:
 > "Create a birthday gift page for Marcus Webb, turning 50. He's our Head of Sales at [[SPAN Global Services]], been with us 8 years. Story: he once drove 4 hours to close a deal in person when everyone else was doing Zoom, and landed it. Known for his laugh and his obsession with cricket. Sender: The [[SPAN Global Services|Phoenix]] Team."
 
 **Test 3 — Supabase guestbook:**
-> "Build an anniversary page for Ramona Salgado, 15 years at [[Champions Accelerator]]. She's the quiet force behind everything operational. Personality: calm, precise, never misses a detail. Interests: classical music, Carnatic specifically. I have a Supabase project set up: [URL] [KEY]. Sender: [[Sreedeep Surapaneni|Sreedeep]] and the team."
+> "Build an anniversary page for Ramona Salgado, 15 years at [[Champions Accelerator]]. She keeps everything operational running. Personality: calm, precise, never misses a detail. Interests: classical music, Carnatic specifically. I have a Supabase project set up: [URL] [KEY]. Sender: [[Sreedeep Surapaneni|Sreedeep]] and the team."
 
 ---
 

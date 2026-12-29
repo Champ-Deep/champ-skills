@@ -12,6 +12,8 @@ metadata:
 
 # Inbox: what is waiting on me
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references.
+
 Champ's mailbox takes hundreds of mails a week across ventures, partners, vendors and his team. He reads about a third of any output, so the result is one ranked page of what needs him, with everything he already handled taken out. This is read only: it sends, moves, flags and deletes nothing.
 
 ## When to use

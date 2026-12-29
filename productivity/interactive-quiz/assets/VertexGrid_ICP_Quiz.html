@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VertexGrid x LakeB2B — ICP Alignment</title>
+<title>VertexGrid x LakeB2B: ICP Alignment</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0f;
-    --card: rgba(18,18,26,0.85);
+    --card: #12121a;
     --card-hover: #1a1a26;
     --accent: #7c3aed;
-    --accent-glow: rgba(124,58,237,0.3);
+    --accent-ring: rgba(124,58,237,0.3);
     --accent-soft: rgba(124,58,237,0.12);
     --green: #22c55e;
-    --green-glow: rgba(34,197,94,0.25);
+    --green-ring: rgba(34,197,94,0.25);
     --amber: #f59e0b;
-    --amber-glow: rgba(245,158,11,0.2);
+    --amber-ring: rgba(245,158,11,0.2);
     --cyan: #06b6d4;
     --rose: #f43f5e;
     --text: #e4e4eb;
@@ -37,22 +37,6 @@
     overflow-x: hidden;
   }
 
-  /* Grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    opacity: 0.03;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-  }
-
-  /* Ambient glow */
-  .ambient { position:fixed; width:600px; height:600px; border-radius:50%; filter:blur(150px); opacity:0.08; pointer-events:none; z-index:0; }
-  .ambient-1 { background: var(--accent); top:-200px; right:-100px; }
-  .ambient-2 { background: var(--cyan); bottom:-200px; left:-100px; }
-  .ambient-3 { background: var(--rose); top:50%; left:50%; transform:translate(-50%,-50%); opacity:0.04; width:800px; height:800px; }
 
   .container {
     max-width: 760px;
@@ -70,15 +54,12 @@
     padding:6px 16px; border-radius:100px;
     background:var(--accent-soft); border:1px solid rgba(124,58,237,0.25);
     font-family:'Space Mono',monospace; font-size:11px;
-    letter-spacing:2px; text-transform:uppercase; color:var(--accent);
+    letter-spacing:2px; text-transform:uppercase; color:#c4b5fd;
     margin-bottom:24px;
   }
-  .header-badge .dot { width:6px; height:6px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
 
   .header h1 {
-    font-size:32px; font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:12px;
-    background:linear-gradient(135deg,#fff 0%,#a78bfa 100%);
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    font-size:32px; font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:12px; color:#fff;
   }
   .header p { color:var(--text-dim); font-size:15px; line-height:1.6; max-width:480px; margin:0 auto; }
   .header .time-est {
@@ -93,12 +74,11 @@
   .progress-label { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); }
   .progress-count { font-family:'Space Mono',monospace; font-size:13px; color:var(--accent); font-weight:700; }
   .progress-bar { width:100%; height:4px; background:var(--border); border-radius:4px; overflow:hidden; }
-  .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),#a78bfa); border-radius:4px; transition:width 0.5s cubic-bezier(0.16,1,0.3,1); box-shadow:0 0 12px var(--accent-glow); }
+  .progress-fill { height:100%; background:var(--accent); border-radius:4px; transition:width 0.5s cubic-bezier(0.16,1,0.3,1); }
 
   /* Question Cards */
   .question-card {
     background: var(--card);
-    backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 28px;
@@ -123,7 +103,7 @@
     width:3px; height:100%; background:var(--border); transition:background 0.3s ease;
   }
   .question-card.active { border-color:var(--border-accent); }
-  .question-card.active::before { background:var(--accent); box-shadow:0 0 10px var(--accent-glow); }
+  .question-card.active::before { background:var(--accent); }
   .question-card.completed { border-color:rgba(34,197,94,0.2); }
   .question-card.completed::before { background:var(--green); }
 
@@ -135,7 +115,7 @@
     background:var(--accent-soft); color:var(--accent);
     border:1px solid rgba(124,58,237,0.2); transition:all 0.3s ease;
   }
-  .question-card.completed .q-number { background:var(--green-glow); color:var(--green); border-color:rgba(34,197,94,0.3); }
+  .question-card.completed .q-number { background:var(--green-ring); color:var(--green); border-color:rgba(34,197,94,0.3); }
   .q-title { font-size:16px; font-weight:600; line-height:1.4; padding-top:4px; }
   .q-subtitle { font-size:13px; color:var(--text-dim); line-height:1.5; margin-bottom:16px; padding-left:46px; }
 
@@ -146,14 +126,14 @@
     margin-bottom:12px; margin-left:46px;
   }
   .q-tag.critical { background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.2); }
-  .q-tag.important { background:var(--amber-glow); color:var(--amber); border:1px solid rgba(245,158,11,0.25); }
+  .q-tag.important { background:var(--amber-ring); color:var(--amber); border:1px solid rgba(245,158,11,0.25); }
   .q-tag.nice { background:rgba(6,182,212,0.1); color:#22d3ee; border:1px solid rgba(6,182,212,0.2); }
 
   .q-body { padding-left:46px; }
   .helper-text { font-size:12px; color:var(--text-muted); margin-top:10px; font-style:italic; }
 
   /* ===========================================================
-     Q1: ICON CHIP CARDS — Industries
+     Q1: ICON CHIP CARDS: Industries
      =========================================================== */
   .icon-chip-grid {
     display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px; margin-bottom:12px;
@@ -165,16 +145,16 @@
     cursor:pointer; transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
     user-select:none; text-align:center; position:relative; overflow:hidden;
   }
-  .icon-chip .ic-emoji { font-size:28px; margin-bottom:6px; transition:transform 0.25s; }
+  .icon-chip .ic-icon { width:28px; height:28px; color:#c4b5fd; margin-bottom:6px; transition:transform 0.25s; }
   .icon-chip .ic-label { font-size:12px; font-weight:500; color:var(--text-dim); transition:color 0.2s; line-height:1.3; }
   .icon-chip:hover { border-color:var(--accent); background:var(--accent-soft); transform:translateY(-2px); }
   .icon-chip:hover .ic-label { color:var(--text); }
   .icon-chip.selected {
     border-color:var(--accent); background:rgba(124,58,237,0.18);
-    box-shadow:0 0 0 1px var(--accent), 0 4px 20px var(--accent-glow);
+    box-shadow:0 0 0 1px var(--accent);
     transform:translateY(-2px);
   }
-  .icon-chip.selected .ic-emoji { transform:scale(1.15); }
+  .icon-chip.selected .ic-icon { transform:scale(1.15); }
   .icon-chip.selected .ic-label { color:#c4b5fd; font-weight:600; }
   .icon-chip.selected::after {
     content:'✓'; position:absolute; top:6px; right:8px;
@@ -197,7 +177,7 @@
   .text-input-mini::placeholder { color:var(--text-muted); }
 
   /* ===========================================================
-     Q2: PRIORITY RANKING TILES — CXO Titles
+     Q2: PRIORITY RANKING TILES: CXO Titles
      =========================================================== */
   .priority-grid {
     display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-bottom:12px;
@@ -224,7 +204,7 @@
   /* Level 1: Must Have */
   .priority-tile[data-level="1"] {
     border-color:var(--rose); background:rgba(244,63,94,0.1);
-    box-shadow:0 0 0 1px var(--rose), 0 4px 16px rgba(244,63,94,0.15);
+    box-shadow:0 0 0 1px var(--rose);
   }
   .priority-tile[data-level="1"] .pt-title { color:#fda4af; }
   .priority-tile[data-level="1"] .pt-level { color:var(--rose); }
@@ -232,7 +212,7 @@
   /* Level 2: Nice to Have */
   .priority-tile[data-level="2"] {
     border-color:var(--amber); background:rgba(245,158,11,0.08);
-    box-shadow:0 0 0 1px var(--amber), 0 4px 16px rgba(245,158,11,0.12);
+    box-shadow:0 0 0 1px var(--amber);
   }
   .priority-tile[data-level="2"] .pt-title { color:#fcd34d; }
   .priority-tile[data-level="2"] .pt-level { color:var(--amber); }
@@ -249,7 +229,7 @@
   }
 
   /* ===========================================================
-     Q3: TAG BUILDER — Exclusions
+     Q3: TAG BUILDER: Exclusions
      =========================================================== */
   .tag-builder { margin-bottom:8px; }
   .tag-input-wrap {
@@ -292,7 +272,7 @@
   .tag-pill .tag-x:hover { background:rgba(239,68,68,0.4); }
 
   /* ===========================================================
-     Q4: SPLIT DROP ZONES — Dream Accounts
+     Q4: SPLIT DROP ZONES: Dream Accounts
      =========================================================== */
   .split-zones {
     display:grid; grid-template-columns:1fr 1fr; gap:14px;
@@ -307,7 +287,7 @@
   .dz-header {
     display:flex; align-items:center; gap:8px; margin-bottom:12px;
   }
-  .dz-header .dz-icon { font-size:20px; }
+  .dz-header .dz-icon { width:20px; height:20px; color:var(--text-dim); }
   .dz-header .dz-title { font-size:13px; font-weight:600; color:var(--text-dim); }
   .dz-header .dz-count {
     margin-left:auto; font-family:'Space Mono',monospace;
@@ -331,7 +311,7 @@
   .zone-sponsors .tag-pill { background:rgba(251,191,36,0.1); border-color:rgba(251,191,36,0.25); color:#fde68a; }
 
   /* ===========================================================
-     Q5: CONCEPT CARDS — Event Theme
+     Q5: CONCEPT CARDS: Event Theme
      =========================================================== */
   .concept-grid {
     display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-bottom:12px;
@@ -342,13 +322,14 @@
     transition:all 0.25s cubic-bezier(0.16,1,0.3,1);
     user-select:none; overflow:hidden;
   }
-  .concept-card .cc-icon { font-size:24px; margin-bottom:8px; }
+  .concept-card .cc-icon { width:24px; height:24px; margin-bottom:8px; color:#c4b5fd; }
+  .line-icon { display:block; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
   .concept-card .cc-title { font-size:13px; font-weight:600; margin-bottom:4px; }
   .concept-card .cc-desc { font-size:11px; color:var(--text-muted); line-height:1.4; }
   .concept-card:hover { border-color:var(--accent); transform:translateY(-2px); background:var(--accent-soft); }
   .concept-card.selected {
     border-color:var(--accent); background:rgba(124,58,237,0.15);
-    box-shadow:0 0 0 1px var(--accent), 0 4px 20px var(--accent-glow);
+    box-shadow:0 0 0 1px var(--accent);
   }
   .concept-card.selected::after {
     content:'✓'; position:absolute; top:8px; right:10px;
@@ -373,7 +354,7 @@
   }
 
   /* ===========================================================
-     Q6: SCOPE RADAR — Geography
+     Q6: SCOPE RADAR: Geography
      =========================================================== */
   .scope-radar {
     display:flex; flex-direction:column; gap:8px;
@@ -415,7 +396,7 @@
 
   .scope-option[data-scope="1"].selected {
     border-color:var(--accent); background:rgba(124,58,237,0.08);
-    box-shadow:0 0 0 1px var(--accent), 0 4px 16px var(--accent-glow);
+    box-shadow:0 0 0 1px var(--accent);
   }
   .scope-option[data-scope="1"].selected .scope-title { color:#c4b5fd; }
   .scope-option[data-scope="1"].selected .scope-reach { border-color:var(--accent); color:var(--accent); }
@@ -423,7 +404,7 @@
 
   .scope-option[data-scope="2"].selected {
     border-color:var(--cyan); background:rgba(6,182,212,0.06);
-    box-shadow:0 0 0 1px var(--cyan), 0 4px 16px rgba(6,182,212,0.15);
+    box-shadow:0 0 0 1px var(--cyan);
   }
   .scope-option[data-scope="2"].selected .scope-title { color:#67e8f9; }
   .scope-option[data-scope="2"].selected .scope-reach { border-color:var(--cyan); color:var(--cyan); }
@@ -432,7 +413,7 @@
 
   .scope-option[data-scope="3"].selected {
     border-color:var(--amber); background:rgba(245,158,11,0.06);
-    box-shadow:0 0 0 1px var(--amber), 0 4px 16px rgba(245,158,11,0.12);
+    box-shadow:0 0 0 1px var(--amber);
   }
   .scope-option[data-scope="3"].selected .scope-title { color:#fcd34d; }
   .scope-option[data-scope="3"].selected .scope-reach { border-color:var(--amber); color:var(--amber); }
@@ -442,7 +423,7 @@
 
   .scope-option[data-scope="4"].selected {
     border-color:var(--green); background:rgba(34,197,94,0.06);
-    box-shadow:0 0 0 1px var(--green), 0 4px 16px rgba(34,197,94,0.12);
+    box-shadow:0 0 0 1px var(--green);
   }
   .scope-option[data-scope="4"].selected .scope-title { color:#86efac; }
   .scope-option[data-scope="4"].selected .scope-reach { border-color:var(--green); color:var(--green); }
@@ -478,13 +459,13 @@
 
   .btn {
     padding:12px 28px; border-radius:12px; font-family:'Outfit',sans-serif;
-    font-size:14px; font-weight:600; border:none; cursor:pointer;
+    font-size:14px; font-weight:500; border:none; cursor:pointer;
     transition:all 0.25s ease; display:inline-flex; align-items:center; gap:8px;
   }
   .btn-primary {
-    background:var(--accent); color:white; box-shadow:0 4px 20px var(--accent-glow);
+    background:var(--accent); color:white;
   }
-  .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 28px var(--accent-glow); }
+  .btn-primary:hover { transform:translateY(-1px); box-shadow:0 0 0 3px var(--accent-ring); }
   .btn-primary:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
   .btn-ghost { background:transparent; color:var(--text-dim); border:1px solid var(--border); }
   .btn-ghost:hover { border-color:var(--border-accent); color:var(--text); }
@@ -502,7 +483,6 @@
   .toast.show { transform:translateX(-50%) translateY(0); }
 
   @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
 
   ::-webkit-scrollbar { width:6px; }
   ::-webkit-scrollbar-track { background:transparent; }
@@ -521,13 +501,27 @@
 </style>
 </head>
 <body>
-<div class="ambient ambient-1"></div>
-<div class="ambient ambient-2"></div>
-<div class="ambient ambient-3"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2 19h20l-3-4H5z"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6zM5 9v9M10 9v9M14 9v9M19 9v9M3 21h18M3 18h18"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V9l6 4V9l6 4V4h5v17zM7 17h2M12 17h2M17 17h1"/></symbol>
+  <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M4 21V5h16v16zM12 8v6M9 11h6M10 21v-4h4v4"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 4h3l3 11h10l3-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></symbol>
+  <symbol id="i-antenna" viewBox="0 0 24 24"><path d="M12 11v10M8 21h8M8.5 12.5a5 5 0 1 1 7 0M5.7 15.3a9 9 0 1 1 12.6 0"/><circle cx="12" cy="9" r="1"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 11-5zM6 11.5V17c3 2.5 9 2.5 12 0v-5.5M23 9v6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 5a3.5 3.5 0 0 1 0 6.5M18.5 14.5c2.3.8 3.5 2.700 3.5 5.5"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V4h8v4M3 13h18"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9 7V3M15 7V3M9 21v-4M15 21v-4M7 9H3M7 15H3M21 9h-4M21 15h-4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 10.5 4.3 4.3 0 0 1 17.5 19z"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 21h18M6 21v-7M12 21V5M18 21v-11"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 5h18v12H11l-5 4v-4H3zM8 9h8M8 13h5"/></symbol>
+</svg>
 
 <div class="container">
   <div class="header">
-    <div class="header-badge"><span class="dot"></span> ICP Alignment</div>
+    <div class="header-badge">ICP Alignment</div>
     <h1>Quick Inputs for Data Segmentation</h1>
     <p>We need a few quick answers to kick off the target list. Your answers go straight to our data team.</p>
     <div class="time-est">
@@ -549,43 +543,43 @@
     <!-- ==================== Q1: ICON CHIP CARDS ==================== -->
     <div class="question-card" data-q="1">
       <div class="q-header">
-        <div class="q-number">01</div>
+        <div class="q-number">1</div>
         <div class="q-title">Which industry verticals should we prioritize for attendees?</div>
       </div>
       <div class="q-subtitle">Tap all that apply. We will focus outreach on your top picks first.</div>
-      <span class="q-tag critical">Critical — Blocks Segmentation</span>
+      <span class="q-tag critical">Critical: Blocks Segmentation</span>
       <div class="q-body">
         <div class="icon-chip-grid" id="industryGrid">
           <div class="icon-chip" data-value="IT/ITES">
-            <span class="ic-emoji">💻</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-laptop"/></svg>
             <span class="ic-label">IT / ITES</span>
           </div>
           <div class="icon-chip" data-value="BFSI">
-            <span class="ic-emoji">🏦</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-bank"/></svg>
             <span class="ic-label">BFSI</span>
           </div>
           <div class="icon-chip" data-value="Manufacturing">
-            <span class="ic-emoji">🏭</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-factory"/></svg>
             <span class="ic-label">Manufacturing</span>
           </div>
           <div class="icon-chip" data-value="Healthcare IT">
-            <span class="ic-emoji">🏥</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-hospital"/></svg>
             <span class="ic-label">Healthcare IT</span>
           </div>
           <div class="icon-chip" data-value="Retail/E-commerce">
-            <span class="ic-emoji">🛒</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-cart"/></svg>
             <span class="ic-label">Retail / E-com</span>
           </div>
           <div class="icon-chip" data-value="Telecom">
-            <span class="ic-emoji">📡</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-antenna"/></svg>
             <span class="ic-label">Telecom</span>
           </div>
           <div class="icon-chip" data-value="Logistics/Supply Chain">
-            <span class="ic-emoji">🚛</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-truck"/></svg>
             <span class="ic-label">Logistics</span>
           </div>
           <div class="icon-chip" data-value="EdTech">
-            <span class="ic-emoji">🎓</span>
+            <svg class="line-icon ic-icon" aria-hidden="true"><use href="#i-cap"/></svg>
             <span class="ic-label">EdTech</span>
           </div>
         </div>
@@ -597,11 +591,11 @@
     <!-- ==================== Q2: PRIORITY RANKING TILES ==================== -->
     <div class="question-card" data-q="2">
       <div class="q-header">
-        <div class="q-number">02</div>
+        <div class="q-number">2</div>
         <div class="q-title">Which CXO titles matter most for the room?</div>
       </div>
       <div class="q-subtitle">Tap once for <strong style="color:var(--rose)">Must Have</strong>, tap again for <strong style="color:var(--amber)">Nice to Have</strong>, tap a third time to deselect.</div>
-      <span class="q-tag critical">Critical — Blocks Segmentation</span>
+      <span class="q-tag critical">Critical: Blocks Segmentation</span>
       <div class="q-body">
         <div class="priority-grid" id="titleGrid">
           <div class="priority-tile" data-value="CIO" data-level="0">
@@ -645,11 +639,11 @@
     <!-- ==================== Q3: TAG BUILDER ==================== -->
     <div class="question-card" data-q="3">
       <div class="q-header">
-        <div class="q-number">03</div>
+        <div class="q-number">3</div>
         <div class="q-title">Any companies or people we should NOT contact?</div>
       </div>
       <div class="q-subtitle">Type a name and hit Enter or click Add. Build your exclusion wall below.</div>
-      <span class="q-tag critical">Critical — Avoid Embarrassment</span>
+      <span class="q-tag critical">Critical: Avoid Embarrassment</span>
       <div class="q-body">
         <div class="tag-builder" id="exclusionBuilder">
           <div class="tag-input-wrap">
@@ -665,16 +659,16 @@
     <!-- ==================== Q4: SPLIT DROP ZONES ==================== -->
     <div class="question-card" data-q="4">
       <div class="q-header">
-        <div class="q-number">04</div>
+        <div class="q-number">4</div>
         <div class="q-title">Any dream accounts you want in the room?</div>
       </div>
       <div class="q-subtitle">Even 10-15 named companies helps us build Tier 1. Type and Enter to add.</div>
-      <span class="q-tag important">Important — Helps Prioritization</span>
+      <span class="q-tag important">Important: Helps Prioritization</span>
       <div class="q-body">
         <div class="split-zones">
           <div class="drop-zone zone-attendees" id="zoneAttendees">
             <div class="dz-header">
-              <span class="dz-icon">🎯</span>
+              <svg class="line-icon dz-icon" aria-hidden="true"><use href="#i-people"/></svg>
               <span class="dz-title">Attendee Targets</span>
               <span class="dz-count" id="attendeeCount">0</span>
             </div>
@@ -686,7 +680,7 @@
           </div>
           <div class="drop-zone zone-sponsors" id="zoneSponsors">
             <div class="dz-header">
-              <span class="dz-icon">💎</span>
+              <svg class="line-icon dz-icon" aria-hidden="true"><use href="#i-case"/></svg>
               <span class="dz-title">Sponsor Targets</span>
               <span class="dz-count" id="sponsorCount">0</span>
             </div>
@@ -703,35 +697,35 @@
     <!-- ==================== Q5: CONCEPT CARDS ==================== -->
     <div class="question-card" data-q="5">
       <div class="q-header">
-        <div class="q-number">05</div>
+        <div class="q-number">5</div>
         <div class="q-title">What is the event theme or roundtable topic?</div>
       </div>
       <div class="q-subtitle">Pick a direction or type your own. This shapes which CXO profiles we target.</div>
-      <span class="q-tag important">Important — Shapes Targeting</span>
+      <span class="q-tag important">Important: Shapes Targeting</span>
       <div class="q-body">
         <div class="concept-grid" id="conceptGrid">
           <div class="concept-card" data-value="AI & Enterprise Transformation">
-            <div class="cc-icon">🤖</div>
+            <svg class="line-icon cc-icon" aria-hidden="true"><use href="#i-chip"/></svg>
             <div class="cc-title">AI & Enterprise Transformation</div>
             <div class="cc-desc">Generative AI, ML ops, agentic workflows</div>
           </div>
           <div class="concept-card" data-value="Cybersecurity for the C-Suite">
-            <div class="cc-icon">🛡️</div>
+            <svg class="line-icon cc-icon" aria-hidden="true"><use href="#i-shield"/></svg>
             <div class="cc-title">Cybersecurity for the C-Suite</div>
             <div class="cc-desc">Zero trust, SOC, compliance, ransomware</div>
           </div>
           <div class="concept-card" data-value="Cloud & Infrastructure Modernization">
-            <div class="cc-icon">☁️</div>
+            <svg class="line-icon cc-icon" aria-hidden="true"><use href="#i-cloud"/></svg>
             <div class="cc-title">Cloud & Infra Modernization</div>
             <div class="cc-desc">Multi-cloud, Kubernetes, cost optimization</div>
           </div>
           <div class="concept-card" data-value="Data-Driven Decision Making">
-            <div class="cc-icon">📊</div>
+            <svg class="line-icon cc-icon" aria-hidden="true"><use href="#i-bars"/></svg>
             <div class="cc-title">Data-Driven Decisions</div>
             <div class="cc-desc">Data mesh, real-time analytics, CDPs</div>
           </div>
           <div class="concept-card" data-value="Digital CX & Customer Intelligence">
-            <div class="cc-icon">🎯</div>
+            <svg class="line-icon cc-icon" aria-hidden="true"><use href="#i-chat"/></svg>
             <div class="cc-title">Digital CX & Intelligence</div>
             <div class="cc-desc">Omnichannel, personalization, customer 360</div>
           </div>
@@ -746,10 +740,10 @@
     <!-- ==================== Q6: SCOPE RADAR ==================== -->
     <div class="question-card" data-q="6">
       <div class="q-header">
-        <div class="q-number">06</div>
+        <div class="q-number">6</div>
         <div class="q-title">Geography scope for attendees?</div>
       </div>
-      <div class="q-subtitle">This significantly changes universe size and outreach approach. Pick one.</div>
+      <div class="q-subtitle">This significantly changes universe size and outreach approach. Pick one option.</div>
       <span class="q-tag nice">Quick Confirm</span>
       <div class="q-body">
         <div class="scope-radar" id="scopeRadar">
@@ -761,7 +755,7 @@
             </div>
             <div class="scope-text">
               <div class="scope-title">Bangalore Only</div>
-              <div class="scope-desc">Tight focus — local CXOs, easy logistics</div>
+              <div class="scope-desc">Tight focus: local CXOs, easy logistics</div>
             </div>
             <span class="scope-reach">~500 contacts</span>
           </div>
@@ -797,7 +791,7 @@
             </div>
             <div class="scope-text">
               <div class="scope-title">Pan-India</div>
-              <div class="scope-desc">Full national reach — we fly in key folks</div>
+              <div class="scope-desc">Full national reach, we fly in key folks</div>
             </div>
             <span class="scope-reach">~15K contacts</span>
           </div>
@@ -818,8 +812,8 @@
   <!-- Summary Section -->
   <div class="summary-section" id="summarySection">
     <div style="text-align:center;margin-bottom:32px;">
-      <div class="header-badge" style="margin-bottom:16px;"><span class="dot"></span> Ready to Go</div>
-      <h2 style="font-size:24px;font-weight:700;background:linear-gradient(135deg,#fff,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">ICP Alignment Complete</h2>
+      <div class="header-badge" style="margin-bottom:16px;">Ready to Go</div>
+      <h2 style="font-size:24px;font-weight:700;color:#fff;">ICP Alignment Complete</h2>
     </div>
     <div class="summary-card" id="summaryContent"></div>
     <div style="margin-top:20px;">
@@ -889,7 +883,7 @@ document.getElementById('industryOther').addEventListener('input', function() {
 // ============================================
 // Q2: PRIORITY RANKING TILES
 // ============================================
-const LEVELS = ['', '🔥 MUST HAVE', '⚡ NICE TO HAVE'];
+const LEVELS = ['', 'Must have', 'Nice to have'];
 document.querySelectorAll('#titleGrid .priority-tile').forEach(tile => {
   tile.addEventListener('click', () => {
     let level = parseInt(tile.dataset.level) || 0;
@@ -915,7 +909,7 @@ document.getElementById('titleOther').addEventListener('input', function() {
 });
 
 // ============================================
-// Q3: TAG BUILDER — Exclusions
+// Q3: TAG BUILDER: Exclusions
 // ============================================
 function addExclusionTag() {
   const input = document.getElementById('exclusionInput');
@@ -949,7 +943,7 @@ document.getElementById('exclusionInput').addEventListener('focus', function() {
 document.getElementById('exclusionAddBtn').addEventListener('click', addExclusionTag);
 
 // ============================================
-// Q4: SPLIT ZONES — Dream Accounts
+// Q4: SPLIT ZONES: Dream Accounts
 // ============================================
 function addDreamTag(type) {
   const inputId = type === 'attendee' ? 'attendeeInput' : 'sponsorInput';
@@ -998,7 +992,7 @@ document.getElementById('attendeeInput').addEventListener('focus', function() { 
 document.getElementById('sponsorInput').addEventListener('focus', function() { visited[4] = true; });
 
 // ============================================
-// Q5: CONCEPT CARDS — Theme
+// Q5: CONCEPT CARDS: Theme
 // ============================================
 document.querySelectorAll('#conceptGrid .concept-card').forEach(card => {
   card.addEventListener('click', () => {
@@ -1176,7 +1170,7 @@ function fallbackCopy(text) {
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    showToast('Text selected — press Ctrl+C to copy');
+    showToast('Text selected, press Ctrl+C to copy');
   }
   document.body.removeChild(ta);
 }

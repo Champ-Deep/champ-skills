@@ -7,6 +7,8 @@ description: "Brand guidelines for Champions Group, the parent holding company a
 
 Brand guidelines for Champions Group, enabling creation of premium on-brand content and materials with the signature **orange + white** identity.
 
+Absolute no-nos: Champ's 21 signs of AI slop, in `design/skills/design-director/references/ai-slop-signs.md`. That list beats anything below, including named styles and references. The peach tints below stay on Champions Group pages only.
+
 > **UPDATED 2026-04-10:** Primary palette migrated from charcoal + gold to orange + white to match the current Champions Group logo. All new materials must use orange + white. Re-skin older materials on touch.
 >
 > **UPDATED 2026-10-07:** Real logo files added (transparent and reversed). The old "crown/shield icon" description was wrong and is removed. Never draw or invent a logo mark; use the files. Logos sit directly on the page ground with no white box. LakeB2B figures updated to 800M+ contacts.
@@ -124,7 +126,7 @@ Files live in the Celsus vault at `Other/Skills/champions-group-brand/assets/`. 
 ## Document Design Patterns
 
 ### Cover Pages
-- White background with full-width orange hero band, OR full orange with white text
+- White background with full-width flat orange hero band, OR full orange with white text
 - Title in Orange #F26722 on white, or White on orange, 28-36pt Bold
 - Orange divider line (2pt, #F26722) separating title from metadata
 - Generous whitespace
@@ -132,7 +134,7 @@ Files live in the Celsus vault at `Other/Skills/champions-group-brand/assets/`. 
 ### Section Headings
 - H1: 16pt Bold, Ink #1A1A1A, with orange underline accent (2pt, #F26722)
 - H2: 13pt Bold, Ink Soft #2E2E2E
-- Section numbers in Orange #F26722
+- Headings say what the section is about and carry no numbers (no 01, 02, 03). Only real steps in order are numbered, in #A8400C at small sizes
 
 ### Tables
 - Header row: Champions Orange #F26722 background, White text, Bold
@@ -283,7 +285,7 @@ function headerCell(text, width) {
 - Soft Peach #FFF4EC background: use Ink #1A1A1A text. Orange OK for accent only.
 - Never: light gray text on white, orange text on peach, orange text on warm tint.
 - **White on Champions Orange measures 3.1:1.** It clears WCAG AA only for large text (24px+, or 18.66px+ bold) and for UI-component boundaries at 3:1, and fails for body-size text, so the visual-verify audit will FAIL it. "Never Ink on orange" still stands for the brand look, so the fix is structural, not a new text colour: keep white-on-orange to large headlines and button-sized labels, and put small text on white, peach, or a dark button surface (ink ground, orange or white text) instead. For a table header row that must hold body-size labels, use the Ink ground with white text (about 16:1) rather than an orange fill.
-- **Orange as small TEXT on light grounds fails too, and neither orange token clears it.** Champions Orange #F26722 on white measures about 2.4:1 and on peach about 2.2:1; Deep Orange #D94F0A measures about 3.9:1 on off white and 4.1:1 on peach, so eyebrow labels, section numbers, small-caps badges and kicker text in either token get FAILed at 12 to 15px. Fix both ways: raise the size to the large-text threshold (24px+, or 18.66px+ bold) where Deep Orange's 3.3:1 on white clears it, or darken the label token to `#A8400C` (about 5.2:1 on white, 4.5:1 on peach) when the text must stay small. Same structural move as above: change the token for that role, never hand-override a single element's colour inline, so the palette and the rendered pixels stay the same thing.
+- **Orange as small TEXT on light grounds fails too, and neither orange token clears it.** Champions Orange #F26722 on white measures about 2.4:1 and on peach about 2.2:1; Deep Orange #D94F0A measures about 3.9:1 on off white and 4.1:1 on peach, so eyebrow labels, step numbers, small-caps badges and kicker text in either token get FAILed at 12 to 15px. Fix both ways: raise the size to the large-text threshold (24px+, or 18.66px+ bold) where Deep Orange's 3.3:1 on white clears it, or darken the label token to `#A8400C` (about 5.2:1 on white, 4.5:1 on peach) when the text must stay small. Same structural move as above: change the token for that role, never hand-override a single element's colour inline, so the palette and the rendered pixels stay the same thing.
 - **The audit's `default-font` WARN on Inter is a justified ignore here.** The brand mandates Inter (web) and Calibri (documents) as primary, so that WARN gets one line in the report saying the brand pins the font, not a font swap and not a silent skip.
 
 ### Web basics (check on every page)
