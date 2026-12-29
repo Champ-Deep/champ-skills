@@ -34,7 +34,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `research-to-visual` | Entry point for any visual page built from text; routes to one-pager, report or showcase. Turns text research (notes, reports, transcripts, briefs, memos, data dumps) int |
 | `responsive-viewport-qa` | Use when a built page must be checked at phone, tablet and laptop sizes. |
 | `scroll-craft` | Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move |
-| `scroll-journey-kit` | Builds landing pages that feel alive: glow-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction  |
+| `scroll-journey-kit` | Builds landing pages that feel alive: solid-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction |
 | `ship-page` | Packages a refreshed microsite page for engineers and checks the Cloudflare side before and after launch. Use after refresh-site passes its gates, or when someone says "h |
 | `showcase-page` | Builds premium scroll pages that prove a result (case studies, campaign wins, event recaps, data snapshots, partner check-ins) with animated data visuals, MicroKit micro- |
 | `signature-hero` | Designs and builds the signature moment of a microsite refresh, an opening scene that scrolls into an interactive object tied to what the site sells (the LakeB2B Living D |

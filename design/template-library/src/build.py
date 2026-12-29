@@ -3,7 +3,7 @@
 Each page file starts with a JSON header line: <!--{"title":..,"brand":"cg|lake","desc":..,"nav":"dark|light"}-->
 Placeholders: {{LOGO}} (nav logo pair), {{LOGO_FOOT}}, {{SAMPLE}}.
 Fails on any em or en dash in the output."""
-import base64, json, pathlib, re, sys
+import base64, json, pathlib, re, subprocess, sys
 
 SRC = pathlib.Path(__file__).parent
 OUT = SRC.parent / "examples"
@@ -92,3 +92,10 @@ if __name__ == "__main__":
     names = sys.argv[1:] or sorted(p.name for p in (SRC / "pages").glob("*.html"))
     for n in names:
         print(*build(SRC / "pages" / n))
+    # Champ's 21 signs of AI slop, and his other corrections, on what was just built
+    gate = SRC.parents[2] / ".proof" / "proof.py"
+    if gate.exists():
+        res = subprocess.run([sys.executable, str(gate), "check", *[str(OUT / n) for n in names], "--config", str(gate.parent / "config.json")], capture_output=True, text=True)
+        if res.returncode:
+            sys.exit(res.stdout + res.stderr)
+        print("proof.py: 0 findings")

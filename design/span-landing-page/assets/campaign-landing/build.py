@@ -401,16 +401,16 @@ def render(site, source, template_path=None):
     for n, item in enumerate(site['faq']['items'], 1):
         vis = visual(item, interactive=True)
         tabs += ('          <button type="button" role="tab" id="tab%d" aria-controls="pane%d" aria-selected="false">'
-                 '<i>%02d</i><span>%s</span></button>\n') % (n, n, n, E(item['q']))
+                 '<span>%s</span></button>\n') % (n, n, E(item['q']))
         panes += ('          <div class="pane2" id="pane%d" role="tabpanel" aria-labelledby="tab%d" hidden>\n'
                   '            <div class="vis">%s</div>\n            <div class="ans"><h3>%s</h3>\n'
                   '            <p class="faq__lead">%s</p>\n            <p>%s</p></div>\n          </div>\n') % (
             n, n, vis, E(item['q']), E(item['lead']), E(item['detail']))
         accordion += ('          <div class="acc__item">\n            <h3 class="acc__h"><button type="button" class="acc__btn" id="accb%d" aria-expanded="false" aria-controls="accp%d">'
-                      '<i>%02d</i><span>%s</span>%s</button></h3>\n'
+                      '<span>%s</span>%s</button></h3>\n'
                       '            <div class="acc__panel" id="accp%d" role="region" aria-labelledby="accb%d"><div class="acc__clip"><div class="acc__body">'
                       '<div class="ans"><p class="faq__lead">%s</p><p>%s</p></div><div class="vis">%s</div></div></div></div>\n          </div>\n') % (
-            n, n, n, E(item['q']), CHEVRON, n, n, E(item['lead']), E(item['detail']), vis)
+            n, n, E(item['q']), CHEVRON, n, n, E(item['lead']), E(item['detail']), vis)
     fcols = ''
     for col in site['footer']['columns']:
         lis = ''.join('<li>%s</li>' % (

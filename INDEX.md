@@ -38,7 +38,7 @@ Searchable index of every skill in this repo. Each skill is a self-contained fol
 | `research-to-visual` | Design & Creative | Entry point for any visual page built from text; routes to one-pager, report or showcase. Turns text research (notes, reports, transcripts, briefs, memos, data dumps) int |
 | `responsive-viewport-qa` | Design & Creative | Use when a built page must be checked at phone, tablet and laptop sizes. |
 | `scroll-craft` | Design & Creative | Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move |
-| `scroll-journey-kit` | Design & Creative | Builds landing pages that feel alive: glow-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction  |
+| `scroll-journey-kit` | Design & Creative | Builds landing pages that feel alive: solid-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction |
 | `ship-page` | Design & Creative | Packages a refreshed microsite page for engineers and checks the Cloudflare side before and after launch. Use after refresh-site passes its gates, or when someone says "h |
 | `showcase-page` | Design & Creative | Builds premium scroll pages that prove a result (case studies, campaign wins, event recaps, data snapshots, partner check-ins) with animated data visuals, MicroKit micro- |
 | `signature-hero` | Design & Creative | Designs and builds the signature moment of a microsite refresh, an opening scene that scrolls into an interactive object tied to what the site sells (the LakeB2B Living D |
@@ -59,7 +59,7 @@ Searchable index of every skill in this repo. Each skill is a self-contained fol
 | `metricfox-brand-guidelines` | Brand Guidelines | MetricFox brand guidelines and branded Word builder. Use for any MetricFox-branded proposal, document, deck, email, social post or web page, or anything sent from MetricF |
 | `span-brand-guidelines` | Brand Guidelines | Brand guidelines and design system for SPAN Global Services, a B2B data and demand generation company. Use when creating any SPAN-branded content including SPAN web pages |
 | `champions-ranch-docs` | Branded Documents | Create polished, on-brand Champions Ranch documents as print-ready PDFs in the Ranch green-and-gold editorial style, with the Champions Ranch visual identity and voice ba |
-| `lakeb2b-docs` | Branded Documents | Create polished, on-brand LakeB2B documents as print-ready PDFs in the LakeB2B purple-and-gradient enterprise style, with the LakeB2B visual identity and "B2B growth stac |
+| `lakeb2b-docs` | Branded Documents | Create polished, on-brand LakeB2B documents as print-ready PDFs in the LakeB2B flat purple enterprise style, with the LakeB2B visual identity and "B2B growth stack" voice |
 | `ab-testing` | Marketing & Content | When the user wants to plan, run, or read A/B tests, or asks a judgement call on one: is the result real, can we stop, which version won, is this worth testing at all: sa |
 | `ad-creative` | Marketing & Content | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, an |
 | `ads` | Marketing & Content | When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CP |
@@ -325,7 +325,7 @@ UI/UX, frontend design and design pro, decks, visuals, infographics, art.
 | `research-to-visual` | Entry point for any visual page built from text; routes to one-pager, report or showcase. Turns text research (notes, reports, transcripts, briefs, memos, data dumps) int |
 | `responsive-viewport-qa` | Use when a built page must be checked at phone, tablet and laptop sizes. |
 | `scroll-craft` | Build premium scroll-driven landing pages for service, product, food, and drink brands. Plan the visitor journey, page grammar, emotional peak, and bespoke signature move |
-| `scroll-journey-kit` | Builds landing pages that feel alive: glow-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction  |
+| `scroll-journey-kit` | Builds landing pages that feel alive: solid-horizon opening scrolling into an interactive hero, scroll scenes, interactive sections and a broad MicroKit micro-interaction |
 | `ship-page` | Packages a refreshed microsite page for engineers and checks the Cloudflare side before and after launch. Use after refresh-site passes its gates, or when someone says "h |
 | `showcase-page` | Builds premium scroll pages that prove a result (case studies, campaign wins, event recaps, data snapshots, partner check-ins) with animated data visuals, MicroKit micro- |
 | `signature-hero` | Designs and builds the signature moment of a microsite refresh, an opening scene that scrolls into an interactive object tied to what the site sells (the LakeB2B Living D |
@@ -360,7 +360,7 @@ Print-ready branded PDF documents per company (LakeB2B, Champions Ranch).
 | Skill | What it does |
 |---|---|
 | `champions-ranch-docs` | Create polished, on-brand Champions Ranch documents as print-ready PDFs in the Ranch green-and-gold editorial style, with the Champions Ranch visual identity and voice ba |
-| `lakeb2b-docs` | Create polished, on-brand LakeB2B documents as print-ready PDFs in the LakeB2B purple-and-gradient enterprise style, with the LakeB2B visual identity and "B2B growth stac |
+| `lakeb2b-docs` | Create polished, on-brand LakeB2B documents as print-ready PDFs in the LakeB2B flat purple enterprise style, with the LakeB2B visual identity and "B2B growth stack" voice |
 
 ## Marketing & Content (`marketing/`)
 

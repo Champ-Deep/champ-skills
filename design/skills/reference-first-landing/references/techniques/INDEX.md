@@ -22,7 +22,7 @@ Pick **one signature technique per page**: the single idea the page will be reme
 | Progressive bottom blur | video-and-media.md | Do not use (sign 12). Put the title on a solid band at the foot | medium |
 | Cursor-scrubbed video (delta · split dual) | video-and-media.md | A turntable or head-turn clip should feel like a live 3D object (desktop) | medium |
 | Scroll-scrubbed video with canvas frame cache | video-and-media.md | Scrolling should drive a transformation clip behind sparse copy | heavy |
-| Boomerang (ping-pong) video loop | video-and-media.md | A non-looping clip (push-in, opening flower) must loop seamlessly; pre-render it (runtime capture is heavy) | light |
+| Boomerang (ping-pong) video loop | video-and-media.md | A non-looping clip (push-in, opening flower) must loop with no visible jump; pre-render it (runtime capture is heavy) | light |
 | Crossfading multi-video scene switcher | video-and-media.md | Visitors pick an atmosphere or location from 3 to 5 moods | heavy |
 | Solid floating surface (was liquid glass) | surfaces-and-buttons.md | UI floats over moving footage: nav, chips, cards, secondary CTAs | light |
 | Solid UI kit (chips, badge, list panel, contact card) | surfaces-and-buttons.md | Text must sit over video and stay legible | light |

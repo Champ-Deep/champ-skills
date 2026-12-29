@@ -10,6 +10,13 @@ Judgement calls (portability, voice, invented facts) need the no-ai-slop skill o
 """
 import re, sys, json
 
+# Champ's 21 signs of AI slop, the ones that live in copy (the numbers are his)
+QUIET = re.compile(r"\bquiet(?:ly|er|est|ness)?\b(?!\s+hours\b)", re.I)                    # 5
+TAGLINE = re.compile(r"\b(?:no|zero|without the|minus the|none of the)\s+(?:more\s+)?(?:clutter|noise|fluff|fuss|bloat|nonsense|filler|hassle|gimmicks|jargon)\b", re.I)  # 7
+TWO_WORDS = re.compile(r"^[A-Za-z][\w'\u2019-]*\s+[\w'\u2019-]*[A-Za-z][\w'\u2019-]*[.!]$")       # 11
+TWO_WORDS_OK = re.compile(r"^(?:thank you|thanks \w+|(?:mr|mrs|ms|dr|prof|st|no|vs)\b.*|.*\b(?:inc|ltd|co|corp|llc|jr|sr|etc|a\.m|p\.m))[.!]$", re.I)
+EMOJI_LABEL = re.compile("^[ \t]*(?:[-*#>]+[ \t]*)*[\U0001F000-\U0001FAFF\u2705\u274C\u26A1\u2B50\u2728]", re.M)  # 2
+
 DASH = re.compile('[\u2013\u2014]')
 BANNED = ("delve foster leverage leveraging leveraged utilize utilizing facilitate empower empowering streamline "
           "streamlined robust cutting-edge seamless seamlessly unlock unlocking synergy synergies best-in-class "
@@ -103,6 +110,12 @@ def lint(text, is_push=False, ignore_quoted=True):
                 if len(run) >= 3: add("MED", "stacked_fragments", " ".join(run))
                 run = []
         if len(run) >= 3: add("MED", "stacked_fragments", " ".join(run))
+    for m in QUIET.finditer(text): add("HIGH", "word_quiet", text[max(0, m.start()-20):m.end()+20])
+    for m in TAGLINE.finditer(text): add("HIGH", "no_clutter_tagline", m.group(0))
+    if not is_push:
+        for m in EMOJI_LABEL.finditer(raw): add("HIGH", "emoji_icon", raw[m.start():m.end()+30].split("\n")[0])
+        for s in sentences(text):
+            if TWO_WORDS.match(s) and not TWO_WORDS_OK.match(s): add("HIGH", "two_word_sentence", s)
     # dedupe
     seen, out = set(), []
     for x in f:
