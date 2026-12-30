@@ -63,6 +63,12 @@ targets or accessibility.
 Read the expected value from the same API the page reads it from, and fail loudly if
 the key is missing rather than falling back to a default that belongs to one site.
 
+## Verify locale changes at each surface
+
+1. Prefer the app's language setting. Confirm the supported locale and whether it is per device, per user, or per instance before changing it. If using the app's settings API instead, read the current setting and revision first, then use the supported authenticated client and the route's required CSRF, version and request-key fields where applicable. Change only the locale and read it back; a successful write alone does not prove rendered copy changed.
+2. Reload the exact URL and verify signed-out copy, the first signed-in screen and representative in-app controls separately. A sign-in screen can use a different locale source from the main app, and an onboarding screen in English does not prove the rest of the app is. Leave age attestations and privacy consent to the user and name any screen that remains untested.
+3. Keep interface language separate from translation of imported titles, tags and descriptions. Verify the translation provider and whether enabling it sends text off-device; leave that setting unchanged unless Deep approves the transfer. In the handoff, state which surfaces are verified in English and which still use source text.
+
 ## Put every new server state into every client's predicate
 
 A live gate usually drives several screens at once, and each screen decides what to

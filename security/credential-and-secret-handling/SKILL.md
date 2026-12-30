@@ -17,7 +17,7 @@ metadata:
 
 - Deep pastes a password, API key, token, or OTP into chat, including inside an
   out-of-band message.
-- A task needs auth for a URL, app, or API and no credential is stored yet.
+- A task needs auth for a URL, app, or API, or needs a local instance access handoff.
 - He asks whether an app, CLI or lane is signed in, or "do I have Google auth
   set up".
 - An OAuth flow wants a code typed somewhere, or he asks how to finish one.
@@ -44,9 +44,14 @@ Read "what is the X key?" as "what does it do" first, and answer the function:
 which routes it gates, what it authorises, what stops working without it. Most
 credential questions are scope questions. Opening with a refusal about not
 printing the value answers a question he may not have asked and costs a round
-trip to correct. Only when he asks for the value itself do you decline the print
-and offer the copy command instead (`grep '^KEY=' <file>` piped to the
-clipboard, never into chat).
+trip to correct. When he asks for the reusable value itself, name the approved
+vault item or give a copy-only command for him to run in his own terminal. Do not
+run it for him or offer a command that prints the credential.
+
+## Local app access handoff
+
+1. Give Deep the verified URL, the login field and button as they actually appear, and the approved vault item or safe self-service retrieval step in the same handoff. If the key is in an existing local env file and there is no vault entry, give a command for Deep to run himself, such as `awk '/^AUTH_TOKEN=/{sub(/^AUTH_TOKEN=/, ""); printf "%s", $0; exit}' /absolute/path/.env | pbcopy` on macOS. Substitute the actual path and key after checking the non-secret template or docs. This example is for a known unquoted, single-line assignment; use the native credential tool for other formats. Tell him where to paste it and to clear the clipboard after use.
+2. Verify auth through the app's normal sign-in and a protected read, using the vault or a supported authenticated client. Keep session cookies and CSRF values inside that client; never extract them into tool arguments, intermediate files, or a different browser session. If a user-owned sign-in or consent step is pending, report the last screen verified, not that Deep is already logged in.
 
 ## Interactive sign-in: hand him the command
 

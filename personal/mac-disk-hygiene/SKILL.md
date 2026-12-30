@@ -20,7 +20,7 @@ Any "clean up my disk / storage is full" ask, before a big install (model pull, 
 
 ## Procedure
 
-1. **Measure.** `df -h /System/Volumes/Data`. That line is the real number; the Macintosh HD header is not. Note before-values in GB.
+1. **Measure before installing.** Run `df -h /System/Volumes/Data` and record available space. For a local Docker install, pair it with `docker system df` and check the destination volume for any bind mounts that live elsewhere. Budget peak usage, not just installed size: image downloads and unpacking, build cache, persistent data and temporary files can coexist. Proceed only when the estimated peak leaves usable headroom; if the peak cannot be bounded, say so instead of promising the install will fit. Do not prune Docker or delete unrelated files to make room without scoped approval. Re-check host free space after the install.
 2. **Inventory models.**
    - Ollama: `ollama list`; abandoned downloads show as `find ~/.ollama -name "*.partial"`.
    - HF cache: per `~/.cache/huggingface/hub/models--*`, run `du -skL <dir>/snapshots`. A 0-byte result means dangling symlinks: nothing to reclaim, keep or purge the entry but never count it as space.
