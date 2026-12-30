@@ -17,6 +17,8 @@ On a "routed to triage" notification, in this order:
 
 10. `hermes kanban block` refuses a card that is in `triage` ("cannot block"). Move it with the guarded update `update tasks set status='ready' where id=? and status='triage'` and run the block in the same shell command, so the dispatcher has no tick to spawn a worker in between.
 
+11. Read the status back 60 s after parking, not straight away. On a triage decision card, `hermes kanban edit --body` followed by the guarded update to `blocked` was promoted to `ready` by the dispatcher 2 s later (events `promoted`, `skipped_nonspawnable`), which puts a decision in front of a worker. If it reads `ready`, shelve it with the CLI: `hermes kanban schedule <id> "SHELF: waiting for a desk slot (kanban_wip.py). Nothing was decided; it returns to Blocked when a slot frees."` That exact reason is what lets `kanban_wip.py` seat it again when a desk slot frees. Do not `block` it: with `block_recurrences` at 2 that sends it straight back to triage.
+
 A passed review can land here too: a reviewer that ends with an OUTPUT REVIEW block for Deep counts as a repeat block and goes to triage instead of his desk. Nothing is wrong with the work. Rewrite `CURRENT STATE` to say built and reviewed, assign the card to the lane that acts on his answer, and re-block with the preview URL of a server that outlives the reviewer's run.
 
 Why it matters: one Harbinger screens card looped block, shelf, triage for eight days with 847 uncommitted lines in its worktree while a decomposer child was already blocked on "the branch is checked out elsewhere".
