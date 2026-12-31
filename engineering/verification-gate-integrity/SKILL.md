@@ -60,12 +60,9 @@ PID or its background-job handle, never a broad `pkill -f <script name>`. The pa
 matches every process with that name on the machine, so it takes down whatever else is
 running under it, and your own run reports success either way.
 
-The inverse direction bites too: a script can report success as a failure, because
-`sys.exit("message")` prints to stderr and returns 1. Never gate a step on the exit
-code of a script you or a teammate wrote; gate on the effect, by calling what the step
-provisioned (the user, the route, the file) and asserting it answers. Wrapping such a
-step in `|| true` to make it green is the same error in reverse: it swallows the real
-failure too.
+Check the script's result and the wrapper status separately. Run the checker directly, or use `set -o pipefail` when a pipeline is necessary. If a wrapper exits nonzero after emitting a complete result, identify the command that set the status before interpreting it: `grep -c FAIL` can print `0` and exit 1 because it found no matches. Do not mask failures with `|| true`.
+
+For a custom harness that records assertions in JSON, parse the raw report and assert both the expected case set (or independently specified per-group totals) and every verdict. A script can exit 0 after writing failed assertions, and an empty report also has zero failures. Make a harness you own exit nonzero on a failed or incomplete result. For provisioning scripts, also read back the affected resource and assert the intended effect; a clean exit does not establish it.
 
 Backgrounding multiplies the same error, because the harness reports the pipeline's status as the job's: a command run as `deploy.sh 2>&1 | tee log` finishes with tee's zero, so a run that died mid-build surfaces as "completed normally (exit code 0)". When you background anything that can fail, redirect instead of piping (`deploy.sh > log 2>&1`), and before repeating any wrapper status, grep the log for the script's own failure markers and probe the target's live identity. A completion notification is a statement about the wrapper, never about the work.
 
@@ -440,10 +437,7 @@ quote as transcribed, not as verified.
 
 ## A test asserting the removed contract fails by design
 
-When a deliberate redesign removes a pattern (a hover label swap, a chip UI), grep the test
-tree for that symbol first and rewrite the assertions in the same change: tests encode the
-old contract, so they go red by design and read as a regression, inviting a rollback of the
-polish. Report the rewritten assertions alongside the new pass count.
+When a deliberate change removes a behavior, grep the test tree and any replay harness for the affected action first. Update old expectations in the same change and report what was replaced alongside the new pass count. For tighter tenant authorization, keep the authorized success path and its postconditions by switching to an in-scope actor. Turn the old out-of-scope success into a denial test with an unchanged-state assertion. Preserve archived proof as evidence of the old revision; adapt a scratch copy for replay rather than weakening the guard to satisfy the old fixture.
 
 The reverse case is a regression wearing a rewrite: when a change that was NOT meant to
 remove a guarantee turns an existing test red and you loosen its assertion, read the test's
