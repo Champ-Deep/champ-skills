@@ -24,8 +24,21 @@ command here fails.
 | "What breaks if I change this?" in a large repo | Graphify |
 | First day in a large repo | Graphify once, then read its report |
 
-The 500 figure is our own starting point, not a measured limit. The maker's own comparison covers six questions
-only (82.0 percent against 70.8 percent for plain search), so treat the gain as unproven until it helps on your repo.
+The 500 figure is our own starting point, not a measured limit.
+
+**Measured on one of our own TypeScript projects, 2 January 2027** (1,938 files mapped in about 25 seconds, no model).
+We compared both tools with the exact list of files that use a function, for 45 functions, one step away:
+
+| | Plain text search | Graphify `affected` |
+|---|---|---|
+| Files found, unique names (30 functions) | 96 of 96 | 84 of 96 |
+| Wrong files listed, unique names | 26 | 0 |
+| Files found, names used in several places (15 functions) | 86 of 86 | 82 of 86 |
+| Wrong files listed, names used in several places | 51 | 2 |
+
+So Graphify gives a shorter and cleaner list, and plain search never missed a file. **Before you delete or change a
+function, run both.** The files Graphify missed loaded the function with `await import(...)` or called it through
+an object, which is common in tests. We did not measure links two or more steps away.
 
 ## Install
 
@@ -35,7 +48,8 @@ Installing is a change to the machine, so get the user's yes first. The package 
 uv tool install graphifyy
 ```
 
-Extras, only when needed: `"graphifyy[pdf]"`, `"graphifyy[office]"`, `"graphifyy[svg]"`, `"graphifyy[mcp]"`. Keep the quotes.
+Extras, only when needed: `"graphifyy[pdf]"`, `"graphifyy[office]"`, `"graphifyy[svg]"`, `"graphifyy[sql]"`, `"graphifyy[mcp]"`.
+Keep the quotes. Without the `sql` extra, `.sql` files are left out of the map.
 There is no `[grammars]` extra any more.
 
 **Skip these unless the user asks for them by name:**
@@ -64,6 +78,7 @@ Results go to `graphify-out/`. Add that folder to `.gitignore` before you commit
 
 ```bash
 graphify affected "sendEmail"                 # what a change here could break
+graphify affected "src/mail.ts::sendEmail"    # the same, when several files share the name
 graphify path "UserService" "DatabasePool"    # how two parts connect
 graphify explain "RateLimiter"                # one part and its neighbours
 graphify query "what connects auth to the database?"
