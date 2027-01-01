@@ -158,14 +158,14 @@ Searchable index of every skill in this repo. Each skill is a self-contained fol
 | `factory-decision-gate` | Engineering & Dev | Use when a factory agent is about to act without Deep. |
 | `fake-llm-core-loop-e2e` | Engineering & Dev | Use when an LLM app needs an offline end-to-end test. |
 | `feature-map` | Engineering & Dev | Use when an app needs a FEATURE_MAP.md or a check done the way a user would. |
-| `firecrawl` | Engineering & Dev | Firecrawl is the PRIMARY browser and web access tool for this workspace. Use it for any web interaction, reading, research, or scraping task BEFORE reaching for the Chrom |
+| `firecrawl` | Engineering & Dev | Read, search, map, crawl or step through public web pages with Firecrawl when the built-in web tools fall short. Use when WebFetch returns an empty or broken page because |
 | `first-ci-workflow` | Engineering & Dev | Use when a repo has tests but no CI, or a green suite. |
 | `fleet-status-dashboard` | Engineering & Dev | Poll chats, repos, and endpoints into one live status view. |
 | `fresh-review` | Engineering & Dev | Use before calling a build, page, deck, plan or proposal done. |
 | `frontend-resiliency-tester` | Engineering & Dev | React frontend resiliency and edge-case testing. Generates layered test suites (component, integration, E2E) using Vitest + React Testing Library and Playwright. Covers i |
 | `github-portfolio-audit` | Engineering & Dev | Audit a whole GitHub account's repos for governance gaps. |
 | `google-ai-access` | Engineering & Dev | Use when picking Deep's lane for Google AI access. |
-| `graphify` | Engineering & Dev | Transforms any directory of files, code, docs, PDFs, images, diagrams, into an interactive knowledge graph. Use this skill whenever the user wants to understand a codebas |
+| `graphify` | Engineering & Dev | Map a large codebase into a local graph, then ask it what depends on what. Use when the user says graphify or asks for a knowledge graph, when a change in a large repo (a |
 | `guarantee-audit` | Engineering & Dev | Use when auditing healthy-looking code before a merge. |
 | `human-feedback-learning-loop` | Engineering & Dev | Use when a system learns from human corrections. |
 | `implementation-plan` | Engineering & Dev | Use when Deep hands a handoff and wants a rollout plan. |
@@ -487,14 +487,14 @@ MCP, testing, frontend build, auth, scraping, codebase tools.
 | `factory-decision-gate` | Use when a factory agent is about to act without Deep. |
 | `fake-llm-core-loop-e2e` | Use when an LLM app needs an offline end-to-end test. |
 | `feature-map` | Use when an app needs a FEATURE_MAP.md or a check done the way a user would. |
-| `firecrawl` | Firecrawl is the PRIMARY browser and web access tool for this workspace. Use it for any web interaction, reading, research, or scraping task BEFORE reaching for the Chrom |
+| `firecrawl` | Read, search, map, crawl or step through public web pages with Firecrawl when the built-in web tools fall short. Use when WebFetch returns an empty or broken page because |
 | `first-ci-workflow` | Use when a repo has tests but no CI, or a green suite. |
 | `fleet-status-dashboard` | Poll chats, repos, and endpoints into one live status view. |
 | `fresh-review` | Use before calling a build, page, deck, plan or proposal done. |
 | `frontend-resiliency-tester` | React frontend resiliency and edge-case testing. Generates layered test suites (component, integration, E2E) using Vitest + React Testing Library and Playwright. Covers i |
 | `github-portfolio-audit` | Audit a whole GitHub account's repos for governance gaps. |
 | `google-ai-access` | Use when picking Deep's lane for Google AI access. |
-| `graphify` | Transforms any directory of files, code, docs, PDFs, images, diagrams, into an interactive knowledge graph. Use this skill whenever the user wants to understand a codebas |
+| `graphify` | Map a large codebase into a local graph, then ask it what depends on what. Use when the user says graphify or asks for a knowledge graph, when a change in a large repo (a |
 | `guarantee-audit` | Use when auditing healthy-looking code before a merge. |
 | `human-feedback-learning-loop` | Use when a system learns from human corrections. |
 | `implementation-plan` | Use when Deep hands a handoff and wants a rollout plan. |

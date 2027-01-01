@@ -21,10 +21,10 @@ Install: copy a skill folder into your agent's skills dir (e.g. `cp -R {cat}/<sk
 | `factory-decision-gate` | Use when a factory agent is about to act without Deep. |
 | `fake-llm-core-loop-e2e` | Use when an LLM app needs an offline end-to-end test. |
 | `feature-map` | Use when an app needs a FEATURE_MAP.md or a check done the way a user would. |
-| `firecrawl` | Firecrawl is the PRIMARY browser and web access tool for this workspace. Use it for any web interaction, reading, research, or scraping task BEFORE reaching for the Chrom |
+| `firecrawl` | Read, search, map, crawl or step through public web pages with Firecrawl when the built-in web tools fall short. Use when WebFetch returns an empty or broken page because |
 | `fresh-review` | Use before calling a build, page, deck, plan or proposal done. |
 | `frontend-resiliency-tester` | React frontend resiliency and edge-case testing. Generates layered test suites (component, integration, E2E) using Vitest + React Testing Library and Playwright. Covers i |
-| `graphify` | Transforms any directory of files, code, docs, PDFs, images, diagrams, into an interactive knowledge graph. Use this skill whenever the user wants to understand a codebas |
+| `graphify` | Map a large codebase into a local graph, then ask it what depends on what. Use when the user says graphify or asks for a knowledge graph, when a change in a large repo (a |
 | `guarantee-audit` | Use when auditing healthy-looking code before a merge. |
 | `human-feedback-learning-loop` | Use when a system learns from human corrections. |
 | `improve-codebase-architecture` | Find deepening opportunities in a codebase, informed by the domain language in CONTEXT.md and the decisions in docs/adr/. Use when the user wants to improve architecture, |

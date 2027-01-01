@@ -6,7 +6,7 @@ Power Design extracts a brand's design DNA from any URL using Firecrawl's `brand
 
 ## What you need
 
-1. **Firecrawl API key** — get one at [firecrawl.dev](https://firecrawl.dev). Free tier covers ~500 scrapes/month.
+1. **Firecrawl API key**: get one at [firecrawl.dev](https://firecrawl.dev). The free level covers 1,000 credits a month, one credit a page for a plain read.
 2. **A target URL** — any production homepage. Marketing pages work better than dashboards (more brand DNA, less app chrome).
 
 ---
@@ -16,7 +16,7 @@ Power Design extracts a brand's design DNA from any URL using Firecrawl's `brand
 Single API call. Returns colors, typography, logo, voice, components — already structured.
 
 ```bash
-curl -sX POST https://api.firecrawl.dev/v1/scrape \
+curl -sX POST https://api.firecrawl.dev/v2/scrape \
   -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
